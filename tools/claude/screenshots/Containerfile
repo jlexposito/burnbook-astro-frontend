@@ -1,0 +1,3 @@
+# FOR CLAUDE (AI assistant) — screenshot image, tag shot:chromium. See README.md here.
+FROM docker.io/library/alpine:3.20
+RUN apk add --no-cache chromium font-noto ttf-dejavu ttf-liberation nodejs imagemagick

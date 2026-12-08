@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 * **The site is a fully static build** (no SSR adapter). There is no server at runtime: no cookies, no response headers or status codes set from pages (`Astro.response.*` has no effect), no server-side auth.
 * **The recipe API is the source of truth**, not the Markdown files. `scripts/import_recipes.py` fetches all recipes from the API and regenerates `astro/src/content/recipes/*.md`, deleting what was there first. Never hand-edit those Markdown files: the next import overwrites them.
 * **CI** (`.github/workflows/update-content.yml`) runs on push to `master`, on a `repository_dispatch` of type `update_content` (sent when a recipe changes in the API), and manually. It imports recipes, commits them as "Automated Change: Update Recipes", builds, deploys `astro/dist` to Cloudflare Pages, and purges the Cloudflare cache.
-* **Editing recipes** happens in the browser: `/login` gets a JWT from the API (`/token/`), stored in `localStorage` (`tokens`), and `RecipeForm` sends it as a Bearer header to the API. The static pages only show the change after CI rebuilds.
+* **Editing recipes** happens in the browser: `/login` gets a JWT from the API (`/token/`), stored in `localStorage` (`tokens`), and `RecipeForm` sends the form as multipart through `saveRecipe()` in `utils/api.ts`, with the token as a Bearer header. Keep the explicit multipart `Content-Type` there: with the client's default JSON header, axios silently converts `FormData` to JSON (and drops the image). Errors and expired sessions are shown inline, not with `alert()`. The static pages only show the change after CI rebuilds.
 * The API (`*.fauno.nl`) and the site (`zh0nb.com`) are on different sites, so API cookies would be third-party: keep auth token-based.
 
 ## Repository Structure
@@ -24,12 +24,20 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   * `src/components/astro/` — Astro components (`IngredientsList.astro`, `Link.astro`, `RecipeMarkdown.astro`, `RecipeSidebar.astro`, `RecipeSidebarSection.astro`).
   * `src/components/solid/` — SolidJS islands plus `formComponents/` and `forms/` (`RecipePage.tsx`, `RecipeCard.tsx`, `RecipeFilters.tsx`, `RecipeForm.tsx`, `IngredientsForm.tsx`, `LoginForm.tsx`, `CollapseComponent.tsx`, `OptimizedImage.tsx`).
   * `src/stores/` — Nanostores state (`apiStore.ts`: the persisted auth tokens).
-  * `src/utils/` — API client/helpers (`api.ts`, `apiClient.ts`, `recipesAdapter.ts`, `interfaces.ts`, `mobileHelper.ts`) and image helpers (`src/utils/images/`). The `axiosClient` interceptor resolves failed requests to `null` instead of rejecting.
+  * `src/utils/` — API client/helpers (`api.ts`, `apiClient.ts`, `recipesAdapter.ts`, `interfaces.ts`, `mobileHelper.ts`), `ingredients.ts` (ingredient display text, shared by the page and the structured data), `seo.ts` (descriptions, share images, schema.org Recipe JSON-LD) and image helpers (`src/utils/images/`). The `axiosClient` interceptor resolves failed requests to `null` instead of rejecting.
   * `src/content/recipes/` — Generated recipe Markdown (see above).
   * `src/styles/global.css` — Tailwind entry point; the theme colours live in its `@theme` block.
   * `.env.development`, `.env.production`, `env.tpl`, `tsconfig.json`.
 * `scripts/` — Python utilities, with `requirements.txt`: `import_recipes.py` (used by CI; fetches before deleting, so an API outage keeps the existing files) and `sync_assets.py` (not used by CI; reads `astro/src/content/_asset-index.json` and writes `astro/src/assets/asset-map.json`, which no site code reads).
 * Root tooling — `dev.sh`, `docker-compose.yaml` (an imgproxy service only, not the app), `prettier.config.js`, `.editorconfig`.
+
+## Pages, SEO and security headers
+
+* **Home page** (`index.astro`) renders `RecipePage` on the server (`client:load`) and hydrates it. Its first render must be identical on server and client: never read `window`/`navigator` during render; start from fixed values and update in `onMount` (see `SERVER_COLUMNS` and `isMobile` in `RecipePage.tsx`).
+* **`BaseLayout` props:** `description`, `image` (absolute URL for link previews), `ogType`, `jsonLd`, and `noindex` (used on `/login`, `/recipes/new` and the edit pages). It always emits the canonical URL and Open Graph tags. Recipe pages pass all of them through `MarkdownRecipeLayout`.
+* **Sitemap** `lastmod` comes from each recipe's `updated` field (read in `astro.config.mjs`); `/login`, `/recipes/new` and edit pages are excluded.
+* **`public/_headers`** (Cloudflare Pages): enforces `frame-ancestors`/`object-src`/`base-uri`, `nosniff` and a referrer policy; the full CSP is **report-only** for now. Adding a new external origin (API, CDN, script) means adding it there.
+* Cloudflare's Cache Rule currently sends `max-age=604800` for HTML, which overrides `_headers` caching and is why the edit page reloads itself with `?_cb=`.
 
 ## Path aliases (`astro/tsconfig.json`)
 
@@ -47,6 +55,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 * **Package manager:** `pnpm` (enforced by `preinstall`). Run commands inside `astro/`.
 * **Scripts:** `pnpm dev`, `pnpm build`, `pnpm check` (`astro check`), `pnpm preview`. pnpm itself is pinned by `packageManager` in `package.json` (via corepack).
+* **Check visual changes in a real browser** with `tools/claude/screenshots/` (see its README): `snap.sh` builds the site, screenshots 6 pages × 2 viewports and lists console errors/CSP violations; `compare.sh` diffs two runs. Use it before/after anything that changes layout or styles, and `ONLY=<page>` for single-page changes. It is for Claude, not part of the site.
 * **Verify changes with `pnpm check` and `pnpm build`.** CI runs both and deploys nothing if either fails, so keep `astro check` at 0 errors. There are no tests and no linter. CI uses Node 22.
 * **Dev container (`dev.sh`):** Prefers `podman` over `docker`, supports `--shell` (`-s`), `--force` (`-f`), and `--pull` (`-p`), binds to the Tailscale IPv4 on hostname `vpsnew`, and adds `--security-opt label=disable` under Podman for SELinux. Runs the stock `node:22-alpine` image (pnpm via corepack) with `./astro` mounted at `/code` and the pnpm store in the `burnbook-pnpm-store` volume, and serves on host port 8300 (or a random port if that is taken). Vite only accepts this machine's hostnames (`--allowed-hosts`, computed by the script). `./dev.sh --preview` builds and serves the production site instead.
 

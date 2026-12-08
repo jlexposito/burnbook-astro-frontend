@@ -1,5 +1,7 @@
 # build output
 dist/
+# screenshot tool's build mount point (tools/claude/screenshots/snap.sh)
+.tmp-snap/
 
 # generated types
 .astro/
