@@ -39,18 +39,14 @@ const {
   ]}
   {...rest}
 >
-  {
-    icon && icon.side === "left" && (
-      <Icon name={icon.name} class="inline-block" height={24} width={24} />
-    )
-  }
+  {icon && icon.side === "left" && (
+    <Icon name={icon.name} class="inline-block" height={24} width={24} />
+  )}
   <span>{text}</span>
 
-  {
-    icon && icon.side === "right" && (
-      <Icon name={icon.name} class="inline-block" height={24} width={24} />
-    )
-  }
+  {icon && icon.side === "right" && (
+    <Icon name={icon.name} class="inline-block" height={24} width={24} />
+  )}
 </a>
 
 <style is:global>

@@ -1,18 +1,23 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection } from "astro:content";
 import Layout from "@layouts/BaseLayout.astro";
 import RecipePage from "@solidcomponents/RecipePage";
 import { adaptRecipes } from "@utils/recipesAdapter";
 import type { Tag } from "@utils/interfaces";
 
-const recipes = await getCollection('recipes');
+const recipes = await getCollection("recipes");
 recipes.sort((a, b) => a.data.cooking_time - b.data.cooking_time);
 const recipesTyped = adaptRecipes(recipes);
 
 // Tags come from the recipes themselves, so the build does not depend on the API
-const tagNames = [...new Set(recipesTyped.flatMap((r) => r.tags).filter(Boolean))];
-const tags: Tag[] = tagNames.map((name, id) => ({ id, name, highlighted: false }));
-
+const tagNames = [
+  ...new Set(recipesTyped.flatMap((r) => r.tags).filter(Boolean)),
+];
+const tags: Tag[] = tagNames.map((name, id) => ({
+  id,
+  name,
+  highlighted: false,
+}));
 ---
 
 <Layout pagename="home" title="Burnbook">

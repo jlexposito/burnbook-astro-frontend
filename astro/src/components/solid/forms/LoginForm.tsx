@@ -16,7 +16,7 @@ export default function LoginForm() {
     event.preventDefault();
     setError("");
     setSubmitting(true);
-    const res : Promise<LoginResult> = doLogin(username(), password());
+    const res: Promise<LoginResult> = doLogin(username(), password());
     res
       .then((res) => {
         updateTokens(res.data);
@@ -54,7 +54,7 @@ export default function LoginForm() {
             name="username"
             id="username"
             autocomplete="username"
-            class="focus:ring-primary-600 focus:border-primary-600 block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-gray-900 sm:text-sm "
+            class="focus:ring-primary-600 focus:border-primary-600 block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-gray-900 sm:text-sm"
             placeholder="usuario"
             onInput={(e) => setUsername(e.currentTarget.value)}
             required
@@ -87,7 +87,7 @@ export default function LoginForm() {
         <button
           type="submit"
           disabled={submitting()}
-          class="bk-accent bk-accent-hover border-bk-accent-dark w-full rounded-lg border px-5 py-2.5 text-center text-sm font-medium focus:outline-none focus:ring-4"
+          class="border-bk-accent-dark w-full bk-accent bk-accent-hover rounded-lg border px-5 py-2.5 text-center text-sm font-medium focus:ring-4 focus:outline-none"
         >
           Entrar
         </button>

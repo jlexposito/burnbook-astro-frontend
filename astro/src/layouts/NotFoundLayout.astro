@@ -15,29 +15,31 @@ const { title = defaultTitle, message = "" } = Astro.props as Props;
 ---
 
 <BaseLayout title={title} pagename="404 not found">
-    <div class="flex h-screen">
-        <div class="m-auto">
-            <div class="grid grid-cols-1 justify-items-center">
-                <div>
-                    <img class="max-w-xs md:max-w-md" alt="404" src="/404.svg">
-                </div>
-                <div>
-                    <h1 class="text-orange-500 font-bold text-3xl mb-3">¡Vaya, esto es incómodo!</h1>
-                    <div class="mb-5">
-                        <p>Parece que hemos perdido algo.</p>
-                        <p>{message}</p>
-                    </div>
-                    
-                    <Link 
-                        href="/" 
-                        text='Inicio'
-                        style="secondary"
-                        isFilled={false}
-                        classes= "mt-12 rounded-md bg-orange-400 p-2"
-                        icon={{name: 'ic:baseline-home', side: 'left'}} 
-                    />
-                </div>
-            </div>
+  <div class="flex h-screen">
+    <div class="m-auto">
+      <div class="grid grid-cols-1 justify-items-center">
+        <div>
+          <img class="max-w-xs md:max-w-md" alt="404" src="/404.svg" />
         </div>
+        <div>
+          <h1 class="text-orange-500 font-bold text-3xl mb-3">
+            ¡Vaya, esto es incómodo!
+          </h1>
+          <div class="mb-5">
+            <p>Parece que hemos perdido algo.</p>
+            <p>{message}</p>
+          </div>
+
+          <Link
+            href="/"
+            text="Inicio"
+            style="secondary"
+            isFilled={false}
+            classes="mt-12 rounded-md bg-orange-400 p-2"
+            icon={{ name: "ic:baseline-home", side: "left" }}
+          />
+        </div>
+      </div>
     </div>
+  </div>
 </BaseLayout>

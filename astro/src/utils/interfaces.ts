@@ -1,6 +1,5 @@
 import { type Accessor, type Setter } from "solid-js";
 
-
 export type Ingredient = {
   name: string;
   prefix: string;
@@ -94,4 +93,3 @@ export type Tokens = {
   refresh: string;
   access: string;
 };
-

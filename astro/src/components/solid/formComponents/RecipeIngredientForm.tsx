@@ -1,16 +1,18 @@
 import { createMemo, createSignal } from "solid-js";
 
 import type { Component } from "solid-js";
-import type { ComboboxOption, Ingredient, RecipeIngredient } from "@utils/interfaces";
+import type {
+  ComboboxOption,
+  Ingredient,
+  RecipeIngredient,
+} from "@utils/interfaces";
 
 import FormInput from "@solidcomponents/formComponents/FormInput";
 import { SelectInput } from "@solidcomponents/formComponents/SelectInput";
 
 import IngredientSelect from "@solidcomponents/formComponents/IngredientSelect";
 
-import {
-  createOptionsArray,
-} from "@solidcomponents/formComponents/utils";
+import { createOptionsArray } from "@solidcomponents/formComponents/utils";
 
 import { createOptions } from "@thisbeyond/solid-select";
 
@@ -58,7 +60,7 @@ const RecipeIngredientForm: Component<{
 
   return (
     <>
-      <div class="ingredient-form mb-6 mt-2 border-b-2 border-secondary-dark/40 border-dashed pb-4 last:mb-0 last:border-0 last:pb-2 md:mb-0 md:border-0 md:pb-0">
+      <div class="ingredient-form mt-2 mb-6 border-b-2 border-dashed border-secondary-dark/40 pb-4 last:mb-0 last:border-0 last:pb-2 md:mb-0 md:border-0 md:pb-0">
         <div class="flex flex-wrap items-end gap-y-2">
           <div class="w-full px-1 sm:w-1/2 md:mb-0 md:w-1/5 lg:px-1.5">
             <FormInput

@@ -47,7 +47,7 @@ const SelectInput: Component<{
   // config comes from createOptions() (options, filterable, …): untyped on purpose
   const config: any = mergeProps(
     {
-      placeholder: ""
+      placeholder: "",
     },
     otherProps.config,
   );
@@ -57,7 +57,8 @@ const SelectInput: Component<{
   const initialFieldValue = (): string => {
     const initial = props?.initialValue;
     if (!initial) return "";
-    if (typeof initial === "object") return String(initial.value ?? initial.label ?? "");
+    if (typeof initial === "object")
+      return String(initial.value ?? initial.label ?? "");
     return String(initial);
   };
   const [value, setValue] = createSignal(initialFieldValue());

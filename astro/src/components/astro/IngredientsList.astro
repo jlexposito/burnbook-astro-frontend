@@ -10,82 +10,69 @@ const { RecipeIngredients = [] } = Astro.props;
 ---
 
 <div class="ingredient text-base">
-  {
-    RecipeIngredients.map((recipeIngredient, index) => (
-      <label
-        class="ingredient-row mb-2 flex items-center gap-2 cursor-pointer select-none rounded px-1 py-0.5"
-      >
-        <input
-          type="checkbox"
-          id={`ingredient-${index}`}
-          name={recipeIngredient.ingredient.name}
-          value={index}
-          class="ingredient-checkbox"
-        />
-        <span class="ingredient-text">
-          { getIngredientText(recipeIngredient) }
-        </span>
-      </label>
-    ))
-  }
+  {RecipeIngredients.map((recipeIngredient, index) => (
+    <label class="ingredient-row mb-2 flex items-center gap-2 cursor-pointer select-none rounded px-1 py-0.5">
+      <input
+        type="checkbox"
+        id={`ingredient-${index}`}
+        name={recipeIngredient.ingredient.name}
+        value={index}
+        class="ingredient-checkbox"
+      />
+      <span class="ingredient-text">{getIngredientText(recipeIngredient)}</span>
+    </label>
+  ))}
 </div>
 <style>
   @reference "../../styles/global.css";
-  
+
   /* ROW HIGHLIGHT (keyboard-first) */
   .ingredient-row:focus-within,
   .ingredient-row:hover {
     @apply bg-secondary-dark-ring/20;
   }
-  
+
   /* CHECKBOX BASE */
   .ingredient-checkbox {
     appearance: none;
     box-sizing: border-box;
-  
-    @apply relative shrink-0
-           w-5 h-5
-           rounded-sm
-           border-2 border-gray-400
-           bg-white
-           cursor-pointer
-           transition-colors duration-150
-           focus-visible:outline-none;
+
+    @apply relative h-5 w-5 shrink-0 cursor-pointer rounded-sm border-2 border-gray-400 bg-white transition-colors duration-150 focus-visible:outline-none;
   }
-  
+
   /* Focus ring (keyboard only) */
   .ingredient-checkbox:focus-visible {
     @apply ring-2 ring-secondary-dark-ring ring-offset-2;
   }
-  
+
   /* Checked box */
   .ingredient-checkbox:checked {
-    @apply bg-primary border-primary;
+    @apply border-primary bg-primary;
   }
-  
+
   /* CHECKMARK — perfectly centered */
   .ingredient-checkbox::after {
     content: "";
     position: absolute;
-  
+
     width: 0.4rem;
     height: 0.7rem;
-  
+
     border-right: 2px solid white;
     border-bottom: 2px solid white;
-  
+
     top: 50%;
     left: 50%;
     transform: translate(-50%, -55%) rotate(45deg) scale(0);
-  
+
     transition: transform 150ms ease-out;
   }
-  
+
   /* Animate checkmark in */
   .ingredient-checkbox:checked::after {
     transform: translate(-50%, -55%) rotate(45deg) scale(1);
   }
-  
+
   /* Optional: subtle hover (pointer only) */
   .ingredient-row:hover .ingredient-checkbox {
     @apply border-primary;

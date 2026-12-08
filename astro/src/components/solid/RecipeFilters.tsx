@@ -94,14 +94,14 @@ export default function RecipeFilters(props: RecipeFiltersProps) {
             name="searchRecipes"
             type="text"
             placeholder="Buscar recetas..."
-            class="bg-secondary border-sm w-full rounded-sm border-1 bg-white px-3 py-2"
+            class="border-sm w-full rounded-sm border-1 bg-secondary bg-white px-3 py-2"
             value={props.search}
             onInput={(e) => props.setSearch(e.currentTarget.value)}
           />
           <Show when={props.search}>
             <button
               type="button"
-              class="bk-accent-hover absolute top-1/2 right-2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-gray-200 text-lg text-gray-600 transition-transform duration-150"
+              class="absolute top-1/2 right-2 flex h-6 w-6 -translate-y-1/2 bk-accent-hover items-center justify-center rounded-full bg-gray-200 text-lg text-gray-600 transition-transform duration-150"
               onClick={clearSearch}
             >
               &times;
@@ -110,7 +110,7 @@ export default function RecipeFilters(props: RecipeFiltersProps) {
         </div>
 
         <button
-          class="btn-primary flex items-center gap-2 rounded-md text-white"
+          class="flex btn-primary items-center gap-2 rounded-md text-white"
           onClick={() => props.setOpen(!props.open)}
         >
           Filtros
@@ -138,8 +138,11 @@ export default function RecipeFilters(props: RecipeFiltersProps) {
         <div class="max-h-[500px] space-y-4 overflow-y-auto p-4">
           {/* Time filters & Tried status in the same row */}
           <div class="flex flex-wrap items-end gap-2">
-            <div class="flex-1 min-w-[110px]">
-              <label for="minTimeFilter" class="mb-1 block font-semibold text-sm">
+            <div class="min-w-[110px] flex-1">
+              <label
+                for="minTimeFilter"
+                class="mb-1 block text-sm font-semibold"
+              >
                 Tiempo mínimo
               </label>
               <input
@@ -158,8 +161,11 @@ export default function RecipeFilters(props: RecipeFiltersProps) {
                 }
               />
             </div>
-            <div class="flex-1 min-w-[110px]">
-              <label for="maxTimeFilter" class="mb-1 block font-semibold text-sm">
+            <div class="min-w-[110px] flex-1">
+              <label
+                for="maxTimeFilter"
+                class="mb-1 block text-sm font-semibold"
+              >
                 Tiempo máximo
               </label>
               <input
@@ -183,11 +189,14 @@ export default function RecipeFilters(props: RecipeFiltersProps) {
                 id="triedFilter"
                 name="triedFilter"
                 type="checkbox"
-                class="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary cursor-pointer"
+                class="h-4 w-4 cursor-pointer rounded border-gray-300 text-primary focus:ring-primary"
                 checked={props.triedOnly}
                 onChange={(e) => props.setTriedOnly(e.currentTarget.checked)}
               />
-              <label for="triedFilter" class="font-semibold select-none cursor-pointer text-sm">
+              <label
+                for="triedFilter"
+                class="cursor-pointer text-sm font-semibold select-none"
+              >
                 Cocinadas
               </label>
             </div>

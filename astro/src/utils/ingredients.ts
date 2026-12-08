@@ -12,7 +12,9 @@ function translateUnit(unit: string): string {
 }
 
 function prefix(recipeIngredient: RecipeIngredient): string {
-  const recipePrefix = (recipeIngredient?.ingredient?.prefix || "").toLowerCase();
+  const recipePrefix = (
+    recipeIngredient?.ingredient?.prefix || ""
+  ).toLowerCase();
   return recipePrefix.endsWith(" ") ? recipePrefix : `${recipePrefix} `;
 }
 

@@ -69,7 +69,9 @@ export function recipeJsonLd(
     dateModified: recipe.updated,
     totalTime: `PT${recipe.cooking_time}M`,
     recipeYield: String(recipe.servings),
-    recipeIngredient: recipe.ingredients.map((i) => getIngredientText(i).trim()),
+    recipeIngredient: recipe.ingredients.map((i) =>
+      getIngredientText(i).trim(),
+    ),
     ...(recipe.tags.length && { keywords: recipe.tags.join(", ") }),
     ...(steps.length && {
       recipeInstructions: steps.map((text) => ({

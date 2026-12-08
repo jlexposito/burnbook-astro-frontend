@@ -34,7 +34,7 @@ const IngredientSelect: Component<{
       }
       const value = opt?.name;
       let label = value;
-      if (value === "al_gusto") label = "al gusto"
+      if (value === "al_gusto") label = "al gusto";
       if ("prefix" in opt && opt.prefix.length) {
         label = `${opt.prefix} ${value}`;
       }
@@ -88,7 +88,8 @@ const IngredientSelect: Component<{
     }
 
     if (item) {
-      const value = "value" in item ? item.value : (item as Partial<item>).label;
+      const value =
+        "value" in item ? item.value : (item as Partial<item>).label;
       setValue(value);
     } else {
       setValue("");

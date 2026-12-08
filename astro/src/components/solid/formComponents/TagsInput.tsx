@@ -5,7 +5,14 @@ import LabelComponent from "./LabelComponent";
 import { getTags } from "@utils/api";
 
 import { normalizeProps, useMachine } from "@zag-js/solid";
-import { createMemo, createUniqueId, For, mergeProps, createResource, Show } from "solid-js";
+import {
+  createMemo,
+  createUniqueId,
+  For,
+  mergeProps,
+  createResource,
+  Show,
+} from "solid-js";
 
 export function TagsInput(props: {
   name: string;
@@ -17,14 +24,11 @@ export function TagsInput(props: {
 }) {
   const merged = mergeProps(
     { disabled: false, initialValue: [], name: "" },
-    props
+    props,
   );
 
   // Fetch tags from your API if not provided via props
-  const [fetchedTags] = createResource(
-    () => !props.suggestedTags,
-    getTags
-  );
+  const [fetchedTags] = createResource(() => !props.suggestedTags, getTags);
 
   // Map and sort tags: Highlighted first, then alphabetical
   const availableTags = createMemo(() => {
@@ -32,7 +36,9 @@ export function TagsInput(props: {
     if (!Array.isArray(raw)) return [];
 
     const normalized = raw
-      .map((item) => (typeof item === "string" ? { name: item, highlighted: false } : item))
+      .map((item) =>
+        typeof item === "string" ? { name: item, highlighted: false } : item,
+      )
       .filter((item) => item && item.name);
 
     // Sort: Highlighted first, then alphabetical by name
@@ -41,7 +47,7 @@ export function TagsInput(props: {
         if (a.highlighted !== b.highlighted) {
           return b.highlighted ? 1 : -1; // Highlighted comes first
         }
-        return a.name.localeCompare(b.name, 'es', { sensitivity: 'base' }); // Alphabetical (Spanish locale)
+        return a.name.localeCompare(b.name, "es", { sensitivity: "base" }); // Alphabetical (Spanish locale)
       })
       .map((item) => item.name);
   });
@@ -61,26 +67,28 @@ export function TagsInput(props: {
     },
   });
 
-  const api = createMemo(() =>
-    tagsInput.connect(service, normalizeProps)
-  );
+  const api = createMemo(() => tagsInput.connect(service, normalizeProps));
 
   return (
     <div {...api().getRootProps()} class="tagsInput">
-      <LabelComponent
-        id={api().getLabelProps().for}
-        label={props.label}
-      />
+      <LabelComponent id={api().getLabelProps().for} label={props.label} />
 
       {/* Suggested Tags Quick Buttons */}
       <Show when={availableTags().length > 0}>
-        <div 
-          class="suggested-tags-container" 
-          style={{ display: "flex", "flex-wrap": "wrap", gap: "6px", "margin-bottom": "8px" }}
+        <div
+          class="suggested-tags-container"
+          style={{
+            display: "flex",
+            "flex-wrap": "wrap",
+            gap: "6px",
+            "margin-bottom": "8px",
+          }}
         >
           <For each={availableTags()}>
             {(tagName) => {
-              const isSelected = createMemo(() => api().value.includes(tagName));
+              const isSelected = createMemo(() =>
+                api().value.includes(tagName),
+              );
               return (
                 <button
                   type="button"
@@ -101,16 +109,11 @@ export function TagsInput(props: {
         </div>
       </Show>
 
-      <div
-        class="input"
-        {...api().getControlProps()}
-      >
+      <div class="input" {...api().getControlProps()}>
         <For each={api().value}>
           {(value, index) => (
             <span {...api().getItemProps({ index: index(), value })}>
-              <div
-                {...api().getItemPreviewProps({ index: index(), value })}
-              >
+              <div {...api().getItemPreviewProps({ index: index(), value })}>
                 <span>{value}</span>
                 <button
                   type="button"
@@ -133,16 +136,9 @@ export function TagsInput(props: {
           )}
         </For>
 
-        <input
-          placeholder={props.placeholder}
-          {...api().getInputProps()}
-        />
+        <input placeholder={props.placeholder} {...api().getInputProps()} />
 
-        <input
-          type="hidden"
-          name={merged.name}
-          value={api().value.join(",")}
-        />
+        <input type="hidden" name={merged.name} value={api().value.join(",")} />
       </div>
     </div>
   );

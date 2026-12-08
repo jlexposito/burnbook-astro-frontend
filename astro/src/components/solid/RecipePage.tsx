@@ -6,7 +6,10 @@ import { isMobileDevice } from "@utils/mobileHelper";
 import RecipeCard from "@solidcomponents/RecipeCard";
 import RecipeFilters from "@solidcomponents/RecipeFilters";
 
-export default function RecipePage(props: { recipes: RecipeSummary[], tags: Tag[] }) {
+export default function RecipePage(props: {
+  recipes: RecipeSummary[];
+  tags: Tag[];
+}) {
   // ---- Filters state ----
   const [open, setOpen] = createSignal(false);
   const [search, setSearch] = createSignal("");
@@ -63,7 +66,7 @@ export default function RecipePage(props: { recipes: RecipeSummary[], tags: Tag[
 
     return Math.max(
       Math.ceil(usableHeight / CARD_HEIGHT) + EXTRA_ROWS,
-      ROWS_PER_LOAD
+      ROWS_PER_LOAD,
     );
   };
 
@@ -127,21 +130,23 @@ export default function RecipePage(props: { recipes: RecipeSummary[], tags: Tag[
 
   // ---- Filtered recipes ----
   const filteredRecipes = createMemo(() =>
-    props.recipes.filter(r => {
+    props.recipes.filter((r) => {
       // Normalize both the recipe title and the search input
-      const nameOk = normalizeString(r.title).includes(normalizeString(search()));
+      const nameOk = normalizeString(r.title).includes(
+        normalizeString(search()),
+      );
       const tagsOk =
-        activeTags().length === 0 || activeTags().some(t => r.tags.includes(t));
+        activeTags().length === 0 ||
+        activeTags().some((t) => r.tags.includes(t));
       const timeOk =
-  (!minTime() || (r.cooking_time ?? 0) >= minTime()) &&
-  (!maxTime() || (r.cooking_time ?? Infinity) <= maxTime());
-      
+        (!minTime() || (r.cooking_time ?? 0) >= minTime()) &&
+        (!maxTime() || (r.cooking_time ?? Infinity) <= maxTime());
+
       // status is optional in the content schema
-      const statusOk =
-        !triedOnly() || r.status?.toLowerCase() === "tried";
+      const statusOk = !triedOnly() || r.status?.toLowerCase() === "tried";
 
       return nameOk && tagsOk && timeOk && statusOk;
-    })
+    }),
   );
 
   // ---- Recipes to render ----
@@ -152,7 +157,7 @@ export default function RecipePage(props: { recipes: RecipeSummary[], tags: Tag[
 
   const toggleTag = (tag: string) =>
     setActiveTags((prev) =>
-      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
+      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag],
     );
 
   return (
@@ -180,7 +185,7 @@ export default function RecipePage(props: { recipes: RecipeSummary[], tags: Tag[
         {/* Recipes grid */}
         <div
           role="main"
-          class="recipes grid gap-4 mt-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4 auto-rows-fr"
+          class="recipes mt-4 grid auto-rows-fr grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4"
         >
           <For each={recipesToRender()}>
             {(recipe, index) => (

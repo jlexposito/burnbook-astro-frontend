@@ -8,7 +8,7 @@
 
   [data-part="control"] {
     [data-part="input"] {
-      @apply border-0 shadow-none! outline-0! ring-0;
+      @apply border-0 shadow-none! ring-0 outline-0!;
     }
 
     [data-part="trigger"] {
@@ -27,7 +27,7 @@
 
     &[data-focus] {
       [data-part="input"] {
-        @apply border-0! outline-0! ring-0!;
+        @apply border-0! ring-0! outline-0!;
       }
     }
 
@@ -36,16 +36,16 @@
 
   [data-scope="tags-input"] {
     &[data-part="item"] {
-      @apply bg-secondary hover:bg-secondary-dark hover:border-secondary-contrast inline-block rounded-full border-2 px-3 mr-1 hover:cursor-pointer;
+      @apply mr-1 inline-block rounded-full border-2 bg-secondary px-3 hover:cursor-pointer hover:border-secondary-contrast hover:bg-secondary-dark;
     }
     &[data-part="item-delete-trigger"] {
-      @apply hover:text-red-700 hover:cursor-pointer hover:scale-175 hover:rounded-full border-none;
+      @apply border-none hover:scale-175 hover:cursor-pointer hover:rounded-full hover:text-red-700;
     }
   }
-  input { 
+  input {
     border: none;
     &:focus {
-      @apply ring-transparent!
+      @apply ring-transparent!;
     }
   }
 }

@@ -19,13 +19,15 @@ export default function OptimizedImage(props: Props) {
   const fallback = image.fallback;
   return (
     <picture class={props.class}>
-      <For each={image.sources}>{(source) => (
-        <source
-          srcset={source.srcSet}
-          sizes={source.sizes}
-          type={`image/${source.type}`}
-        />
-      )}</For>
+      <For each={image.sources}>
+        {(source) => (
+          <source
+            srcset={source.srcSet}
+            sizes={source.sizes}
+            type={`image/${source.type}`}
+          />
+        )}
+      </For>
 
       <img
         // src={fallback.src}

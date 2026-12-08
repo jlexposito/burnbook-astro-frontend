@@ -7,11 +7,7 @@ import {
   Show,
 } from "solid-js";
 
-import type {
-  Accessor,
-  JSX,
-  ResourceReturn,
-} from "solid-js";
+import type { Accessor, JSX, ResourceReturn } from "solid-js";
 
 // Utils
 import {
@@ -24,7 +20,7 @@ import type {
   Ingredient,
   Unit,
   ComboboxOption,
-  formValues
+  formValues,
 } from "@utils/interfaces";
 import { getIngredients, getUnits } from "@utils/api";
 
@@ -32,7 +28,9 @@ import { getIngredients, getUnits } from "@utils/api";
 import RecipeIngredientForm from "@solidcomponents/formComponents/RecipeIngredientForm";
 import type { CollectionEntry } from "astro:content";
 
-export default function IngredientsForm(props: { recipe?: CollectionEntry<'recipes'> }) {
+export default function IngredientsForm(props: {
+  recipe?: CollectionEntry<"recipes">;
+}) {
   const recipe = props.recipe;
 
   // units
@@ -113,18 +111,22 @@ export default function IngredientsForm(props: { recipe?: CollectionEntry<'recip
             {(ingredient) => (
               <>
                 <>
-                  <div class="flex md:items-end items-center border-b-2 border-secondary-dark/50 border-dashed py-3">
+                  <div class="flex items-center border-b-2 border-dashed border-secondary-dark/50 py-3 md:items-end">
                     <div class="grow">
                       <RecipeIngredientForm
                         id={ingredient.id}
                         unitOptions={selectOptionsUnits()}
                         ingredientOptions={existingIngredients()}
-                        ingredientData={('ingredient' in ingredient) ? ingredient?.ingredient: null}
+                        ingredientData={
+                          "ingredient" in ingredient
+                            ? ingredient?.ingredient
+                            : null
+                        }
                       />
                     </div>
                     <div class="ml-2 flex grow-0">
                       <button
-                        class="btn mb-0! md:mb-2! px-2! py-3!"
+                        class="btn mb-0! px-2! py-3! md:mb-2!"
                         disabled={ingredients().length < 2}
                         onClick={(e) => {
                           e.preventDefault();
@@ -148,7 +150,7 @@ export default function IngredientsForm(props: { recipe?: CollectionEntry<'recip
           <div class="flex-none">
             <button
               class="btn btn-accent"
-              style={{"margin":"0"}}
+              style={{ margin: "0" }}
               onClick={addNewRecipeIngredient}
             >
               Añadir ingrediente +

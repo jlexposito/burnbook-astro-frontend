@@ -69,19 +69,19 @@
    Utilities layer
 -------------------- */
 @utility bk-accent {
-  @apply bg-secondary text-primary active:bg-primary-accent active:text-secondary active:ring-secondary focus-visible:ring-secondary-dark-ring focus-visible:ring-2 focus-visible:outline-1 active:ring-2 disabled:cursor-not-allowed disabled:opacity-50;
+  @apply bg-secondary text-primary focus-visible:ring-2 focus-visible:ring-secondary-dark-ring focus-visible:outline-1 active:bg-primary-accent active:text-secondary active:ring-2 active:ring-secondary disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 @utility bk-accent-hover {
-  @apply hover:bg-secondary-dark hover:text-primary hover:outline-secondary-contrast hover:cursor-pointer hover:outline-2;
+  @apply hover:cursor-pointer hover:bg-secondary-dark hover:text-primary hover:outline-2 hover:outline-secondary-contrast;
 }
 
 @utility primary-hover-active-focus {
-  @apply hover:bg-primary-accent hover:cursor-pointer focus:ring-0 focus:ring-offset-2 focus:outline-none;
+  @apply hover:cursor-pointer hover:bg-primary-accent focus:ring-0 focus:ring-offset-2 focus:outline-none;
 }
 
 @utility btn {
-  @apply focus:ring-primary-accent my-3 rounded-lg px-5 py-2.5 text-center text-sm font-normal focus:ring-2 focus:ring-offset-2 focus:outline-none;
+  @apply my-3 rounded-lg px-5 py-2.5 text-center text-sm font-normal focus:ring-2 focus:ring-primary-accent focus:ring-offset-2 focus:outline-none;
 }
 
 @utility btn-accent {
@@ -89,13 +89,13 @@
 }
 
 @utility btn-primary {
-  @apply bg-primary primary-hover-active-focus rounded-lg border px-5 py-2.5 text-center text-sm font-normal text-white;
+  @apply primary-hover-active-focus rounded-lg border bg-primary px-5 py-2.5 text-center text-sm font-normal text-white;
 }
 
 /* ========= Tag system ========= */
 
 @utility tag-base {
-  @apply hover:bg-secondary-dark focus-within:outline-secondary-contrast inline-flex items-center gap-2 border border-gray-400 bg-gray-200 px-3 py-1 text-sm text-gray-800 transition-colors focus-within:outline-2 hover:border-gray-500 hover:text-gray-900;
+  @apply inline-flex items-center gap-2 border border-gray-400 bg-gray-200 px-3 py-1 text-sm text-gray-800 transition-colors focus-within:outline-2 focus-within:outline-secondary-contrast hover:border-gray-500 hover:bg-secondary-dark hover:text-gray-900;
 }
 
 @utility tag-rounded {
@@ -112,7 +112,7 @@
 
 input:focus,
 .input[data-focus] {
-  @apply border-secondary! ring-secondary-dark-ring! ring-1! outline-0!;
+  @apply border-secondary! ring-1! ring-secondary-dark-ring! outline-0!;
 }
 
 .input {
@@ -131,5 +131,5 @@ input,
 textarea,
 select,
 button {
-  @apply focus:ring-secondary-dark-ring focus:border-secondary border border-gray-500 px-3 py-2 focus:ring-2 focus:outline-none;
+  @apply border border-gray-500 px-3 py-2 focus:border-secondary focus:ring-2 focus:ring-secondary-dark-ring focus:outline-none;
 }

@@ -8,7 +8,9 @@ import solid from "eslint-plugin-solid/configs/typescript";
 import globals from "globals";
 
 export default defineConfig(
-  { ignores: ["dist/", ".astro/", ".tmp-snap/", "src/content/", "src/env.d.ts"] },
+  {
+    ignores: ["dist/", ".astro/", ".tmp-snap/", "src/content/", "src/env.d.ts"],
+  },
   js.configs.recommended,
   tseslint.configs.recommended,
   astro.configs.recommended,
@@ -21,7 +23,11 @@ export default defineConfig(
       // `_name` marks something unused on purpose (e.g. the first half of splitProps)
       "@typescript-eslint/no-unused-vars": [
         "error",
-        { argsIgnorePattern: "^_", varsIgnorePattern: "^_", destructuredArrayIgnorePattern: "^_" },
+        {
+          argsIgnorePattern: "^_",
+          varsIgnorePattern: "^_",
+          destructuredArrayIgnorePattern: "^_",
+        },
       ],
     },
   },

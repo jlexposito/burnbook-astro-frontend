@@ -138,7 +138,9 @@ export default function RecipeForm(props: {
   };
 
   // Field errors from the API, as { field: [messages] }
-  const [formErrors, setFormErrors] = createSignal<Record<string, string[]>>({});
+  const [formErrors, setFormErrors] = createSignal<Record<string, string[]>>(
+    {},
+  );
   const [saveState, setSaveState] = createSignal<
     "idle" | "saving" | "saved" | "expired" | "failed"
   >("idle");
@@ -154,7 +156,10 @@ export default function RecipeForm(props: {
         : null;
     if (errors && typeof errors === "object") {
       return Object.fromEntries(
-        Object.entries(errors).map(([field, value]) => [field, toErrorList(value)]),
+        Object.entries(errors).map(([field, value]) => [
+          field,
+          toErrorList(value),
+        ]),
       );
     }
     const text = typeof data === "string" ? data.trim().slice(0, 500) : "";
@@ -177,7 +182,9 @@ export default function RecipeForm(props: {
       );
     } catch (error) {
       console.error("Saving the recipe failed", error);
-      setFailureMessage("No se ha podido conectar con el servidor. Inténtalo de nuevo.");
+      setFailureMessage(
+        "No se ha podido conectar con el servidor. Inténtalo de nuevo.",
+      );
       setSaveState("failed");
       return;
     }
@@ -190,7 +197,9 @@ export default function RecipeForm(props: {
 
     if (result.status < 200 || result.status >= 300) {
       setFormErrors(normalizeErrors(result.data, result.status));
-      setFailureMessage("No se ha podido guardar la receta: revisa los errores.");
+      setFailureMessage(
+        "No se ha podido guardar la receta: revisa los errores.",
+      );
       setSaveState("failed");
       return;
     }
@@ -231,7 +240,7 @@ export default function RecipeForm(props: {
             </For>
           </div>
         </Show>
-        <div class="border-secondary-dark border-2 p-3 py-5 sm:p-5 md:space-y-3">
+        <div class="border-2 border-secondary-dark p-3 py-5 sm:p-5 md:space-y-3">
           <div class="flex flex-wrap gap-y-4 pb-4 md:gap-y-6 md:pb-6">
             <div class="w-full">
               <FormInput
@@ -316,7 +325,7 @@ export default function RecipeForm(props: {
                 label="Instrucciones"
                 rows="10"
                 autocomplete="off"
-                style={{"min-height":"200px"}}
+                style={{ "min-height": "200px" }}
                 value={recipe ? recipe.body : ""}
                 required={true}
               />
@@ -397,7 +406,8 @@ export default function RecipeForm(props: {
           <div role="status" aria-live="polite">
             <Show when={saveState() === "saved"}>
               <p class="mb-3 rounded-sm border border-green-600 bg-green-50 px-4 py-3 text-green-800">
-                Receta guardada. Los cambios aparecerán en la web en unos minutos.
+                Receta guardada. Los cambios aparecerán en la web en unos
+                minutos.
               </p>
             </Show>
             <Show when={saveState() === "expired"}>
@@ -416,7 +426,7 @@ export default function RecipeForm(props: {
 
           <button
             type="submit"
-            class="btn btn-primary w-full"
+            class="btn w-full btn-primary"
             disabled={saveState() === "saving" || saveState() === "saved"}
           >
             {saveState() === "saving" ? "Guardando…" : "Guardar"}

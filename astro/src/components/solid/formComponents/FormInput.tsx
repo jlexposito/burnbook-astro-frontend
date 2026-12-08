@@ -31,7 +31,6 @@ const FormInput: Component<Test> = (props) => {
   const id = props.id || createUniqueId();
   const classes = twMerge("max-w-full w-full px-3", props?.classes);
   // merged.classes = twMerge("max-w-full w-full px-3", props?.classes);
-  
 
   const label = props.label || props.name;
   const [_local, htmlattributes] = splitProps(props, [

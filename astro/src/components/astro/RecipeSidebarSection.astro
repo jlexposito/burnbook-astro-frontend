@@ -9,15 +9,13 @@ let borderClass = border && "border-b-1 border-secondary-dark/50";
 ---
 
 <div class={`recipe-view px-6 text-center py-6 ${borderClass} ${classes}`}>
-  {
-    title.length ? (
-      <p class="title font-medium text-xl sm:text-2xl">
-        <span>{title}</span>
-      </p>
-    ) : (
-      ""
-    )
-  }
+  {title.length ? (
+    <p class="title font-medium text-xl sm:text-2xl">
+      <span>{title}</span>
+    </p>
+  ) : (
+    ""
+  )}
   <div class="sidebar-content">
     <slot />
   </div>

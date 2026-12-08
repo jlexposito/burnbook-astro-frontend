@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection } from "astro:content";
 
 import RecipeForm from "@solidcomponents/forms/RecipeForm";
 
@@ -9,10 +9,10 @@ import NotFoundLayout from "@layouts/NotFoundLayout.astro";
 import { baseURL } from "@utils/apiClient";
 
 export async function getStaticPaths() {
-  const recipeEntries = await getCollection('recipes');
-  return recipeEntries.map(recipe => ({
+  const recipeEntries = await getCollection("recipes");
+  return recipeEntries.map((recipe) => ({
     // 2. Change 'recipe.slug' to 'recipe.id'
-    params: { slug: recipe.id }, 
+    params: { slug: recipe.id },
     props: { recipe },
   }));
 }
@@ -26,28 +26,30 @@ if (!recipe) {
 }
 ---
 
-{
-  !recipe ? (
-    <NotFoundLayout
-      title="Receta no encontrada"
-      message="No encontramos la receta que buscas."
-    />
-  ) : (
-    <BaseLayout title={`Editar «${recipe.data.title}»`} pagename="recipe-view" noindex>
-      <section class="recipe-form">
-        <div
-          class="flex flex-col items-center justify-center px-6 py-6 mx-auto md:min-h-screen"
-        >
-          <h1 class="flex items-center mb-6 text-2xl font-semibold text-gray-900">
-            Editando receta #{recipe.data?.id}: {recipe.data?.title}
-          </h1>
-          <div
-            class="w-full bg-white rounded-lg shadow-xs md:mt-0 sm:max-w-4xl md:max-w-7xl xl:p-0"
-          >
-            <RecipeForm action={actionUrl} recipe={recipe} client:only="solid-js" />
-          </div>
+{!recipe ? (
+  <NotFoundLayout
+    title="Receta no encontrada"
+    message="No encontramos la receta que buscas."
+  />
+) : (
+  <BaseLayout
+    title={`Editar «${recipe.data.title}»`}
+    pagename="recipe-view"
+    noindex
+  >
+    <section class="recipe-form">
+      <div class="flex flex-col items-center justify-center px-6 py-6 mx-auto md:min-h-screen">
+        <h1 class="flex items-center mb-6 text-2xl font-semibold text-gray-900">
+          Editando receta #{recipe.data?.id}: {recipe.data?.title}
+        </h1>
+        <div class="w-full bg-white rounded-lg shadow-xs md:mt-0 sm:max-w-4xl md:max-w-7xl xl:p-0">
+          <RecipeForm
+            action={actionUrl}
+            recipe={recipe}
+            client:only="solid-js"
+          />
         </div>
-      </section>
-    </BaseLayout>
-  )
-}
+      </div>
+    </section>
+  </BaseLayout>
+)}
