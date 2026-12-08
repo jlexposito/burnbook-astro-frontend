@@ -103,7 +103,6 @@ export function TagsInput(props: {
 
       <div
         class="input"
-        classList={{ focused: api().focused }}
         {...api().getControlProps()}
       >
         <For each={api().value}>

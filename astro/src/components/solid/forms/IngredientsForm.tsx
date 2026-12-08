@@ -45,7 +45,7 @@ export default function IngredientsForm(props: { recipe?: CollectionEntry<'recip
   const ingredientFormElement = (
     ingredientData?: RecipeIngredient,
   ): recipeIngredientFormValue => {
-    if (ingredientData?.quantity < 0) ingredientData.quantity = 0;
+    if (Number(ingredientData?.quantity) < 0) ingredientData.quantity = "0";
     return {
       id: createUniqueId(),
       ingredient: ingredientData,

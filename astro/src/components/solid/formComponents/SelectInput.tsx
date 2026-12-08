@@ -43,7 +43,8 @@ const SelectInput: Component<{
     }
   };
 
-  const config = mergeProps(
+  // config comes from createOptions() (options, filterable, …): untyped on purpose
+  const config: any = mergeProps(
     {
       placeholder: ""
     },

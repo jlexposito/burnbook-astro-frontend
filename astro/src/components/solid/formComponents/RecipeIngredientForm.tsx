@@ -1,7 +1,7 @@
 import { createMemo, createSignal } from "solid-js";
 
 import type { Component } from "solid-js";
-import type { Unit, Ingredient, RecipeIngredient } from "@utils/interfaces";
+import type { ComboboxOption, Ingredient, RecipeIngredient } from "@utils/interfaces";
 
 import FormInput from "@solidcomponents/formComponents/FormInput";
 import { SelectInput } from "@solidcomponents/formComponents/SelectInput";
@@ -16,7 +16,7 @@ import { createOptions } from "@thisbeyond/solid-select";
 
 const RecipeIngredientForm: Component<{
   id: string;
-  unitOptions: Unit[];
+  unitOptions: ComboboxOption[];
   ingredientData?: RecipeIngredient | null;
   ingredientOptions: Ingredient[];
 }> = (props) => {

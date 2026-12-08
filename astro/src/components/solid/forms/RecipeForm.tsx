@@ -167,7 +167,7 @@ export default function RecipeForm(props: {
     event.preventDefault();
 
     // Bind the FormData object and the form element
-    const form: HTMLFormElement = event.target;
+    const form = event.target as HTMLFormElement;
     const FD = new FormData(form);
     const XHR = new XMLHttpRequest();
     const formMethod = recipe ? "PUT" : "POST";

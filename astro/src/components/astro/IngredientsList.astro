@@ -41,7 +41,7 @@ function name(recipeIngredient: RecipeIngredient) {
 }
 
 function getIngredientText(recipeIngredient: RecipeIngredient) {
-  let quantity : number = recipeIngredient?.quantity || 1;
+  const quantity = recipeIngredient?.quantity || "1";
   let ingredient_fullname : string = prefix(recipeIngredient) + name(recipeIngredient);
   let unit = recipeIngredient?.unit || "al_gusto";
   if (unit === "al_gusto") return `${ingredient_fullname} al gusto`;

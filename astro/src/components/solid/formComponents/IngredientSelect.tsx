@@ -88,7 +88,7 @@ const IngredientSelect: Component<{
     }
 
     if (item) {
-      let value = "value" in item ? item.value : item?.label;
+      const value = "value" in item ? item.value : (item as Partial<item>).label;
       setValue(value);
     } else {
       setValue("");

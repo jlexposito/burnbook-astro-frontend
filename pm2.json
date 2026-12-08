@@ -1,5 +1,0 @@
-{
-  "name": "burnbook-frontend",
-  "script": "/app/dist/server/entry.mjs",
-  "instances": "4"
-}

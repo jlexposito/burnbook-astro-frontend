@@ -1,17 +1,5 @@
 import { type Accessor, type Setter } from "solid-js";
 
-export interface RecipeInterface {
-  slug: string;
-  status?: string;
-  id: number;
-  title: string;
-  ingredients: Array<RecipeIngredient>;
-  servings: number;
-  image: string;
-  cooking_time: number;
-  references: Array<string>;
-  tags: Array<string>;
-}
 
 export type Ingredient = {
   name: string;
@@ -19,7 +7,7 @@ export type Ingredient = {
 };
 
 export type RecipeIngredient = {
-  quantity?: number;
+  quantity?: string;
   unit: string;
   ingredient: Ingredient;
 };
@@ -34,11 +22,12 @@ export type Recipe = {
   references: Array<string>;
   tags: Array<string>;
 };
-export interface TagInterface {
-  id: number;
-  name: string;
-  highlighted: boolean;
-}
+
+// A recipe as the Solid islands receive it (see recipesAdapter.ts)
+export type RecipeInterface = Recipe & {
+  slug: string;
+  status?: string;
+};
 
 export type Tag = {
   id: number;

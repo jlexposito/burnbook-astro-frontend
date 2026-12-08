@@ -111,7 +111,7 @@
 }
 
 input:focus,
-.input.focused {
+.input[data-focus] {
   @apply border-secondary! ring-secondary-dark-ring! ring-1! outline-0!;
 }
 

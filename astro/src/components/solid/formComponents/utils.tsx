@@ -2,6 +2,7 @@ import { type Accessor, type Resource, type Setter } from "solid-js";
 import type {
   Ingredient,
   Unit,
+  ComboboxOption,
   formValues,
   selectElementType,
   selectOptionType,
@@ -27,10 +28,10 @@ export const createSelectOptions = (
   return options;
 };
 
-export const removeElement = (
+export const removeElement = <T extends formValues>(
   id: string,
-  elements: Accessor<formValues[]>,
-  setElements: Setter<formValues[]>,
+  elements: Accessor<T[]>,
+  setElements: Setter<T[]>,
 ): void => {
   const elementPos = elements()
     .map(function (x) {
@@ -38,20 +39,23 @@ export const removeElement = (
     })
     .indexOf(id);
   if (elementPos > -1) {
-    let newElements: formValues[] = [...elements()];
+    let newElements: T[] = [...elements()];
     newElements.splice(elementPos, 1);
     setElements(newElements);
   }
 };
 
-export const createOptionsArray = (elements: Ingredient[] | Unit[]) => {
+// Also receives ready-made ComboboxOptions: their own label/value win via ...opt
+export const createOptionsArray = (
+  elements: Array<Ingredient | Unit | ComboboxOption>,
+) => {
   let options: any[] = [];
   for (let i = 0; i < elements?.length; i++) {
     let opt = elements[i];
     if (typeof opt !== "object") {
       continue;
     }
-    let value = opt?.name;
+    let value = "name" in opt ? opt.name : undefined;
     let label = value;
     if ("prefix" in opt && opt.prefix.length) {
       label = `${opt.prefix} ${value}`;
