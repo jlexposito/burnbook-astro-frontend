@@ -42,7 +42,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 * **Asset compression (`astro-compress`):** Image and SVG processing are intentionally disabled (`Image: false`, `SVG: false`). Recipe images are served from the CDN (`burnbookcdn.fauno.nl`) in pre-generated sizes and formats; see `src/utils/images/`.
 * **Sitemap:** Excludes `/login` and `/recipes/*/edit`; single locale `es` → `es-ES`.
 * **Vite:** `build.sourcemap: false` (saves memory in CI) and `build.assetsInlineLimit: 10240` (10 KB).
-* **Tailwind v4:** Configured in CSS (`@theme` in `src/styles/global.css`). `tailwind.config.cjs` is **not loaded**: the `config` option passed to `@tailwindcss/vite` is ignored by the plugin, so the `@tailwindcss/forms` plugin and the `.btn` component defined there are not active. Change theme values in `global.css`; to use a JS plugin, add `@plugin` in CSS.
+* **Tailwind v4:** Configured entirely in CSS: theme colours in the `@theme` block and custom classes (`btn`, `btn-primary`, `bk-accent`, `tag-*`, …) as `@utility` in `src/styles/global.css`. There is no `tailwind.config.*`; to add a plugin, use `@plugin` in that file. Form elements are styled by `global.css` itself (no `@tailwindcss/forms`).
 
 ## Development & Verification
 

@@ -34,7 +34,6 @@
     "tailwindcss": "^4.3.4"
   },
   "devDependencies": {
-    "@tailwindcss/forms": "^0.5.11",
     "astro": "7.4.7",
     "astro-icon": "^1.2.0",
     "prettier": "^3.9.10",

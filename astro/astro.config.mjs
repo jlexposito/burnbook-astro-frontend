@@ -50,9 +50,8 @@ export default defineConfig({
       assetsInlineLimit: 10240,
     },
     plugins: [
-      tailwindcss({
-        config: './tailwind.config.cjs',
-      }),
+      // Tailwind v4 is configured in CSS (@theme in src/styles/global.css)
+      tailwindcss(),
     ],
     resolve: {
       alias: {
