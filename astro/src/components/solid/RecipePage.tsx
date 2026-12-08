@@ -1,12 +1,12 @@
 import { createSignal, createMemo, For, onCleanup, onMount } from "solid-js";
 
-import type { RecipeInterface, Tag } from "@utils/interfaces";
+import type { RecipeSummary, Tag } from "@utils/interfaces";
 import { isMobileDevice } from "@utils/mobileHelper";
 
 import RecipeCard from "@solidcomponents/RecipeCard";
 import RecipeFilters from "@solidcomponents/RecipeFilters";
 
-export default function RecipePage(props: { recipes: RecipeInterface[], tags: Tag[] }) {
+export default function RecipePage(props: { recipes: RecipeSummary[], tags: Tag[] }) {
   // ---- Filters state ----
   const [open, setOpen] = createSignal(false);
   const [search, setSearch] = createSignal("");
@@ -28,9 +28,10 @@ export default function RecipePage(props: { recipes: RecipeInterface[], tags: Ta
   const getColumns = () => {
     if (typeof window === "undefined") return 1;
     const w = window.innerWidth;
+    // Must match the grid classes below: md:2, lg:3 (xl:3), 2xl:4
     if (w < 768) return 1;
     if (w < 1024) return 2;
-    if (w < 1280) return 3;
+    if (w < 1536) return 3;
     return 4;
   };
 

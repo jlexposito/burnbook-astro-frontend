@@ -23,10 +23,17 @@ export type Recipe = {
   tags: Array<string>;
 };
 
-// A recipe as the Solid islands receive it (see recipesAdapter.ts)
-export type RecipeInterface = Recipe & {
+// What the home page's recipe list needs per recipe (see recipesAdapter.ts).
+// Kept small on purpose: every field is serialized into the page's HTML.
+export type RecipeSummary = {
   slug: string;
+  title: string;
   status?: string;
+  image: string;
+  cooking_time: number;
+  tags: string[];
+  /** Ingredient names, lowercase */
+  ingredients: string[];
 };
 
 export type Tag = {

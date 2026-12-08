@@ -1,20 +1,17 @@
 import { Show, createMemo } from "solid-js";
-import type { RecipeInterface } from "@utils/interfaces";
+import type { RecipeSummary } from "@utils/interfaces";
 
 import OptimizedImage from "@solidcomponents/OptimizedImage";
 
 export default function RecipeCard(props: {
-  recipe: RecipeInterface;
+  recipe: RecipeSummary;
   lazyLoad?: boolean;
   highFetchPriority?: boolean;
 }) {
   const recipe = props.recipe;
 
   const ingredientsString = createMemo(() => {
-    if (!recipe || !recipe.ingredients) return "";
-    return recipe.ingredients
-      .map((i) => i.ingredient.name.toLowerCase())
-      .join(", ");
+    return recipe?.ingredients?.join(", ") ?? "";
   });
 
   return (
