@@ -85,8 +85,8 @@ A stuck step ends the run with a message saying what was stuck, instead of hangi
 - **The recipe API is slow** (5–10 s per request, measured December 2026). The edit and new pages
   load ingredients, units and tags from it, so `shot.mjs` waits (up to 25 s) until "Loading
   options" is gone. Without that, the screenshot shows the form half-loaded.
-- **The edit page reloads itself with `?_cb=`** (cache workaround), so its URL already includes
-  `?_cb=1`: `go()` waits for the exact URL and would otherwise time out.
+- **`go()` waits for the exact URL**: a page that redirects or rewrites its own URL (as the
+  edit page did with `?_cb=` until December 2026) makes it time out after 30 s.
 - **Emoji show as boxes** (the "Ingredientes"/"Referencias" headings in the form): the Alpine
   image has no emoji font. It is the screenshot image, not the site.
 - The 404 page logs one `Failed to load resource … 404`: that is the page itself, expected.

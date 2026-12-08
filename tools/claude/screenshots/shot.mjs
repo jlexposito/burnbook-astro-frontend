@@ -12,8 +12,7 @@ const recipe = process.env.SNAP_RECIPE || "tom-kha";
 const pagesAll = {
   home: "/",
   recipe: `/recipes/${recipe}/`,
-  // ?_cb= already set: otherwise the page reloads itself with one (cache workaround)
-  edit: `/recipes/${recipe}/edit/?_cb=1`,
+  edit: `/recipes/${recipe}/edit/`,
   new: "/recipes/new/",
   login: "/login/",
   notfound: "/no-existe/",

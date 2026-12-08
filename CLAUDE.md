@@ -37,7 +37,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 * **`BaseLayout` props:** `description`, `image` (absolute URL for link previews), `ogType`, `jsonLd`, and `noindex` (used on `/login`, `/recipes/new` and the edit pages). It always emits the canonical URL and Open Graph tags. Recipe pages pass all of them through `MarkdownRecipeLayout`.
 * **Sitemap** `lastmod` comes from each recipe's `updated` field (read in `astro.config.mjs`); `/login`, `/recipes/new` and edit pages are excluded.
 * **`public/_headers`** (Cloudflare Pages): enforces `frame-ancestors`/`object-src`/`base-uri`, `nosniff` and a referrer policy; the full CSP is **report-only** for now. Adding a new external origin (API, CDN, script) means adding it there.
-* Cloudflare's Cache Rule currently sends `max-age=604800` for HTML, which overrides `_headers` caching and is why the edit page reloads itself with `?_cb=`.
+* **Caching:** pages are served with Pages' `max-age=0, must-revalidate` (browsers revalidate and get a 304 when unchanged) and cached on Cloudflare's servers, which CI purges on deploy. The zone's Cache Rule for `zh0nb.com` must keep **Browser TTL = Respect origin TTL**: with an override (it was 7 days until December 2026), browsers keep stale pages and `_headers` caching is ignored. Keep comments out of `_headers` blocks: an indented `#` line is not a comment there and the next header is lost.
 
 ## Path aliases (`astro/tsconfig.json`)
 
