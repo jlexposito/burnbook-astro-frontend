@@ -35,7 +35,7 @@ export function doLogin(
   username: string,
   password: string,
 ): Promise<LoginResult> {
-  let loginData = JSON.stringify({
+  const loginData = JSON.stringify({
     username: username,
     password: password,
   });

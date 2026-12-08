@@ -45,7 +45,9 @@ const { Content } = await render(recipe);
       let hasToken = false;
       try {
         hasToken = Boolean(JSON.parse(localStorage.getItem("tokens") || "{}").access);
-      } catch (e) {}
+      } catch {
+        // Unreadable tokens: treat as logged out
+      }
       if (template && hasToken) {
         const button = template.cloneNode(true);
         button.id = "";

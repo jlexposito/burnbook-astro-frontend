@@ -55,7 +55,7 @@ export default function IngredientsForm(props: { recipe?: CollectionEntry<'recip
   const [existingIngredients]: ResourceReturn<Ingredient[]> =
     createResource(getIngredients);
   let numberOfInitialIngredients: number = 1;
-  let initialIngredients: formValues[] = [];
+  const initialIngredients: formValues[] = [];
 
   // Add recipe ingredients
   const recipeIngredients: RecipeIngredient[] = recipe?.data?.ingredients;
@@ -79,7 +79,7 @@ export default function IngredientsForm(props: { recipe?: CollectionEntry<'recip
     let newIngredient: recipeIngredientFormValue = ingredientFormElement();
     if (typeof ingredient !== "undefined") {
       // hack, we dont specify quantity to avoid showing
-      let ingredientData = {
+      const ingredientData = {
         unit: "",
         ingredient: {
           ...ingredient,
@@ -93,7 +93,7 @@ export default function IngredientsForm(props: { recipe?: CollectionEntry<'recip
   const addNewRecipeIngredient: JSX.EventHandler<
     HTMLButtonElement,
     MouseEvent
-  > = (e, ingredient?: Ingredient | RecipeIngredient): void => {
+  > = (e): void => {
     e.preventDefault();
     newRecipeForm();
   };
@@ -110,7 +110,7 @@ export default function IngredientsForm(props: { recipe?: CollectionEntry<'recip
       >
         <div>
           <For each={ingredients()}>
-            {(ingredient, index) => (
+            {(ingredient) => (
               <>
                 <>
                   <div class="flex md:items-end items-center border-b-2 border-secondary-dark/50 border-dashed py-3">
@@ -148,7 +148,7 @@ export default function IngredientsForm(props: { recipe?: CollectionEntry<'recip
           <div class="flex-none">
             <button
               class="btn btn-accent"
-              style="margin: 0"
+              style={{"margin":"0"}}
               onClick={addNewRecipeIngredient}
             >
               Añadir ingrediente +

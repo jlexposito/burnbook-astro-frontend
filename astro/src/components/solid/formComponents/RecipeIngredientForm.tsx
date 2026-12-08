@@ -29,7 +29,7 @@ const RecipeIngredientForm: Component<{
   });
 
   const unitConfig = createMemo(() => {
-    let optionsConfig = createOptions(unitOptionsArray(), {
+    const optionsConfig = createOptions(unitOptionsArray(), {
       key: "label",
     });
     optionsConfig["placeholder"] = "";

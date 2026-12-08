@@ -40,7 +40,7 @@ export default function LoginForm() {
         class="space-y-4 md:space-y-6"
         action="#"
         method="post"
-        onsubmit={handleSubmit}
+        onSubmit={handleSubmit}
       >
         <div>
           <label

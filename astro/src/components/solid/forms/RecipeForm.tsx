@@ -68,7 +68,7 @@ export default function RecipeForm(props: {
   });
 
   const StatusesConfig = createMemo(() => {
-    let optionsConfig = createOptions(statusOptionsArray(), {
+    const optionsConfig = createOptions(statusOptionsArray(), {
       key: "label",
     });
     optionsConfig["placeholder"] = "";
@@ -87,7 +87,7 @@ export default function RecipeForm(props: {
   // References
   const recipeReferences = recipe?.data?.references;
   let numberOfInitialReferences = 2;
-  let initialReferences = [];
+  const initialReferences = [];
 
   if (recipeReferences) {
     numberOfInitialReferences = 1;
@@ -105,13 +105,13 @@ export default function RecipeForm(props: {
     e,
   ): void => {
     e.preventDefault();
-    let newReference = createNewReference("");
+    const newReference = createNewReference("");
     setReferences([...references(), newReference]);
   };
 
   if (!isServer) {
     // Catchall to avoid collapsing when pressing the "backspace"
-    let input = document.getElementById("new-recipe");
+    const input = document.getElementById("new-recipe");
 
     if (input) {
       // Execute a function when the user presses a key on the keyboard
@@ -208,7 +208,7 @@ export default function RecipeForm(props: {
         id="new-recipe"
         class="space-y-4 md:space-y-6"
         method="post"
-        onsubmit={handleSubmit}
+        onSubmit={handleSubmit}
         action={props.action}
       >
         <Show when={Object.keys(formErrors()).length > 0}>
@@ -316,7 +316,7 @@ export default function RecipeForm(props: {
                 label="Instrucciones"
                 rows="10"
                 autocomplete="off"
-                style={"min-height: 200px;"}
+                style={{"min-height":"200px"}}
                 value={recipe ? recipe.body : ""}
                 required={true}
               />

@@ -90,6 +90,15 @@ jobs:
         working-directory: ./astro
         run: pnpm run check
 
+      # Lint and formatting (errors only; warnings do not fail the run)
+      - name: Lint
+        working-directory: ./astro
+        run: pnpm run lint
+
+      - name: Format check
+        working-directory: ./astro
+        run: pnpm run format:check
+
       # 1️⃣2️⃣ Build Astro
       - name: Build Astro
         working-directory: ./astro

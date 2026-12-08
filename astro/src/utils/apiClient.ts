@@ -19,7 +19,7 @@ export const axiosClientNoIntercept: AxiosInstance = axios.create({
   headers: headers,
 });
 
-const axiosInterceptor = axiosClient.interceptors.response.use(
+axiosClient.interceptors.response.use(
   function (response) {
     return response.data;
   },

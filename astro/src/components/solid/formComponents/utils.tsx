@@ -11,10 +11,10 @@ import type {
 export const createSelectOptions = (
   elements: Resource<selectElementType[]>,
 ): selectOptionType => {
-  let options: selectOptionType = [];
+  const options: selectOptionType = [];
 
   for (let i = 0; i < elements()?.length; i++) {
-    let opt = elements()[i];
+    const opt = elements()[i];
     let value = opt.name;
     if ("prefix" in opt && opt.prefix.length) {
       value = `${opt.prefix} ${value}`;
@@ -39,7 +39,7 @@ export const removeElement = <T extends formValues>(
     })
     .indexOf(id);
   if (elementPos > -1) {
-    let newElements: T[] = [...elements()];
+    const newElements: T[] = [...elements()];
     newElements.splice(elementPos, 1);
     setElements(newElements);
   }
@@ -49,13 +49,13 @@ export const removeElement = <T extends formValues>(
 export const createOptionsArray = (
   elements: Array<Ingredient | Unit | ComboboxOption>,
 ) => {
-  let options: any[] = [];
+  const options: any[] = [];
   for (let i = 0; i < elements?.length; i++) {
-    let opt = elements[i];
+    const opt = elements[i];
     if (typeof opt !== "object") {
       continue;
     }
-    let value = "name" in opt ? opt.name : undefined;
+    const value = "name" in opt ? opt.name : undefined;
     let label = value;
     if ("prefix" in opt && opt.prefix.length) {
       label = `${opt.prefix} ${value}`;

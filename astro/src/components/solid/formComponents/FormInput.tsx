@@ -2,7 +2,6 @@ import {
   type JSX,
   type Component,
   createUniqueId,
-  mergeProps,
   splitProps,
   type SplitProps as _SplitProps,
 } from "solid-js";
@@ -30,24 +29,12 @@ type Test<T extends InputTypes = InputTypes> = {
 
 const FormInput: Component<Test> = (props) => {
   const id = props.id || createUniqueId();
-  const handleKeyPress = (event: Event): void => {
-    event.preventDefault();
-    event.stopPropagation();
-  };
-
-  const merged = mergeProps(
-    {
-      type: "text" as const,
-      onKeyPress: handleKeyPress,
-    },
-    props,
-  );
   const classes = twMerge("max-w-full w-full px-3", props?.classes);
   // merged.classes = twMerge("max-w-full w-full px-3", props?.classes);
   
 
-  let label = props.label || props.name;
-  const [_, htmlattributes] = splitProps(props, [
+  const label = props.label || props.name;
+  const [_local, htmlattributes] = splitProps(props, [
     "label",
     "onChange",
   ]) as SplitProps<typeof props, ["label"[]]>;

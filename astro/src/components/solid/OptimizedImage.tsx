@@ -1,3 +1,4 @@
+import { For } from "solid-js";
 import { getOptimizedImage } from "@utils/images/getOptimizedImage";
 import type { ImageSlot } from "@utils/images/imageSlots";
 
@@ -16,16 +17,15 @@ export default function OptimizedImage(props: Props) {
   if (!image) return null;
 
   const fallback = image.fallback;
-  const isProd = import.meta.env.PROD;
   return (
     <picture class={props.class}>
-      {image.sources.map((source) => (
+      <For each={image.sources}>{(source) => (
         <source
           srcset={source.srcSet}
           sizes={source.sizes}
           type={`image/${source.type}`}
         />
-      ))}
+      )}</For>
 
       <img
         // src={fallback.src}

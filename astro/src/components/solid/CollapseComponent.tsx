@@ -10,7 +10,7 @@ const CollapseComponent: Component<{
   classes?: string;
   children: JSX.Element;
 }> = (props) => {
-  let expanded = props.expanded || false;
+  const expanded = props.expanded || false;
   const [isExpanded, setIsExpanded] = createSignal(expanded);
   const toggleExpanded = (event: Event): void => {
     event.preventDefault();
@@ -49,9 +49,9 @@ const CollapseComponent: Component<{
             stroke-width="2"
             stroke-linecap="round"
             stroke-linejoin="round"
-            style="transition:transform 200ms ease-out;"
+            style={{"transition":"transform 200ms ease-out"}}
           >
-            <polyline points="6 9 12 15 18 9"></polyline>
+            <polyline points="6 9 12 15 18 9" />
           </svg>
         </span>
       </div>

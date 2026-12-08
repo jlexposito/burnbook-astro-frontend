@@ -26,13 +26,13 @@ const IngredientSelect: Component<{
   const required = props?.required ? props.required : true;
 
   const createOptionsArray = (elements: Ingredient[]) => {
-    let options: item[] = [];
+    const options: item[] = [];
     for (let i = 0; i < elements?.length; i++) {
-      let opt = elements[i];
+      const opt = elements[i];
       if (typeof opt !== "object") {
         continue;
       }
-      let value = opt?.name;
+      const value = opt?.name;
       let label = value;
       if (value === "al_gusto") label = "al gusto"
       if ("prefix" in opt && opt.prefix.length) {

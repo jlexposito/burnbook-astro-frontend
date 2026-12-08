@@ -29,7 +29,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   * `src/styles/global.css` — Tailwind entry point; the theme colours live in its `@theme` block.
   * `.env.development`, `.env.production`, `env.tpl`, `tsconfig.json`.
 * `scripts/` — Python utilities, with `requirements.txt`: `import_recipes.py` (used by CI; fetches before deleting, so an API outage keeps the existing files) and `sync_assets.py` (not used by CI; reads `astro/src/content/_asset-index.json` and writes `astro/src/assets/asset-map.json`, which no site code reads).
-* Root tooling — `dev.sh`, `docker-compose.yaml` (an imgproxy service only, not the app), `prettier.config.js`, `.editorconfig`.
+* Root tooling — `dev.sh`, `docker-compose.yaml` (an imgproxy service only, not the app), `.editorconfig`.
 
 ## Pages, SEO and security headers
 
@@ -54,14 +54,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Development & Verification
 
 * **Package manager:** `pnpm` (enforced by `preinstall`). Run commands inside `astro/`.
-* **Scripts:** `pnpm dev`, `pnpm build`, `pnpm check` (`astro check`), `pnpm preview`. pnpm itself is pinned by `packageManager` in `package.json` (via corepack).
+* **Scripts:** `pnpm dev`, `pnpm build`, `pnpm check` (`astro check`), `pnpm lint` (ESLint, `astro/eslint.config.js`), `pnpm format` / `pnpm format:check` (Prettier), `pnpm preview`. pnpm itself is pinned by `packageManager` in `package.json` (via corepack).
 * **Check visual changes in a real browser** with `tools/claude/screenshots/` (see its README): `snap.sh` builds the site, screenshots 6 pages × 2 viewports and lists console errors/CSP violations; `compare.sh` diffs two runs. Use it before/after anything that changes layout or styles, and `ONLY=<page>` for single-page changes. It is for Claude, not part of the site.
-* **Verify changes with `pnpm check` and `pnpm build`.** CI runs both and deploys nothing if either fails, so keep `astro check` at 0 errors. There are no tests and no linter. CI uses Node 22.
+* **Verify changes with `pnpm check`, `pnpm lint`, `pnpm format:check` and `pnpm build`.** CI runs all four and deploys nothing if any fails, so keep `astro check` and ESLint at 0 errors (ESLint warnings, mostly `solid/reactivity`, do not fail CI) and run `pnpm format` before committing. Prefix intentionally unused variables with `_`. There are no tests. CI uses Node 22.
 * **Dev container (`dev.sh`):** Prefers `podman` over `docker`, supports `--shell` (`-s`), `--force` (`-f`), and `--pull` (`-p`), binds to the Tailscale IPv4 on hostname `vpsnew`, and adds `--security-opt label=disable` under Podman for SELinux. Runs the stock `node:22-alpine` image (pnpm via corepack) with `./astro` mounted at `/code` and the pnpm store in the `burnbook-pnpm-store` volume, and serves on host port 8300 (or a random port if that is taken). Vite only accepts this machine's hostnames (`--allowed-hosts`, computed by the script). `./dev.sh --preview` builds and serves the production site instead.
 
 ## Coding & Contribution Conventions
 
 * Respect attribution: keep references/links to original recipes when adapting or saving external recipes.
-* Formatting: Prettier with `prettier-plugin-tailwindcss` (`prettier.config.js`), 2-space indentation (`.editorconfig`; `scripts/import_recipes.py` uses tabs).
+* Formatting: Prettier with `prettier-plugin-astro` and `prettier-plugin-tailwindcss` (`astro/prettier.config.mjs`; generated recipes and `public/` are ignored), 2-space indentation (`.editorconfig`; `scripts/import_recipes.py` uses tabs).
 * UI text is in Spanish.
 * Keep shared state in `src/stores/` and shared logic in `src/utils/` rather than duplicating API/filtering logic inside components.
