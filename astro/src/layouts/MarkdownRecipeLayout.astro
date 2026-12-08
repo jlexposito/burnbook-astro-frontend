@@ -1,11 +1,27 @@
 ---
+import type { CollectionEntry } from "astro:content";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import RecipeMarkdown from "@astrocomponents/RecipeMarkdown.astro";
+import { recipeDescription, recipeJsonLd, shareImageUrl } from "@utils/seo";
 
-const { frontmatter } = Astro.props;
+export interface Props {
+  frontmatter: CollectionEntry<"recipes">["data"];
+  /** Raw Markdown body, used for the structured data's steps */
+  body?: string;
+}
+
+const { frontmatter, body } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
-<BaseLayout title={frontmatter.title} pagename="recipe-view">
+<BaseLayout
+  title={frontmatter.title}
+  pagename="recipe-view"
+  description={recipeDescription(frontmatter)}
+  image={shareImageUrl(frontmatter.image)}
+  ogType="article"
+  jsonLd={recipeJsonLd(frontmatter, { url, body })}
+>
   <RecipeMarkdown recipe={frontmatter}>
     <slot />
   </RecipeMarkdown>

@@ -3,10 +3,10 @@ import Link from "@astrocomponents/Link.astro";
 import IngredientsList from "@astrocomponents/IngredientsList.astro";
 import RecipeSidebarSection from "@astrocomponents/RecipeSidebarSection.astro";
 
-import { type Recipe } from "@utils/interfaces";
+import type { CollectionEntry } from "astro:content";
 
 export interface Props {
-  recipe: Recipe;
+  recipe: CollectionEntry<"recipes">["data"];
 }
 
 const { recipe } = Astro.props;

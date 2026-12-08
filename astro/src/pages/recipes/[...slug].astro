@@ -18,7 +18,7 @@ const { recipe } = Astro.props;
 const { Content } = await render(recipe);
 ---
 
-<MarkdownRecipeLayout frontmatter={recipe.data}>
+<MarkdownRecipeLayout frontmatter={recipe.data} body={recipe.body}>
     <Content />
     <a
       id="edit-button-template"

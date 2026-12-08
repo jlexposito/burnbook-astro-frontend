@@ -1,14 +1,12 @@
 ---
 import OptimizedImage from "@solidcomponents/OptimizedImage";
 
-import type { 
-  RecipeInterface
-} from "@utils/interfaces";
+import type { CollectionEntry } from "astro:content";
 
 import RecipeSidebar from "@astrocomponents/RecipeSidebar.astro";
 
 export interface Props {
-  recipe: RecipeInterface
+  recipe: CollectionEntry<"recipes">["data"];
 }
 
 const { 

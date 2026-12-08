@@ -1,15 +1,35 @@
 ---
 import "@styles/global.css";
+import { SITE_DESCRIPTION } from "@utils/seo";
 
 export interface Props {
 	title: string;
 	pagename: string;
+	/** Defaults to the site-wide description */
+	description?: string;
+	/** Absolute URL of the image shown in link previews */
+	image?: string;
+	/** Keep the page out of search results (login and editing pages) */
+	noindex?: boolean;
+	/** "article" for recipe pages */
+	ogType?: "website" | "article";
+	/** Structured data (schema.org) rendered as JSON-LD */
+	jsonLd?: Record<string, unknown>;
 }
 
-const { 
+const {
 	title,
 	pagename,
+	description = SITE_DESCRIPTION,
+	image,
+	noindex = false,
+	ogType = "website",
+	jsonLd,
 } = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+// Escape "<" so the JSON can never close the <script> element early
+const jsonLdString = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : undefined;
 
 const isDev = import.meta.env.DEV;
 const crossOriginAttribute = isDev ? null : "anonymous";
@@ -24,7 +44,19 @@ const imageBase = import.meta.env.PUBLIC_IMAGE_BASE;
 <html lang="es" class={pagename}>
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="description" content="A collection of recipes we cook and love to share with other people.">
+		<meta name="description" content={description}>
+		{noindex && <meta name="robots" content="noindex">}
+		<link rel="canonical" href={canonicalUrl}>
+
+		<meta property="og:site_name" content="Burnbook">
+		<meta property="og:locale" content="es_ES">
+		<meta property="og:type" content={ogType}>
+		<meta property="og:title" content={title}>
+		<meta property="og:description" content={description}>
+		<meta property="og:url" content={canonicalUrl}>
+		{image && <meta property="og:image" content={image}>}
+		<meta name="twitter:card" content={image ? "summary_large_image" : "summary"}>
+		{jsonLdString && <script type="application/ld+json" set:html={jsonLdString} />}
 		<meta name="viewport" content="width=device-width,initial-scale=1" />
 		
 		<link rel="sitemap" href="/sitemap-index.xml" />
