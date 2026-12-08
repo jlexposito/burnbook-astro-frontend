@@ -87,11 +87,13 @@ ${content}
 """
 
 API = 'https://burnbookapi.fauno.nl/'
+# Seconds to wait for the API/CDN before giving up (no timeout = CI can hang for hours)
+REQUEST_TIMEOUT = 60
 IMAGE_OUTPUT_DIR = Path(__file__).absolute().parent / "output" / "images"
 
 def get_recipes(logger):
 	url = urljoin(API, '/recipes/')
-	response = requests.get(url)
+	response = requests.get(url, timeout=REQUEST_TIMEOUT)
 	if response.status_code == 200:
 		return response.json()
 	else:
@@ -110,7 +112,7 @@ def download_image(image_url, output_folder, logger):
 		logger.success(f"Skipping existing image: {image_path}")
 		return
 	
-	response = requests.get(image_url, stream=True)
+	response = requests.get(image_url, stream=True, timeout=REQUEST_TIMEOUT)
 	if response.status_code == 200:
 		with open(image_path, 'wb') as f:
 			shutil.copyfileobj(response.raw, f)
@@ -160,6 +162,13 @@ def run():
 	logger.info(f'Output folder: {output_folder}')
 	logger.info(f'Image folder: {image_folder}')
 
+	# Fetch before deleting anything: if the API is down or returns nothing,
+	# the existing recipes stay in place.
+	recipes = get_recipes(logger)
+	if not recipes:
+		logger.error('The API returned no recipes: keeping the existing files')
+		exit(2)
+
 	if not args.dirty:
 		cleanup_output_folder(output_folder, logger)
 		cleanup_output_folder(image_folder, logger)
@@ -172,7 +181,6 @@ def run():
 		"recipes": []
 	}
 
-	recipes = get_recipes(logger)
 	template = Template(tpl)
 
 	for recipe in recipes:
