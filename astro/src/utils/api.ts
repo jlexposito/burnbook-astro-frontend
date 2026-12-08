@@ -40,3 +40,30 @@ export function doLogin(
   });
   return axiosClientNoIntercept.post("/token/", loginData);
 }
+
+/**
+ * Create (POST) or update (PUT) a recipe with the form's data (multipart, it
+ * may include the image). Resolves with any HTTP status; rejects only when the
+ * server cannot be reached.
+ */
+export async function saveRecipe(
+  url: string,
+  method: "POST" | "PUT",
+  data: FormData,
+  accessToken: string,
+): Promise<{ status: number; data: unknown }> {
+  const response = await axiosClientNoIntercept.request({
+    url,
+    method,
+    data,
+    headers: {
+      // Not the client's default JSON: axios would convert the FormData to
+      // JSON. In the browser axios then drops this header so the browser can
+      // add the multipart boundary itself.
+      "Content-Type": "multipart/form-data",
+      Authorization: `Bearer ${accessToken}`,
+    },
+    validateStatus: () => true,
+  });
+  return { status: response.status, data: response.data };
+}

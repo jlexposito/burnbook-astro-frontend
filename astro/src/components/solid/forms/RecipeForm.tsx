@@ -17,7 +17,6 @@ import {
   removeElement,
   createOptionsArray,
 } from "@solidcomponents/formComponents/utils";
-import { isMobileDevice } from "@utils/mobileHelper";
 
 // Components
 import CollapseComponent from "@solidcomponents/CollapseComponent";
@@ -28,34 +27,9 @@ import { SelectInput } from "@solidcomponents/formComponents/SelectInput";
 
 // Stores
 import { $tokens } from "@stores/apiStore";
+import { saveRecipe } from "@utils/api";
 import IngredientsForm from "@solidcomponents/forms/IngredientsForm";
 import OptimizedImage from "@solidcomponents/OptimizedImage";
-
-const isMobile = isMobileDevice();
-
-function showError(error: unknown): void {
-  alert("Something went wrong");
-
-  let errorString: string;
-
-  if (error === undefined) {
-    errorString = "Error is undefined";
-  } else if (error === null) {
-    errorString = "Error is null";
-  } else if (typeof error === "object" && "message" in error) {
-    // common for Error objects
-    errorString =
-      (error as { message?: string }).message || JSON.stringify(error);
-  } else {
-    errorString = String(error);
-  }
-
-  if (isMobile) {
-    alert(errorString);
-  } else {
-    console.error(errorString);
-  }
-}
 
 const statusOptions = [
   {
@@ -160,72 +134,72 @@ export default function RecipeForm(props: {
     }
   };
 
-  const [formErrors, setFormErrors] = createSignal({});
+  // Field errors from the API, as { field: [messages] }
+  const [formErrors, setFormErrors] = createSignal<Record<string, string[]>>({});
+  const [saveState, setSaveState] = createSignal<
+    "idle" | "saving" | "saved" | "expired" | "failed"
+  >("idle");
+  const [failureMessage, setFailureMessage] = createSignal("");
 
-  const handleSubmit = (event: Event): void => {
-    // TODO: migrate to solidJS way
-    event.preventDefault();
+  const toErrorList = (value: unknown): string[] =>
+    Array.isArray(value) ? value.map(String) : [String(value)];
 
-    // Bind the FormData object and the form element
-    const form = event.target as HTMLFormElement;
-    const FD = new FormData(form);
-    const XHR = new XMLHttpRequest();
-    const formMethod = recipe ? "PUT" : "POST";
-
-    // Define what happens on successful data submission
-    XHR.addEventListener("load", (event: ProgressEvent<XMLHttpRequest>) => {
-      let response = event.target.responseText;
-      let responseStatus = event.target.status;
-      if (responseStatus == 401) {
-        // Drop the expired/invalid token so the app stops treating us as logged in
-        $tokens.set({ refresh: "", access: "" });
-        alert("Please login again");
-        window.open("/login", "_blank");
-      }
-
-      // All 2xx are okay
-      if (Math.floor(responseStatus / 100) != 2) {
-        let errors;
-        try {
-          errors = JSON.parse(response).errors;
-        } catch (error) {
-          errors = {
-            text: response,
-          };
-        }
-        showError(errors);
-        setFormErrors(errors);
-      } else {
-        alert("Created successfully !");
-        if (recipe?.id) {
-          // Back to the recipe page after editing
-          window.location.replace(`/recipes/${recipe.id}/`);
-        } else {
-          // Redirect to base url if its a new recipe
-          window.location.replace("/");
-        }
-      }
-    });
-
-    // Define what happens in case of error
-    XHR.addEventListener("error", () => {
-      showError({
-        status: XHR.status,
-        statusText: XHR.statusText,
-        response: XHR.responseText,
-      });
-    });
-
-    // Set up our request
-    const url = form.action;
-    XHR.open(formMethod, url);
-
-    const accessToken = $tokens.get().access;
-    XHR.setRequestHeader("Authorization", "Bearer " + accessToken);
-
-    // The data sent is what the user provided in the form
-    XHR.send(FD);
+  const normalizeErrors = (data: unknown, status: number) => {
+    const errors =
+      data && typeof data === "object" && "errors" in data
+        ? (data as { errors: unknown }).errors
+        : null;
+    if (errors && typeof errors === "object") {
+      return Object.fromEntries(
+        Object.entries(errors).map(([field, value]) => [field, toErrorList(value)]),
+      );
+    }
+    const text = typeof data === "string" ? data.trim().slice(0, 500) : "";
+    return { general: [text || `Error ${status}`] };
   };
+
+  const handleSubmit = async (event: SubmitEvent): Promise<void> => {
+    event.preventDefault();
+    const form = event.currentTarget as HTMLFormElement;
+    setFormErrors({});
+    setSaveState("saving");
+
+    let result: { status: number; data: unknown };
+    try {
+      result = await saveRecipe(
+        form.action,
+        recipe ? "PUT" : "POST",
+        new FormData(form),
+        $tokens.get().access,
+      );
+    } catch (error) {
+      console.error("Saving the recipe failed", error);
+      setFailureMessage("No se ha podido conectar con el servidor. Inténtalo de nuevo.");
+      setSaveState("failed");
+      return;
+    }
+
+    if (result.status === 401) {
+      // Drop the expired/invalid token so the app stops treating us as logged in
+      $tokens.set({ refresh: "", access: "" });
+      setSaveState("expired");
+      return;
+    }
+
+    if (result.status < 200 || result.status >= 300) {
+      setFormErrors(normalizeErrors(result.data, result.status));
+      setFailureMessage("No se ha podido guardar la receta: revisa los errores.");
+      setSaveState("failed");
+      return;
+    }
+
+    setSaveState("saved");
+    // The site is static: the change is published by the next CI build
+    setTimeout(() => {
+      window.location.replace(recipe?.id ? `/recipes/${recipe.id}/` : "/");
+    }, 2000);
+  };
+
   return (
     <>
       <form
@@ -418,8 +392,32 @@ export default function RecipeForm(props: {
             />
           </div>
 
-          <button type="submit" class="btn btn-primary w-full">
-            Guardar
+          <div role="status" aria-live="polite">
+            <Show when={saveState() === "saved"}>
+              <p class="mb-3 rounded-sm border border-green-600 bg-green-50 px-4 py-3 text-green-800">
+                Receta guardada. Los cambios aparecerán en la web en unos minutos.
+              </p>
+            </Show>
+            <Show when={saveState() === "expired"}>
+              <p class="errors mb-3">
+                Tu sesión ha caducado.{" "}
+                <a href="/login" target="_blank" class="font-bold underline">
+                  Inicia sesión en otra pestaña
+                </a>{" "}
+                y vuelve a pulsar Guardar: no perderás lo que has escrito.
+              </p>
+            </Show>
+            <Show when={saveState() === "failed"}>
+              <p class="errors mb-3">{failureMessage()}</p>
+            </Show>
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-primary w-full"
+            disabled={saveState() === "saving" || saveState() === "saved"}
+          >
+            {saveState() === "saving" ? "Guardando…" : "Guardar"}
           </button>
         </div>
       </form>
