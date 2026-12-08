@@ -1,0 +1,12 @@
+# Cloudflare Pages response headers: https://developers.cloudflare.com/pages/configuration/headers/
+
+/*
+  # Safe to enforce: no framing, no plugins, no <base> hijacking
+  Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  # Full policy, report-only for now: browsers log violations to the console
+  # without blocking anything. Once a few weeks pass with no unexpected
+  # reports, rename it to Content-Security-Policy (merging the line above).
+  # connect-src is what keeps a stolen login token from being sent elsewhere.
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://burnbookcdn.fauno.nl https://burnbookapi.fauno.nl; connect-src 'self' https://burnbookapi.fauno.nl; font-src 'self'; form-action 'self' https://burnbookapi.fauno.nl; object-src 'none'; base-uri 'self'
