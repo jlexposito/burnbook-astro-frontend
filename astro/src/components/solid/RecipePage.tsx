@@ -34,18 +34,24 @@ export default function RecipePage(props: { recipes: RecipeInterface[], tags: Ta
     return 4;
   };
 
-  const [columns, setColumns] = createSignal(getColumns());
+  // The page is rendered on the server and then hydrated: the first render
+  // must be identical on both sides, so it cannot depend on the window.
+  // Start with the widest layout (enough cards for any screen) and switch to
+  // the real column count and device type in onMount.
+  const SERVER_COLUMNS = 4;
+  const [columns, setColumns] = createSignal(SERVER_COLUMNS);
+  const [isMobile, setIsMobile] = createSignal(false);
 
   // ---- Tags ----
   const tags = () => props.tags ?? [];
 
   // ---- Helpers ----
   const lazyLoadStartIndex = (): number => {
-    return isMobileDevice() ? 5 : 20;
+    return isMobile() ? 5 : 20;
   };
 
   const highFetchPriorityIndex = (): number => {
-    return isMobileDevice() ? 3 : 8;
+    return isMobile() ? 3 : 8;
   };
 
   const calculateInitialRows = (): number => {
@@ -62,6 +68,10 @@ export default function RecipePage(props: { recipes: RecipeInterface[], tags: Ta
 
   // ---- Mount logic ----
   onMount(() => {
+    // Values that need the browser (see SERVER_COLUMNS above)
+    setIsMobile(isMobileDevice());
+    setColumns(getColumns());
+
     // Initial pagination (only once)
     setVisibleRows((v) => Math.max(v, calculateInitialRows()));
 

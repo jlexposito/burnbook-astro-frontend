@@ -4,7 +4,6 @@ import Layout from "@layouts/BaseLayout.astro";
 import RecipePage from "@solidcomponents/RecipePage";
 import { adaptRecipes } from "@utils/recipesAdapter";
 import type { Tag } from "@utils/interfaces";
-import { getOptimizedImage } from "@utils/images/getOptimizedImage";
 
 const recipes = await getCollection('recipes');
 recipes.sort((a, b) => a.data.cooking_time - b.data.cooking_time);
@@ -14,28 +13,8 @@ const recipesTyped = adaptRecipes(recipes);
 const tagNames = [...new Set(recipesTyped.flatMap((r) => r.tags).filter(Boolean))];
 const tags: Tag[] = tagNames.map((name, id) => ({ id, name, highlighted: false }));
 
-const lcpImageFilename = recipesTyped[0]?.image || '';
-// ⚡ Resolve the optimized asset data during build time (we use the smallest for card)
-const lcpImageData = lcpImageFilename ? getOptimizedImage(lcpImageFilename, "card") : null;
-const PREFERED_LCP_IMAGE_FORMAT = "avif";
 ---
 
 <Layout pagename="home" title="Burnbook">
-  <RecipePage recipes={recipesTyped} tags={tags} client:only="solid-js" />
-  {lcpImageData && (
-    <Fragment slot="preload">
-      {lcpImageData.sources.map((source) => (
-        source.type == PREFERED_LCP_IMAGE_FORMAT &&
-        ( <link
-          rel="preload"
-          as="image"
-          type={`image/${source.type}`}
-          imagesrcset={source.srcSet}
-          imagesizes={source.sizes}
-          fetchpriority="high"
-        />
-        )
-      ))}
-    </Fragment>
-  )}
+  <RecipePage recipes={recipesTyped} tags={tags} client:load />
 </Layout>
