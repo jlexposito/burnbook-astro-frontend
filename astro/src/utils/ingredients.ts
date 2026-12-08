@@ -11,23 +11,17 @@ function translateUnit(unit: string): string {
   return UNIT_TRANSLATIONS[unit] ?? unit;
 }
 
-function prefix(recipeIngredient: RecipeIngredient): string {
-  const recipePrefix = (
-    recipeIngredient?.ingredient?.prefix || ""
-  ).toLowerCase();
-  return recipePrefix.endsWith(" ") ? recipePrefix : `${recipePrefix} `;
-}
-
-function name(recipeIngredient: RecipeIngredient): string {
-  return (recipeIngredient?.ingredient?.name || "").toLowerCase();
+function fullName(recipeIngredient: RecipeIngredient): string {
+  const { prefix = "", name = "" } = recipeIngredient?.ingredient ?? {};
+  return [prefix.trim(), name.trim()].filter(Boolean).join(" ").toLowerCase();
 }
 
 /** Human-readable line for an ingredient, e.g. "2 cucharada(s) de aceite de oliva". */
 export function getIngredientText(recipeIngredient: RecipeIngredient): string {
   const quantity = recipeIngredient?.quantity || "1";
-  const fullName = prefix(recipeIngredient) + name(recipeIngredient);
+  const name = fullName(recipeIngredient);
   const unit = recipeIngredient?.unit || "al_gusto";
-  if (unit === "al_gusto") return `${fullName} al gusto`;
-  if (unit === "unit" && parseInt(quantity) === 1) return fullName;
-  return `${quantity} ${translateUnit(unit)} ${fullName}`;
+  if (unit === "al_gusto") return `${name} al gusto`;
+  if (unit === "unit" && parseInt(quantity) === 1) return name;
+  return [quantity, translateUnit(unit), name].filter(Boolean).join(" ");
 }

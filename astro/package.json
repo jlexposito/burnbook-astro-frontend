@@ -11,6 +11,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "test": "vitest run --mode production",
     "preview": "astro preview",
     "astro": "astro",
     "preinstall": "npx only-allow pnpm"
@@ -51,6 +52,7 @@
     "sharp": "^0.35.5",
     "svgo": "4.1.0",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.75.0"
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
   }
 }

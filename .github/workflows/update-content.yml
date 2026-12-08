@@ -99,6 +99,10 @@ jobs:
         working-directory: ./astro
         run: pnpm run format:check
 
+      - name: Unit tests
+        working-directory: ./astro
+        run: pnpm test
+
       # 1️⃣2️⃣ Build Astro
       - name: Build Astro
         working-directory: ./astro
