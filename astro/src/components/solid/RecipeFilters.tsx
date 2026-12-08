@@ -87,7 +87,7 @@ export default function RecipeFilters(props: RecipeFiltersProps) {
       <div class="flex items-center gap-2 p-4 px-0 pb-1">
         <div class="relative flex-1">
           <label for="searchRecipes" class="sr-only">
-            Search recipes
+            Buscar recetas
           </label>
           <input
             id="searchRecipes"
@@ -146,7 +146,7 @@ export default function RecipeFilters(props: RecipeFiltersProps) {
                 id="minTimeFilter"
                 name="minTimeFilter"
                 type="number"
-                placeholder="e.g., 10"
+                placeholder="p. ej., 10"
                 class="w-full rounded-sm border px-3 py-2"
                 value={props.minTime ?? ""}
                 onInput={(e) =>
@@ -166,7 +166,7 @@ export default function RecipeFilters(props: RecipeFiltersProps) {
                 id="maxTimeFilter"
                 name="maxTimeFilter"
                 type="number"
-                placeholder="e.g., 30"
+                placeholder="p. ej., 30"
                 class="w-full rounded-sm border px-3 py-2"
                 value={props.maxTime ?? ""}
                 onInput={(e) =>
@@ -293,7 +293,7 @@ export default function RecipeFilters(props: RecipeFiltersProps) {
                     <span
                       role="button"
                       tabIndex={0}
-                      aria-label={`Remove ${tag.name}`}
+                      aria-label={`Quitar ${tag.name}`}
                       onClick={() => props.toggleTag(tag.name)}
                       onKeyDown={(e) => {
                         if (e.key === "Enter" || e.key === " ") {

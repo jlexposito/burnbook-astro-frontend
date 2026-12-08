@@ -20,7 +20,6 @@ import {
 } from "@solidcomponents/formComponents/utils";
 import type {
   RecipeIngredient,
-  RecipeInterface,
   recipeIngredientFormValue,
   Ingredient,
   Unit,
@@ -105,7 +104,7 @@ export default function IngredientsForm(props: { recipe?: CollectionEntry<'recip
         when={!existingIngredients.loading && !unitOptions.loading}
         fallback={
           <>
-            <p class="py-12 text-center">Loading options...</p>
+            <p class="py-12 text-center">Cargando opciones…</p>
           </>
         }
       >
@@ -152,7 +151,7 @@ export default function IngredientsForm(props: { recipe?: CollectionEntry<'recip
               style="margin: 0"
               onClick={addNewRecipeIngredient}
             >
-              Add new ingredient +
+              Añadir ingrediente +
             </button>
           </div>
         </div>

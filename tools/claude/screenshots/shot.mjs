@@ -22,8 +22,8 @@ const pages = ONLY ? { [ONLY]: pagesAll[ONLY] } : pagesAll;
 // wait until this expression is true (at most API_WAIT_MS) before the shot
 const API_WAIT_MS = 25000;
 const readyWhen = {
-  edit: `!document.body.innerText.includes("Loading options")`,
-  new: `!document.body.innerText.includes("Loading options")`,
+  edit: `!document.body.innerText.includes("Cargando opciones")`,
+  new: `!document.body.innerText.includes("Cargando opciones")`,
 };
 const viewports = { desktop: [1280, 900, false], mobile: [390, 844, true] };
 // Time limits (cdp.mjs): about 15 s per screenshot for the whole run, unless CDP_DEADLINE says otherwise

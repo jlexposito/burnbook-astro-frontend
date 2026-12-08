@@ -26,20 +26,23 @@ import { createOptions } from "@thisbeyond/solid-select";
 import { SelectInput } from "@solidcomponents/formComponents/SelectInput";
 
 // Stores
-import { $tokens } from "@stores/apiStore";
-import { saveRecipe } from "@utils/api";
+import { saveRecipeAuthenticated } from "@utils/api";
 import IngredientsForm from "@solidcomponents/forms/IngredientsForm";
 import OptimizedImage from "@solidcomponents/OptimizedImage";
 
+// name is the value the API stores; label is what the form shows
 const statusOptions = [
   {
     name: "Tried",
+    label: "Cocinada",
   },
   {
     name: "Draft",
+    label: "Borrador",
   },
   {
     name: "New",
+    label: "Nueva",
   },
 ];
 
@@ -166,11 +169,11 @@ export default function RecipeForm(props: {
 
     let result: { status: number; data: unknown };
     try {
-      result = await saveRecipe(
+      // Renews an expired access token and retries once if needed
+      result = await saveRecipeAuthenticated(
         form.action,
         recipe ? "PUT" : "POST",
         new FormData(form),
-        $tokens.get().access,
       );
     } catch (error) {
       console.error("Saving the recipe failed", error);
@@ -180,8 +183,7 @@ export default function RecipeForm(props: {
     }
 
     if (result.status === 401) {
-      // Drop the expired/invalid token so the app stops treating us as logged in
-      $tokens.set({ refresh: "", access: "" });
+      // The session could not be renewed (saveRecipeAuthenticated cleared it)
       setSaveState("expired");
       return;
     }
@@ -247,7 +249,7 @@ export default function RecipeForm(props: {
                 <FormInput
                   type="number"
                   name="cooking_time"
-                  label="Tiempo de preparacion (minutos)"
+                  label="Tiempo de preparación (minutos)"
                   min="0"
                   value={recipe?.data?.cooking_time}
                   required={true}
@@ -279,7 +281,7 @@ export default function RecipeForm(props: {
                   label="Imagen"
                   type="file"
                   name="image"
-                  alt="Recipe image"
+                  alt="Imagen de la receta"
                 />
               </div>
               <Show when={recipe}>
@@ -386,8 +388,8 @@ export default function RecipeForm(props: {
           <div class="pb-4 md:pb-6">
             <TagsInput
               name={"tags"}
-              placeholder={"tags (separados por coma)"}
-              label={"tags"}
+              placeholder={"etiquetas (separadas por comas)"}
+              label={"Etiquetas"}
               initialValue={recipe?.data?.tags}
             />
           </div>

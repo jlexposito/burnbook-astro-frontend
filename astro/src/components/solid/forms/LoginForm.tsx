@@ -1,4 +1,4 @@
-import { createSignal } from "solid-js";
+import { createSignal, Show } from "solid-js";
 
 //Stores
 import { updateTokens } from "@stores/apiStore";
@@ -9,9 +9,13 @@ import { doLogin } from "@utils/api";
 export default function LoginForm() {
   const [username, setUsername] = createSignal("");
   const [password, setPassword] = createSignal("");
+  const [error, setError] = createSignal("");
+  const [submitting, setSubmitting] = createSignal(false);
 
   const handleSubmit = (event: Event): void => {
     event.preventDefault();
+    setError("");
+    setSubmitting(true);
     const res : Promise<LoginResult> = doLogin(username(), password());
     res
       .then((res) => {
@@ -19,8 +23,14 @@ export default function LoginForm() {
         window.location.replace("/recipes/new");
       })
       .catch((reason) => {
-        console.error("Login failed", reason?.response?.status ?? reason?.message);
-        alert("Invalid credentials");
+        const status = reason?.response?.status;
+        console.error("Login failed", status ?? reason?.message);
+        setError(
+          status === 401 || status === 400
+            ? "Usuario o contraseña incorrectos."
+            : "No se ha podido conectar con el servidor. Inténtalo de nuevo.",
+        );
+        setSubmitting(false);
       });
   };
   return (
@@ -37,7 +47,7 @@ export default function LoginForm() {
             for="username"
             class="mb-2 block cursor-pointer text-sm font-medium text-gray-900"
           >
-            Username
+            Usuario
           </label>
           <input
             type="text"
@@ -45,8 +55,8 @@ export default function LoginForm() {
             id="username"
             autocomplete="username"
             class="focus:ring-primary-600 focus:border-primary-600 block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-gray-900 sm:text-sm "
-            placeholder="username"
-            onChange={(e) => setUsername(e.currentTarget.value)}
+            placeholder="usuario"
+            onInput={(e) => setUsername(e.currentTarget.value)}
             required
           />
         </div>
@@ -55,7 +65,7 @@ export default function LoginForm() {
             for="password"
             class="mb-2 block cursor-pointer text-sm font-medium text-gray-900"
           >
-            Password
+            Contraseña
           </label>
           <input
             type="password"
@@ -64,16 +74,22 @@ export default function LoginForm() {
             autocomplete="current-password"
             placeholder="••••••••"
             class="focus:ring-primary-600 focus:border-primary-600 block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-gray-900 sm:text-sm"
-            onChange={(e) => setPassword(e.currentTarget.value)}
+            onInput={(e) => setPassword(e.currentTarget.value)}
             required
           />
         </div>
 
+        <Show when={error()}>
+          <p class="errors" role="alert">
+            {error()}
+          </p>
+        </Show>
         <button
           type="submit"
+          disabled={submitting()}
           class="bk-accent bk-accent-hover border-bk-accent-dark w-full rounded-lg border px-5 py-2.5 text-center text-sm font-medium focus:outline-none focus:ring-4"
         >
-          Sign in
+          Entrar
         </button>
       </form>
     </>

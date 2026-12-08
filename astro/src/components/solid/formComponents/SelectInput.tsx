@@ -15,7 +15,8 @@ const SelectInput: Component<{
   config: any;
   label: string;
   name: string;
-  initialValue: string;
+  /** The selected option (as created by createOptionsArray) or its value */
+  initialValue: any;
   classes?: string;
   required?: boolean;
   format?: any;
@@ -51,9 +52,15 @@ const SelectInput: Component<{
     otherProps.config,
   );
 
-  const [value, setValue] = createSignal(
-    props?.initialValue ? props.initialValue : "",
-  );
+  // The hidden input needs the option's value: an option object here would
+  // be sent to the API as "[object Object]"
+  const initialFieldValue = (): string => {
+    const initial = props?.initialValue;
+    if (!initial) return "";
+    if (typeof initial === "object") return String(initial.value ?? initial.label ?? "");
+    return String(initial);
+  };
+  const [value, setValue] = createSignal(initialFieldValue());
 
   return (
     <div class="recipe-ingredient">

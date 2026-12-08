@@ -9,6 +9,7 @@ import {
 
 // The axiosClient interceptor resolves failed requests to null
 import { axiosClient, axiosClientNoIntercept } from "@utils/apiClient";
+import { $tokens } from "@stores/apiStore";
 
 export function getRecipes(): Promise<Recipe[] | null> {
   return axiosClient.get("/recipes/");
@@ -66,4 +67,46 @@ export async function saveRecipe(
     validateStatus: () => true,
   });
   return { status: response.status, data: response.data };
+}
+
+/**
+ * New access token from the stored refresh token (POST /token/refresh/).
+ * Saves it (and a rotated refresh token, if the API sends one); null when the
+ * refresh token is missing, expired or rejected.
+ */
+export async function refreshAccessToken(): Promise<string | null> {
+  const { refresh } = $tokens.get();
+  if (!refresh) return null;
+  try {
+    const response = await axiosClientNoIntercept.post(
+      "/token/refresh/",
+      JSON.stringify({ refresh }),
+      { validateStatus: () => true },
+    );
+    const access = response.data?.access;
+    if (response.status !== 200 || typeof access !== "string") return null;
+    $tokens.set({ access, refresh: response.data?.refresh ?? refresh });
+    return access;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * saveRecipe with the stored access token. On a 401 it renews the token once
+ * (refreshAccessToken) and retries, so an expired access token does not
+ * interrupt editing. Clears the tokens when the session cannot be renewed.
+ */
+export async function saveRecipeAuthenticated(
+  url: string,
+  method: "POST" | "PUT",
+  data: FormData,
+): Promise<{ status: number; data: unknown }> {
+  let result = await saveRecipe(url, method, data, $tokens.get().access);
+  if (result.status !== 401) return result;
+
+  const access = await refreshAccessToken();
+  if (access) result = await saveRecipe(url, method, data, access);
+  if (result.status === 401) $tokens.set({ refresh: "", access: "" });
+  return result;
 }
