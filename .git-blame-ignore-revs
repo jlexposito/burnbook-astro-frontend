@@ -1,0 +1,5 @@
+# Formatting-only commits, skipped by git blame (GitHub reads this file;
+# locally: git config blame.ignoreRevsFile .git-blame-ignore-revs)
+
+# Format astro/ with Prettier
+f0dc25c2ecfc8313c49bc8cf31c52d95177088e0
