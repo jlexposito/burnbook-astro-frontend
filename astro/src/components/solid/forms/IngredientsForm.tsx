@@ -22,7 +22,7 @@ import type {
   ComboboxOption,
   formValues,
 } from "@utils/interfaces";
-import { getIngredients, getUnits } from "@utils/api";
+import { getIngredientOptions, getUnitOptions } from "@utils/api";
 
 // Components
 import RecipeIngredientForm from "@solidcomponents/formComponents/RecipeIngredientForm";
@@ -34,7 +34,7 @@ export default function IngredientsForm(props: {
   const recipe = props.recipe;
 
   // units
-  const [unitOptions]: ResourceReturn<Unit[]> = createResource(getUnits);
+  const [unitOptions]: ResourceReturn<Unit[]> = createResource(getUnitOptions);
   const selectOptionsUnits: Accessor<ComboboxOption[]> = createMemo(() =>
     createSelectOptions(unitOptions),
   );
@@ -51,7 +51,7 @@ export default function IngredientsForm(props: {
 
   // Ingredients
   const [existingIngredients]: ResourceReturn<Ingredient[]> =
-    createResource(getIngredients);
+    createResource(getIngredientOptions);
   let numberOfInitialIngredients: number = 1;
   const initialIngredients: formValues[] = [];
 

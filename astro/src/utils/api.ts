@@ -31,6 +31,29 @@ export function getUnits(): Promise<Unit[] | null> {
   return axiosClient.get(`/units/`);
 }
 
+// The recipe form's option lists. The build writes a snapshot of them to
+// FORM_OPTIONS_PATH (pages/form-options.json.ts), served by Cloudflare and
+// preloaded by the form pages; a list missing from it comes from the API.
+export const FORM_OPTIONS_PATH = "/form-options.json";
+
+type FormOptions = { ingredients: Ingredient[] | null; units: Unit[] | null };
+let formOptions: Promise<FormOptions | null> | undefined;
+
+function getFormOptions(): Promise<FormOptions | null> {
+  formOptions ??= fetch(FORM_OPTIONS_PATH)
+    .then((response) => (response.ok ? response.json() : null))
+    .catch(() => null);
+  return formOptions;
+}
+
+export async function getIngredientOptions(): Promise<Ingredient[] | null> {
+  return (await getFormOptions())?.ingredients ?? getIngredients();
+}
+
+export async function getUnitOptions(): Promise<Unit[] | null> {
+  return (await getFormOptions())?.units ?? getUnits();
+}
+
 export function doLogin(
   username: string,
   password: string,

@@ -2,12 +2,20 @@
 import Layout from "@layouts/BaseLayout.astro";
 import RecipeForm from "@solidcomponents/forms/RecipeForm";
 import { baseURL } from "@utils/apiClient";
+import { FORM_OPTIONS_PATH } from "@utils/api";
 const actionUrl = `${baseURL}recipes/`;
 ---
 
 <Layout pagename="newrecipe" title="Nueva receta" noindex>
+  <link
+    slot="preload"
+    rel="preload"
+    href={FORM_OPTIONS_PATH}
+    as="fetch"
+    crossorigin="anonymous"
+  />
   <section class="recipe-form">
-    <div class="flex flex-col items-center justify-center px-6 py-6 mx-auto md:min-h-screen">
+    <div class="flex flex-col items-center px-6 py-6 mx-auto md:min-h-screen">
       <h1 class="flex items-center mb-6 text-2xl font-semibold text-gray-900">
         Nueva receta
       </h1>

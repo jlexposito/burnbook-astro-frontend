@@ -7,6 +7,7 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 import NotFoundLayout from "@layouts/NotFoundLayout.astro";
 
 import { baseURL } from "@utils/apiClient";
+import { FORM_OPTIONS_PATH } from "@utils/api";
 
 export async function getStaticPaths() {
   const recipeEntries = await getCollection("recipes");
@@ -37,8 +38,15 @@ if (!recipe) {
     pagename="recipe-view"
     noindex
   >
+    <link
+      slot="preload"
+      rel="preload"
+      href={FORM_OPTIONS_PATH}
+      as="fetch"
+      crossorigin="anonymous"
+    />
     <section class="recipe-form">
-      <div class="flex flex-col items-center justify-center px-6 py-6 mx-auto md:min-h-screen">
+      <div class="flex flex-col items-center px-6 py-6 mx-auto md:min-h-screen">
         <h1 class="flex items-center mb-6 text-2xl font-semibold text-gray-900">
           Editando receta #{recipe.data?.id}: {recipe.data?.title}
         </h1>

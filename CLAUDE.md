@@ -19,7 +19,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 * `astro/` — Astro (`v7`) + SolidJS (`v1.9`) + Tailwind CSS (`v4`) application:
   * `astro.config.mjs` — Site URL, integrations (`astro-icon`, `@astrojs/solid-js`, `astro-compress`, `@astrojs/sitemap`), Vite build options, and the `@styles` alias.
   * `src/content.config.ts` — Zod schema of the `recipes` collection (`status` is optional; dates are strings).
-  * `src/pages/` — Routes (`index.astro`, `login.astro`, `404.astro`, `robots.txt.ts`, `rss.xml.js`, and `recipes/` routes: `[...slug].astro`, `[slug]/edit.astro`, `new.astro`).
+  * `src/pages/` — Routes (`index.astro`, `login.astro`, `404.astro`, `robots.txt.ts`, `rss.xml.js`, `form-options.json.ts`, and `recipes/` routes: `[...slug].astro`, `[slug]/edit.astro`, `new.astro`).
   * `src/layouts/` — Page shells (`BaseLayout.astro`, `MarkdownRecipeLayout.astro`, `NotFoundLayout.astro`).
   * `src/components/astro/` — Astro components (`IngredientsList.astro`, `Link.astro`, `RecipeMarkdown.astro`, `RecipeSidebar.astro`, `RecipeSidebarSection.astro`).
   * `src/components/solid/` — SolidJS islands plus `formComponents/` and `forms/` (`RecipePage.tsx`, `RecipeCard.tsx`, `RecipeFilters.tsx`, `RecipeForm.tsx`, `IngredientsForm.tsx`, `LoginForm.tsx`, `CollapseComponent.tsx`, `OptimizedImage.tsx`).
@@ -34,6 +34,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Pages, SEO and security headers
 
 * **Home page** (`index.astro`) renders `RecipePage` on the server (`client:load`) and hydrates it. Its first render must be identical on server and client: never read `window`/`navigator` during render; start from fixed values and update in `onMount` (see `SERVER_COLUMNS` and `isMobile` in `RecipePage.tsx`).
+* **Recipe form options:** the build writes the ingredient and unit lists to `/form-options.json`; the edit and new pages preload it and `IngredientsForm` reads it through `getIngredientOptions`/`getUnitOptions` (`utils/api.ts`), falling back to the API. The form rows can't render before their options: each select computes its initial selection and hidden value once, from the options.
 * **`BaseLayout` props:** `description`, `image` (absolute URL for link previews), `ogType`, `jsonLd`, and `noindex` (used on `/login`, `/recipes/new` and the edit pages). It always emits the canonical URL and Open Graph tags. Recipe pages pass all of them through `MarkdownRecipeLayout`.
 * **Sitemap** `lastmod` comes from each recipe's `updated` field (read in `astro.config.mjs`); `/login`, `/recipes/new` and edit pages are excluded.
 * **`public/_headers`** (Cloudflare Pages): enforces `frame-ancestors`/`object-src`/`base-uri`, `nosniff` and a referrer policy; the full CSP is **report-only** for now. Adding a new external origin (API, CDN, script) means adding it there.
