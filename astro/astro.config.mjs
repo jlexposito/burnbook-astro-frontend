@@ -6,8 +6,10 @@ import path from 'path'
 import sitemap from '@astrojs/sitemap'
 import solidJs from '@astrojs/solid-js'
 
+const SITE = 'https://burnbook.zh0nb.com'
+
 export default defineConfig({
-  site: 'https://burnbook.zh0nb.com',
+  site: SITE,
   devToolbar: {
     enabled: false,
   },
@@ -22,7 +24,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         // Normalize the page URL to a pathname
-        const pathname = new URL(page, 'https://burnbook.zh0nb.com').pathname
+        const pathname = new URL(page, SITE).pathname
 
         // Exclude login page(s)
         if (pathname === '/login' || pathname === '/login/') return false

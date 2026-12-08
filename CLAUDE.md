@@ -28,13 +28,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   * `src/content/recipes/` — Generated recipe Markdown (see above).
   * `src/styles/global.css` — Tailwind entry point; the theme colours live in its `@theme` block.
   * `.env.development`, `.env.production`, `env.tpl`, `tsconfig.json`.
-* `scripts/` — Python utilities: `import_recipes.py` (used by CI) and `sync_assets.py` (not used by CI), with `requirements.txt`.
-* Root tooling — `dev.sh`, `preview.sh`, `docker-compose.yaml` (an imgproxy service only, not the app), `prettier.config.js`.
-* `Dockerfile` and `pm2.json` are leftovers from an SSR setup: they start `dist/server/entry.mjs`, which a static build never produces. They are not used for deployment.
+* `scripts/` — Python utilities, with `requirements.txt`: `import_recipes.py` (used by CI; fetches before deleting, so an API outage keeps the existing files) and `sync_assets.py` (not used by CI; reads `astro/src/content/_asset-index.json` and writes `astro/src/assets/asset-map.json`, which no site code reads).
+* Root tooling — `dev.sh`, `docker-compose.yaml` (an imgproxy service only, not the app), `prettier.config.js`, `.editorconfig`.
 
 ## Path aliases (`astro/tsconfig.json`)
 
-`@solidcomponents/*`, `@astrocomponents/*`, `@stores/*`, `@layouts/*`, `@utils/*`, `@styles/*`, `@src/*`. (`@solidstyles/*` points to a folder that does not exist.)
+`@solidcomponents/*`, `@astrocomponents/*`, `@stores/*`, `@layouts/*`, `@utils/*`, `@styles/*`, `@src/*`.
 
 ## Astro & Build Configuration Details
 
@@ -47,13 +46,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Development & Verification
 
 * **Package manager:** `pnpm` (enforced by `preinstall`). Run commands inside `astro/`.
-* **Scripts:** `pnpm dev`, `pnpm build`, `pnpm preview`. `pnpm images` is broken: `scripts/generate-images.mjs` does not exist.
-* **Verify changes with `pnpm build`.** There are no tests, no linter, and no `astro check` set up. CI uses Node 22.
-* **Dev container (`dev.sh`):** Prefers `podman` over `docker`, supports `--shell` (`-s`), `--force` (`-f`), and `--pull` (`-p`), binds to the Tailscale IPv4 on hostname `vpsnew`, and adds `--security-opt label=disable` under Podman for SELinux. Runs the stock `node:22-alpine` image (pnpm via corepack) with `./astro` mounted at `/code` and the pnpm store in the `burnbook-pnpm-store` volume, and serves on host port 8300 (or a random port if that is taken).
+* **Scripts:** `pnpm dev`, `pnpm build`, `pnpm check` (`astro check`), `pnpm preview`. pnpm itself is pinned by `packageManager` in `package.json` (via corepack).
+* **Verify changes with `pnpm check` and `pnpm build`.** CI runs both and deploys nothing if either fails, so keep `astro check` at 0 errors. There are no tests and no linter. CI uses Node 22.
+* **Dev container (`dev.sh`):** Prefers `podman` over `docker`, supports `--shell` (`-s`), `--force` (`-f`), and `--pull` (`-p`), binds to the Tailscale IPv4 on hostname `vpsnew`, and adds `--security-opt label=disable` under Podman for SELinux. Runs the stock `node:22-alpine` image (pnpm via corepack) with `./astro` mounted at `/code` and the pnpm store in the `burnbook-pnpm-store` volume, and serves on host port 8300 (or a random port if that is taken). Vite only accepts this machine's hostnames (`--allowed-hosts`, computed by the script). `./dev.sh --preview` builds and serves the production site instead.
 
 ## Coding & Contribution Conventions
 
 * Respect attribution: keep references/links to original recipes when adapting or saving external recipes.
-* Formatting: Prettier with `prettier-plugin-tailwindcss` (`prettier.config.js`), 2-space indentation. `.editor.config` is misnamed (editors look for `.editorconfig`).
+* Formatting: Prettier with `prettier-plugin-tailwindcss` (`prettier.config.js`), 2-space indentation (`.editorconfig`; `scripts/import_recipes.py` uses tabs).
 * UI text is in Spanish.
 * Keep shared state in `src/stores/` and shared logic in `src/utils/` rather than duplicating API/filtering logic inside components.

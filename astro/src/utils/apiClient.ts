@@ -2,7 +2,7 @@ import axios, { type AxiosInstance } from "axios";
 
 export const baseURL = import.meta.env.PUBLIC_API
   ? import.meta.env.PUBLIC_API
-  : "https://burnbookapi.zh0nb.com/";
+  : "https://burnbookapi.fauno.nl/";
 
 const headers = {
   Accept: "application/json",

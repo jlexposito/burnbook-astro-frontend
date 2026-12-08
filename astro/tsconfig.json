@@ -6,7 +6,6 @@
     "baseUrl": ".",
     "paths": {
       "@solidcomponents/*": ["src/components/solid/*"],
-      "@solidstyles/*": ["src/components/solid/styles/*"],
       "@astrocomponents/*": ["src/components/astro/*"],
       "@stores/*": ["src/stores/*"],
       "@layouts/*": ["src/layouts/*"],

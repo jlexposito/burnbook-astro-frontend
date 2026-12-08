@@ -12,7 +12,10 @@ const normalizeFilename = (input: string): string => {
     .pop()!;                 // keep only filename
 }
 
-const CDN_DOMAIN = "burnbookcdn.fauno.nl";
+// Where the resized images live (PUBLIC_IMAGE_BASE in .env.*), without trailing slash
+const CDN_BASE = (
+  import.meta.env.PUBLIC_IMAGE_BASE || "https://burnbookcdn.fauno.nl/"
+).replace(/\/+$/, "");
 
 export function getOptimizedImage(filename: string, slot: ImageSlot = "card", dim?: "width"|"height") {
   const key = normalizeFilename(filename);
@@ -25,7 +28,7 @@ export function getOptimizedImage(filename: string, slot: ImageSlot = "card", di
   const sources = formats.map((format) => {
     const srcSet = sizes
       .map((size) => {
-        const url = `https://${CDN_DOMAIN}/${format}/${dimension}/${size}/${basename}.${size}.${format}`;
+        const url = `${CDN_BASE}/${format}/${dimension}/${size}/${basename}.${size}.${format}`;
         return `${url} ${size}w`;
       })
       .join(", ");
@@ -33,8 +36,8 @@ export function getOptimizedImage(filename: string, slot: ImageSlot = "card", di
     const largest = sizes[sizes.length - 1];
     const smallest = sizes[0];
 
-    const src = `https://${CDN_DOMAIN}/${format}/${dimension}/${largest}/${basename}.${largest}.${format}`;
-    const srcSmall = `https://${CDN_DOMAIN}/${format}/${dimension}/${smallest}/${basename}.${smallest}.${format}`;
+    const src = `${CDN_BASE}/${format}/${dimension}/${largest}/${basename}.${largest}.${format}`;
+    const srcSmall = `${CDN_BASE}/${format}/${dimension}/${smallest}/${basename}.${smallest}.${format}`;
 
     return {
       type: format,

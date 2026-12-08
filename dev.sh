@@ -16,6 +16,8 @@ set -euo pipefail
 #   so neither is downloaded again on every start.
 # - Installs dependencies and starts Astro in development mode by default,
 #   or starts an interactive /bin/sh shell when --shell / -s is passed.
+#   --preview builds the production site and serves it with `astro preview`
+#   instead (what gets deployed, minus Cloudflare).
 #   Astro runs with --ignore-lock: every container's main process is PID 1, so
 #   the lock file left by the previous container (.astro/dev.json) would make a
 #   new one think a server is already running. (Astro's own --force gets past
@@ -23,6 +25,7 @@ set -euo pipefail
 # - Prints the selected host port before starting the container.
 
 SHELL_ONLY=false
+PREVIEW=false
 FORCE=false
 PULL=false
 
@@ -30,6 +33,10 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --shell|-s)
       SHELL_ONLY=true
+      shift
+      ;;
+    --preview)
+      PREVIEW=true
       shift
       ;;
     --force|-f)
@@ -41,8 +48,9 @@ while [[ $# -gt 0 ]]; do
       shift
       ;;
     -h|--help)
-      echo "Usage: $0 [--shell|-s] [--force|-f] [--pull|-p]"
+      echo "Usage: $0 [--shell|-s] [--preview] [--force|-f] [--pull|-p]"
       echo "  -s, --shell   open a shell in the container instead of starting Astro"
+      echo "      --preview build the production site and serve it instead of the dev server"
       echo "  -f, --force   stop whatever is using port 8300 without asking"
       echo "  -p, --pull    fetch a newer node image before starting"
       exit 0
@@ -174,7 +182,11 @@ SECURITY_OPTION=()
 formatted_msg_2=$(printf "Visit %-30s" "http://$(hostname):$FRONTEND_PORT")
 
 echo -e "\n\033[1;36m┌──────────────────────────────────────────┐\033[0m"
-echo -e "\033[1;36m│  Development server started              │\033[0m"
+if [ "$PREVIEW" = true ]; then
+    echo -e "\033[1;36m│  Production preview (builds first)       │\033[0m"
+else
+    echo -e "\033[1;36m│  Development server started              │\033[0m"
+fi
 echo -e "\033[1;36m│                                          │\033[0m"
 echo -e "\033[1;36m│  ${formatted_msg_2}    │\033[0m"
 echo -e "\033[1;36m└──────────────────────────────────────────┘\033[0m"
@@ -205,6 +217,8 @@ ALLOWED_HOSTS=$(allowed_hosts)
 SETUP="corepack enable"
 if [ "$SHELL_ONLY" = true ]; then
     CONTAINER_CMD_ARGS=(/bin/sh -c "$SETUP && exec /bin/sh")
+elif [ "$PREVIEW" = true ]; then
+    CONTAINER_CMD_ARGS=(/bin/sh -c "$SETUP && pnpm install && pnpm run build && exec pnpm run preview --host 0.0.0.0 --port 4321 --allowed-hosts '$ALLOWED_HOSTS'")
 else
     CONTAINER_CMD_ARGS=(/bin/sh -c "$SETUP && pnpm install && exec pnpm run dev --ignore-lock --host 0.0.0.0 --allowed-hosts '$ALLOWED_HOSTS'")
 fi

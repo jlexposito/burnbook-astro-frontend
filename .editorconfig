@@ -1,2 +1,15 @@
+root = true
+
+[*]
 indent_style = space
 indent_size = 2
+end_of_line = lf
+insert_final_newline = true
+charset = utf-8
+
+[*.py]
+indent_size = 4
+
+# import_recipes.py is indented with tabs: mixing in spaces breaks Python
+[scripts/import_recipes.py]
+indent_style = tab

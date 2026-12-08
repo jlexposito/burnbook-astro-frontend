@@ -17,7 +17,7 @@ Burnbook is a Spanish-language (`es-ES`) web app for saving, organizing, and bro
 
 * `astro/` — Astro & SolidJS frontend application: pages, components, stores, and recipe content (`src/content/recipes/`).
 * `scripts/` — Python scripts for importing recipes from the API and syncing image assets.
-* `dev.sh` / `preview.sh` — Helper scripts for running development and preview environments in a container.
+* `dev.sh` — Runs the dev server (or, with `--preview`, the production build) in a container.
 * `docker-compose.yaml` — An [imgproxy](https://imgproxy.net/) service for image processing.
 
 ## Getting Started
@@ -36,12 +36,13 @@ Other useful scripts in `astro/package.json`:
 
 ```bash
 pnpm build     # Build production bundle
+pnpm check     # Type check (astro check), also run by CI
 pnpm preview   # Preview production build
 ```
 
 ### Containerized Development (Podman / Docker)
 
-`./dev.sh` runs the dev server in a container (supports `-s` / `--shell`, `-f` / `--force`, and `-p` / `--pull`).
+`./dev.sh` runs the dev server in a container (supports `-s` / `--shell`, `--preview`, `-f` / `--force`, and `-p` / `--pull`). It serves on port 8300 and is reachable by this machine's hostname.
 
 ## How Recipes Get Published
 
@@ -50,7 +51,7 @@ Recipes live in the Burnbook API. The Markdown files in `astro/src/content/recip
 The [Update content](.github/workflows/update-content.yml) workflow runs on every push to `master`, when the API sends an `update_content` event, or manually. It:
 
 1. Imports all recipes from the API (`scripts/import_recipes.py`) and commits any changes.
-2. Builds the site.
+2. Type checks and builds the site.
 3. Deploys `astro/dist` to Cloudflare Pages and purges the Cloudflare cache.
 
 ## Build, SEO & Asset Notes
