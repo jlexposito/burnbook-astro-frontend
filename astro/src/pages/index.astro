@@ -3,15 +3,17 @@ import { getCollection } from 'astro:content';
 import Layout from "@layouts/BaseLayout.astro";
 import RecipePage from "@solidcomponents/RecipePage";
 import { adaptRecipes } from "@utils/recipesAdapter";
-import { getTags } from "@utils/api";
+import type { Tag } from "@utils/interfaces";
 import { getOptimizedImage } from "@utils/images/getOptimizedImage";
 
-let [recipes, tags] = await await Promise.all([
-  getCollection('recipes'),
-  getTags()
-]);
+const recipes = await getCollection('recipes');
 recipes.sort((a, b) => a.data.cooking_time - b.data.cooking_time);
 const recipesTyped = adaptRecipes(recipes);
+
+// Tags come from the recipes themselves, so the build does not depend on the API
+const tagNames = [...new Set(recipesTyped.flatMap((r) => r.tags).filter(Boolean))];
+const tags: Tag[] = tagNames.map((name, id) => ({ id, name, highlighted: false }));
+
 const lcpImageFilename = recipesTyped[0]?.image || '';
 // ⚡ Resolve the optimized asset data during build time (we use the smallest for card)
 const lcpImageData = lcpImageFilename ? getOptimizedImage(lcpImageFilename, "card") : null;

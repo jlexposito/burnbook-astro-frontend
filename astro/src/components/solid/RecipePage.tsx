@@ -1,4 +1,4 @@
-import { createSignal, createMemo, createEffect, For, onMount } from "solid-js";
+import { createSignal, createMemo, For, onCleanup, onMount } from "solid-js";
 
 import type { RecipeInterface, Tag } from "@utils/interfaces";
 import { isMobileDevice } from "@utils/mobileHelper";
@@ -37,11 +37,7 @@ export default function RecipePage(props: { recipes: RecipeInterface[], tags: Ta
   const [columns, setColumns] = createSignal(getColumns());
 
   // ---- Tags ----
-  const [tags, setTags] = createSignal<Tag[]>([]);
-
-  onMount(async () => {
-    setTags(props.tags);
-  });
+  const tags = () => props.tags ?? [];
 
   // ---- Helpers ----
   const lazyLoadStartIndex = (): number => {
@@ -65,8 +61,6 @@ export default function RecipePage(props: { recipes: RecipeInterface[], tags: Ta
   };
 
   // ---- Mount logic ----
-  const [savedScrollY, setSavedScrollY] = createSignal(0);
-
   onMount(() => {
     // Initial pagination (only once)
     setVisibleRows((v) => Math.max(v, calculateInitialRows()));
@@ -83,9 +77,10 @@ export default function RecipePage(props: { recipes: RecipeInterface[], tags: Ta
       }
     };
 
-    const scrollHandler = () => {
-      setSavedScrollY(window.scrollY);
-
+    // Throttle to one check per animation frame
+    let scrollScheduled = false;
+    const loadMoreIfNeeded = () => {
+      scrollScheduled = false;
       const scrollPos = window.scrollY + window.innerHeight;
       const pageHeight = document.documentElement.scrollHeight;
 
@@ -96,19 +91,20 @@ export default function RecipePage(props: { recipes: RecipeInterface[], tags: Ta
         setVisibleRows((v) => v + ROWS_PER_LOAD);
       }
     };
+    const scrollHandler = () => {
+      if (scrollScheduled) return;
+      scrollScheduled = true;
+      requestAnimationFrame(loadMoreIfNeeded);
+    };
 
     window.addEventListener("resize", resizeHandler);
-    window.addEventListener("scroll", scrollHandler);
+    window.addEventListener("scroll", scrollHandler, { passive: true });
 
-    // Restore scroll after remount (mobile browsers)
-    queueMicrotask(() => {
-      window.scrollTo(0, savedScrollY());
-    });
-
-    return () => {
+    // onMount ignores returned functions: cleanup must be registered with onCleanup
+    onCleanup(() => {
       window.removeEventListener("resize", resizeHandler);
       window.removeEventListener("scroll", scrollHandler);
-    };
+    });
   });
 
   // Helper function to remove accents/diacritics
@@ -129,11 +125,9 @@ export default function RecipePage(props: { recipes: RecipeInterface[], tags: Ta
   (!minTime() || (r.cooking_time ?? 0) >= minTime()) &&
   (!maxTime() || (r.cooking_time ?? Infinity) <= maxTime());
       
-      // Status check supporting string or object representation
+      // status is optional in the content schema
       const statusOk =
-        !triedOnly() ||
-        r.status.toLowerCase() === "tried" ||
-        (typeof r.status === "object" && r.status !== null && (r.status as any).state === "tried");
+        !triedOnly() || r.status?.toLowerCase() === "tried";
 
       return nameOk && tagsOk && timeOk && statusOk;
     })

@@ -177,6 +177,8 @@ export default function RecipeForm(props: {
       let response = event.target.responseText;
       let responseStatus = event.target.status;
       if (responseStatus == 401) {
+        // Drop the expired/invalid token so the app stops treating us as logged in
+        $tokens.set({ refresh: "", access: "" });
         alert("Please login again");
         window.open("/login", "_blank");
       }
@@ -195,14 +197,13 @@ export default function RecipeForm(props: {
         setFormErrors(errors);
       } else {
         alert("Created successfully !");
-        if (recipe?.data?.id) {
-          // Removes /edit/
-          let url = window.location.href;
-          url = url.split("/").slice(0, -2).join("/");
-          window.location.replace(url);
+        if (recipe?.id) {
+          // Back to the recipe page after editing
+          window.location.replace(`/recipes/${recipe.id}/`);
+        } else {
+          // Redirect to base url if its a new recipe
+          window.location.replace("/");
         }
-        // Redirect to base url if its a new recipe
-        window.location.replace("/");
       }
     });
 

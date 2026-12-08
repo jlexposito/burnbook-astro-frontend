@@ -1,19 +1,17 @@
 import rss from '@astrojs/rss';
-import { pagesGlobToRssItems } from '@astrojs/rss';
 import { getCollection } from 'astro:content';
 
 export async function GET(context) {
     const recipes = await getCollection("recipes");
+    recipes.sort((a, b) => Date.parse(b.data.updated) - Date.parse(a.data.updated));
     return rss({
         title: 'Burnbook Recipes',
         description: 'Curated list of recipes that we love',
-        site: import.meta.env.SITE,
-        items: await pagesGlobToRssItems(import.meta.glob('./**/*.md')),
+        site: context.site,
         items: recipes.map((recipe) => ({
             title: recipe.data.title,
-            pubDate: recipe.data.updated,
-            description: recipe.data.description,
-            link: `/recipes/${recipe.slug}/`,
+            pubDate: new Date(recipe.data.updated),
+            link: `/recipes/${recipe.id}/`,
         })),
         customData: `<language>es-es</language>`,
     })

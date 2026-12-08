@@ -19,7 +19,7 @@ export default function LoginForm() {
         window.location.replace("/recipes/new");
       })
       .catch((reason) => {
-        console.log(reason);
+        console.error("Login failed", reason?.response?.status ?? reason?.message);
         alert("Invalid credentials");
       });
   };
@@ -42,13 +42,11 @@ export default function LoginForm() {
           <input
             type="text"
             name="username"
-            id="email"
+            id="username"
+            autocomplete="username"
             class="focus:ring-primary-600 focus:border-primary-600 block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-gray-900 sm:text-sm "
             placeholder="username"
-            onChange={(e) => {
-              console.log(`updating username: ${e.target.value}`);
-              setUsername(e.target.value);
-            }}
+            onChange={(e) => setUsername(e.currentTarget.value)}
             required
           />
         </div>
@@ -63,12 +61,10 @@ export default function LoginForm() {
             type="password"
             name="password"
             id="password"
+            autocomplete="current-password"
             placeholder="••••••••"
             class="focus:ring-primary-600 focus:border-primary-600 block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-gray-900 sm:text-sm"
-            onChange={(e) => {
-              console.log(`updating password: ${e.target.value}`);
-              setPassword(e.target.value);
-            }}
+            onChange={(e) => setPassword(e.currentTarget.value)}
             required
           />
         </div>

@@ -13,15 +13,17 @@ const {
 
 const isDev = import.meta.env.DEV;
 const crossOriginAttribute = isDev ? null : "anonymous";
-const optimizeImages = import.meta.env.PUBLIC_OPTIMIZE_IMAGES || 0;
-// ⚡ Resolve the optimized asset data during build time
+// Env values are strings: "0" must count as off
+const optimizeImages = !["", "0", "false"].includes(
+	String(import.meta.env.PUBLIC_OPTIMIZE_IMAGES ?? "").trim().toLowerCase(),
+);
+const imageBase = import.meta.env.PUBLIC_IMAGE_BASE;
 ---
 
 <!DOCTYPE html>
 <html lang="es" class={"bg-theme-background " + pagename}>
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="title" title={ title }/>
 		<meta name="description" content="A collection of recipes we cook and love to share with other people.">
 		<meta name="viewport" content="width=device-width,initial-scale=1" />
 		
@@ -30,10 +32,12 @@ const optimizeImages = import.meta.env.PUBLIC_OPTIMIZE_IMAGES || 0;
 		<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 		<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-		{ optimizeImages && 
-			<link rel="preconnect" href={process.env.PUBLIC_IMAGE_BASE} crossorigin={crossOriginAttribute}>
-			<link rel="dns-prefetch" href={process.env.PUBLIC_IMAGE_BASE}>
-		}
+		{ optimizeImages && imageBase && (
+			<>
+				<link rel="preconnect" href={imageBase} crossorigin={crossOriginAttribute}>
+				<link rel="dns-prefetch" href={imageBase}>
+			</>
+		)}
 		{ /* Preload image */}
 		<slot name="preload" />
 		<title>{title}</title>
