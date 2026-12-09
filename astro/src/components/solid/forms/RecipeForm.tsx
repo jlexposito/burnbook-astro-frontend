@@ -30,6 +30,11 @@ import { SelectInput } from "@solidcomponents/formComponents/SelectInput";
 
 // Stores
 import { saveRecipeAuthenticated } from "@utils/api";
+import {
+  dismissToast,
+  showToast,
+  showToastAfterNavigation,
+} from "@utils/toasts";
 import IngredientsForm from "@solidcomponents/forms/IngredientsForm";
 import OptimizedImage from "@solidcomponents/OptimizedImage";
 import { getOptimizedImage } from "@utils/images/getOptimizedImage";
@@ -56,8 +61,6 @@ export default function RecipeForm(props: {
   recipe?: CollectionEntry<"recipes">;
   /** Values for a new recipe (an imported one), saved as a new recipe */
   draft?: RecipeDraft;
-  /** Shown at the top of the form (why it is filled in, or empty) */
-  notice?: JSX.Element;
 }) {
   // The recipe the form starts from, read once: after that the inputs hold the state
   // eslint-disable-next-line solid/reactivity
@@ -159,6 +162,8 @@ export default function RecipeForm(props: {
     "idle" | "saving" | "saved" | "expired" | "failed"
   >("idle");
   const [failureMessage, setFailureMessage] = createSignal("");
+  // The last failure's toast, closed when saving again
+  let errorToast: number | undefined;
 
   const toErrorList = (value: unknown): string[] =>
     Array.isArray(value) ? value.map(String) : [String(value)];
@@ -185,6 +190,7 @@ export default function RecipeForm(props: {
     const form = event.currentTarget as HTMLFormElement;
     setFormErrors({});
     setSaveState("saving");
+    if (errorToast) dismissToast(errorToast);
 
     let result: { status: number; data: unknown };
     try {
@@ -200,6 +206,7 @@ export default function RecipeForm(props: {
         "No se ha podido conectar con el servidor. Inténtalo de nuevo.",
       );
       setSaveState("failed");
+      errorToast = showToast(failureMessage(), "error");
       return;
     }
 
@@ -215,10 +222,16 @@ export default function RecipeForm(props: {
         "No se ha podido guardar la receta: revisa los errores.",
       );
       setSaveState("failed");
+      errorToast = showToast(failureMessage(), "error");
       return;
     }
 
     setSaveState("saved");
+    // Shown now and again on the page the form goes to
+    const saved =
+      "Receta guardada. Los cambios aparecerán en la web en unos minutos.";
+    showToast(saved);
+    showToastAfterNavigation(saved);
     // The site is static: the change is published by the next CI build
     setTimeout(() => {
       window.location.replace(recipe?.id ? `/recipes/${recipe.id}/` : "/");
@@ -276,7 +289,6 @@ export default function RecipeForm(props: {
           </div>
         </Show>
         <div class="border-2 border-secondary-dark p-3 py-5 sm:p-5 md:space-y-3">
-          {props.notice}
           <div class="flex flex-wrap gap-y-4 pb-4 md:gap-y-6 md:pb-6">
             <div class="w-full">
               <FormInput
@@ -445,13 +457,8 @@ export default function RecipeForm(props: {
             />
           </div>
 
+          {/* Saved and failed are toasts (showToast); this one has a link */}
           <div role="status" aria-live="polite">
-            <Show when={saveState() === "saved"}>
-              <p class="mb-3 rounded-sm border border-green-600 bg-green-50 px-4 py-3 text-green-800">
-                Receta guardada. Los cambios aparecerán en la web en unos
-                minutos.
-              </p>
-            </Show>
             <Show when={saveState() === "expired"}>
               <p class="errors mb-3">
                 Tu sesión ha caducado.{" "}
@@ -460,9 +467,6 @@ export default function RecipeForm(props: {
                 </a>{" "}
                 y vuelve a pulsar Guardar: no perderás lo que has escrito.
               </p>
-            </Show>
-            <Show when={saveState() === "failed"}>
-              <p class="errors mb-3">{failureMessage()}</p>
             </Show>
           </div>
 

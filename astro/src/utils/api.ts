@@ -16,6 +16,7 @@ import {
   geminiMock,
   mockGetRecipeImport,
   mockParseIngredients,
+  mockSaveRecipe,
   mockStartRecipeImport,
 } from "@utils/mockGemini";
 
@@ -146,6 +147,8 @@ export function saveRecipeAuthenticated(
   method: "POST" | "PUT",
   data: FormData,
 ): Promise<{ status: number; data: unknown }> {
+  if (import.meta.env.DEV && geminiMock())
+    return mockSaveRecipe(url, method, data);
   return withSession((accessToken) =>
     saveRecipe(url, method, data, accessToken),
   );
