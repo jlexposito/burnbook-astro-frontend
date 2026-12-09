@@ -6,8 +6,8 @@ image: /media/burrata_menta_anchoas.png
 ingredients:
 - id: 3035
   ingredient:
-    name: queso burrata
-    prefix: ''
+    name: burrata
+    prefix: queso
   optional: false
   quantity: '1'
   recipe: 177

@@ -78,8 +78,8 @@ ingredients:
   unit: gr
 - id: 3790
   ingredient:
-    name: agua caliente
-    prefix: ''
+    name: agua
+    prefix: caliente
   optional: false
   quantity: '100'
   recipe: 214
