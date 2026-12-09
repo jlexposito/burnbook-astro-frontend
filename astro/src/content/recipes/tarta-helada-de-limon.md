@@ -20,6 +20,22 @@ ingredients:
   quantity: '1'
   recipe: 28
   unit: unit
+- id: 141
+  ingredient:
+    name: zumo de limón
+    prefix: colado
+  optional: false
+  quantity: '100'
+  recipe: 28
+  unit: ml
+- id: 148
+  ingredient:
+    name: zumo de limón
+    prefix: colado
+  optional: false
+  quantity: '120'
+  recipe: 28
+  unit: ml
 - id: 139
   ingredient:
     name: huevos
@@ -36,14 +52,6 @@ ingredients:
   quantity: '75'
   recipe: 28
   unit: gr
-- id: 141
-  ingredient:
-    name: zumo de limón colado
-    prefix: ''
-  optional: false
-  quantity: '100'
-  recipe: 28
-  unit: ml
 - id: 143
   ingredient:
     name: azúcar
@@ -84,14 +92,6 @@ ingredients:
   quantity: '200'
   recipe: 28
   unit: gr
-- id: 148
-  ingredient:
-    name: zumo de limón colado
-    prefix: ''
-  optional: false
-  quantity: '120'
-  recipe: 28
-  unit: ml
 references:
 - https://www.youtube.com/watch?v=VRpkofpWiIo&ab_channel=Cuuking
 - https://burnbook.zh0nb.com/#/recipe/26/

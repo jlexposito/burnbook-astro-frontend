@@ -4,6 +4,14 @@ created: '2026-03-03T19:02:10.873249+01:00'
 id: 232
 image: null
 ingredients:
+- id: 4317
+  ingredient:
+    name: lima
+    prefix: ''
+  optional: false
+  quantity: 2-3
+  recipe: 232
+  unit: unit
 - id: 4313
   ingredient:
     name: col lombarda
@@ -23,14 +31,6 @@ ingredients:
 - id: 4316
   ingredient:
     name: habaneros
-    prefix: ''
-  optional: false
-  quantity: 2-3
-  recipe: 232
-  unit: unit
-- id: 4317
-  ingredient:
-    name: limas
     prefix: ''
   optional: false
   quantity: 2-3

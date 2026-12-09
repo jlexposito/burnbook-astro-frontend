@@ -4,6 +4,14 @@ created: '2023-09-10T16:54:35.751985+02:00'
 id: 2
 image: /media/crema_limon.jpg
 ingredients:
+- id: 626
+  ingredient:
+    name: zumo de limón
+    prefix: colado
+  optional: false
+  quantity: '100'
+  recipe: 2
+  unit: ml
 - id: 624
   ingredient:
     name: huevos
@@ -20,14 +28,6 @@ ingredients:
   quantity: '75'
   recipe: 2
   unit: gr
-- id: 626
-  ingredient:
-    name: zumo de limón colado
-    prefix: ''
-  optional: false
-  quantity: '100'
-  recipe: 2
-  unit: ml
 - id: 627
   ingredient:
     name: ralladura de limón

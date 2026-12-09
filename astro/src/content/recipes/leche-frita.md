@@ -4,6 +4,14 @@ created: '2026-03-03T19:01:48.189090+01:00'
 id: 231
 image: null
 ingredients:
+- id: 4308
+  ingredient:
+    name: limón
+    prefix: corteza de
+  optional: false
+  quantity: '1'
+  recipe: 231
+  unit: unit
 - id: 4306
   ingredient:
     name: leche
@@ -15,14 +23,6 @@ ingredients:
 - id: 4307
   ingredient:
     name: canela en rama
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 231
-  unit: unit
-- id: 4308
-  ingredient:
-    name: corteza de limón
     prefix: ''
   optional: false
   quantity: '1'

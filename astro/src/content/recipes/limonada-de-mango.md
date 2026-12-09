@@ -6,7 +6,7 @@ image: null
 ingredients:
 - id: 3617
   ingredient:
-    name: limones
+    name: limón
     prefix: pelados y sin la parte blanca
   optional: false
   quantity: '4'

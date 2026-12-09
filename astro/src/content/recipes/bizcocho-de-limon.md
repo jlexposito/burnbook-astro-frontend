@@ -52,6 +52,14 @@ ingredients:
   quantity: '75'
   recipe: 219
   unit: gr
+- id: 3974
+  ingredient:
+    name: zumo de limón
+    prefix: ''
+  optional: false
+  quantity: ½
+  recipe: 219
+  unit: unit
 - id: 3972
   ingredient:
     name: extracto de vainilla
@@ -68,14 +76,6 @@ ingredients:
   quantity: '2'
   recipe: 219
   unit: tablespoon
-- id: 3974
-  ingredient:
-    name: jugo de limón
-    prefix: ''
-  optional: false
-  quantity: ½
-  recipe: 219
-  unit: unit
 - id: 3963
   ingredient:
     name: limón

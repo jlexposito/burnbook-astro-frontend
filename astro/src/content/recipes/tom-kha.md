@@ -36,6 +36,14 @@ ingredients:
   quantity: '1'
   recipe: 152
   unit: unit
+- id: 3097
+  ingredient:
+    name: lima
+    prefix: gajos de
+  optional: false
+  quantity: al gusto
+  recipe: 152
+  unit: unit
 - id: 3081
   ingredient:
     name: guindilla roja
@@ -159,14 +167,6 @@ ingredients:
 - id: 3096
   ingredient:
     name: aceite de chili tailandés
-    prefix: ''
-  optional: false
-  quantity: al gusto
-  recipe: 152
-  unit: unit
-- id: 3097
-  ingredient:
-    name: gajos de lima
     prefix: ''
   optional: false
   quantity: al gusto
