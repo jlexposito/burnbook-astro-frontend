@@ -41,9 +41,24 @@ const slug = Astro.params.slug;
         : "Añadir al plan de comidas";
     });
 
+    // Loaded on the first click, so recipe pages don't download it up front
+    const toast = (text: string, kind: "success" | "info") =>
+      void import("@utils/toasts").then(({ showToast }) =>
+        showToast(text, kind),
+      );
+
     button.addEventListener("click", () => {
-      if (slug in $plan.get()) removeFromPlan(slug);
-      else addToPlan(slug, servings());
+      if (slug in $plan.get()) {
+        removeFromPlan(slug);
+        toast("Quitada del plan.", "info");
+      } else {
+        const count = servings();
+        addToPlan(slug, count);
+        toast(
+          `Añadida al plan (${count} ${count === 1 ? "ración" : "raciones"}).`,
+          "success",
+        );
+      }
     });
 
     document.addEventListener("servings-change", (event) => {

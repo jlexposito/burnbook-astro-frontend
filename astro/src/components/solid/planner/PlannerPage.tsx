@@ -114,7 +114,7 @@ export default function PlannerPage() {
     if (confirm("¿Quitar todas las recetas del plan?")) {
       clearPlan();
       goToRecipes();
-      showToast("Plan vaciado.", "info");
+      showToast("Plan vaciado.");
     }
   };
 
