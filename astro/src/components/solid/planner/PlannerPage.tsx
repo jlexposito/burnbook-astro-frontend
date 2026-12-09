@@ -28,6 +28,7 @@ import {
   shoppingListText,
   type PlannerRecipe,
 } from "@utils/planner";
+import { copyText } from "@utils/clipboard";
 
 export const PLANNER_DATA_PATH = "/planner-data.json";
 // The confirmed shopping list is at /plan#lista (back and reload keep it)
@@ -52,7 +53,7 @@ export default function PlannerPage() {
   const checked = useStore($planChecked);
   const [recipes] = createResource(fetchRecipes);
   const [showList, setShowList] = createSignal(false);
-  const [copied, setCopied] = createSignal(false);
+  const [copyState, setCopyState] = createSignal<"" | "copied" | "failed">("");
 
   onMount(() => {
     const sync = () => setShowList(window.location.hash === LIST_HASH);
@@ -74,13 +75,9 @@ export default function PlannerPage() {
     window.scrollTo(0, 0);
   };
   const copyList = async () => {
-    try {
-      await navigator.clipboard.writeText(shoppingListText(groups()));
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Clipboard refused: nothing to do, the list is on screen
-    }
+    const ok = await copyText(shoppingListText(groups()));
+    setCopyState(ok ? "copied" : "failed");
+    setTimeout(() => setCopyState(""), 2500);
   };
   const emptyPlan = () => {
     if (confirm("¿Quitar todas las recetas del plan?")) {
@@ -219,9 +216,16 @@ export default function PlannerPage() {
           <div class="mb-2 flex flex-wrap items-center justify-between gap-3">
             <h1 class="text-3xl font-bold text-primary">Lista de la compra</h1>
             <button type="button" class="toolbar-button" onClick={copyList}>
-              <span>{copied() ? "Copiada" : "Copiar lista"}</span>
+              <span>
+                {copyState() === "copied" ? "✓ Copiada" : "Copiar lista"}
+              </span>
             </button>
           </div>
+          <Show when={copyState() === "failed"}>
+            <p class="errors mb-2" role="alert">
+              No se ha podido copiar la lista. Selecciónala y cópiala a mano.
+            </p>
+          </Show>
           <p class="mb-6 text-gray-700">
             Para{" "}
             {planned()

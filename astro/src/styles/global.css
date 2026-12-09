@@ -9,6 +9,8 @@
   --color-primary: #541802;
   --color-primary-accent: #722103;
   --color-secondary: #dfb09f;
+  /* secondary at 50% over the page colour, but opaque */
+  --color-secondary-soft: #edd0be;
   --color-secondary-dark: #e0a189;
   --color-secondary-dark-ring: #541802;
   --color-secondary-contrast: #541802;
@@ -117,8 +119,8 @@
   }
 }
 
-/* Recipe page toolbar buttons (ToolbarButton.astro): blush (secondary at
-   50%), full secondary with a primary border on hover (the border is always
+/* Toolbar buttons (ToolbarButton.astro, Planificar, the planner):
+   secondary-soft (opaque, so nothing shows through in sticky bars), full secondary with a primary border on hover (the border is always
    there, transparent, so nothing moves), solid primary when switched on
    (Modo cocina). The "!" beats the un-layered button rule above. A segment
    is one half of a joined pair (A−/A+), inside a toolbar-group: on hover the
@@ -128,7 +130,7 @@
 }
 
 @utility toolbar-button {
-  @apply flex toolbar-button-colors items-center gap-2 rounded-full border-2! border-transparent! bg-secondary/50 px-4! py-1.5! text-sm hover:border-primary! hover:bg-secondary focus-visible:outline-offset-2 disabled:hover:bg-secondary/50 aria-pressed:border-primary!;
+  @apply flex toolbar-button-colors items-center gap-2 rounded-full border-2! border-transparent! bg-secondary-soft px-4! py-1.5! text-sm hover:border-primary! hover:bg-secondary focus-visible:outline-offset-2 disabled:hover:bg-secondary-soft aria-pressed:border-primary!;
 }
 
 @utility toolbar-segment {
@@ -136,7 +138,7 @@
 }
 
 @utility toolbar-group {
-  @apply flex items-center overflow-hidden rounded-full border-2 border-transparent bg-secondary/50 hover:border-primary;
+  @apply flex items-center overflow-hidden rounded-full border-2 border-transparent bg-secondary-soft hover:border-primary;
 }
 
 /* ========= Tag system ========= */
