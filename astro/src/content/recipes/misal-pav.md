@@ -116,14 +116,6 @@ ingredients:
   quantity: '1'
   recipe: 246
   unit: unit
-- id: 4546
-  ingredient:
-    name: rama de canela
-    prefix: pequeña
-  optional: false
-  quantity: '0.5'
-  recipe: 246
-  unit: unit
 - id: 4547
   ingredient:
     name: brotes de judías polilla
@@ -220,6 +212,14 @@ ingredients:
   quantity: '1'
   recipe: 246
   unit: teaspoon
+- id: 4546
+  ingredient:
+    name: canela
+    prefix: rama de, pequeña
+  optional: false
+  quantity: '0.5'
+  recipe: 246
+  unit: unit
 - id: 4562
   ingredient:
     name: cilantro

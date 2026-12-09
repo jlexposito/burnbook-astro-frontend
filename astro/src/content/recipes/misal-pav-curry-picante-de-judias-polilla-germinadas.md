@@ -12,6 +12,14 @@ ingredients:
   quantity: '7'
   recipe: 245
   unit: unit
+- id: 4512
+  ingredient:
+    name: canela
+    prefix: rama de, pequeña
+  optional: false
+  quantity: '0.5'
+  recipe: 245
+  unit: unit
 - id: 4498
   ingredient:
     name: ajonjolí
@@ -74,14 +82,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '1'
-  recipe: 245
-  unit: unit
-- id: 4512
-  ingredient:
-    name: rama de canela
-    prefix: pequeña
-  optional: false
-  quantity: '0.5'
   recipe: 245
   unit: unit
 - id: 4513

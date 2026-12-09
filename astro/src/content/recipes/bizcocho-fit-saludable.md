@@ -4,14 +4,6 @@ created: '2025-12-23T14:49:51.696590+01:00'
 id: 93
 image: null
 ingredients:
-- id: 1134
-  ingredient:
-    name: esencia de vainilla
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 93
-  unit: teaspoon
 - id: 1135
   ingredient:
     name: harina de avena
@@ -68,6 +60,14 @@ ingredients:
   quantity: al gusto
   recipe: 93
   unit: unit
+- id: 1134
+  ingredient:
+    name: extracto de vainilla
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 93
+  unit: teaspoon
 - id: 1142
   ingredient:
     name: chocolate negro

@@ -12,6 +12,14 @@ ingredients:
   quantity: '3'
   recipe: 236
   unit: unit
+- id: 4351
+  ingredient:
+    name: extracto de vainilla
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 236
+  unit: tablespoon
 - id: 4348
   ingredient:
     name: azúcar
@@ -28,14 +36,6 @@ ingredients:
   quantity: '50'
   recipe: 236
   unit: gr
-- id: 4351
-  ingredient:
-    name: esencia de vainilla
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 236
-  unit: tablespoon
 - id: 4352
   ingredient:
     name: ralladura de limón

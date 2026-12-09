@@ -28,6 +28,14 @@ ingredients:
   quantity: 6-8
   recipe: 159
   unit: unit
+- id: 5069
+  ingredient:
+    name: tomillo
+    prefix: fresco
+  optional: false
+  quantity: '1'
+  recipe: 159
+  unit: tablespoon
 - id: 5061
   ingredient:
     name: alubias
@@ -71,14 +79,6 @@ ingredients:
 - id: 5068
   ingredient:
     name: salvia
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 159
-  unit: tablespoon
-- id: 5069
-  ingredient:
-    name: tomillo fresco
     prefix: ''
   optional: false
   quantity: '1'

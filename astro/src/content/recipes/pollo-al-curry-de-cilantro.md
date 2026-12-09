@@ -158,8 +158,8 @@ ingredients:
   unit: unit
 - id: 3009
   ingredient:
-    name: rama de canela
-    prefix: ''
+    name: canela
+    prefix: rama de
   optional: false
   quantity: '1'
   recipe: 197
