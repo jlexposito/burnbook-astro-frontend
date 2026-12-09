@@ -63,6 +63,12 @@
     box-sizing: border-box;
   } */
 
+  /* Recipe pages start with the photo: no rubber-band bounce past the top
+     (iPhone), which showed the page's background above it */
+  html.recipe-view {
+    overscroll-behavior-y: none;
+  }
+
   html.newrecipe {
     padding-bottom: 0;
   }
