@@ -53,9 +53,30 @@ export async function fakeLogin(page: import("@playwright/test").Page) {
 
 type SimulatedRequest = { method: string; path: string; body: string };
 
+// The form's option lists, so form tests don't depend on what the real API
+// returned when the site was built (it may have been restarting)
+const UNITS = [
+  "kg",
+  "gr",
+  "l",
+  "ml",
+  "tablespoon",
+  "teaspoon",
+  "cup",
+  "unit",
+  "al_gusto",
+].map((name) => ({ name }));
+const INGREDIENTS = ["ajo", "perejil", "cebolla", "aceite de oliva"].map(
+  (name) => ({ name, prefix: "" }),
+);
+const OPTION_LISTS: Record<string, unknown> = {
+  "/units/": UNITS,
+  "/ingredients/": INGREDIENTS,
+};
+
 /**
- * Answers the API's requests with answer(request) (JSON), or {} with 200;
- * returns the POST and PUT requests it received.
+ * Answers the API's requests with answer(request) (JSON), or else the form's
+ * option lists or {} with 200; returns the POST and PUT requests it received.
  */
 export async function simulateApi(
   page: import("@playwright/test").Page,
@@ -64,6 +85,12 @@ export async function simulateApi(
   ) => { status?: number; body: unknown } | undefined = () => undefined,
 ) {
   const sent: SimulatedRequest[] = [];
+  await page.route("**/form-options.json", (route) =>
+    route.fulfill({
+      contentType: "application/json",
+      body: JSON.stringify({ units: UNITS, ingredients: INGREDIENTS }),
+    }),
+  );
   await page.route("https://burnbookapi.fauno.nl/**", async (route) => {
     const request = route.request();
     const simulated = {
@@ -74,7 +101,12 @@ export async function simulateApi(
     if (simulated.method === "POST" || simulated.method === "PUT")
       sent.push(simulated);
     const reply =
-      simulated.method === "OPTIONS" ? undefined : answer(simulated);
+      simulated.method === "OPTIONS"
+        ? undefined
+        : (answer(simulated) ??
+          (simulated.method === "GET" && simulated.path in OPTION_LISTS
+            ? { body: OPTION_LISTS[simulated.path] }
+            : undefined));
     await route.fulfill({
       status: simulated.method === "OPTIONS" ? 204 : (reply?.status ?? 200),
       headers: {
