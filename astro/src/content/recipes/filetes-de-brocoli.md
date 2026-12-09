@@ -12,14 +12,6 @@ ingredients:
   quantity: cantidad suficiente
   recipe: 175
   unit: unit
-- id: 2219
-  ingredient:
-    name: alubias de mantequilla
-    prefix: ''
-  optional: false
-  quantity: cantidad suficiente
-  recipe: 175
-  unit: unit
 - id: 2220
   ingredient:
     name: chimichurri
@@ -32,6 +24,14 @@ ingredients:
   ingredient:
     name: queso feta
     prefix: ''
+  optional: false
+  quantity: cantidad suficiente
+  recipe: 175
+  unit: unit
+- id: 2219
+  ingredient:
+    name: alubias
+    prefix: de mantequilla
   optional: false
   quantity: cantidad suficiente
   recipe: 175

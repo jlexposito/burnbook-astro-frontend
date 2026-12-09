@@ -20,14 +20,6 @@ ingredients:
   quantity: '540'
   recipe: 265
   unit: gr
-- id: 4949
-  ingredient:
-    name: cacao en polvo
-    prefix: ''
-  optional: false
-  quantity: '45'
-  recipe: 265
-  unit: gr
 - id: 4950
   ingredient:
     name: maicena
@@ -56,6 +48,14 @@ ingredients:
   ingredient:
     name: chocolate negro
     prefix: ''
+  optional: false
+  quantity: '45'
+  recipe: 265
+  unit: gr
+- id: 4949
+  ingredient:
+    name: cacao
+    prefix: en polvo
   optional: false
   quantity: '45'
   recipe: 265

@@ -4,6 +4,14 @@ created: '2026-02-08T15:57:45.595377+01:00'
 id: 157
 image: /media/Tiramisu-proteico-golosissimo-720x1080.jpg
 ingredients:
+- id: 3757
+  ingredient:
+    name: cacao
+    prefix: en polvo
+  optional: false
+  quantity: '1'
+  recipe: 157
+  unit: unit
 - id: 3754
   ingredient:
     name: café
@@ -23,14 +31,6 @@ ingredients:
 - id: 3756
   ingredient:
     name: miel
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 157
-  unit: unit
-- id: 3757
-  ingredient:
-    name: cacao en polvo
     prefix: ''
   optional: false
   quantity: '1'

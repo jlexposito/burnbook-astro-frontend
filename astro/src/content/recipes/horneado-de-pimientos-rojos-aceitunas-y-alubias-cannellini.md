@@ -12,6 +12,14 @@ ingredients:
   quantity: 0.5-2
   recipe: 261
   unit: teaspoon
+- id: 4863
+  ingredient:
+    name: alubias
+    prefix: cannellini
+  optional: false
+  quantity: '1'
+  recipe: 261
+  unit: unit
 - id: 4858
   ingredient:
     name: passata
@@ -36,14 +44,6 @@ ingredients:
   quantity: '50'
   recipe: 261
   unit: gr
-- id: 4863
-  ingredient:
-    name: alubias cannellini
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 261
-  unit: unit
 - id: 4856
   ingredient:
     name: aceite

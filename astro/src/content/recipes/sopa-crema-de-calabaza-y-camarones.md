@@ -28,6 +28,14 @@ ingredients:
   quantity: '500'
   recipe: 94
   unit: gr
+- id: 1162
+  ingredient:
+    name: calabaza
+    prefix: asada reservada
+  optional: false
+  quantity: '1'
+  recipe: 94
+  unit: unit
 - id: 1148
   ingredient:
     name: pimienta
@@ -76,14 +84,6 @@ ingredients:
   quantity: '0.75'
   recipe: 94
   unit: cup
-- id: 1162
-  ingredient:
-    name: calabaza asada reservada
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 94
-  unit: unit
 - id: 1163
   ingredient:
     name: nata líquida

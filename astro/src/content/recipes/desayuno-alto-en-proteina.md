@@ -12,6 +12,14 @@ ingredients:
   quantity: '0.5'
   recipe: 264
   unit: teaspoon
+- id: 4791
+  ingredient:
+    name: cacao
+    prefix: en polvo
+  optional: false
+  quantity: '2'
+  recipe: 264
+  unit: tablespoon
 - id: 4785
   ingredient:
     name: semillas de chía
@@ -60,14 +68,6 @@ ingredients:
   quantity: '1'
   recipe: 264
   unit: cup
-- id: 4791
-  ingredient:
-    name: cacao en polvo
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 264
-  unit: tablespoon
 - id: 4793
   ingredient:
     name: semillas de cáñamo

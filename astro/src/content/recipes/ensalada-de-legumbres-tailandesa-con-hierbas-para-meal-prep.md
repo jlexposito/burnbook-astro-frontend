@@ -4,14 +4,6 @@ created: '2026-01-13T22:39:11.206872+01:00'
 id: 133
 image: null
 ingredients:
-- id: 4080
-  ingredient:
-    name: alubias blancas
-    prefix: escurridas y enjuagadas
-  optional: false
-  quantity: '1'
-  recipe: 133
-  unit: unit
 - id: 4083
   ingredient:
     name: repollo verde
@@ -68,6 +60,14 @@ ingredients:
   quantity: '1'
   recipe: 133
   unit: teaspoon
+- id: 4080
+  ingredient:
+    name: alubias
+    prefix: blancas escurridas y enjuagadas
+  optional: false
+  quantity: '1'
+  recipe: 133
+  unit: unit
 - id: 4079
   ingredient:
     name: garbanzos
