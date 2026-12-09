@@ -29,7 +29,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   * `src/styles/global.css` — Tailwind entry point; the theme colours live in its `@theme` block.
   * `.env.development`, `.env.production`, `env.tpl`, `tsconfig.json`.
 * `scripts/` — `import_recipes.py` (used by CI; fetches before deleting, so an API outage keeps the existing files), with `requirements.txt`. Recipe images are not downloaded: the site links to the CDN's pre-generated sizes.
-* Root tooling — `dev.sh`, `docker-compose.yaml` (an imgproxy service only, not the app), `.editorconfig`.
+* Root tooling — `dev.sh`, `.editorconfig`.
 
 ## Pages, SEO and security headers
 
