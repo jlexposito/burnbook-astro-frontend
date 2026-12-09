@@ -1,7 +1,15 @@
-import { createSignal, createMemo, For, onCleanup, onMount } from "solid-js";
+import {
+  createSignal,
+  createMemo,
+  For,
+  onCleanup,
+  onMount,
+  Show,
+} from "solid-js";
 
 import type { RecipeSummary, Tag } from "@utils/interfaces";
 import { isMobileDevice } from "@utils/mobileHelper";
+import { searchRecipes } from "@utils/recipeSearch";
 
 import RecipeCard from "@solidcomponents/RecipeCard";
 import RecipeFilters from "@solidcomponents/RecipeFilters";
@@ -121,20 +129,9 @@ export default function RecipePage(props: {
     });
   });
 
-  // Helper function to remove accents/diacritics
-  const normalizeString = (str: string) =>
-    str
-      .normalize("NFD")
-      .replace(/\p{Diacritic}/gu, "")
-      .toLowerCase();
-
   // ---- Filtered recipes ----
   const filteredRecipes = createMemo(() =>
-    props.recipes.filter((r) => {
-      // Normalize both the recipe title and the search input
-      const nameOk = normalizeString(r.title).includes(
-        normalizeString(search()),
-      );
+    searchRecipes(props.recipes, search()).filter((r) => {
       const tagsOk =
         activeTags().length === 0 ||
         activeTags().some((t) => r.tags.includes(t));
@@ -145,7 +142,7 @@ export default function RecipePage(props: {
       // status is optional in the content schema
       const statusOk = !triedOnly() || r.status?.toLowerCase() === "tried";
 
-      return nameOk && tagsOk && timeOk && statusOk;
+      return tagsOk && timeOk && statusOk;
     }),
   );
 
@@ -197,6 +194,11 @@ export default function RecipePage(props: {
             )}
           </For>
         </div>
+        <Show when={filteredRecipes().length === 0}>
+          <p class="mt-8 text-center text-gray-600">
+            No hay recetas que coincidan con la búsqueda y los filtros.
+          </p>
+        </Show>
       </div>
     </>
   );

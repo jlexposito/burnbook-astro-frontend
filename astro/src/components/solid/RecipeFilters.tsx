@@ -1,4 +1,5 @@
 import type { Tag } from "@utils/interfaces";
+import { normalizeSearchText } from "@utils/recipeSearch";
 import { createMemo, createEffect, For, Show, onCleanup } from "solid-js";
 
 interface RecipeFiltersProps {
@@ -20,22 +21,15 @@ interface RecipeFiltersProps {
   tags: Tag[];
 }
 
-function normalizeString(str: string) {
-  return str
-    .normalize("NFD")
-    .replace(/\p{Diacritic}/gu, "")
-    .toLowerCase();
-}
-
 export default function RecipeFilters(props: RecipeFiltersProps) {
   const sortedTags = createMemo(() =>
     [...props.tags].sort((a, b) => a.name.localeCompare(b.name)),
   );
 
   const filteredTags = createMemo(() => {
-    const query = normalizeString(props.tagSearch.trim());
+    const query = normalizeSearchText(props.tagSearch.trim());
     return sortedTags().filter((tag) =>
-      normalizeString(tag.name).includes(query),
+      normalizeSearchText(tag.name).includes(query),
     );
   });
 
@@ -93,7 +87,7 @@ export default function RecipeFilters(props: RecipeFiltersProps) {
             id="searchRecipes"
             name="searchRecipes"
             type="text"
-            placeholder="Buscar recetas..."
+            placeholder="Nombre o ingrediente…"
             class="border-sm w-full rounded-sm border-1 bg-secondary bg-white px-3 py-2"
             value={props.search}
             onInput={(e) => props.setSearch(e.currentTarget.value)}
