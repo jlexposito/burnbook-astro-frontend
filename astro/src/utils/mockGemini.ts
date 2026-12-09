@@ -6,7 +6,7 @@
 // never use it (import.meta.env.DEV is false there).
 import type { RecipeImportResult } from "@utils/api";
 
-const IMPORT_MS = 9000; // long enough to see the spinner and a few phrases
+const IMPORT_MS = 5000; // long enough to see the spinner and a phrase or two
 const PASTE_MS = 1500;
 
 /** The ?mock outcome on the dev server, or null to call the real API. */
