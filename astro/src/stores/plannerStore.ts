@@ -40,6 +40,11 @@ export function clearPlan() {
   $planChecked.set([]);
 }
 
+/** Unticks every shopping-list line (Desmarcar todo). */
+export function uncheckAllPlanItems() {
+  $planChecked.set([]);
+}
+
 export function togglePlanChecked(key: string) {
   const checked = $planChecked.get();
   $planChecked.set(
