@@ -4,6 +4,14 @@ created: '2023-09-10T16:54:36.683485+02:00'
 id: 28
 image: /media/tarta_de_limon.png
 ingredients:
+- id: 142
+  ingredient:
+    name: ralladura de limón
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 28
+  unit: unit
 - id: 139
   ingredient:
     name: huevos
@@ -28,14 +36,6 @@ ingredients:
   quantity: '100'
   recipe: 28
   unit: ml
-- id: 142
-  ingredient:
-    name: ralladura de un limón
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 28
-  unit: unit
 - id: 143
   ingredient:
     name: azúcar

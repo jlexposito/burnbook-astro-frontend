@@ -30,7 +30,7 @@ ingredients:
   unit: ml
 - id: 627
   ingredient:
-    name: ralladura de un limón
+    name: ralladura de limón
     prefix: ''
   optional: false
   quantity: '1'
