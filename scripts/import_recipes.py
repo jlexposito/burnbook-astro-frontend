@@ -3,17 +3,11 @@ from pathlib import Path
 from string import Template
 from urllib.parse import urljoin
 
-import json
 import re
 import requests
 import shutil
 import unicodedata
 import yaml
-
-ROOT = Path(__file__).resolve().parent.parent
-
-ASSET_INDEX_PATH = ROOT / "astro/src/content/_asset-index.json"
-
 
 def remove_non_ascii_normalized(string: str) -> str:
 	normalized = unicodedata.normalize('NFD', string)
@@ -26,29 +20,6 @@ def slugify(s):
 	s = re.sub(r'[\s_-]+', '-', s)
 	s = re.sub(r'^-+|-+$', '', s)
 	return s
-
-
-def add_asset(asset_index, slug, title, image_urls):
-	images = []
-	for img_url in image_urls:
-		filename = normalize_filename(img_url)
-		images.append({
-			"id": filename,
-			"source": img_url,
-			"filename": filename
-		})
-	asset_index["recipes"].append({
-		"slug": slug,
-		"title": title,
-		"images": images
-	})
-
-
-def normalize_filename(url: str):
-    return url.split("?")[0].split("/")[-1].strip()
-
-def write_asset_index(asset_index):
-    ASSET_INDEX_PATH.write_text(json.dumps(asset_index, indent=2))
 
 
 class Logger:
@@ -87,9 +58,8 @@ ${content}
 """
 
 API = 'https://burnbookapi.fauno.nl/'
-# Seconds to wait for the API/CDN before giving up (no timeout = CI can hang for hours)
+# Seconds to wait for the API before giving up (no timeout = CI can hang for hours)
 REQUEST_TIMEOUT = 60
-IMAGE_OUTPUT_DIR = Path(__file__).absolute().parent / "output" / "images"
 
 def get_recipes(logger):
 	url = urljoin(API, '/recipes/')
@@ -101,24 +71,6 @@ def get_recipes(logger):
 		logger.info(f'Request failed with status code {response.status_code}')
 		logger.info(f'Response {response.text}')
 		exit(2)
-
-def download_image(image_url, output_folder, logger):
-	image_filename = image_url.split('/')[-1]
-	image_dir = Path(output_folder)
-	image_path = output_folder / image_filename
-	print(f"Downloading image from {image_url} to {image_path}")
-	print(f"Image exists {image_path.exists()}")
-	if image_path.exists():
-		logger.success(f"Skipping existing image: {image_path}")
-		return
-	
-	response = requests.get(image_url, stream=True, timeout=REQUEST_TIMEOUT)
-	if response.status_code == 200:
-		with open(image_path, 'wb') as f:
-			shutil.copyfileobj(response.raw, f)
-		logger.success(f'Successfully downloaded image: {image_path}')
-	else:
-		logger.error(f'Failed to download image: {image_url} (status code: {response.status_code})')
 
 def cleanup_output_folder(output_folder, logger):
 	if output_folder.exists():
@@ -139,12 +91,6 @@ def run():
 		help="Path to the output directory",
 	)
 	parser.add_argument(
-		"--image-dir",
-		type=lambda p: Path(p).absolute(),
-		default=Path(__file__).absolute().parent / "images",
-		help="Path to the output directory",
-	)
-	parser.add_argument(
 		'--dirty',
 		action='store_true',
 		help='Keep old files in output directory before writing to it'
@@ -158,9 +104,7 @@ def run():
 	logger = Logger(args.verbose)
 
 	output_folder = args.output_dir
-	image_folder = args.image_dir
 	logger.info(f'Output folder: {output_folder}')
-	logger.info(f'Image folder: {image_folder}')
 
 	# Fetch before deleting anything: if the API is down or returns nothing,
 	# the existing recipes stay in place.
@@ -171,15 +115,9 @@ def run():
 
 	if not args.dirty:
 		cleanup_output_folder(output_folder, logger)
-		cleanup_output_folder(image_folder, logger)
 
 	output_folder.mkdir(exist_ok=True)
-	image_folder.mkdir(exist_ok=True)
-	logger.success('Successfully created output directories')
-
-	asset_index = {
-		"recipes": []
-	}
+	logger.success('Successfully created the output directory')
 
 	template = Template(tpl)
 
@@ -187,14 +125,6 @@ def run():
 		# Remove instructions and add it as the body
 		content = recipe.get('instructions')
 		title = recipe.get('title', '')
-		image_urls = []
-		image_path = recipe.get('image', '')
-		if image_path:
-			image_url = urljoin(
-				API,
-				recipe.get('image', '')
-			)
-			image_urls.append(image_url)
 		del recipe['instructions']
 
 		# Recursively clean data and normalize ingredient quantities
@@ -232,14 +162,7 @@ def run():
 
 		with open(file_path, 'w', encoding='utf-8') as f:
 			f.write(markdown)
-		
-		add_asset(
-			asset_index, 
-			slug, 
-			title, 
-			image_urls
-		)
-	write_asset_index(asset_index)
+
 	logger.success(f'✓ {len(recipes)} recipes successfully imported')
 
 

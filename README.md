@@ -10,13 +10,13 @@ Burnbook is a Spanish-language (`es-ES`) web app for saving, organizing, and bro
 
 * **Frontend:** [Astro](https://astro.build/) (static build) + [SolidJS](https://www.solidjs.com/) + [Tailwind CSS](https://tailwindcss.com/)
 * **State & Content:** Nanostores, Markdown recipes generated from the recipe API (`astro/src/content/recipes/`), RSS (`/rss.xml`), and Sitemap (`@astrojs/sitemap`)
-* **Utilities:** `astro-compress` and Python scripts (`scripts/import_recipes.py`, `scripts/sync_assets.py`)
+* **Utilities:** `astro-compress` and a Python script (`scripts/import_recipes.py`)
 * **Hosting:** Cloudflare Pages, deployed by GitHub Actions
 
 ## Project Layout
 
 * `astro/` — Astro & SolidJS frontend application: pages, components, stores, and recipe content (`src/content/recipes/`).
-* `scripts/` — Python scripts for importing recipes from the API and syncing image assets.
+* `scripts/` — Python script that imports recipes from the API.
 * `dev.sh` — Runs the dev server (or, with `--preview`, the production build) in a container.
 * `docker-compose.yaml` — An [imgproxy](https://imgproxy.net/) service for image processing.
 

@@ -28,7 +28,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   * `src/content/recipes/` — Generated recipe Markdown (see above).
   * `src/styles/global.css` — Tailwind entry point; the theme colours live in its `@theme` block.
   * `.env.development`, `.env.production`, `env.tpl`, `tsconfig.json`.
-* `scripts/` — Python utilities, with `requirements.txt`: `import_recipes.py` (used by CI; fetches before deleting, so an API outage keeps the existing files) and `sync_assets.py` (not used by CI; reads `astro/src/content/_asset-index.json` and writes `astro/src/assets/asset-map.json`, which no site code reads).
+* `scripts/` — `import_recipes.py` (used by CI; fetches before deleting, so an API outage keeps the existing files), with `requirements.txt`. Recipe images are not downloaded: the site links to the CDN's pre-generated sizes.
 * Root tooling — `dev.sh`, `docker-compose.yaml` (an imgproxy service only, not the app), `.editorconfig`.
 
 ## Pages, SEO and security headers
