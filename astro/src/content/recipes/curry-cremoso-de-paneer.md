@@ -4,6 +4,14 @@ created: '2026-02-13T21:25:41.633744+01:00'
 id: 174
 image: null
 ingredients:
+- id: 4066
+  ingredient:
+    name: cardamomos verdes
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 174
+  unit: unit
 - id: 4050
   ingredient:
     name: aceite
@@ -98,14 +106,6 @@ ingredients:
     prefix: secos
   optional: false
   quantity: '2'
-  recipe: 174
-  unit: unit
-- id: 4066
-  ingredient:
-    name: Cardamomo verde
-    prefix: ''
-  optional: false
-  quantity: '1'
   recipe: 174
   unit: unit
 - id: 4069
