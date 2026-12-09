@@ -1,4 +1,13 @@
-import { createSignal, Match, onCleanup, Show, Switch } from "solid-js";
+import {
+  createSignal,
+  lazy,
+  Match,
+  onCleanup,
+  onMount,
+  Show,
+  Suspense,
+  Switch,
+} from "solid-js";
 
 import type { RecipeDraft } from "@utils/interfaces";
 import {
@@ -7,7 +16,10 @@ import {
   type RecipeImportResult,
 } from "@utils/api";
 
-import RecipeForm from "@solidcomponents/forms/RecipeForm";
+// The full form is most of the page's JavaScript: step 1 doesn't wait for
+// it, and it is fetched in the background as soon as step 1 is ready
+const loadRecipeForm = () => import("@solidcomponents/forms/RecipeForm");
+const RecipeForm = lazy(loadRecipeForm);
 import ImportingIndicator from "@solidcomponents/forms/ImportingIndicator";
 import DismissibleNotice from "@solidcomponents/DismissibleNotice";
 
@@ -61,6 +73,7 @@ export default function NewRecipeFlow(props: { action: string }) {
   // Bumped to stop polling an import the user left (or a newer one)
   let importRun = 0;
   onCleanup(() => importRun++);
+  onMount(() => void loadRecipeForm());
 
   const backToLink = (why: string) => {
     setMessage(why);
@@ -149,126 +162,130 @@ export default function NewRecipeFlow(props: { action: string }) {
   };
 
   return (
-    <Switch>
-      <Match when={step() === "importing"}>
-        <div class="p-5 md:p-8">
-          <ImportingIndicator />
-          <div class="mt-6 text-center">
-            <button
-              type="button"
-              class="btn btn-accent"
-              onClick={() => toManual()}
-            >
-              Añadir a mano
-            </button>
+    <Suspense fallback={<p class="py-12 text-center">Cargando formulario…</p>}>
+      <Switch>
+        <Match when={step() === "importing"}>
+          <div class="p-5 md:p-8">
+            <ImportingIndicator />
+            <div class="mt-6 text-center">
+              <button
+                type="button"
+                class="btn btn-accent"
+                onClick={() => toManual()}
+              >
+                Añadir a mano
+              </button>
+            </div>
           </div>
-        </div>
-      </Match>
+        </Match>
 
-      <Match when={step() === "link"}>
-        <form class="space-y-4 p-5 md:p-8" onSubmit={importLink}>
-          <div>
-            <label
-              for="recipe-link"
-              class="mb-2 block text-xs font-bold tracking-wide text-gray-700 uppercase"
-            >
-              Enlace de la receta
-            </label>
-            <input
-              id="recipe-link"
-              type="url"
-              class="w-full px-3"
-              placeholder="https://www.instagram.com/p/…"
-              autocomplete="off"
-              required
-              value={url()}
-              onInput={(e) => setUrl(e.currentTarget.value)}
-            />
-            <p class="mt-1 text-sm text-gray-600">
-              Se importa con Gemini, como con el bot de Telegram, y después
-              puedes revisarla antes de guardarla.
-            </p>
-          </div>
-          <label class="inline-flex cursor-pointer items-center gap-2">
-            <input
-              type="checkbox"
-              checked={saveDirectly()}
-              onChange={(e) => setSaveDirectly(e.currentTarget.checked)}
-            />
-            Guardar sin revisar (como borrador)
-          </label>
-          <div role="status" aria-live="polite">
-            <Show when={message()}>
-              <p class="errors">{message()}</p>
-            </Show>
-            <Show when={expired()}>
-              <p class="errors">
-                Tu sesión ha caducado.{" "}
-                <a
-                  href="/login?next=%2Frecipes%2Fnew%2F"
-                  class="font-bold underline"
-                >
-                  Inicia sesión de nuevo
-                </a>
-                .
+        <Match when={step() === "link"}>
+          <form class="space-y-4 p-5 md:p-8" onSubmit={importLink}>
+            <div>
+              <label
+                for="recipe-link"
+                class="mb-2 block text-xs font-bold tracking-wide text-gray-700 uppercase"
+              >
+                Enlace de la receta
+              </label>
+              <input
+                id="recipe-link"
+                type="url"
+                class="w-full px-3"
+                placeholder="https://www.instagram.com/p/…"
+                autocomplete="off"
+                required
+                value={url()}
+                onInput={(e) => setUrl(e.currentTarget.value)}
+              />
+              <p class="mt-1 text-sm text-gray-600">
+                Se importa con Gemini, como con el bot de Telegram, y después
+                puedes revisarla antes de guardarla.
               </p>
-            </Show>
-          </div>
-          <div class="flex flex-wrap gap-4">
-            <button type="submit" class="btn btn-primary">
-              Importar
-            </button>
-            <button
-              type="button"
-              class="btn btn-accent"
-              onClick={() => toManual()}
-            >
-              Añadir a mano
-            </button>
-          </div>
-        </form>
-      </Match>
+            </div>
+            <label class="inline-flex cursor-pointer items-center gap-2">
+              <input
+                type="checkbox"
+                checked={saveDirectly()}
+                onChange={(e) => setSaveDirectly(e.currentTarget.checked)}
+              />
+              Guardar sin revisar (como borrador)
+            </label>
+            <div role="status" aria-live="polite">
+              <Show when={message()}>
+                <p class="errors">{message()}</p>
+              </Show>
+              <Show when={expired()}>
+                <p class="errors">
+                  Tu sesión ha caducado.{" "}
+                  <a
+                    href="/login?next=%2Frecipes%2Fnew%2F"
+                    class="font-bold underline"
+                  >
+                    Inicia sesión de nuevo
+                  </a>
+                  .
+                </p>
+              </Show>
+            </div>
+            <div class="flex flex-wrap gap-4">
+              <button type="submit" class="btn btn-primary">
+                Importar
+              </button>
+              <button
+                type="button"
+                class="btn btn-accent"
+                onClick={() => toManual()}
+              >
+                Añadir a mano
+              </button>
+            </div>
+          </form>
+        </Match>
 
-      <Match when={step() === "review"}>
-        <RecipeForm
-          action={props.action}
-          draft={draft()}
-          notice={
-            <DismissibleNotice class="rounded-sm border border-green-600 bg-green-50 px-4 py-3 text-green-800">
-              Receta importada. Revísala y pulsa Guardar: todavía no está
-              guardada.
-            </DismissibleNotice>
-          }
-        />
-      </Match>
+        <Match when={step() === "review"}>
+          <RecipeForm
+            action={props.action}
+            draft={draft()}
+            notice={
+              <DismissibleNotice class="rounded-sm border border-green-600 bg-green-50 px-4 py-3 text-green-800">
+                Receta importada. Revísala y pulsa Guardar: todavía no está
+                guardada.
+              </DismissibleNotice>
+            }
+          />
+        </Match>
 
-      <Match when={step() === "manual"}>
-        <RecipeForm
-          action={props.action}
-          notice={
-            <Show when={message()}>
-              <DismissibleNotice class="errors">{message()}</DismissibleNotice>
-            </Show>
-          }
-        />
-      </Match>
+        <Match when={step() === "manual"}>
+          <RecipeForm
+            action={props.action}
+            notice={
+              <Show when={message()}>
+                <DismissibleNotice class="errors">
+                  {message()}
+                </DismissibleNotice>
+              </Show>
+            }
+          />
+        </Match>
 
-      <Match when={step() === "saved"}>
-        <div class="space-y-4 p-5 md:p-8" role="status">
-          <p class="rounded-sm border border-green-600 bg-green-50 px-4 py-3 text-green-800">
-            Receta «{savedTitle()}» guardada como borrador. Aparecerá en la web
-            en unos minutos.
-          </p>
-          <div class="flex flex-wrap gap-4">
-            <button type="button" class="btn btn-primary" onClick={reset}>
-              Importar otra
-            </button>
-            <a href="/" class="btn btn-accent">
-              Ir al inicio
-            </a>
+        <Match when={step() === "saved"}>
+          <div class="space-y-4 p-5 md:p-8" role="status">
+            <p class="rounded-sm border border-green-600 bg-green-50 px-4 py-3 text-green-800">
+              Receta «{savedTitle()}» guardada como borrador. Aparecerá en la
+              web en unos minutos.
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <button type="button" class="btn btn-primary" onClick={reset}>
+                Importar otra
+              </button>
+              <a href="/" class="btn btn-accent">
+                Ir al inicio
+              </a>
+            </div>
           </div>
-        </div>
-      </Match>
-    </Switch>
+        </Match>
+      </Switch>
+    </Suspense>
   );
 }
