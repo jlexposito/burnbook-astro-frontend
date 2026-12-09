@@ -4,6 +4,14 @@ created: '2026-03-07T08:44:49.124340+01:00'
 id: 239
 image: null
 ingredients:
+- id: 4420
+  ingredient:
+    name: jengibre
+    prefix: trozo de, fresco
+  optional: false
+  quantity: '1'
+  recipe: 239
+  unit: unit
 - id: 4409
   ingredient:
     name: caldo de verduras
@@ -84,14 +92,6 @@ ingredients:
   quantity: '2'
   recipe: 239
   unit: cup
-- id: 4420
-  ingredient:
-    name: jengibre
-    prefix: trozo de, fresco, rallado
-  optional: false
-  quantity: '1'
-  recipe: 239
-  unit: unit
 - id: 4429
   ingredient:
     name: cilantro
@@ -189,7 +189,7 @@ tags:
 - cena
 - cocina asiática
 title: Curry Verde de Coco
-updated: '2026-03-07T08:44:49.129371+01:00'
+updated: '2026-12-09T20:16:17.476790+01:00'
 ---
 1. En una batidora, añade 1 ¾ taza de leche de coco, 1 taza de caldo de verduras, 1 taza de espinacas, 2 cucharadas de tahini, 1 cucharada de salsa de pescado vegana, la ralladura de ½ limón y el zumo de ½ lima. Bate hasta obtener una textura suave y homogénea. Reserva.
 2. En una sartén grande a fuego medio, añade el aceite. Una vez caliente, incorpora los garbanzos. Espolvorea con la sal sazonada y remueve. Sofríe durante 3-5 minutos o hasta que estén crujientes. Retira del aceite a un cuenco y reserva.
