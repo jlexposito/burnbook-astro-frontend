@@ -133,6 +133,11 @@
   @apply flex toolbar-button-colors items-center gap-2 rounded-full border-2! border-transparent! bg-secondary-soft px-4! py-1.5! text-sm hover:border-primary! hover:bg-secondary focus-visible:outline-offset-2 disabled:hover:bg-secondary-soft aria-pressed:border-primary!;
 }
 
+/* The page's main action (Confirmar, Copiar lista): solid primary */
+@utility toolbar-button-primary {
+  @apply toolbar-button border-primary! bg-primary! text-white! hover:bg-primary-accent!;
+}
+
 @utility toolbar-segment {
   @apply flex toolbar-button-colors items-center gap-2 border-0! px-3! py-1.5! text-sm leading-5 hover:bg-secondary focus-visible:-outline-offset-2;
 }

@@ -202,7 +202,7 @@ export default function PlannerPage() {
             </button>
             <button
               type="button"
-              class="toolbar-button border-primary! bg-primary! text-white! hover:bg-primary-accent!"
+              class="toolbar-button-primary"
               onClick={goToList}
             >
               <span>Confirmar: lista de la compra</span>
@@ -215,11 +215,41 @@ export default function PlannerPage() {
         <Match when={showList()}>
           <div class="mb-2 flex flex-wrap items-center justify-between gap-3">
             <h1 class="text-3xl font-bold text-primary">Lista de la compra</h1>
-            <button type="button" class="toolbar-button" onClick={copyList}>
-              <span>
-                {copyState() === "copied" ? "✓ Copiada" : "Copiar lista"}
-              </span>
-            </button>
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                class="toolbar-button"
+                onClick={goToRecipes}
+              >
+                <span aria-hidden="true">←</span>
+                <span>Volver al plan</span>
+              </button>
+              <button
+                type="button"
+                class="toolbar-button-primary"
+                onClick={copyList}
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  class="h-5 w-5"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <Show
+                    when={copyState() === "copied"}
+                    fallback={
+                      <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2m0 16H8V7h11z" />
+                    }
+                  >
+                    <path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                  </Show>
+                </svg>
+                <span>
+                  {copyState() === "copied" ? "Copiada" : "Copiar lista"}
+                </span>
+              </button>
+            </div>
           </div>
           <Show when={copyState() === "failed"}>
             <p class="errors mb-2" role="alert">
