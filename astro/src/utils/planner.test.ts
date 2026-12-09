@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import type { RecipeIngredient } from "@utils/interfaces";
 import {
   clampServings,
+  decodeChecked,
+  decodePlan,
   groupIngredients,
   planRecipes,
   recipeLines,
@@ -53,6 +55,27 @@ describe("clampServings", () => {
     expect(clampServings(3.4)).toBe(3);
     expect(clampServings(99)).toBe(50);
     expect(clampServings(NaN)).toBe(1);
+  });
+});
+
+describe("decodePlan / decodeChecked", () => {
+  it("keeps what has the right shape", () => {
+    expect(decodePlan('{"tom-kha":4,"curry":2}')).toEqual({
+      "tom-kha": 4,
+      curry: 2,
+    });
+    expect(decodeChecked('["sal","ajo"]')).toEqual(["sal", "ajo"]);
+  });
+
+  it("drops anything else instead of failing", () => {
+    expect(decodePlan('{"a":"<img>","b":null,"c":3}')).toEqual({ c: 3 });
+    for (const raw of ["{oops", '"text"', "[1,2]", "null", "7"]) {
+      expect(decodePlan(raw)).toEqual({});
+    }
+    expect(decodeChecked('["sal",1,{"a":1}]')).toEqual(["sal"]);
+    for (const raw of ["[", '{"a":1}', '"sal"', "null"]) {
+      expect(decodeChecked(raw)).toEqual([]);
+    }
   });
 });
 

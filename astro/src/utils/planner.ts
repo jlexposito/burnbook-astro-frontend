@@ -32,6 +32,38 @@ export function clampServings(servings: number): number {
   return Math.min(MAX_SERVINGS, Math.max(MIN_SERVINGS, Math.round(servings)));
 }
 
+// localStorage is the browser's to change (devtools, an old version of the
+// site): what is read back is checked, and anything unexpected is dropped
+// instead of breaking the page.
+
+/** The stored plan: only slug → number entries; {} when unreadable. */
+export function decodePlan(raw: string): Plan {
+  try {
+    const value: unknown = JSON.parse(raw);
+    if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+    return Object.fromEntries(
+      Object.entries(value).filter(
+        (entry): entry is [string, number] =>
+          typeof entry[1] === "number" && Number.isFinite(entry[1]),
+      ),
+    );
+  } catch {
+    return {};
+  }
+}
+
+/** The stored ticked lines: only strings; [] when unreadable. */
+export function decodeChecked(raw: string): string[] {
+  try {
+    const value: unknown = JSON.parse(raw);
+    return Array.isArray(value)
+      ? value.filter((key): key is string => typeof key === "string")
+      : [];
+  } catch {
+    return [];
+  }
+}
+
 /** A recipe's servings, or 1 when the recipe says 0 or nothing. */
 export function baseServings(recipe: Pick<PlannerRecipe, "servings">): number {
   return recipe.servings > 0 ? recipe.servings : 1;

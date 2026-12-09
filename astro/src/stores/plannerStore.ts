@@ -1,19 +1,24 @@
 import { persistentAtom } from "@nanostores/persistent";
 
-import { clampServings, type Plan } from "@utils/planner";
+import {
+  clampServings,
+  decodeChecked,
+  decodePlan,
+  type Plan,
+} from "@utils/planner";
 
 // The meal plan (recipe slug → servings), kept in localStorage so it survives
 // reloads and moving between the home page and /plan.
 export const $plan = persistentAtom<Plan>(
   "plan",
   {},
-  { encode: JSON.stringify, decode: JSON.parse },
+  { encode: JSON.stringify, decode: decodePlan },
 );
 
 // Shopping list lines already ticked off (group keys)
 export const $planChecked = persistentAtom<string[]>("planChecked", [], {
   encode: JSON.stringify,
-  decode: JSON.parse,
+  decode: decodeChecked,
 });
 
 export function addToPlan(slug: string, servings: number) {
