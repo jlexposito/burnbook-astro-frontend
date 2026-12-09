@@ -70,8 +70,12 @@ test("recipe page: Al plan adds it with the servings shown", async ({
   await expect(button).toHaveAttribute("aria-pressed", "true");
   const plan = await page.evaluate(() => localStorage.getItem("plan"));
   expect(JSON.parse(plan!)).toEqual({ [slug]: servings });
+  await expect(
+    page.getByText(`Añadida al plan (${servings} raciones).`),
+  ).toBeVisible();
   await button.click();
   await expect(button).toHaveAttribute("aria-pressed", "false");
+  await expect(page.getByText("Quitada del plan.")).toBeVisible();
 });
 
 test("editing saves the recipe as multipart (with a simulated API)", async ({
