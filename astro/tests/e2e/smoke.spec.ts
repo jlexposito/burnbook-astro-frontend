@@ -1,4 +1,4 @@
-import { expect, firstRecipe, test } from "./fixtures";
+import { expect, fakeLogin, firstRecipe, simulateApi, test } from "./fixtures";
 
 test("home page lists recipes and searches them", async ({ page }) => {
   await page.goto("/");
@@ -114,33 +114,11 @@ test("editing saves the recipe as multipart (with a simulated API)", async ({
 test("pasted ingredients fill the rows (with a simulated API)", async ({
   page,
 }) => {
-  await firstRecipe(page);
-  const payload = Buffer.from(
-    JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 3600 }),
-  ).toString("base64url");
-  const token = `eyJhbGciOiJIUzI1NiJ9.${payload}.sig`;
-  await page.evaluate(
-    (t) => localStorage.setItem("tokens", JSON.stringify(t)),
-    { access: token, refresh: token },
-  );
-
-  const parsed: string[] = [];
-  await page.route("https://burnbookapi.fauno.nl/**", async (route) => {
-    const request = route.request();
-    const isParse =
-      request.method() === "POST" &&
-      request.url().endsWith("/ingredients/parse/");
-    if (isParse) parsed.push(request.postData() ?? "");
-    await route.fulfill({
-      status: request.method() === "OPTIONS" ? 204 : 200,
-      headers: {
-        "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Headers": "*",
-        "Access-Control-Allow-Methods": "GET,POST,PUT,OPTIONS",
-        "Content-Type": "application/json",
-      },
-      body: isParse
-        ? JSON.stringify({
+  await fakeLogin(page);
+  const sent = await simulateApi(page, ({ method, path }) =>
+    method === "POST" && path === "/ingredients/parse/"
+      ? {
+          body: {
             ingredients: [
               {
                 name: "ajo",
@@ -157,12 +135,13 @@ test("pasted ingredients fill the rows (with a simulated API)", async ({
                 optional: true,
               },
             ],
-          })
-        : "{}",
-    });
-  });
+          },
+        }
+      : undefined,
+  );
 
   await page.goto("/recipes/new/");
+  await page.getByRole("button", { name: "Añadir a mano" }).click();
   await page.getByText("Pegar ingredientes").click();
   await page
     .getByLabel(/Pega la lista de ingredientes/)
@@ -170,7 +149,7 @@ test("pasted ingredients fill the rows (with a simulated API)", async ({
   await page.getByRole("button", { name: "Rellenar" }).click();
   await expect(page.getByText("Añadidos 2 ingredientes.")).toBeVisible();
 
-  expect(JSON.parse(parsed[0])).toEqual({
+  expect(JSON.parse(sent[0].body)).toEqual({
     text: "2 dientes de ajo picados\nperejil (opcional)",
   });
   // The empty starting row is replaced by the pasted ones
@@ -189,6 +168,125 @@ test("pasted ingredients fill the rows (with a simulated API)", async ({
   ]);
   expect(await values("ingredient_unit[]")).toEqual(["unit", "al_gusto"]);
   expect(await values("ingredient_optional[]")).toEqual(["false", "true"]);
+});
+
+test.describe("new recipe from a link (with a simulated API)", () => {
+  const TASK = "0f8fad5b-d9cb-469f-a165-70867728950e";
+  const LINK = "https://example.com/crema";
+
+  test("an imported recipe fills the form to review", async ({ page }) => {
+    await fakeLogin(page);
+    const sent = await simulateApi(page, ({ method, path }) => {
+      if (method === "POST" && path === "/recipes/import/")
+        return { status: 202, body: { task: TASK } };
+      if (method === "GET" && path === `/recipes/import/${TASK}/`)
+        return {
+          body: {
+            status: "done",
+            recipe: {
+              title: "Crema de calabaza",
+              instructions: "1. Asa la calabaza.",
+              cooking_time: 45,
+              servings: 4,
+              status: "Draft",
+              tags: ["sopa"],
+              references: [LINK],
+              ingredients: [
+                {
+                  ingredient: { name: "calabaza", prefix: "asada" },
+                  quantity: "1",
+                  unit: "kg",
+                  optional: false,
+                },
+              ],
+            },
+          },
+        };
+    });
+
+    await page.goto("/recipes/new/");
+    await page.getByLabel("Enlace de la receta").fill(LINK);
+    await page.getByRole("button", { name: "Importar" }).click();
+    await expect(page.getByText("Receta importada.")).toBeVisible();
+    expect(JSON.parse(sent[0].body)).toEqual({ url: LINK, save: false });
+
+    const form = page.locator("form");
+    await expect(form.locator('input[name="title"]')).toHaveValue(
+      "Crema de calabaza",
+    );
+    await expect(form.locator('textarea[name="instructions"]')).toHaveValue(
+      "1. Asa la calabaza.",
+    );
+    await expect(form.locator('input[name="ingredient_name[]"]')).toHaveValue(
+      "calabaza",
+    );
+    await expect(
+      form.locator('input[name="references[]"]').first(),
+    ).toHaveValue(LINK);
+
+    // Nothing is saved until Guardar
+    expect(sent).toHaveLength(1);
+    await page.getByRole("button", { name: "Guardar" }).click();
+    await expect(page.getByText("Receta guardada.")).toBeVisible();
+    expect(sent[1].path).toBe("/recipes/");
+    expect(sent[1].body).toContain("Crema de calabaza");
+  });
+
+  test("save without review", async ({ page }) => {
+    await fakeLogin(page);
+    const sent = await simulateApi(page, ({ method, path }) => {
+      if (method === "POST" && path === "/recipes/import/")
+        return { status: 202, body: { task: TASK } };
+      if (method === "GET" && path === `/recipes/import/${TASK}/`)
+        return { body: { status: "saved", title: "Crema de calabaza" } };
+    });
+
+    await page.goto("/recipes/new/");
+    await page.getByLabel("Enlace de la receta").fill(LINK);
+    await page.getByLabel("Guardar sin revisar").check();
+    await page.getByRole("button", { name: "Importar" }).click();
+    await expect(
+      page.getByText("Receta «Crema de calabaza» guardada como borrador."),
+    ).toBeVisible();
+    expect(JSON.parse(sent[0].body)).toEqual({ url: LINK, save: true });
+  });
+
+  test("a failed import falls back to the empty form", async ({ page }) => {
+    await fakeLogin(page);
+    await simulateApi(page, ({ method, path }) => {
+      if (method === "POST" && path === "/recipes/import/")
+        return { status: 202, body: { task: TASK } };
+      if (method === "GET" && path === `/recipes/import/${TASK}/`)
+        return { body: { status: "failed", reason: "extract" } };
+    });
+
+    await page.goto("/recipes/new/");
+    await page.getByLabel("Enlace de la receta").fill(LINK);
+    await page.getByRole("button", { name: "Importar" }).click();
+    await expect(
+      page.getByText("No se ha encontrado una receta en ese enlace."),
+    ).toBeVisible();
+    await expect(page.locator('input[name="title"]')).toHaveValue("");
+  });
+
+  test("a link that already has a recipe stays on step 1", async ({ page }) => {
+    await fakeLogin(page);
+    await simulateApi(page, ({ method, path }) =>
+      method === "POST" && path === "/recipes/import/"
+        ? { status: 409, body: { title: "Crema de calabaza" } }
+        : undefined,
+    );
+
+    await page.goto("/recipes/new/");
+    await page.getByLabel("Enlace de la receta").fill(LINK);
+    await page.getByRole("button", { name: "Importar" }).click();
+    await expect(
+      page.getByText(
+        "Ya existe una receta con este enlace: «Crema de calabaza».",
+      ),
+    ).toBeVisible();
+    await expect(page.getByLabel("Enlace de la receta")).toBeEnabled();
+  });
 });
 
 test("editing asks for a login and comes back", async ({ page }) => {

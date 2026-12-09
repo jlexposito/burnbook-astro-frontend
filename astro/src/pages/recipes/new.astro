@@ -1,7 +1,7 @@
 ---
 import Layout from "@layouts/BaseLayout.astro";
 import RequireLogin from "@astrocomponents/RequireLogin.astro";
-import RecipeForm from "@solidcomponents/forms/RecipeForm";
+import NewRecipeFlow from "@solidcomponents/forms/NewRecipeFlow";
 import { baseURL } from "@utils/apiClient";
 import { FORM_OPTIONS_PATH } from "@utils/api";
 const actionUrl = `${baseURL}recipes/`;
@@ -22,7 +22,7 @@ const actionUrl = `${baseURL}recipes/`;
         Nueva receta
       </h1>
       <div class="w-full bg-white rounded-lg shadow-xs md:mt-0 sm:max-w-4xl md:max-w-7xl xl:p-0">
-        <RecipeForm action={actionUrl} client:only="solid-js" />
+        <NewRecipeFlow action={actionUrl} client:only="solid-js" />
       </div>
     </div>
   </section>

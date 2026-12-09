@@ -31,10 +31,9 @@ import type { ParsedIngredient } from "@utils/api";
 
 // Components
 import RecipeIngredientForm from "@solidcomponents/formComponents/RecipeIngredientForm";
-import type { CollectionEntry } from "astro:content";
 
 export default function IngredientsForm(props: {
-  recipe?: CollectionEntry<"recipes">;
+  recipe?: { data?: { ingredients?: RecipeIngredient[] } };
 }) {
   // The recipe the form starts from, read once: after that the inputs hold the state
   // eslint-disable-next-line solid/reactivity
@@ -190,6 +189,42 @@ export default function IngredientsForm(props: {
           </>
         }
       >
+        <details class="mb-4">
+          <summary class="cursor-pointer font-bold">Pegar ingredientes</summary>
+          <div class="mt-2">
+            <label for="ingredient-paste" class="block text-sm">
+              Pega la lista de ingredientes, uno por línea. Se añadirán como
+              filas para que las revises antes de guardar.
+            </label>
+            {/* No name: the pasted text is not part of the recipe */}
+            <textarea
+              id="ingredient-paste"
+              class="mt-1 w-full px-3"
+              rows={6}
+              placeholder={
+                "2 dientes de ajo picados\n200 g de harina\nsal al gusto"
+              }
+              value={pasteText()}
+              onInput={(e) => setPasteText(e.currentTarget.value)}
+            />
+            <button
+              type="button"
+              class="btn mt-2 btn-accent"
+              disabled={pasteState() === "parsing" || !pasteText().trim()}
+              onClick={fillFromPaste}
+            >
+              {pasteState() === "parsing" ? "Leyendo…" : "Rellenar"}
+            </button>
+            <div role="status" aria-live="polite">
+              <Show when={pasteState() === "done"}>
+                <p class="mt-2 text-green-800">{pasteMessage()}</p>
+              </Show>
+              <Show when={pasteState() === "failed"}>
+                <p class="errors mt-2">{pasteMessage()}</p>
+              </Show>
+            </div>
+          </div>
+        </details>
         <div ref={rowsElement}>
           <For each={ingredients()}>
             {(ingredient) => (
@@ -243,42 +278,6 @@ export default function IngredientsForm(props: {
             </button>
           </div>
         </div>
-        <details class="my-4">
-          <summary class="cursor-pointer font-bold">Pegar ingredientes</summary>
-          <div class="mt-2">
-            <label for="ingredient-paste" class="block text-sm">
-              Pega la lista de ingredientes, uno por línea. Se añadirán como
-              filas para que las revises antes de guardar.
-            </label>
-            {/* No name: the pasted text is not part of the recipe */}
-            <textarea
-              id="ingredient-paste"
-              class="mt-1 w-full px-3"
-              rows={6}
-              placeholder={
-                "2 dientes de ajo picados\n200 g de harina\nsal al gusto"
-              }
-              value={pasteText()}
-              onInput={(e) => setPasteText(e.currentTarget.value)}
-            />
-            <button
-              type="button"
-              class="btn mt-2 btn-accent"
-              disabled={pasteState() === "parsing" || !pasteText().trim()}
-              onClick={fillFromPaste}
-            >
-              {pasteState() === "parsing" ? "Leyendo…" : "Rellenar"}
-            </button>
-            <div role="status" aria-live="polite">
-              <Show when={pasteState() === "done"}>
-                <p class="mt-2 text-green-800">{pasteMessage()}</p>
-              </Show>
-              <Show when={pasteState() === "failed"}>
-                <p class="errors mt-2">{pasteMessage()}</p>
-              </Show>
-            </div>
-          </div>
-        </details>
       </Show>
     </div>
   );

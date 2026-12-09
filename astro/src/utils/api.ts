@@ -5,6 +5,7 @@ import {
   type Ingredient,
   type Unit,
   type LoginResult,
+  type RecipeIngredient,
 } from "@utils/interfaces";
 
 // The axiosClient interceptor resolves failed requests to null
@@ -185,4 +186,62 @@ export async function ensureSession(): Promise<boolean> {
   if (refresh && (await refreshAccessToken())) return true;
   $tokens.set({ refresh: "", access: "" });
   return false;
+}
+
+/** The import's state from GET /recipes/import/<task>/. */
+export type RecipeImportResult =
+  | { status: "pending" }
+  | {
+      status: "done";
+      recipe: {
+        title: string;
+        instructions: string;
+        cooking_time: number;
+        servings: number;
+        status: string;
+        tags: string[];
+        references: string[];
+        ingredients: RecipeIngredient[];
+      };
+    }
+  | { status: "saved" | "exists"; title: string }
+  | { status: "failed"; reason: "extract" | "unavailable" | "error" };
+
+/**
+ * Starts importing a recipe from a link (POST /recipes/import/): the backend
+ * queues the same Gemini import as the Telegram bot. With save, it stores the
+ * recipe (as a draft) instead of returning it for review. 202: data.task to
+ * poll with getRecipeImport; 409: a recipe already has the link (data.title).
+ */
+export function startRecipeImport(
+  url: string,
+  save: boolean,
+): Promise<{ status: number; data: unknown }> {
+  return withSession(async (accessToken) => {
+    const response = await axiosClientNoIntercept.post(
+      "/recipes/import/",
+      JSON.stringify({ url, save }),
+      {
+        headers: { Authorization: `Bearer ${accessToken}` },
+        validateStatus: () => true,
+      },
+    );
+    return { status: response.status, data: response.data };
+  });
+}
+
+/** The state of an import started with startRecipeImport. */
+export function getRecipeImport(
+  task: string,
+): Promise<{ status: number; data: unknown }> {
+  return withSession(async (accessToken) => {
+    const response = await axiosClientNoIntercept.get(
+      `/recipes/import/${encodeURIComponent(task)}/`,
+      {
+        headers: { Authorization: `Bearer ${accessToken}` },
+        validateStatus: () => true,
+      },
+    );
+    return { status: response.status, data: response.data };
+  });
 }
