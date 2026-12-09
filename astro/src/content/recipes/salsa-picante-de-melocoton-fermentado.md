@@ -12,6 +12,14 @@ ingredients:
   quantity: '250'
   recipe: 227
   unit: gr
+- id: 4267
+  ingredient:
+    name: melocotón
+    prefix: amarillo
+  optional: false
+  quantity: '200'
+  recipe: 227
+  unit: gr
 - id: 4264
   ingredient:
     name: chiles variados
@@ -26,14 +34,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '100'
-  recipe: 227
-  unit: gr
-- id: 4267
-  ingredient:
-    name: melocotón amarillo
-    prefix: ''
-  optional: false
-  quantity: '200'
   recipe: 227
   unit: gr
 - id: 4268
