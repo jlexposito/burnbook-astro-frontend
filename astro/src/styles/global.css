@@ -100,6 +100,12 @@
   @apply primary-hover-active-focus rounded-lg border bg-primary px-5 py-2.5 text-center text-sm font-normal text-white;
 }
 
+/* Recipe page toolbar (edit, cooking mode, print). The "!" beats the
+   un-layered button rule above. */
+@utility toolbar-button {
+  @apply flex items-center gap-2 rounded-full border-2! border-primary! bg-white px-4! py-1.5! text-sm text-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent disabled:cursor-not-allowed disabled:opacity-50;
+}
+
 /* ========= Tag system ========= */
 
 @utility tag-base {

@@ -3,6 +3,7 @@ import Link from "@astrocomponents/Link.astro";
 import IngredientsList from "@astrocomponents/IngredientsList.astro";
 import RecipeSidebarSection from "@astrocomponents/RecipeSidebarSection.astro";
 import ServingsScaler from "@astrocomponents/ServingsScaler.astro";
+import QRCode from "qrcode";
 
 import type { CollectionEntry } from "astro:content";
 
@@ -17,19 +18,39 @@ function getDomainName(url: string): string {
   return domain.hostname.replace("www.", "").replace("youtu.be", "youtube");
 }
 
+// Printed references: a link is no use on paper, a QR code is (in the
+// theme's dark colour, so it scans and prints in greyscale)
+const referenceQrCodes = await Promise.all(
+  recipe.references.filter(Boolean).map(async (url) => ({
+    url,
+    domain: getDomainName(url),
+    svg: await QRCode.toString(url, {
+      type: "svg",
+      margin: 0,
+      color: { dark: "#541802", light: "#ffffff" },
+    }),
+  })),
+);
+
 function NoneEmpty(arr: Array<string>) {
   return arr.indexOf("") === -1;
 }
 ---
 
 <div class="mt-5 sm:m-0 shadow-md rounded-xl print:mt-6 print:shadow-none">
-  <div class="bg-white py-3 mb-12 rounded-lg border-2 border-secondary-dark/40 print:mb-0">
-    <RecipeSidebarSection title="Tiempo de preparación:">
-      <span class="text-2xl">{recipe.cooking_time} m</span>
-    </RecipeSidebarSection>
-    <RecipeSidebarSection title="Raciones:">
-      <ServingsScaler servings={recipe.servings} />
-    </RecipeSidebarSection>
+  <div class="bg-white py-3 mb-12 rounded-lg border-2 border-secondary-dark/40 print:mb-0 print:overflow-hidden print:border-primary print:py-0">
+    {/* Printing: time and servings side by side */}
+    <div class="print:grid print:grid-cols-2">
+      <RecipeSidebarSection
+        title="Tiempo de preparación:"
+        classes="print:border-r print:border-primary"
+      >
+        <span class="text-2xl">{recipe.cooking_time} m</span>
+      </RecipeSidebarSection>
+      <RecipeSidebarSection title="Raciones:">
+        <ServingsScaler servings={recipe.servings} />
+      </RecipeSidebarSection>
+    </div>
     <RecipeSidebarSection title="Referencias">
       {recipe.references.length == 0 ? (
         <p>Sin referencias</p>
@@ -41,12 +62,29 @@ function NoneEmpty(arr: Array<string>) {
             text={getDomainName(reference)}
             href={reference}
             style={"primary"}
-            classes={"bk-accent bk-accent-hover"}
+            classes={"bk-accent bk-accent-hover print:hidden!"}
           />
         ))
       )}
+      {referenceQrCodes.length > 0 && (
+        <div class="hidden print:flex print:flex-row print:flex-wrap print:items-start print:justify-center print:gap-8">
+          {referenceQrCodes.map(({ domain, svg }) => (
+            <figure class="m-0 flex flex-col items-center gap-1">
+              <div
+                class="h-20 w-20 [&>svg]:h-full [&>svg]:w-full"
+                set:html={svg}
+              />
+              <figcaption class="text-sm text-primary">{domain}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
     </RecipeSidebarSection>
-    <RecipeSidebarSection title="Ingredientes" keepTogether={false}>
+    <RecipeSidebarSection
+      title="Ingredientes"
+      keepTogether={false}
+      classes="print:border-b-0"
+    >
       <p
         class="mb-4 flex items-start gap-2 rounded-md border-l-4 border-bk-accent bg-bk-accent/10 px-3 py-2 text-left text-sm font-semibold text-primary"
         role="status"

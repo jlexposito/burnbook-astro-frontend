@@ -12,7 +12,8 @@ const {
   classes = "",
   keepTogether = true,
 } = Astro.props;
-let borderClass = border && "border-b-1 border-secondary-dark/50";
+let borderClass =
+  border && "border-b-1 border-secondary-dark/50 print:border-primary";
 ---
 
 <div

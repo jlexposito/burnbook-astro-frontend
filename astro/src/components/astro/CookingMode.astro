@@ -4,37 +4,35 @@
 // again when the tab comes back while the mode is on.
 ---
 
-<div class="mb-4 flex justify-end print:hidden" data-cooking-mode-row>
-  <button
-    type="button"
-    class="flex items-center gap-2 rounded-full border-2! border-primary! px-4! py-1.5! text-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent disabled:cursor-not-allowed disabled:opacity-50 aria-pressed:bg-primary aria-pressed:text-white"
-    aria-pressed="false"
-    title="Evita que la pantalla se apague mientras cocinas"
-    data-cooking-mode
+<button
+  type="button"
+  class="toolbar-button aria-pressed:bg-primary aria-pressed:text-white"
+  aria-pressed="false"
+  title="Evita que la pantalla se apague mientras cocinas"
+  data-cooking-mode
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    class="h-5 w-5"
+    aria-hidden="true"
   >
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      class="h-5 w-5"
-      aria-hidden="true"
-    >
-      <rect x="5" y="2" width="14" height="20" rx="2"></rect>
-      <path d="M12 18h.01"></path>
-    </svg>
-    <span data-cooking-mode-label>Modo cocina</span>
-  </button>
-</div>
+    <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+    <path d="M12 18h.01"></path>
+  </svg>
+  <span data-cooking-mode-label>Modo cocina</span>
+</button>
 
 <script is:inline>
   // Hide the button where the browser can't keep the screen on. Inline and
   // right after the markup: it runs before the first paint, so nothing moves.
   if (!("wakeLock" in navigator)) {
-    document.querySelector("[data-cooking-mode-row]").hidden = true;
+    document.querySelector("[data-cooking-mode]").hidden = true;
   }
 </script>
 
