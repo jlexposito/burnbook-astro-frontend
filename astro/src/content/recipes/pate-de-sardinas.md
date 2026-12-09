@@ -4,17 +4,17 @@ created: '2026-02-08T16:12:55.254839+01:00'
 id: 158
 image: /media/pate_de_sardinas.jpg
 ingredients:
-- id: 3551
+- id: 3552
   ingredient:
-    name: sardinas en aceite de oliva
+    name: huevo
     prefix: ''
   optional: false
   quantity: '2'
   recipe: 158
   unit: unit
-- id: 3552
+- id: 3551
   ingredient:
-    name: huevos
+    name: sardinas en aceite de oliva
     prefix: ''
   optional: false
   quantity: '2'

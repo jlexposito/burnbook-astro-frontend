@@ -12,20 +12,20 @@ ingredients:
   quantity: '4'
   recipe: 184
   unit: unit
+- id: 3620
+  ingredient:
+    name: mango
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 184
+  unit: unit
 - id: 3619
   ingredient:
     name: hielo
     prefix: ''
   optional: false
   quantity: '1'
-  recipe: 184
-  unit: unit
-- id: 3620
-  ingredient:
-    name: mangos
-    prefix: ''
-  optional: false
-  quantity: '2'
   recipe: 184
   unit: unit
 - id: 3621

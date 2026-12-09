@@ -30,7 +30,7 @@ ingredients:
   unit: unit
 - id: 3694
   ingredient:
-    name: cebolletas
+    name: cebolleta
     prefix: picadas
   optional: false
   quantity: '1'
@@ -100,18 +100,18 @@ ingredients:
   quantity: '1'
   recipe: 208
   unit: unit
-- id: 3693
-  ingredient:
-    name: cebollas
-    prefix: picadas
-  optional: false
-  quantity: '1'
-  recipe: 208
-  unit: unit
 - id: 3695
   ingredient:
     name: salsa de soja
     prefix: clara
+  optional: false
+  quantity: '1'
+  recipe: 208
+  unit: unit
+- id: 3693
+  ingredient:
+    name: cebolla
+    prefix: picadas
   optional: false
   quantity: '1'
   recipe: 208

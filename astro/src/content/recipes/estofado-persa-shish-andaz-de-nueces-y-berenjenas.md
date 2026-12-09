@@ -14,7 +14,7 @@ ingredients:
   unit: tablespoon
 - id: 2651
   ingredient:
-    name: berenjenas
+    name: berenjena
     prefix: ''
   optional: false
   quantity: '3'

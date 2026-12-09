@@ -52,14 +52,6 @@ ingredients:
   quantity: Al gusto
   recipe: 160
   unit: unit
-- id: 2034
-  ingredient:
-    name: tomates cherry
-    prefix: ''
-  optional: false
-  quantity: '250'
-  recipe: 160
-  unit: gr
 - id: 2039
   ingredient:
     name: cilantro
@@ -76,6 +68,14 @@ ingredients:
   quantity: Al gusto
   recipe: 160
   unit: unit
+- id: 2034
+  ingredient:
+    name: tomate cherry
+    prefix: ''
+  optional: false
+  quantity: '250'
+  recipe: 160
+  unit: gr
 - id: 2032
   ingredient:
     name: ajo
@@ -110,7 +110,7 @@ ingredients:
   unit: unit
 - id: 2040
   ingredient:
-    name: huevos
+    name: huevo
     prefix: ''
   optional: false
   quantity: '3'

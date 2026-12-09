@@ -30,7 +30,7 @@ ingredients:
   unit: teaspoon
 - id: 4299
   ingredient:
-    name: Cebollino
+    name: cebollino
     prefix: ''
   optional: false
   quantity: al gusto

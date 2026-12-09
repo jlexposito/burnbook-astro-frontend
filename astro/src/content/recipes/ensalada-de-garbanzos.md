@@ -20,6 +20,14 @@ ingredients:
   quantity: '200'
   recipe: 3
   unit: gr
+- id: 730
+  ingredient:
+    name: tomate cherry
+    prefix: ''
+  optional: false
+  quantity: '200'
+  recipe: 3
+  unit: gr
 - id: 729
   ingredient:
     name: menta
@@ -28,14 +36,6 @@ ingredients:
   quantity: '1'
   recipe: 3
   unit: unit
-- id: 730
-  ingredient:
-    name: tomates cherry
-    prefix: ''
-  optional: false
-  quantity: '200'
-  recipe: 3
-  unit: gr
 - id: 732
   ingredient:
     name: judias negras

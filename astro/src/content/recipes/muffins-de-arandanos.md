@@ -4,22 +4,6 @@ created: '2025-12-11T20:52:54.129193+01:00'
 id: 69
 image: null
 ingredients:
-- id: 3293
-  ingredient:
-    name: huevos
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 69
-  unit: unit
-- id: 3294
-  ingredient:
-    name: plátanos
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 69
-  unit: unit
 - id: 3295
   ingredient:
     name: mantequilla de cacahuete
@@ -36,6 +20,22 @@ ingredients:
   quantity: '150'
   recipe: 69
   unit: gr
+- id: 3293
+  ingredient:
+    name: huevo
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 69
+  unit: unit
+- id: 3294
+  ingredient:
+    name: plátano
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 69
+  unit: unit
 references:
 - https://www.instagram.com/reel/DQ9znvVDCTc/?igsh=MWk4c2s5ampmZDRybg==
 servings: 11

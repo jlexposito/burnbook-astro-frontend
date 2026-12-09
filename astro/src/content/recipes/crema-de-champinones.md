@@ -20,14 +20,6 @@ ingredients:
   quantity: '250'
   recipe: 220
   unit: gr
-- id: 4189
-  ingredient:
-    name: cebollas
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 220
-  unit: unit
 - id: 4190
   ingredient:
     name: ajo
@@ -52,6 +44,14 @@ ingredients:
   quantity: '0.5'
   recipe: 220
   unit: teaspoon
+- id: 4189
+  ingredient:
+    name: cebolla
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 220
+  unit: unit
 - id: 4191
   ingredient:
     name: caldo de verduras

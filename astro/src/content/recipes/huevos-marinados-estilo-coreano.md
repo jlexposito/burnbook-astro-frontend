@@ -6,7 +6,7 @@ image: null
 ingredients:
 - id: 4611
   ingredient:
-    name: huevos
+    name: huevo
     prefix: ''
   optional: false
   quantity: '7'

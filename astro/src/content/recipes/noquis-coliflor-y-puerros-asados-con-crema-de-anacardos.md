@@ -20,6 +20,14 @@ ingredients:
   quantity: '1'
   recipe: 214
   unit: teaspoon
+- id: 3781
+  ingredient:
+    name: puerro
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 214
+  unit: unit
 - id: 3779
   ingredient:
     name: ñoquis
@@ -34,14 +42,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '1'
-  recipe: 214
-  unit: unit
-- id: 3781
-  ingredient:
-    name: puerros
-    prefix: ''
-  optional: false
-  quantity: '2'
   recipe: 214
   unit: unit
 - id: 3783

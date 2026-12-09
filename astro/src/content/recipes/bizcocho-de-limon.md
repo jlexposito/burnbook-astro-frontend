@@ -4,14 +4,6 @@ created: '2026-03-01T16:08:42.378863+01:00'
 id: 219
 image: null
 ingredients:
-- id: 3964
-  ingredient:
-    name: huevos
-    prefix: ''
-  optional: false
-  quantity: '3'
-  recipe: 219
-  unit: unit
 - id: 3965
   ingredient:
     name: azúcar
@@ -76,6 +68,14 @@ ingredients:
   quantity: '2'
   recipe: 219
   unit: tablespoon
+- id: 3964
+  ingredient:
+    name: huevo
+    prefix: ''
+  optional: false
+  quantity: '3'
+  recipe: 219
+  unit: unit
 - id: 3963
   ingredient:
     name: limón

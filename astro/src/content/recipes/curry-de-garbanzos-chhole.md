@@ -12,6 +12,14 @@ ingredients:
   quantity: '4'
   recipe: 237
   unit: unit
+- id: 4365
+  ingredient:
+    name: tomate
+    prefix: picados enlatados sin sal añadida con su jugo
+  optional: false
+  quantity: '2.25'
+  recipe: 237
+  unit: cup
 - id: 4357
   ingredient:
     name: pimiento serrano
@@ -20,14 +28,6 @@ ingredients:
   quantity: '1'
   recipe: 237
   unit: unit
-- id: 4365
-  ingredient:
-    name: tomates
-    prefix: picados enlatados sin sal añadida con su jugo
-  optional: false
-  quantity: '2.25'
-  recipe: 237
-  unit: cup
 - id: 4359
   ingredient:
     name: jengibre

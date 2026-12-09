@@ -20,6 +20,14 @@ ingredients:
   quantity: '1'
   recipe: 54
   unit: teaspoon
+- id: 4168
+  ingredient:
+    name: chalota
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 54
+  unit: unit
 - id: 4160
   ingredient:
     name: berenjena
@@ -68,14 +76,6 @@ ingredients:
   quantity: '1'
   recipe: 54
   unit: teaspoon
-- id: 4168
-  ingredient:
-    name: chalotas
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 54
-  unit: unit
 - id: 4169
   ingredient:
     name: tomates cortados

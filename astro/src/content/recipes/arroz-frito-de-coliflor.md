@@ -12,6 +12,22 @@ ingredients:
   quantity: '2'
   recipe: 18
   unit: tablespoon
+- id: 4143
+  ingredient:
+    name: huevo
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 18
+  unit: unit
+- id: 4145
+  ingredient:
+    name: pimiento
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 18
+  unit: unit
 - id: 4141
   ingredient:
     name: coliflor
@@ -20,25 +36,9 @@ ingredients:
   quantity: '300'
   recipe: 18
   unit: gr
-- id: 4143
-  ingredient:
-    name: huevos
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 18
-  unit: unit
 - id: 4144
   ingredient:
     name: cebolla
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 18
-  unit: unit
-- id: 4145
-  ingredient:
-    name: pimientos
     prefix: ''
   optional: false
   quantity: '1'

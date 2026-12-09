@@ -46,7 +46,7 @@ ingredients:
   unit: unit
 - id: 3131
   ingredient:
-    name: Espagueti
+    name: espagueti
     prefix: ''
   optional: false
   quantity: '200'

@@ -100,20 +100,20 @@ ingredients:
   quantity: '1'
   recipe: 133
   unit: unit
-- id: 4082
-  ingredient:
-    name: pimientos rojos
-    prefix: grandes, picados
-  optional: false
-  quantity: '2'
-  recipe: 133
-  unit: unit
 - id: 4087
   ingredient:
     name: albahaca
     prefix: ''
   optional: false
   quantity: '1'
+  recipe: 133
+  unit: unit
+- id: 4082
+  ingredient:
+    name: pimiento rojo
+    prefix: grandes, picados
+  optional: false
+  quantity: '2'
   recipe: 133
   unit: unit
 references:

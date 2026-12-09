@@ -12,6 +12,14 @@ ingredients:
   quantity: '0.5'
   recipe: 153
   unit: teaspoon
+- id: 2810
+  ingredient:
+    name: tomate cherry
+    prefix: ''
+  optional: false
+  quantity: '200'
+  recipe: 153
+  unit: gr
 - id: 2801
   ingredient:
     name: pasta de tomate
@@ -36,14 +44,6 @@ ingredients:
   quantity: '1'
   recipe: 153
   unit: teaspoon
-- id: 2810
-  ingredient:
-    name: tomates cherry
-    prefix: ''
-  optional: false
-  quantity: '200'
-  recipe: 153
-  unit: gr
 - id: 2813
   ingredient:
     name: tahini

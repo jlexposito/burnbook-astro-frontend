@@ -20,6 +20,14 @@ ingredients:
   quantity: '1'
   recipe: 188
   unit: unit
+- id: 4183
+  ingredient:
+    name: hoja de laurel
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 188
+  unit: unit
 - id: 4172
   ingredient:
     name: cebolla
@@ -92,14 +100,6 @@ ingredients:
   quantity: '1'
   recipe: 188
   unit: tablespoon
-- id: 4183
-  ingredient:
-    name: hojas de laurel
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 188
-  unit: unit
 - id: 4184
   ingredient:
     name: tomillo

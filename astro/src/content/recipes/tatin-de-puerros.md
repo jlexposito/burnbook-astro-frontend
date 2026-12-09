@@ -46,7 +46,7 @@ ingredients:
   unit: unit
 - id: 1977
   ingredient:
-    name: puerros
+    name: puerro
     prefix: grandes (solo la parte blanca)
   optional: false
   quantity: '3'

@@ -12,17 +12,17 @@ ingredients:
   quantity: '2'
   recipe: 90
   unit: tablespoon
-- id: 3546
+- id: 3547
   ingredient:
-    name: pan
+    name: plátano
     prefix: ''
   optional: false
   quantity: '1'
   recipe: 90
   unit: unit
-- id: 3547
+- id: 3546
   ingredient:
-    name: plátanos
+    name: pan
     prefix: ''
   optional: false
   quantity: '1'

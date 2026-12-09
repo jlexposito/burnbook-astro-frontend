@@ -4,6 +4,14 @@ created: '2026-02-26T17:45:40.721100+01:00'
 id: 200
 image: null
 ingredients:
+- id: 2989
+  ingredient:
+    name: cebolleta
+    prefix: ''
+  optional: false
+  quantity: '3'
+  recipe: 200
+  unit: unit
 - id: 2995
   ingredient:
     name: caldo de pollo
@@ -138,14 +146,6 @@ ingredients:
     prefix: negra
   optional: false
   quantity: una pizca
-  recipe: 200
-  unit: unit
-- id: 2989
-  ingredient:
-    name: cebolletas
-    prefix: ''
-  optional: false
-  quantity: '3'
   recipe: 200
   unit: unit
 references:

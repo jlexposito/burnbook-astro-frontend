@@ -4,6 +4,22 @@ created: '2026-02-26T22:33:25.522125+01:00'
 id: 204
 image: null
 ingredients:
+- id: 4103
+  ingredient:
+    name: chalota
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 204
+  unit: unit
+- id: 4107
+  ingredient:
+    name: huevo
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 204
+  unit: unit
 - id: 4101
   ingredient:
     name: tofu
@@ -15,14 +31,6 @@ ingredients:
 - id: 4102
   ingredient:
     name: ajo
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 204
-  unit: unit
-- id: 4103
-  ingredient:
-    name: chalotas
     prefix: ''
   optional: false
   quantity: '2'
@@ -44,14 +52,6 @@ ingredients:
   quantity: '1'
   recipe: 204
   unit: teaspoon
-- id: 4107
-  ingredient:
-    name: huevos
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 204
-  unit: unit
 - id: 4108
   ingredient:
     name: Fideos Pad Thai

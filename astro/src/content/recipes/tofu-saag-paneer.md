@@ -12,6 +12,14 @@ ingredients:
   quantity: '4'
   recipe: 17
   unit: unit
+- id: 85
+  ingredient:
+    name: espinaca
+    prefix: ''
+  optional: false
+  quantity: '500'
+  recipe: 17
+  unit: gr
 - id: 79
   ingredient:
     name: cebolla
@@ -44,14 +52,6 @@ ingredients:
   quantity: '2'
   recipe: 17
   unit: tablespoon
-- id: 85
-  ingredient:
-    name: espinacas
-    prefix: ''
-  optional: false
-  quantity: '500'
-  recipe: 17
-  unit: gr
 - id: 86
   ingredient:
     name: levadura

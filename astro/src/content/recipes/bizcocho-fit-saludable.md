@@ -4,14 +4,6 @@ created: '2025-12-23T14:49:51.696590+01:00'
 id: 93
 image: null
 ingredients:
-- id: 1132
-  ingredient:
-    name: huevos
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 93
-  unit: unit
 - id: 1134
   ingredient:
     name: esencia de vainilla
@@ -50,6 +42,14 @@ ingredients:
     prefix: ''
   optional: false
   quantity: al gusto
+  recipe: 93
+  unit: unit
+- id: 1132
+  ingredient:
+    name: huevo
+    prefix: ''
+  optional: false
+  quantity: '2'
   recipe: 93
   unit: unit
 - id: 1143
@@ -94,7 +94,7 @@ ingredients:
   unit: unit
 - id: 1133
   ingredient:
-    name: plátanos
+    name: plátano
     prefix: ''
   optional: false
   quantity: '2'

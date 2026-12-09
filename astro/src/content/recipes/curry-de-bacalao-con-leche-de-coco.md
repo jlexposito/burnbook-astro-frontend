@@ -14,7 +14,7 @@ ingredients:
   unit: unit
 - id: 4020
   ingredient:
-    name: chiles ojo de pájaro
+    name: chile ojo de pájaro
     prefix: ''
   optional: false
   quantity: '2'
@@ -22,7 +22,7 @@ ingredients:
   unit: unit
 - id: 4021
   ingredient:
-    name: tallos de hierba limón
+    name: tallo de hierba limón
     prefix: finamente picados (solo el tercio inferior)
   optional: false
   quantity: '3'
@@ -84,14 +84,6 @@ ingredients:
   quantity: '0.5'
   recipe: 187
   unit: cup
-- id: 4025
-  ingredient:
-    name: tomates cherry
-    prefix: en rama
-  optional: false
-  quantity: '350'
-  recipe: 187
-  unit: gr
 - id: 4019
   ingredient:
     name: jengibre
@@ -108,6 +100,14 @@ ingredients:
   quantity: '2'
   recipe: 187
   unit: unit
+- id: 4025
+  ingredient:
+    name: tomate cherry
+    prefix: en rama
+  optional: false
+  quantity: '350'
+  recipe: 187
+  unit: gr
 - id: 4031
   ingredient:
     name: lima

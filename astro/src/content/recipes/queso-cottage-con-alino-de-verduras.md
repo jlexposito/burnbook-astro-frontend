@@ -12,6 +12,14 @@ ingredients:
   quantity: '3'
   recipe: 53
   unit: teaspoon
+- id: 302
+  ingredient:
+    name: tomate
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 53
+  unit: unit
 - id: 301
   ingredient:
     name: queso cottage
@@ -20,14 +28,6 @@ ingredients:
   quantity: '200'
   recipe: 53
   unit: gr
-- id: 302
-  ingredient:
-    name: tomates
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 53
-  unit: unit
 - id: 307
   ingredient:
     name: aceitunas verdes partidas

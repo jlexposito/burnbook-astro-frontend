@@ -46,7 +46,7 @@ ingredients:
   unit: unit
 - id: 4496
   ingredient:
-    name: espinacas
+    name: espinaca
     prefix: ''
   optional: false
   quantity: '1'

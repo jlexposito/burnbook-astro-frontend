@@ -20,6 +20,14 @@ ingredients:
   quantity: cantidad necesaria
   recipe: 94
   unit: unit
+- id: 1155
+  ingredient:
+    name: camarón
+    prefix: sin cáscara (reservar las cáscaras)
+  optional: false
+  quantity: '500'
+  recipe: 94
+  unit: gr
 - id: 1148
   ingredient:
     name: pimienta
@@ -28,14 +36,6 @@ ingredients:
   quantity: al gusto
   recipe: 94
   unit: unit
-- id: 1155
-  ingredient:
-    name: camarones
-    prefix: sin cáscara (reservar las cáscaras)
-  optional: false
-  quantity: '500'
-  recipe: 94
-  unit: gr
 - id: 1156
   ingredient:
     name: pasta de tomate
@@ -118,7 +118,7 @@ ingredients:
   unit: unit
 - id: 1149
   ingredient:
-    name: cebollas
+    name: cebolla
     prefix: pequeñas, picadas
   optional: false
   quantity: '2'

@@ -4,6 +4,14 @@ created: '2023-11-30T11:03:34.254418+01:00'
 id: 47
 image: /media/tarta-zanahoria.png
 ingredients:
+- id: 3598
+  ingredient:
+    name: huevo
+    prefix: ''
+  optional: false
+  quantity: '4'
+  recipe: 47
+  unit: unit
 - id: 3595
   ingredient:
     name: harina
@@ -28,14 +36,6 @@ ingredients:
   quantity: '230'
   recipe: 47
   unit: ml
-- id: 3598
-  ingredient:
-    name: huevos
-    prefix: ''
-  optional: false
-  quantity: '4'
-  recipe: 47
-  unit: unit
 - id: 3599
   ingredient:
     name: bicarbonato sódico

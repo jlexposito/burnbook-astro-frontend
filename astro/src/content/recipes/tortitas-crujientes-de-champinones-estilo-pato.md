@@ -92,14 +92,6 @@ ingredients:
   quantity: '1'
   recipe: 81
   unit: tablespoon
-- id: 992
-  ingredient:
-    name: cebolletas
-    prefix: Manojo de
-  optional: false
-  quantity: '1'
-  recipe: 81
-  unit: unit
 - id: 995
   ingredient:
     name: sal
@@ -108,6 +100,14 @@ ingredients:
   quantity: '1'
   recipe: 81
   unit: teaspoon
+- id: 992
+  ingredient:
+    name: cebolleta
+    prefix: Manojo de
+  optional: false
+  quantity: '1'
+  recipe: 81
+  unit: unit
 references:
 - https://www.instagram.com/reel/DEc5aGUo22m/
 servings: 4

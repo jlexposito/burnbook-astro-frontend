@@ -68,20 +68,20 @@ ingredients:
   quantity: '1'
   recipe: 228
   unit: teaspoon
-- id: 4275
-  ingredient:
-    name: espinacas
-    prefix: baby
-  optional: false
-  quantity: '100'
-  recipe: 228
-  unit: gr
 - id: 4276
   ingredient:
     name: queso feta
     prefix: ligero
   optional: false
   quantity: '30'
+  recipe: 228
+  unit: gr
+- id: 4275
+  ingredient:
+    name: espinaca
+    prefix: baby
+  optional: false
+  quantity: '100'
   recipe: 228
   unit: gr
 references:

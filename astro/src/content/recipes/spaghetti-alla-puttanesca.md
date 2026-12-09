@@ -20,6 +20,22 @@ ingredients:
   quantity: '1'
   recipe: 165
   unit: unit
+- id: 3539
+  ingredient:
+    name: anchoa
+    prefix: ''
+  optional: false
+  quantity: '5'
+  recipe: 165
+  unit: unit
+- id: 3545
+  ingredient:
+    name: tomate cherry
+    prefix: ''
+  optional: false
+  quantity: '400'
+  recipe: 165
+  unit: gr
 - id: 3538
   ingredient:
     name: tonnarelli o espagueti
@@ -28,14 +44,6 @@ ingredients:
   quantity: '200'
   recipe: 165
   unit: gr
-- id: 3539
-  ingredient:
-    name: anchoas
-    prefix: ''
-  optional: false
-  quantity: '5'
-  recipe: 165
-  unit: unit
 - id: 3541
   ingredient:
     name: alcaparras
@@ -58,14 +66,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '70'
-  recipe: 165
-  unit: gr
-- id: 3545
-  ingredient:
-    name: tomates cherry
-    prefix: ''
-  optional: false
-  quantity: '400'
   recipe: 165
   unit: gr
 references:

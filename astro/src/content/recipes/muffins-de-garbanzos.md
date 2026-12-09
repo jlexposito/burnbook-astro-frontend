@@ -4,6 +4,14 @@ created: '2025-12-15T23:38:34.409282+01:00'
 id: 82
 image: /media/Fitness_And_Chicness-Receta_Muffins_Chocolate_Sin_Azucar-3.jpg
 ingredients:
+- id: 2853
+  ingredient:
+    name: huevo
+    prefix: ''
+  optional: false
+  quantity: '3'
+  recipe: 82
+  unit: unit
 - id: 2851
   ingredient:
     name: garbanzos
@@ -20,14 +28,6 @@ ingredients:
   quantity: ½
   recipe: 82
   unit: cup
-- id: 2853
-  ingredient:
-    name: huevos
-    prefix: ''
-  optional: false
-  quantity: '3'
-  recipe: 82
-  unit: unit
 - id: 2854
   ingredient:
     name: sirope de arce

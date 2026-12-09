@@ -12,14 +12,6 @@ ingredients:
   quantity: '100'
   recipe: 193
   unit: ml
-- id: 3050
-  ingredient:
-    name: guindillas
-    prefix: ''
-  optional: false
-  quantity: 8-10
-  recipe: 193
-  unit: unit
 - id: 3051
   ingredient:
     name: tomate seco
@@ -122,6 +114,14 @@ ingredients:
     prefix: negra
   optional: false
   quantity: al gusto
+  recipe: 193
+  unit: unit
+- id: 3050
+  ingredient:
+    name: guindilla
+    prefix: ''
+  optional: false
+  quantity: 8-10
   recipe: 193
   unit: unit
 - id: 3064

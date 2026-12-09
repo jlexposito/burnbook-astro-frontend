@@ -38,7 +38,7 @@ ingredients:
   unit: gr
 - id: 977
   ingredient:
-    name: huevos
+    name: huevo
     prefix: ''
   optional: false
   quantity: '2'

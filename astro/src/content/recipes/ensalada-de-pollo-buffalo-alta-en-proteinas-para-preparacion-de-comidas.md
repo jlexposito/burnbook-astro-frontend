@@ -38,7 +38,7 @@ ingredients:
   unit: teaspoon
 - id: 4209
   ingredient:
-    name: cebollinos
+    name: cebollino
     prefix: secos
   optional: false
   quantity: '3'

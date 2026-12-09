@@ -6,12 +6,28 @@ image: /media/creamy-cajun-chicken-1.jpg
 ingredients:
 - id: 4147
   ingredient:
-    name: chalotas
+    name: chalota
     prefix: ''
   optional: false
   quantity: '1'
   recipe: 61
   unit: unit
+- id: 4158
+  ingredient:
+    name: pimiento rojo
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 61
+  unit: unit
+- id: 4152
+  ingredient:
+    name: tomate cherry
+    prefix: ''
+  optional: false
+  quantity: '100'
+  recipe: 61
+  unit: gr
 - id: 4150
   ingredient:
     name: nata líquida
@@ -28,14 +44,6 @@ ingredients:
   quantity: '1'
   recipe: 61
   unit: unit
-- id: 4152
-  ingredient:
-    name: tomates cherry
-    prefix: ''
-  optional: false
-  quantity: '100'
-  recipe: 61
-  unit: gr
 - id: 4153
   ingredient:
     name: caldo de pollo
@@ -76,14 +84,6 @@ ingredients:
   quantity: '1'
   recipe: 61
   unit: teaspoon
-- id: 4158
-  ingredient:
-    name: pimientos rojos
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 61
-  unit: unit
 - id: 4159
   ingredient:
     name: cebollla molida

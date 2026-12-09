@@ -14,7 +14,7 @@ ingredients:
   unit: teaspoon
 - id: 4430
   ingredient:
-    name: setas ostra
+    name: seta ostra
     prefix: ''
   optional: false
   quantity: '1'

@@ -4,6 +4,14 @@ created: '2026-02-28T21:02:09.935067+01:00'
 id: 216
 image: null
 ingredients:
+- id: 3840
+  ingredient:
+    name: tomate
+    prefix: troceados (400gr)
+  optional: false
+  quantity: '1'
+  recipe: 216
+  unit: unit
 - id: 3833
   ingredient:
     name: repollo puntiagudo
@@ -60,14 +68,6 @@ ingredients:
   quantity: '2'
   recipe: 216
   unit: teaspoon
-- id: 3840
-  ingredient:
-    name: tomates
-    prefix: troceados (400gr)
-  optional: false
-  quantity: '1'
-  recipe: 216
-  unit: unit
 - id: 3837
   ingredient:
     name: jengibre

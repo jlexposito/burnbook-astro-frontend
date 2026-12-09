@@ -62,7 +62,7 @@ ingredients:
   unit: cup
 - id: 4689
   ingredient:
-    name: plátanos
+    name: plátano
     prefix: muy maduros
   optional: false
   quantity: '2'

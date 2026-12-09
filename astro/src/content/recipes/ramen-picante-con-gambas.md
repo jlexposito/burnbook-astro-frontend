@@ -4,6 +4,14 @@ created: '2026-02-18T16:46:54.828802+01:00'
 id: 183
 image: null
 ingredients:
+- id: 3287
+  ingredient:
+    name: cebolleta
+    prefix: picadas
+  optional: false
+  quantity: '3'
+  recipe: 183
+  unit: unit
 - id: 3282
   ingredient:
     name: aceite de chili con ajo
@@ -36,14 +44,6 @@ ingredients:
   quantity: '1'
   recipe: 183
   unit: tablespoon
-- id: 3287
-  ingredient:
-    name: cebolletas
-    prefix: picadas
-  optional: false
-  quantity: '3'
-  recipe: 183
-  unit: unit
 - id: 3289
   ingredient:
     name: bok choy

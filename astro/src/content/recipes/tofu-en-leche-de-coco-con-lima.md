@@ -6,7 +6,7 @@ image: null
 ingredients:
 - id: 2313
   ingredient:
-    name: Condimentos
+    name: condimento
     prefix: ''
   optional: false
   quantity: '1'

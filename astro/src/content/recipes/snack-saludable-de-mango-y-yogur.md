@@ -14,7 +14,7 @@ ingredients:
   unit: tablespoon
 - id: 2836
   ingredient:
-    name: Mango
+    name: mango
     prefix: ''
   optional: false
   quantity: '1'

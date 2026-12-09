@@ -6,7 +6,7 @@ image: /media/gnocchi-ragu.jpg
 ingredients:
 - id: 588
   ingredient:
-    name: cebollas
+    name: cebolla
     prefix: ''
   optional: false
   quantity: '1'

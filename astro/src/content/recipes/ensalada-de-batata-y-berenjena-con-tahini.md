@@ -4,22 +4,6 @@ created: '2026-02-20T15:46:56.541438+01:00'
 id: 190
 image: null
 ingredients:
-- id: 2392
-  ingredient:
-    name: berenjenas
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 190
-  unit: unit
-- id: 2393
-  ingredient:
-    name: batatas
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 190
-  unit: unit
 - id: 2400
   ingredient:
     name: aceite
@@ -92,6 +76,22 @@ ingredients:
   quantity: '1'
   recipe: 190
   unit: tablespoon
+- id: 2393
+  ingredient:
+    name: batata
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 190
+  unit: unit
+- id: 2392
+  ingredient:
+    name: berenjena
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 190
+  unit: unit
 - id: 2404
   ingredient:
     name: cilantro

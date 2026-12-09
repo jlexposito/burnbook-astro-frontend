@@ -4,20 +4,20 @@ created: '2026-03-03T18:58:14.635181+01:00'
 id: 227
 image: null
 ingredients:
+- id: 4265
+  ingredient:
+    name: tomate
+    prefix: ''
+  optional: false
+  quantity: '250'
+  recipe: 227
+  unit: gr
 - id: 4264
   ingredient:
     name: chiles variados
     prefix: ''
   optional: false
   quantity: '100'
-  recipe: 227
-  unit: gr
-- id: 4265
-  ingredient:
-    name: tomates
-    prefix: ''
-  optional: false
-  quantity: '250'
   recipe: 227
   unit: gr
 - id: 4266

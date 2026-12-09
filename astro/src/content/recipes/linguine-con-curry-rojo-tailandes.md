@@ -92,14 +92,6 @@ ingredients:
   quantity: '1'
   recipe: 199
   unit: teaspoon
-- id: 3395
-  ingredient:
-    name: chalotas
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 199
-  unit: unit
 - id: 3397
   ingredient:
     name: tallo de citronela
@@ -148,9 +140,17 @@ ingredients:
   quantity: '1'
   recipe: 199
   unit: unit
+- id: 3395
+  ingredient:
+    name: chalota
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 199
+  unit: unit
 - id: 3394
   ingredient:
-    name: chiles rojos
+    name: chile rojo
     prefix: ''
   optional: false
   quantity: '3'

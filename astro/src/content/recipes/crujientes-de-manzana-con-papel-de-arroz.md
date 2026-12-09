@@ -4,14 +4,6 @@ created: '2026-02-04T00:49:28.681097+01:00'
 id: 149
 image: /media/rollitos-crujientes-de-manzana-y-queso-azul_version_1677124870.jpg
 ingredients:
-- id: 2838
-  ingredient:
-    name: papeles de arroz
-    prefix: ''
-  optional: false
-  quantity: '8'
-  recipe: 149
-  unit: unit
 - id: 2840
   ingredient:
     name: canela
@@ -44,9 +36,17 @@ ingredients:
   quantity: '1'
   recipe: 149
   unit: teaspoon
+- id: 2838
+  ingredient:
+    name: papel de arroz
+    prefix: ''
+  optional: false
+  quantity: '8'
+  recipe: 149
+  unit: unit
 - id: 2839
   ingredient:
-    name: manzanas
+    name: manzana
     prefix: ''
   optional: false
   quantity: '2'

@@ -4,6 +4,14 @@ created: '2026-04-19T19:44:59.416167+02:00'
 id: 256
 image: null
 ingredients:
+- id: 4651
+  ingredient:
+    name: cebolleta
+    prefix: picadas
+  optional: false
+  quantity: '0.25'
+  recipe: 256
+  unit: cup
 - id: 4647
   ingredient:
     name: sriracha
@@ -36,14 +44,6 @@ ingredients:
   quantity: '0.5'
   recipe: 256
   unit: unit
-- id: 4651
-  ingredient:
-    name: cebolletas
-    prefix: picadas
-  optional: false
-  quantity: '0.25'
-  recipe: 256
-  unit: cup
 - id: 4652
   ingredient:
     name: arroz para sushi

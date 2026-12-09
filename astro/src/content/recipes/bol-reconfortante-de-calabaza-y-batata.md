@@ -14,7 +14,7 @@ ingredients:
   unit: kg
 - id: 3414
   ingredient:
-    name: Batata
+    name: batata
     prefix: ''
   optional: false
   quantity: '400'

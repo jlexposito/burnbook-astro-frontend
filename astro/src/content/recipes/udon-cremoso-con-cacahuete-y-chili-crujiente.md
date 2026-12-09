@@ -12,6 +12,14 @@ ingredients:
   quantity: '400'
   recipe: 139
   unit: gr
+- id: 3260
+  ingredient:
+    name: espinaca
+    prefix: ''
+  optional: false
+  quantity: '30'
+  recipe: 139
+  unit: gr
 - id: 3256
   ingredient:
     name: brócoli
@@ -42,14 +50,6 @@ ingredients:
     prefix: frito
   optional: false
   quantity: '160'
-  recipe: 139
-  unit: gr
-- id: 3260
-  ingredient:
-    name: espinacas
-    prefix: ''
-  optional: false
-  quantity: '30'
   recipe: 139
   unit: gr
 - id: 3262

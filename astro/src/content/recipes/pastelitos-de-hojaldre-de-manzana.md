@@ -6,7 +6,7 @@ image: null
 ingredients:
 - id: 998
   ingredient:
-    name: manzanas
+    name: manzana
     prefix: caramelizadas en rodajas
   optional: false
   quantity: '2'

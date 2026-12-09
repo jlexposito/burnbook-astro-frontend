@@ -4,6 +4,14 @@ created: '2026-04-15T22:40:44.878554+02:00'
 id: 254
 image: null
 ingredients:
+- id: 4634
+  ingredient:
+    name: cebolleta
+    prefix: ''
+  optional: true
+  quantity: '1'
+  recipe: 254
+  unit: unit
 - id: 4622
   ingredient:
     name: pasta de curry rojo
@@ -132,14 +140,6 @@ ingredients:
   quantity: '4'
   recipe: 254
   unit: cup
-- id: 4634
-  ingredient:
-    name: cebolletas
-    prefix: ''
-  optional: true
-  quantity: '1'
-  recipe: 254
-  unit: unit
 references:
 - https://www.instagram.com/reel/DT0-sHxk-pd/?igsh=MThnbnc0OXJ0dGU3cw==
 servings: 2

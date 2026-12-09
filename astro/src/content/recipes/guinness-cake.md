@@ -6,7 +6,7 @@ image: /media/NL-Chocolate-Guiness-Cake-superJumbo.jpeg
 ingredients:
 - id: 5192
   ingredient:
-    name: huevos
+    name: huevo
     prefix: ''
   optional: false
   quantity: '2'

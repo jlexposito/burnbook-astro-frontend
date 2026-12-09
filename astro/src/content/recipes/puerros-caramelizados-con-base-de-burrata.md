@@ -4,14 +4,6 @@ created: '2025-12-16T09:14:33.024770+01:00'
 id: 84
 image: /media/puerros-con-burrata.jpg
 ingredients:
-- id: 3404
-  ingredient:
-    name: puerros
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 84
-  unit: unit
 - id: 3405
   ingredient:
     name: mantequilla
@@ -74,6 +66,14 @@ ingredients:
     prefix: negra
   optional: false
   quantity: '1'
+  recipe: 84
+  unit: unit
+- id: 3404
+  ingredient:
+    name: puerro
+    prefix: ''
+  optional: false
+  quantity: '2'
   recipe: 84
   unit: unit
 references:

@@ -6,7 +6,7 @@ image: null
 ingredients:
 - id: 4347
   ingredient:
-    name: yemas de huevo
+    name: yema de huevo
     prefix: L
   optional: false
   quantity: '3'

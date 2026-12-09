@@ -62,7 +62,7 @@ ingredients:
   unit: unit
 - id: 5189
   ingredient:
-    name: pimientos
+    name: pimiento
     prefix: ''
   optional: false
   quantity: '1'

@@ -12,6 +12,14 @@ ingredients:
   quantity: '1'
   recipe: 174
   unit: unit
+- id: 4065
+  ingredient:
+    name: chile rojo
+    prefix: secos
+  optional: false
+  quantity: '2'
+  recipe: 174
+  unit: unit
 - id: 4050
   ingredient:
     name: aceite
@@ -98,14 +106,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '1'
-  recipe: 174
-  unit: unit
-- id: 4065
-  ingredient:
-    name: chiles rojos
-    prefix: secos
-  optional: false
-  quantity: '2'
   recipe: 174
   unit: unit
 - id: 4069
@@ -196,14 +196,6 @@ ingredients:
   quantity: '1'
   recipe: 174
   unit: teaspoon
-- id: 4052
-  ingredient:
-    name: cebollas
-    prefix: medianas
-  optional: false
-  quantity: '4'
-  recipe: 174
-  unit: unit
 - id: 4072
   ingredient:
     name: pimienta
@@ -212,6 +204,14 @@ ingredients:
   quantity: '1'
   recipe: 174
   unit: teaspoon
+- id: 4052
+  ingredient:
+    name: cebolla
+    prefix: medianas
+  optional: false
+  quantity: '4'
+  recipe: 174
+  unit: unit
 - id: 4078
   ingredient:
     name: aceite de chile

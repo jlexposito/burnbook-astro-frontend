@@ -4,6 +4,14 @@ created: '2026-02-12T20:45:55.285967+01:00'
 id: 169
 image: null
 ingredients:
+- id: 2127
+  ingredient:
+    name: huevo
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 169
+  unit: unit
 - id: 2125
   ingredient:
     name: chuleta de cerdo
@@ -18,14 +26,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: al gusto
-  recipe: 169
-  unit: unit
-- id: 2127
-  ingredient:
-    name: huevos
-    prefix: ''
-  optional: false
-  quantity: '2'
   recipe: 169
   unit: unit
 - id: 2128

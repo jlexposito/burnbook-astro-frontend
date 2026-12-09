@@ -4,6 +4,14 @@ created: '2026-02-20T15:52:47.539322+01:00'
 id: 191
 image: null
 ingredients:
+- id: 3762
+  ingredient:
+    name: tomate
+    prefix: confitados lentamente
+  optional: false
+  quantity: '1'
+  recipe: 191
+  unit: unit
 - id: 3759
   ingredient:
     name: crostini
@@ -32,14 +40,6 @@ ingredients:
   ingredient:
     name: sal
     prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 191
-  unit: unit
-- id: 3762
-  ingredient:
-    name: tomates
-    prefix: confitados lentamente
   optional: false
   quantity: '1'
   recipe: 191

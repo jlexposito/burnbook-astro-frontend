@@ -44,18 +44,18 @@ ingredients:
   quantity: '1'
   recipe: 176
   unit: unit
-- id: 2226
-  ingredient:
-    name: tomates cherry
-    prefix: puñado de
-  optional: false
-  quantity: '1'
-  recipe: 176
-  unit: unit
 - id: 2229
   ingredient:
     name: aove
     prefix: chorro de
+  optional: false
+  quantity: '1'
+  recipe: 176
+  unit: unit
+- id: 2226
+  ingredient:
+    name: tomate cherry
+    prefix: puñado de
   optional: false
   quantity: '1'
   recipe: 176

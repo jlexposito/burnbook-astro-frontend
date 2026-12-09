@@ -12,6 +12,14 @@ ingredients:
   quantity: '2'
   recipe: 30
   unit: tablespoon
+- id: 439
+  ingredient:
+    name: cebolla
+    prefix: ''
+  optional: false
+  quantity: '4'
+  recipe: 30
+  unit: unit
 - id: 435
   ingredient:
     name: sal
@@ -44,14 +52,6 @@ ingredients:
   quantity: '340'
   recipe: 30
   unit: gr
-- id: 439
-  ingredient:
-    name: cebollas
-    prefix: ''
-  optional: false
-  quantity: '4'
-  recipe: 30
-  unit: unit
 - id: 440
   ingredient:
     name: pechuga de pollo

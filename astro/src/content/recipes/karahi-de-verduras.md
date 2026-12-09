@@ -4,6 +4,14 @@ created: '2026-03-13T15:59:42.579154+01:00'
 id: 242
 image: null
 ingredients:
+- id: 4461
+  ingredient:
+    name: tomate
+    prefix: en puré
+  optional: false
+  quantity: '2'
+  recipe: 242
+  unit: unit
 - id: 4453
   ingredient:
     name: aceite vegetal
@@ -12,6 +20,14 @@ ingredients:
   quantity: 6-7
   recipe: 242
   unit: tablespoon
+- id: 4454
+  ingredient:
+    name: hoja de laurel
+    prefix: ''
+  optional: false
+  quantity: '3'
+  recipe: 242
+  unit: unit
 - id: 4449
   ingredient:
     name: semillas de cilantro
@@ -36,14 +52,6 @@ ingredients:
   quantity: '1'
   recipe: 242
   unit: tablespoon
-- id: 4454
-  ingredient:
-    name: hojas de laurel
-    prefix: ''
-  optional: false
-  quantity: '3'
-  recipe: 242
-  unit: unit
 - id: 4458
   ingredient:
     name: cúrcuma en polvo
@@ -108,14 +116,6 @@ ingredients:
   quantity: '2'
   recipe: 242
   unit: tablespoon
-- id: 4461
-  ingredient:
-    name: tomates
-    prefix: en puré
-  optional: false
-  quantity: '2'
-  recipe: 242
-  unit: unit
 - id: 4456
   ingredient:
     name: jengibre
@@ -174,7 +174,7 @@ ingredients:
   unit: unit
 - id: 4455
   ingredient:
-    name: cebollas
+    name: cebolla
     prefix: finamente picadas
   optional: false
   quantity: '2'
@@ -182,7 +182,7 @@ ingredients:
   unit: unit
 - id: 4452
   ingredient:
-    name: chiles rojos
+    name: chile rojo
     prefix: secos
   optional: false
   quantity: 3-4

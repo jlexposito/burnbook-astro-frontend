@@ -22,7 +22,7 @@ ingredients:
   unit: unit
 - id: 3036
   ingredient:
-    name: anchoas
+    name: anchoa
     prefix: ''
   optional: false
   quantity: '1'

@@ -14,7 +14,7 @@ ingredients:
   unit: cup
 - id: 1745
   ingredient:
-    name: huevos
+    name: huevo
     prefix: ''
   optional: false
   quantity: '2'

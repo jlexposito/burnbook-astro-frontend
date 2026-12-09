@@ -4,14 +4,6 @@ created: '2026-02-27T17:22:04.750704+01:00'
 id: 210
 image: null
 ingredients:
-- id: 4008
-  ingredient:
-    name: setas ostra
-    prefix: ''
-  optional: false
-  quantity: '500'
-  recipe: 210
-  unit: gr
 - id: 4010
   ingredient:
     name: pera
@@ -20,6 +12,14 @@ ingredients:
   quantity: '1'
   recipe: 210
   unit: unit
+- id: 4008
+  ingredient:
+    name: seta ostra
+    prefix: ''
+  optional: false
+  quantity: '500'
+  recipe: 210
+  unit: gr
 - id: 4013
   ingredient:
     name: salsa de soja

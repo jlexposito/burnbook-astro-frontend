@@ -30,7 +30,7 @@ ingredients:
   unit: unit
 - id: 2299
   ingredient:
-    name: berenjenas
+    name: berenjena
     prefix: ''
   optional: false
   quantity: '2'

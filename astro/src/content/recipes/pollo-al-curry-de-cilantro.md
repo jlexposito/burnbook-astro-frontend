@@ -20,14 +20,6 @@ ingredients:
   quantity: '1.5'
   recipe: 197
   unit: teaspoon
-- id: 3006
-  ingredient:
-    name: hojas de laurel
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 197
-  unit: unit
 - id: 3007
   ingredient:
     name: vainas de cardamomo
@@ -42,14 +34,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '3'
-  recipe: 197
-  unit: unit
-- id: 3010
-  ingredient:
-    name: cebollas blancas
-    prefix: ''
-  optional: false
-  quantity: '2'
   recipe: 197
   unit: unit
 - id: 3011
@@ -114,6 +98,22 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '1'
+  recipe: 197
+  unit: unit
+- id: 3010
+  ingredient:
+    name: cebolla blanca
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 197
+  unit: unit
+- id: 3006
+  ingredient:
+    name: hoja de laurel
+    prefix: ''
+  optional: false
+  quantity: '2'
   recipe: 197
   unit: unit
 - id: 3020

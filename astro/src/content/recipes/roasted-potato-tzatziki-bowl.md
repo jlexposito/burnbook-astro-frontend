@@ -68,20 +68,20 @@ ingredients:
   quantity: '1'
   recipe: 32
   unit: unit
+- id: 199
+  ingredient:
+    name: tomate cherry
+    prefix: ''
+  optional: false
+  quantity: '150'
+  recipe: 32
+  unit: gr
 - id: 197
   ingredient:
     name: garbanzos
     prefix: ''
   optional: false
   quantity: '250'
-  recipe: 32
-  unit: gr
-- id: 199
-  ingredient:
-    name: tomates cherry
-    prefix: ''
-  optional: false
-  quantity: '150'
   recipe: 32
   unit: gr
 - id: 200

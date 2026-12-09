@@ -6,7 +6,7 @@ image: /media/receta_puerros_confitados_1fba3e2c-c8c0-4892-a311-37a96799ee5f.web
 ingredients:
 - id: 3098
   ingredient:
-    name: puerros
+    name: puerro
     prefix: ''
   optional: false
   quantity: '2'

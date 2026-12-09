@@ -14,7 +14,7 @@ ingredients:
   unit: ml
 - id: 624
   ingredient:
-    name: huevos
+    name: huevo
     prefix: ''
   optional: false
   quantity: '2'

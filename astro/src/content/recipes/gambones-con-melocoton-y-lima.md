@@ -4,14 +4,6 @@ created: '2026-02-20T19:14:02.849589+01:00'
 id: 192
 image: null
 ingredients:
-- id: 2416
-  ingredient:
-    name: melocotones
-    prefix: en almíbar
-  optional: false
-  quantity: '2'
-  recipe: 192
-  unit: unit
 - id: 2417
   ingredient:
     name: lima
@@ -42,6 +34,14 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '0.25'
+  recipe: 192
+  unit: unit
+- id: 2416
+  ingredient:
+    name: melocotón
+    prefix: en almíbar
+  optional: false
+  quantity: '2'
   recipe: 192
   unit: unit
 - id: 2418

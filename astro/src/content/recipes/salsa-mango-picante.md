@@ -6,7 +6,7 @@ image: /media/salsa_mango.jpg
 ingredients:
 - id: 5128
   ingredient:
-    name: Mango
+    name: mango
     prefix: ''
   optional: false
   quantity: '2'

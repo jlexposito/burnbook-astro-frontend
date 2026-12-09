@@ -12,22 +12,22 @@ ingredients:
   quantity: '1'
   recipe: 9
   unit: unit
-- id: 3336
-  ingredient:
-    name: huevos
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 9
-  unit: unit
 - id: 3338
   ingredient:
-    name: Espaguetis
+    name: espagueti
     prefix: ''
   optional: false
   quantity: '300'
   recipe: 9
   unit: gr
+- id: 3336
+  ingredient:
+    name: huevo
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 9
+  unit: unit
 - id: 3337
   ingredient:
     name: perejil

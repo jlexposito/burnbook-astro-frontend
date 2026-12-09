@@ -118,7 +118,7 @@ ingredients:
   unit: gr
 - id: 3575
   ingredient:
-    name: Mango
+    name: mango
     prefix: ''
   optional: false
   quantity: '1'

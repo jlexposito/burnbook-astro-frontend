@@ -14,7 +14,7 @@ ingredients:
   unit: tablespoon
 - id: 2468
   ingredient:
-    name: anchoas
+    name: anchoa
     prefix: ''
   optional: false
   quantity: '3'
@@ -62,7 +62,7 @@ ingredients:
   unit: tablespoon
 - id: 2472
   ingredient:
-    name: tomates
+    name: tomate
     prefix: una lata de
   optional: false
   quantity: '1'

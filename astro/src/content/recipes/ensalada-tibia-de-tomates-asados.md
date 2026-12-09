@@ -28,6 +28,14 @@ ingredients:
   quantity: '1'
   recipe: 274
   unit: unit
+- id: 5218
+  ingredient:
+    name: tomate cherry
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 274
+  unit: unit
 - id: 5216
   ingredient:
     name: jengibre
@@ -39,14 +47,6 @@ ingredients:
 - id: 5217
   ingredient:
     name: manzana
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 274
-  unit: unit
-- id: 5218
-  ingredient:
-    name: tomates cherry
     prefix: ''
   optional: false
   quantity: '1'

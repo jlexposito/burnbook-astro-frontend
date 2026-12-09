@@ -4,14 +4,6 @@ created: '2024-08-12T10:44:11.455911+02:00'
 id: 59
 image: /media/mermleada-agridulce.jpg
 ingredients:
-- id: 5160
-  ingredient:
-    name: pimientos rojos
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 59
-  unit: unit
 - id: 5161
   ingredient:
     name: agua
@@ -36,6 +28,14 @@ ingredients:
   quantity: '250'
   recipe: 59
   unit: gr
+- id: 5160
+  ingredient:
+    name: pimiento rojo
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 59
+  unit: unit
 references:
 - https://www.instagram.com/losdenam/reel/C-VeNULuNuG/
 servings: 2

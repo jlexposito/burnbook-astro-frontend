@@ -4,6 +4,14 @@ created: '2023-09-10T16:54:36.643082+02:00'
 id: 27
 image: /media/caldo-de-verduras.jpg
 ingredients:
+- id: 603
+  ingredient:
+    name: cebolla
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 27
+  unit: unit
 - id: 601
   ingredient:
     name: zanahorias
@@ -18,14 +26,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '2'
-  recipe: 27
-  unit: unit
-- id: 603
-  ingredient:
-    name: cebollas
-    prefix: ''
-  optional: false
-  quantity: '1'
   recipe: 27
   unit: unit
 - id: 604

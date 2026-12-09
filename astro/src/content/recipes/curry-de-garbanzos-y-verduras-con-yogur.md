@@ -4,6 +4,14 @@ created: '2024-02-19T13:59:35.436531+01:00'
 id: 50
 image: /media/curry-yogur.jpg
 ingredients:
+- id: 720
+  ingredient:
+    name: cebolla
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 50
+  unit: unit
 - id: 719
   ingredient:
     name: garbanzos
@@ -12,14 +20,6 @@ ingredients:
   quantity: '400'
   recipe: 50
   unit: gr
-- id: 720
-  ingredient:
-    name: cebollas
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 50
-  unit: unit
 - id: 723
   ingredient:
     name: pimienta

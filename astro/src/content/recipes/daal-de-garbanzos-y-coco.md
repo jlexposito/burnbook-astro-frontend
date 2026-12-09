@@ -4,6 +4,14 @@ created: '2026-10-27T23:46:45.972487+01:00'
 id: 262
 image: /media/chickpea_daal.png
 ingredients:
+- id: 4846
+  ingredient:
+    name: tomate cherry
+    prefix: ''
+  optional: false
+  quantity: '200'
+  recipe: 262
+  unit: gr
 - id: 4841
   ingredient:
     name: aceite de coco
@@ -36,9 +44,9 @@ ingredients:
   quantity: '1'
   recipe: 262
   unit: teaspoon
-- id: 4846
+- id: 4849
   ingredient:
-    name: tomates cherry
+    name: espinaca
     prefix: ''
   optional: false
   quantity: '200'
@@ -55,14 +63,6 @@ ingredients:
 - id: 4848
   ingredient:
     name: lentejas
-    prefix: ''
-  optional: false
-  quantity: '200'
-  recipe: 262
-  unit: gr
-- id: 4849
-  ingredient:
-    name: espinacas
     prefix: ''
   optional: false
   quantity: '200'

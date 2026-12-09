@@ -20,14 +20,6 @@ ingredients:
   quantity: '1'
   recipe: 239
   unit: cup
-- id: 4410
-  ingredient:
-    name: espinacas
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 239
-  unit: cup
 - id: 4411
   ingredient:
     name: tahini
@@ -52,6 +44,22 @@ ingredients:
   quantity: '3'
   recipe: 239
   unit: tablespoon
+- id: 4426
+  ingredient:
+    name: calabacín
+    prefix: pequeños, cortados en rodajas finas
+  optional: false
+  quantity: '2'
+  recipe: 239
+  unit: unit
+- id: 4410
+  ingredient:
+    name: espinaca
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 239
+  unit: cup
 - id: 4422
   ingredient:
     name: comino
@@ -76,14 +84,6 @@ ingredients:
   quantity: '0.5'
   recipe: 239
   unit: teaspoon
-- id: 4426
-  ingredient:
-    name: calabacines
-    prefix: pequeños, cortados en rodajas finas
-  optional: false
-  quantity: '2'
-  recipe: 239
-  unit: unit
 - id: 4427
   ingredient:
     name: granos de maíz

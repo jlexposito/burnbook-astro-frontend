@@ -4,6 +4,14 @@ created: '2026-02-21T14:27:02.872276+01:00'
 id: 195
 image: null
 ingredients:
+- id: 2581
+  ingredient:
+    name: cebolleta
+    prefix: cortadas en trozos de 5 cm
+  optional: false
+  quantity: '4'
+  recipe: 195
+  unit: unit
 - id: 2563
   ingredient:
     name: ternera
@@ -138,14 +146,6 @@ ingredients:
     prefix: rebanada
   optional: false
   quantity: '0.5'
-  recipe: 195
-  unit: unit
-- id: 2581
-  ingredient:
-    name: cebolletas
-    prefix: cortadas en trozos de 5 cm
-  optional: false
-  quantity: '4'
   recipe: 195
   unit: unit
 - id: 2571

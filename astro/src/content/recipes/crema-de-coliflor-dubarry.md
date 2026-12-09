@@ -12,20 +12,20 @@ ingredients:
   quantity: '6'
   recipe: 249
   unit: unit
+- id: 4587
+  ingredient:
+    name: chalota
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 249
+  unit: unit
 - id: 4585
   ingredient:
     name: coliflor
     prefix: ''
   optional: false
   quantity: '1'
-  recipe: 249
-  unit: unit
-- id: 4587
-  ingredient:
-    name: chalotas
-    prefix: ''
-  optional: false
-  quantity: '2'
   recipe: 249
   unit: unit
 - id: 4592

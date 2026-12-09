@@ -124,22 +124,6 @@ ingredients:
   quantity: suficiente
   recipe: 218
   unit: l
-- id: 3882
-  ingredient:
-    name: chalotas
-    prefix: cortadas en rodajas
-  optional: false
-  quantity: '2'
-  recipe: 218
-  unit: unit
-- id: 3898
-  ingredient:
-    name: huevos
-    prefix: frescos
-  optional: false
-  quantity: '2'
-  recipe: 218
-  unit: unit
 - id: 3895
   ingredient:
     name: sal
@@ -148,6 +132,22 @@ ingredients:
   quantity: '0.5'
   recipe: 218
   unit: teaspoon
+- id: 3882
+  ingredient:
+    name: chalota
+    prefix: cortadas en rodajas
+  optional: false
+  quantity: '2'
+  recipe: 218
+  unit: unit
+- id: 3898
+  ingredient:
+    name: huevo
+    prefix: frescos
+  optional: false
+  quantity: '2'
+  recipe: 218
+  unit: unit
 - id: 3892
   ingredient:
     name: sal

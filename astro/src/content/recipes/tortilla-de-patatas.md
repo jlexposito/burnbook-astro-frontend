@@ -4,6 +4,14 @@ created: '2023-09-10T16:54:36.199787+02:00'
 id: 14
 image: /media/tortilla-de-patatas.jpg
 ingredients:
+- id: 643
+  ingredient:
+    name: huevo
+    prefix: ''
+  optional: false
+  quantity: '5'
+  recipe: 14
+  unit: unit
 - id: 641
   ingredient:
     name: patatas
@@ -18,14 +26,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '1'
-  recipe: 14
-  unit: unit
-- id: 643
-  ingredient:
-    name: huevos
-    prefix: ''
-  optional: false
-  quantity: '5'
   recipe: 14
   unit: unit
 references:

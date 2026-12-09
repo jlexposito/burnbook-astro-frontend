@@ -4,6 +4,14 @@ created: '2023-09-10T16:54:36.367400+02:00'
 id: 20
 image: /media/Creamy-Mushroom-Chicken-13.jpg
 ingredients:
+- id: 662
+  ingredient:
+    name: chalota
+    prefix: ''
+  optional: false
+  quantity: '6'
+  recipe: 20
+  unit: unit
 - id: 657
   ingredient:
     name: vino blanco
@@ -44,14 +52,6 @@ ingredients:
   quantity: '2'
   recipe: 20
   unit: tablespoon
-- id: 662
-  ingredient:
-    name: chalotas
-    prefix: ''
-  optional: false
-  quantity: '6'
-  recipe: 20
-  unit: unit
 - id: 663
   ingredient:
     name: harina

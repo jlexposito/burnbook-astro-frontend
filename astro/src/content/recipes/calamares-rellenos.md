@@ -4,6 +4,22 @@ created: '2025-12-16T11:10:02.938068+01:00'
 id: 88
 image: /media/calamares-rellenos.jpeg
 ingredients:
+- id: 2536
+  ingredient:
+    name: tomate
+    prefix: rallados
+  optional: false
+  quantity: '2'
+  recipe: 88
+  unit: unit
+- id: 2535
+  ingredient:
+    name: cebolla
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 88
+  unit: unit
 - id: 2534
   ingredient:
     name: calamares
@@ -12,14 +28,6 @@ ingredients:
   quantity: '300'
   recipe: 88
   unit: gr
-- id: 2535
-  ingredient:
-    name: cebollas
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 88
-  unit: unit
 - id: 2537
   ingredient:
     name: hoja de laurel
@@ -116,14 +124,6 @@ ingredients:
   quantity: '150'
   recipe: 88
   unit: ml
-- id: 2536
-  ingredient:
-    name: tomates
-    prefix: rallados
-  optional: false
-  quantity: '2'
-  recipe: 88
-  unit: unit
 - id: 2548
   ingredient:
     name: chocolate

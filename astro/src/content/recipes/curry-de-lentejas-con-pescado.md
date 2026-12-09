@@ -38,7 +38,7 @@ ingredients:
   unit: unit
 - id: 5028
   ingredient:
-    name: tomates
+    name: tomate
     prefix: ''
   optional: false
   quantity: '2'
@@ -68,6 +68,14 @@ ingredients:
   quantity: '1'
   recipe: 271
   unit: tablespoon
+- id: 5047
+  ingredient:
+    name: espinaca
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 271
+  unit: unit
 - id: 5037
   ingredient:
     name: semillas de mostaza
@@ -143,14 +151,6 @@ ingredients:
 - id: 5046
   ingredient:
     name: judías verdes
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 271
-  unit: unit
-- id: 5047
-  ingredient:
-    name: espinacas
     prefix: ''
   optional: false
   quantity: '1'

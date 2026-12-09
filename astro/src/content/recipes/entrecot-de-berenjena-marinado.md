@@ -14,7 +14,15 @@ ingredients:
   unit: unit
 - id: 2142
   ingredient:
-    name: berenjenas
+    name: berenjena
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 171
+  unit: unit
+- id: 2146
+  ingredient:
+    name: huevo
     prefix: ''
   optional: false
   quantity: '2'
@@ -26,14 +34,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '1'
-  recipe: 171
-  unit: unit
-- id: 2146
-  ingredient:
-    name: huevos
-    prefix: ''
-  optional: false
-  quantity: '2'
   recipe: 171
   unit: unit
 - id: 2149
