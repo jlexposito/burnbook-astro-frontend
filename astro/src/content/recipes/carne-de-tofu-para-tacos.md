@@ -4,6 +4,14 @@ created: '2026-02-16T20:48:42.818338+01:00'
 id: 179
 image: /media/Tofu-Taco-Meat-06-768x1365.jpg
 ingredients:
+- id: 3068
+  ingredient:
+    name: levadura
+    prefix: nutricional
+  optional: false
+  quantity: '2'
+  recipe: 179
+  unit: tablespoon
 - id: 3065
   ingredient:
     name: tofu firme
@@ -23,14 +31,6 @@ ingredients:
 - id: 3067
   ingredient:
     name: salsa de soja
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 179
-  unit: tablespoon
-- id: 3068
-  ingredient:
-    name: levadura nutricional
     prefix: ''
   optional: false
   quantity: '2'

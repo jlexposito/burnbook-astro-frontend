@@ -12,6 +12,14 @@ ingredients:
   quantity: '2'
   recipe: 63
   unit: tablespoon
+- id: 816
+  ingredient:
+    name: levadura
+    prefix: nutricional
+  optional: false
+  quantity: '2'
+  recipe: 63
+  unit: tablespoon
 - id: 809
   ingredient:
     name: coliflor
@@ -52,14 +60,6 @@ ingredients:
   quantity: '750'
   recipe: 63
   unit: ml
-- id: 816
-  ingredient:
-    name: levadura nutricional
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 63
-  unit: tablespoon
 - id: 817
   ingredient:
     name: crema balsámica

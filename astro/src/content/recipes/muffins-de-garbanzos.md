@@ -12,6 +12,14 @@ ingredients:
   quantity: '3'
   recipe: 82
   unit: unit
+- id: 2856
+  ingredient:
+    name: levadura
+    prefix: en polvo
+  optional: false
+  quantity: '1'
+  recipe: 82
+  unit: teaspoon
 - id: 2851
   ingredient:
     name: garbanzos
@@ -39,14 +47,6 @@ ingredients:
 - id: 2855
   ingredient:
     name: extracto de vainilla
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 82
-  unit: teaspoon
-- id: 2856
-  ingredient:
-    name: levadura en polvo
     prefix: ''
   optional: false
   quantity: '1'

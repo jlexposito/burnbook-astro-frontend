@@ -20,6 +20,14 @@ ingredients:
   quantity: Al gusto
   recipe: 160
   unit: unit
+- id: 2042
+  ingredient:
+    name: aceite de chili
+    prefix: ''
+  optional: true
+  quantity: Al gusto
+  recipe: 160
+  unit: unit
 - id: 2031
   ingredient:
     name: Pasta de chile
@@ -33,14 +41,6 @@ ingredients:
     name: sal
     prefix: ''
   optional: false
-  quantity: Al gusto
-  recipe: 160
-  unit: unit
-- id: 2042
-  ingredient:
-    name: aceite de chile
-    prefix: ''
-  optional: true
   quantity: Al gusto
   recipe: 160
   unit: unit

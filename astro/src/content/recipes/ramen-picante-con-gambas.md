@@ -14,8 +14,8 @@ ingredients:
   unit: unit
 - id: 3282
   ingredient:
-    name: aceite de chili con ajo
-    prefix: ''
+    name: aceite de chili
+    prefix: con ajo
   optional: false
   quantity: '2'
   recipe: 183

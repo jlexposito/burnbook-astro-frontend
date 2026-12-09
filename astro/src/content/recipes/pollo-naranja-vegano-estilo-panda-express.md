@@ -20,14 +20,6 @@ ingredients:
   quantity: '1'
   recipe: 83
   unit: cup
-- id: 4115
-  ingredient:
-    name: levadura nutricional
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 83
-  unit: tablespoon
 - id: 4116
   ingredient:
     name: harina de garbanzo
@@ -154,6 +146,14 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '2'
+  recipe: 83
+  unit: tablespoon
+- id: 4115
+  ingredient:
+    name: levadura
+    prefix: nutricional
+  optional: false
+  quantity: '1'
   recipe: 83
   unit: tablespoon
 - id: 4134

@@ -36,14 +36,6 @@ ingredients:
   quantity: '0.5'
   recipe: 198
   unit: unit
-- id: 5177
-  ingredient:
-    name: Levadura química
-    prefix: ''
-  optional: false
-  quantity: '7'
-  recipe: 198
-  unit: gr
 - id: 5179
   ingredient:
     name: sal
@@ -58,6 +50,14 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '225'
+  recipe: 198
+  unit: gr
+- id: 5177
+  ingredient:
+    name: levadura
+    prefix: química
+  optional: false
+  quantity: '7'
   recipe: 198
   unit: gr
 - id: 5178

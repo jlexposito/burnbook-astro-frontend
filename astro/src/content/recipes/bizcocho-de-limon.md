@@ -84,14 +84,6 @@ ingredients:
   quantity: '1'
   recipe: 219
   unit: unit
-- id: 3971
-  ingredient:
-    name: levadura en polvo
-    prefix: para bizcochos
-  optional: false
-  quantity: '1'
-  recipe: 219
-  unit: unit
 - id: 3966
   ingredient:
     name: leche
@@ -100,6 +92,14 @@ ingredients:
   quantity: '100'
   recipe: 219
   unit: ml
+- id: 3971
+  ingredient:
+    name: levadura
+    prefix: en polvo para bizcochos
+  optional: false
+  quantity: '1'
+  recipe: 219
+  unit: unit
 references:
 - https://www.instagram.com/reel/DVRICMuCFi6/?igsh=dmZyOTVmZzlyODIy
 servings: 2

@@ -4,6 +4,14 @@ created: '2026-02-20T15:23:04.734663+01:00'
 id: 186
 image: null
 ingredients:
+- id: 2347
+  ingredient:
+    name: levadura
+    prefix: nutricional
+  optional: false
+  quantity: ¼
+  recipe: 186
+  unit: cup
 - id: 2344
   ingredient:
     name: frijoles rojos
@@ -28,14 +36,6 @@ ingredients:
   quantity: '1'
   recipe: 186
   unit: unit
-- id: 2347
-  ingredient:
-    name: levadura nutricional
-    prefix: ''
-  optional: false
-  quantity: ¼
-  recipe: 186
-  unit: cup
 - id: 2348
   ingredient:
     name: pimentón ahumado

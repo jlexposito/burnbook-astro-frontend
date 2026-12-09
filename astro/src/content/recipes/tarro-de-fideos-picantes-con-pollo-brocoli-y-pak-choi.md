@@ -4,6 +4,14 @@ created: '2026-10-30T12:25:10.587019+01:00'
 id: 268
 image: null
 ingredients:
+- id: 4991
+  ingredient:
+    name: aceite de chili
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 268
+  unit: teaspoon
 - id: 4989
   ingredient:
     name: salsa de soja
@@ -20,14 +28,6 @@ ingredients:
   quantity: '0.5'
   recipe: 268
   unit: tablespoon
-- id: 4991
-  ingredient:
-    name: aceite de chile
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 268
-  unit: teaspoon
 - id: 4992
   ingredient:
     name: ajo

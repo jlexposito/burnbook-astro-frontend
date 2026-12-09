@@ -124,14 +124,6 @@ ingredients:
   quantity: '1'
   recipe: 208
   unit: unit
-- id: 3704
-  ingredient:
-    name: aceite de chile
-    prefix: ''
-  optional: true
-  quantity: '1'
-  recipe: 208
-  unit: teaspoon
 - id: 3701
   ingredient:
     name: agua
@@ -140,6 +132,14 @@ ingredients:
   quantity: '1'
   recipe: 208
   unit: cup
+- id: 3704
+  ingredient:
+    name: aceite de chili
+    prefix: ''
+  optional: true
+  quantity: '1'
+  recipe: 208
+  unit: teaspoon
 - id: 3700
   ingredient:
     name: sal

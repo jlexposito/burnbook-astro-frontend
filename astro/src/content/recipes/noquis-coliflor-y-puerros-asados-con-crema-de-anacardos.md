@@ -94,7 +94,7 @@ ingredients:
   unit: teaspoon
 - id: 3793
   ingredient:
-    name: aceite de chile Chiu Chow
+    name: aceite de chili
     prefix: ''
   optional: false
   quantity: '1'

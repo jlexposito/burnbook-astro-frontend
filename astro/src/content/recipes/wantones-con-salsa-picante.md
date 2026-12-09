@@ -116,14 +116,6 @@ ingredients:
   quantity: '1'
   recipe: 200
   unit: unit
-- id: 3002
-  ingredient:
-    name: aceite de chile
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 200
-  unit: tablespoon
 - id: 3003
   ingredient:
     name: vinagre negro chino
@@ -148,6 +140,14 @@ ingredients:
   quantity: una pizca
   recipe: 200
   unit: unit
+- id: 3002
+  ingredient:
+    name: aceite de chili
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 200
+  unit: tablespoon
 references:
 - https://www.instagram.com/reel/DSXZ3K1iNDZ/?igsh=MWlzMzYxbzNudjB3
 - https://daigasikfaan.co/chilli-oil-wontons/

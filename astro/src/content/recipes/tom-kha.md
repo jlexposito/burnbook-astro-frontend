@@ -52,6 +52,14 @@ ingredients:
   quantity: al gusto
   recipe: 152
   unit: unit
+- id: 3096
+  ingredient:
+    name: aceite de chili
+    prefix: tailandés
+  optional: false
+  quantity: al gusto
+  recipe: 152
+  unit: unit
 - id: 3081
   ingredient:
     name: guindilla roja
@@ -159,14 +167,6 @@ ingredients:
 - id: 3094
   ingredient:
     name: cebolleta
-    prefix: ''
-  optional: false
-  quantity: al gusto
-  recipe: 152
-  unit: unit
-- id: 3096
-  ingredient:
-    name: aceite de chili tailandés
     prefix: ''
   optional: false
   quantity: al gusto

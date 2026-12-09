@@ -68,14 +68,6 @@ ingredients:
   quantity: 1/3
   recipe: 89
   unit: cup
-- id: 3331
-  ingredient:
-    name: Levadura química
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 89
-  unit: tablespoon
 - id: 3332
   ingredient:
     name: cebolla
@@ -108,6 +100,14 @@ ingredients:
   quantity: '1'
   recipe: 89
   unit: teaspoon
+- id: 3331
+  ingredient:
+    name: levadura
+    prefix: química
+  optional: false
+  quantity: '1'
+  recipe: 89
+  unit: tablespoon
 references:
 - https://www.instagram.com/reel/DQKhA37gEGR/
 servings: 4

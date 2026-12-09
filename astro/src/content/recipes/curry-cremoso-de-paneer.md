@@ -212,14 +212,6 @@ ingredients:
   quantity: '4'
   recipe: 174
   unit: unit
-- id: 4078
-  ingredient:
-    name: aceite de chile
-    prefix: para decorar
-  optional: false
-  quantity: al gusto
-  recipe: 174
-  unit: unit
 - id: 4071
   ingredient:
     name: cúrcuma
@@ -236,6 +228,14 @@ ingredients:
   quantity: 1 1/2
   recipe: 174
   unit: cup
+- id: 4078
+  ingredient:
+    name: aceite de chili
+    prefix: para decorar
+  optional: false
+  quantity: al gusto
+  recipe: 174
+  unit: unit
 references:
 - https://www.instagram.com/reel/C0T2mE0sSKk/
 servings: 2
