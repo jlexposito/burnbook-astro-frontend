@@ -32,20 +32,94 @@ export function splitPrefix(prefix = ""): { before: string; after: string } {
   };
 }
 
-/** "ajo" with prefix "dientes de, picados" → "dientes de ajo picados" */
-export function ingredientName(ingredient?: {
-  name?: string;
-  prefix?: string;
-}): string {
-  const { before, after } = splitPrefix(ingredient?.prefix);
-  return [before, ingredient?.name?.trim(), after]
-    .filter(Boolean)
-    .join(" ")
-    .toLowerCase();
+// ---- Plurals ----
+// Ingredient names are stored in the singular ("cebolla", "pimiento rojo");
+// a line counting more than one unit shows the plural ("2 cebollas").
+
+// Adjectives that agree with the noun: "pimientos rojos", "cebollas blancas".
+// Other words after the noun stay as they are ("tomates cherry", "setas ostra").
+const AGREEING = new Set(
+  (
+    "rojo roja verde amarillo amarilla blanco blanca negro negra morado morada " +
+    "marrón dulce picante grande pequeño pequeña mediano mediana seco seca " +
+    "fresco fresca maduro madura entero entera tierno tierna cocido cocida " +
+    "crudo cruda plano plana romano romana"
+  ).split(" "),
+);
+// Participles agree too: "cebollas encurtidas", "tomates pelados"
+const agrees = (word: string) =>
+  AGREEING.has(word) || /^\p{L}+(ad|id)[oa]$/u.test(word);
+const STRESSED_END: Record<string, string> = {
+  á: "a",
+  é: "e",
+  í: "i",
+  ó: "o",
+  ú: "u",
+};
+
+/** Spanish plural of one lowercase word: "cebolla" → "cebollas", "limón" → "limones". */
+export function pluralWord(word: string): string {
+  if (!/^\p{L}+$/u.test(word) || /[sxy]$/.test(word)) return word;
+  if (word.endsWith("z")) return `${word.slice(0, -1)}ces`;
+  if (/[aeiouáéó]$/.test(word)) return `${word}s`;
+  if (/[íú]$/.test(word)) return `${word}s`;
+  // Spanish words end only in these consonants; others are foreign ("pak choi")
+  if (!/[lnrdj]$/.test(word)) return word;
+  // A consonant: drop the accent of a stressed last syllable ("calabacín" → "calabacines")
+  const accented = word.match(/([áéíóú])([nls])$/);
+  const stem = accented
+    ? word.slice(0, -2) + STRESSED_END[accented[1]] + accented[2]
+    : word;
+  return `${stem}es`;
 }
 
-function fullName(recipeIngredient: RecipeIngredient): string {
-  return ingredientName(recipeIngredient?.ingredient);
+/**
+ * The plural of an ingredient name: the first word and the adjectives that
+ * follow it ("pimiento rojo" → "pimientos rojos", "hoja de laurel" → "hojas
+ * de laurel", "tomate cherry" → "tomates cherry").
+ */
+export function pluralize(name: string): string {
+  const words = name.split(" ");
+  // Already plural, or a foreign name: "surimi sticks", "nori sheet"
+  if (
+    words.some(
+      (w, i) => (i > 0 && w.endsWith("s")) || /[^aeiouáéíóúlnrdjzsxy]$/.test(w),
+    )
+  )
+    return name;
+  return words
+    .map((word, index) =>
+      index === 0 || (agrees(word) && words.slice(1, index).every(agrees))
+        ? pluralWord(word)
+        : word,
+    )
+    .join(" ");
+}
+
+/** "ajo" with prefix "dientes de, picados" → "dientes de ajo picados" */
+export function ingredientName(
+  ingredient?: {
+    name?: string;
+    prefix?: string;
+  },
+  plural = false,
+): string {
+  const { before, after } = splitPrefix(ingredient?.prefix);
+  let name = ingredient?.name?.trim().toLowerCase() ?? "";
+  // "2 dientes de ajo": the measure is what's counted, not the ingredient
+  if (plural && !before) name = pluralize(name);
+  return [before, name, after].filter(Boolean).join(" ").toLowerCase();
+}
+
+/** Whether a quantity counts more than one ("2", "1 1/2", "2-3"), not "1" or "un puñado". */
+function countsMany(quantity: string): boolean {
+  return (parseQuantity(quantity)?.max ?? 0) > 1;
+}
+
+/** Exactly one ("1"), which a counted line leaves out: "cebolla", not "1 cebolla". */
+function isOne(quantity: string): boolean {
+  const parsed = parseQuantity(quantity);
+  return parsed?.min === 1 && parsed.max === 1;
 }
 
 /**
@@ -59,10 +133,13 @@ export function getIngredientText(recipeIngredient: RecipeIngredient): string {
 
 function ingredientText(recipeIngredient: RecipeIngredient): string {
   const quantity = recipeIngredient?.quantity || "1";
-  const name = fullName(recipeIngredient);
   const unit = recipeIngredient?.unit || "al_gusto";
+  const name = ingredientName(
+    recipeIngredient?.ingredient,
+    unit === "unit" && countsMany(quantity),
+  );
   if (unit === "al_gusto") return `${name} al gusto`;
-  if (unit === "unit" && parseInt(quantity) === 1) return name;
+  if (unit === "unit" && isOne(quantity)) return name;
   return [quantity, translateUnit(unit), name].filter(Boolean).join(" ");
 }
 

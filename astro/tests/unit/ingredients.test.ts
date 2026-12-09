@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import {
   getIngredientText,
   ingredientName,
+  pluralize,
+  pluralWord,
   scaleIngredientQuantity,
   scaleQuantity,
   splitPrefix,
@@ -112,6 +114,60 @@ describe("getIngredientText", () => {
         ingredient: ingredient("ajo", "dientes de, picados"),
       }),
     ).toBe("2 dientes de ajo picados");
+  });
+});
+
+describe("plurals", () => {
+  it("pluralizes Spanish words", () => {
+    const cases: [string, string][] = [
+      ["cebolla", "cebollas"],
+      ["tomate", "tomates"],
+      ["nuez", "nueces"],
+      ["limón", "limones"],
+      ["calabacín", "calabacines"],
+      ["pan", "panes"],
+      ["papel", "papeles"],
+      ["huevos", "huevos"], // already plural
+      ["cherry", "cherry"],
+    ];
+    for (const [word, plural] of cases) expect(pluralWord(word)).toBe(plural);
+  });
+
+  it("pluralizes the noun and the adjectives that agree with it", () => {
+    expect(pluralize("pimiento rojo")).toBe("pimientos rojos");
+    expect(pluralize("cebolla blanca")).toBe("cebollas blancas");
+    expect(pluralize("hoja de laurel")).toBe("hojas de laurel");
+    expect(pluralize("tomate cherry")).toBe("tomates cherry");
+    expect(pluralize("chile ojo de pájaro")).toBe("chiles ojo de pájaro");
+    expect(pluralize("cebolla encurtida")).toBe("cebollas encurtidas");
+    // Foreign or already plural: left alone
+    expect(pluralize("pak choi")).toBe("pak choi");
+    expect(pluralize("nori sheet")).toBe("nori sheet");
+    expect(pluralize("surimi sticks")).toBe("surimi sticks");
+  });
+
+  it("writes the plural when a line counts more than one unit", () => {
+    const text = (quantity: string, name: string, prefix = "", unit = "unit") =>
+      getIngredientText({
+        quantity,
+        unit,
+        ingredient: ingredient(name, prefix),
+      });
+    expect(text("2", "cebolla")).toBe("2 cebollas");
+    expect(text("1 1/2", "cebolla")).toBe("1 1/2 cebollas");
+    expect(text("2-3", "pimiento rojo", "grande")).toBe(
+      "2-3 pimientos rojos grande",
+    );
+    expect(text("1", "cebolla")).toBe("cebolla");
+    expect(text("1/2", "cebolla")).toBe("1/2 cebolla");
+    // Only exactly one hides the quantity
+    expect(text("1-2", "limón")).toBe("1-2 limones");
+    // The measure is what's counted
+    expect(text("2", "ajo", "dientes de")).toBe("2 dientes de ajo");
+    // Other units count the unit, not the ingredient
+    expect(text("2", "cebolla", "", "tablespoon")).toBe(
+      "2 cucharada(s) de cebolla",
+    );
   });
 });
 
