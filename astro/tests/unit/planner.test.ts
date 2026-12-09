@@ -43,7 +43,7 @@ const curry: PlannerRecipe = {
   ingredients: [
     line("sal", "1/2", "teaspoon"),
     line("Leche de coco", "1", "l"),
-    line("ajo", "1", "unit"),
+    line("ajo", "1", "unit", { prefix: "picado" }),
     line("cilantro", "", "al_gusto"),
     line("limón", "1", "unit", { optional: true }),
   ],
@@ -132,8 +132,21 @@ describe("groupIngredients", () => {
     expect(group("leche de coco").total).toEqual(["1.8 l"]);
   });
 
-  it("keeps different prefixes apart", () => {
+  it("keeps different measures apart, but not details", () => {
     expect(group("ajo").total).toEqual(["8 diente de", "1"]);
+    const extra: PlannerRecipe = {
+      slug: "extra",
+      title: "Extra",
+      servings: 4,
+      ingredients: [line("ajo", "2", "unit")],
+    };
+    const ajo = groupIngredients([
+      { recipe: curry, servings: 4 },
+      { recipe: extra, servings: 4 },
+    ]).find((g) => g.key === "ajo")!;
+    // "1 ajo picado" + "2 ajo": 3 to buy
+    expect(ajo.total).toEqual(["3"]);
+    expect(ajo.sources.map((s) => s.text)).toEqual(["ajo picado", "2 ajo"]);
   });
 
   it("keeps text quantities and 'al gusto' as they are", () => {

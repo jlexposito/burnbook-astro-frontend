@@ -9,6 +9,7 @@ import {
   getIngredientText,
   parseQuantity,
   scaleIngredientQuantity,
+  splitPrefix,
   type NumberStyle,
 } from "@utils/ingredients";
 import { normalizeSearchText } from "@utils/recipeSearch";
@@ -132,6 +133,7 @@ type Amount = {
   min: number;
   max: number;
   unit: string;
+  /** The measure words before the name ("dientes de"); details are left out */
   prefix: string;
   /** Some part was written as a fraction ("1/2", "½") */
   fraction: boolean;
@@ -197,14 +199,20 @@ function formatAmount(amount: Amount): string {
   return [quantity, label, amount.prefix].filter(Boolean).join(" ");
 }
 
-/** Adds the lines' quantities, per unit and prefix; text quantities as they are. */
+/**
+ * Adds the lines' quantities, per unit and measure ("2 dientes de" apart from
+ * "1"); details after the name ("picado") don't split them. Text quantities
+ * stay as they are.
+ */
 function totals(
   lines: { ingredient: RecipeIngredient; factor: number }[],
 ): string[] {
   const amounts = new Map<string, Amount>();
   const texts: string[] = [];
   for (const { ingredient, factor } of lines) {
-    const prefix = ingredient.ingredient?.prefix?.trim().toLowerCase() ?? "";
+    const prefix = splitPrefix(
+      ingredient.ingredient?.prefix,
+    ).before.toLowerCase();
     let unit = ingredient.unit || "al_gusto";
     if (unit === "al_gusto") {
       texts.push("al gusto");
@@ -247,7 +255,7 @@ function totals(
 
 /**
  * The plan's ingredients grouped by name, ignoring the prefix and the case
- * and accents ("Sal", "sal", "diente de ajo" and "ajo" each go together), in
+ * and accents ("Sal" and "sal", "dientes de ajo" and "ajo picado" each go together), in
  * alphabetical order. Quantities with the same unit are added up (spoons
  * and cups together).
  */

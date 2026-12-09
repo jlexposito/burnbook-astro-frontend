@@ -11,9 +11,41 @@ function translateUnit(unit: string): string {
   return UNIT_TRANSLATIONS[unit] ?? unit;
 }
 
+// The words a measure ends with: "diente de", "zumo de medio", "parte blanca de la"
+const BEFORE_END = /\b(de|del|de la|de las|de los|medio|media)$/i;
+
+/**
+ * Where a line's prefix goes around the ingredient name (the API's
+ * `split_prefix` applies the same rule): measure words ending in "de" go
+ * before ("dientes de" → "dientes de ajo"), anything else after ("picado" →
+ * "ajo picado"), and "dientes de, picados" gives both.
+ */
+export function splitPrefix(prefix = ""): { before: string; after: string } {
+  const text = prefix.replace(/\s+/g, " ").trim();
+  if (!text || /^de\b/i.test(text)) return { before: "", after: text };
+  const comma = text.indexOf(",");
+  const head = (comma < 0 ? text : text.slice(0, comma)).trim();
+  if (!BEFORE_END.test(head)) return { before: "", after: text };
+  return {
+    before: head,
+    after: comma < 0 ? "" : text.slice(comma + 1).trim(),
+  };
+}
+
+/** "ajo" with prefix "dientes de, picados" → "dientes de ajo picados" */
+export function ingredientName(ingredient?: {
+  name?: string;
+  prefix?: string;
+}): string {
+  const { before, after } = splitPrefix(ingredient?.prefix);
+  return [before, ingredient?.name?.trim(), after]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+}
+
 function fullName(recipeIngredient: RecipeIngredient): string {
-  const { prefix = "", name = "" } = recipeIngredient?.ingredient ?? {};
-  return [prefix.trim(), name.trim()].filter(Boolean).join(" ").toLowerCase();
+  return ingredientName(recipeIngredient?.ingredient);
 }
 
 /**
