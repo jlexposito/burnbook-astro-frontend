@@ -7,6 +7,8 @@ import path from "path";
 import sitemap from "@astrojs/sitemap";
 import solidJs from "@astrojs/solid-js";
 
+import inlineScriptCsp from "./integrations/inline-script-csp.mjs";
+
 const SITE = "https://burnbook.zh0nb.com";
 
 // Last-modified date of each recipe page, from the `updated` frontmatter field
@@ -81,6 +83,8 @@ export default defineConfig({
         },
       },
     }),
+    // Last: hashes the inline scripts of the final (compressed) HTML
+    inlineScriptCsp(),
   ],
 
   vite: {
