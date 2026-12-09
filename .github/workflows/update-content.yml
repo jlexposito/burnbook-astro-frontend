@@ -53,13 +53,31 @@ jobs:
         run: |
           python scripts/import_recipes.py --output-dir ./astro/src/content/recipes/ 
      
-      # 6️⃣ Commit updates if any
+      # 6️⃣ Commit updates if any. Another run may have pushed since this one
+      # checked out (each admin save starts one): then catch up with the branch
+      # and push again. The recipe files were just regenerated from the API in
+      # full, so on a conflict this run's copy is the newer one (-X theirs: in a
+      # rebase, "theirs" is the commit being replayed, ours).
       - name: Commit updates
-        uses: stefanzweifel/git-auto-commit-action@v7
-        with:
-          commit_message: "Automated Change: Update Recipes"
-          commit_user_name: github-actions[bot]
-          commit_user_email: 41898282+github-actions[bot]@users.noreply.github.com
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A astro/src/content/recipes
+          if git diff --cached --quiet; then
+            echo "No recipe changes"
+            exit 0
+          fi
+          git commit -q -m "Automated Change: Update Recipes"
+          for attempt in 1 2 3 4 5; do
+            if git push origin "HEAD:$BRANCH"; then exit 0; fi
+            echo "Push rejected (attempt $attempt): catching up with $BRANCH"
+            sleep $((attempt * 5))
+            git fetch origin "$BRANCH"
+            git rebase -X theirs "origin/$BRANCH"
+          done
+          exit 1
 
       # 7️⃣ Setup Node
       - name: Setup Node
