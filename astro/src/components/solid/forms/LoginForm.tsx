@@ -6,6 +6,18 @@ import { type LoginResult } from "@utils/interfaces";
 
 import { doLogin } from "@utils/api";
 
+// Cloudflare blocks repeated logins (rate limit) with a 429 that has no CORS
+// headers, so the browser can't read it: it looks like no answer at all.
+function loginErrorMessage(status?: number): string {
+  if (status === 401 || status === 400)
+    return "Usuario o contraseña incorrectos.";
+  if (status === 429)
+    return "Demasiados intentos. Espera unos segundos y vuelve a probar.";
+  if (status === undefined)
+    return "No hay respuesta del servidor. Si has probado varias veces seguidas, espera unos segundos y vuelve a probar.";
+  return "El servidor ha dado un error. Inténtalo de nuevo.";
+}
+
 export default function LoginForm() {
   const [username, setUsername] = createSignal("");
   const [password, setPassword] = createSignal("");
@@ -25,11 +37,7 @@ export default function LoginForm() {
       .catch((reason) => {
         const status = reason?.response?.status;
         console.error("Login failed", status ?? reason?.message);
-        setError(
-          status === 401 || status === 400
-            ? "Usuario o contraseña incorrectos."
-            : "No se ha podido conectar con el servidor. Inténtalo de nuevo.",
-        );
+        setError(loginErrorMessage(status));
         setSubmitting(false);
       });
   };
