@@ -4,6 +4,14 @@ created: '2026-02-26T17:27:56.517075+01:00'
 id: 199
 image: null
 ingredients:
+- id: 3401
+  ingredient:
+    name: aceite
+    prefix: de oliva
+  optional: false
+  quantity: '1'
+  recipe: 199
+  unit: unit
 - id: 3385
   ingredient:
     name: pasta de curry rojo tailandés
@@ -119,14 +127,6 @@ ingredients:
 - id: 3400
   ingredient:
     name: sal
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 199
-  unit: unit
-- id: 3401
-  ingredient:
-    name: aceite de oliva
     prefix: ''
   optional: false
   quantity: '1'

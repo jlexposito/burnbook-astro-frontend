@@ -4,6 +4,14 @@ created: '2024-02-19T19:41:58.319676+01:00'
 id: 53
 image: /media/queso-cottage-verduras.png
 ingredients:
+- id: 306
+  ingredient:
+    name: aceite
+    prefix: de oliva
+  optional: false
+  quantity: '3'
+  recipe: 53
+  unit: teaspoon
 - id: 301
   ingredient:
     name: queso cottage
@@ -20,14 +28,6 @@ ingredients:
   quantity: '1'
   recipe: 53
   unit: unit
-- id: 306
-  ingredient:
-    name: aceite de oliva
-    prefix: ''
-  optional: false
-  quantity: '3'
-  recipe: 53
-  unit: teaspoon
 - id: 307
   ingredient:
     name: aceitunas verdes partidas

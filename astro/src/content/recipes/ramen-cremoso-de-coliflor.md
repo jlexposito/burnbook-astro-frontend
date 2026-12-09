@@ -4,6 +4,14 @@ created: '2025-12-15T22:43:45.435527+01:00'
 id: 75
 image: null
 ingredients:
+- id: 934
+  ingredient:
+    name: aceite
+    prefix: de oliva en spray
+  optional: false
+  quantity: '1'
+  recipe: 75
+  unit: unit
 - id: 937
   ingredient:
     name: pasta de miso
@@ -82,14 +90,6 @@ ingredients:
     prefix: dientes de
   optional: false
   quantity: '2'
-  recipe: 75
-  unit: unit
-- id: 934
-  ingredient:
-    name: aceite de oliva
-    prefix: en spray
-  optional: false
-  quantity: '1'
   recipe: 75
   unit: unit
 - id: 936

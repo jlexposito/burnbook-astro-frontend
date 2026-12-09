@@ -4,6 +4,14 @@ created: '2026-03-01T18:08:44.851493+01:00'
 id: 220
 image: /media/crema_champinones.jpg
 ingredients:
+- id: 4192
+  ingredient:
+    name: aceite
+    prefix: de oliva
+  optional: false
+  quantity: '2'
+  recipe: 220
+  unit: tablespoon
 - id: 4188
   ingredient:
     name: champiñones
@@ -28,14 +36,6 @@ ingredients:
   quantity: '2'
   recipe: 220
   unit: unit
-- id: 4192
-  ingredient:
-    name: aceite de oliva
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 220
-  unit: tablespoon
 - id: 4193
   ingredient:
     name: sal

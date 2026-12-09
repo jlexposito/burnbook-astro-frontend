@@ -4,6 +4,14 @@ created: '2025-01-13T12:18:14.129265+01:00'
 id: 62
 image: null
 ingredients:
+- id: 786
+  ingredient:
+    name: aceite
+    prefix: de oliva
+  optional: false
+  quantity: '1'
+  recipe: 62
+  unit: tablespoon
 - id: 784
   ingredient:
     name: coliflor
@@ -20,14 +28,6 @@ ingredients:
   quantity: '1'
   recipe: 62
   unit: unit
-- id: 786
-  ingredient:
-    name: aceite de oliva
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 62
-  unit: tablespoon
 - id: 787
   ingredient:
     name: copos de chili

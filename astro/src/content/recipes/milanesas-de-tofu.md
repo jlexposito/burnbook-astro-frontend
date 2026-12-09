@@ -4,6 +4,14 @@ created: '2026-02-26T17:51:29.106449+01:00'
 id: 201
 image: /media/milanesitas_de_tofu_1.jpg
 ingredients:
+- id: 2984
+  ingredient:
+    name: aceite
+    prefix: de oliva
+  optional: false
+  quantity: '2'
+  recipe: 201
+  unit: tablespoon
 - id: 2980
   ingredient:
     name: maicena
@@ -28,14 +36,6 @@ ingredients:
   quantity: '0.5'
   recipe: 201
   unit: teaspoon
-- id: 2984
-  ingredient:
-    name: aceite de oliva
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 201
-  unit: tablespoon
 - id: 2985
   ingredient:
     name: queso

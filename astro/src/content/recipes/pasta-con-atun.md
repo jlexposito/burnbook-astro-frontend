@@ -6,8 +6,8 @@ image: /media/macarrones-con-atun.jpg
 ingredients:
 - id: 2465
   ingredient:
-    name: aceite de oliva
-    prefix: ''
+    name: aceite
+    prefix: de oliva
   optional: false
   quantity: '3'
   recipe: 148

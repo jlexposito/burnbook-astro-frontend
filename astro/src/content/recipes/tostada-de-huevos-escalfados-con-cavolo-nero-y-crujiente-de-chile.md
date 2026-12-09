@@ -4,6 +4,14 @@ created: '2026-03-01T11:56:44.345548+01:00'
 id: 218
 image: null
 ingredients:
+- id: 3894
+  ingredient:
+    name: aceite
+    prefix: de oliva virgen extra
+  optional: false
+  quantity: '2'
+  recipe: 218
+  unit: tablespoon
 - id: 3881
   ingredient:
     name: aceite vegetal
@@ -52,14 +60,6 @@ ingredients:
   quantity: '1'
   recipe: 218
   unit: unit
-- id: 3894
-  ingredient:
-    name: aceite de oliva virgen extra
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 218
-  unit: tablespoon
 - id: 3900
   ingredient:
     name: vinagre

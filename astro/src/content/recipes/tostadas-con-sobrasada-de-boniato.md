@@ -4,6 +4,14 @@ created: '2025-12-15T23:07:03.773789+01:00'
 id: 78
 image: null
 ingredients:
+- id: 1017
+  ingredient:
+    name: aceite
+    prefix: de oliva virgen extra
+  optional: false
+  quantity: '0.25'
+  recipe: 78
+  unit: cup
 - id: 1011
   ingredient:
     name: boniato
@@ -52,14 +60,6 @@ ingredients:
   quantity: '1'
   recipe: 78
   unit: teaspoon
-- id: 1017
-  ingredient:
-    name: aceite de oliva virgen extra
-    prefix: ''
-  optional: false
-  quantity: '0.25'
-  recipe: 78
-  unit: cup
 - id: 1018
   ingredient:
     name: sal

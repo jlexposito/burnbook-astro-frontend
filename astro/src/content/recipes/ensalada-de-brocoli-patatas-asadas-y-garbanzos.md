@@ -4,6 +4,14 @@ created: '2026-03-03T19:07:06.066845+01:00'
 id: 233
 image: null
 ingredients:
+- id: 4332
+  ingredient:
+    name: aceite
+    prefix: de oliva
+  optional: false
+  quantity: cantidad suficiente
+  recipe: 233
+  unit: unit
 - id: 4325
   ingredient:
     name: mezcla de lechugas
@@ -26,14 +34,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: al gusto
-  recipe: 233
-  unit: unit
-- id: 4332
-  ingredient:
-    name: aceite de oliva
-    prefix: ''
-  optional: false
-  quantity: cantidad suficiente
   recipe: 233
   unit: unit
 - id: 4333

@@ -102,8 +102,8 @@ ingredients:
   unit: gr
 - id: 4294
   ingredient:
-    name: aceite de oliva virgen extra
-    prefix: ''
+    name: aceite
+    prefix: de oliva virgen extra
   optional: false
   quantity: cantidad necesaria
   recipe: 230

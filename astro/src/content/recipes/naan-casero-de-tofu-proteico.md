@@ -22,8 +22,8 @@ ingredients:
   unit: gr
 - id: 5173
   ingredient:
-    name: aceite de oliva
-    prefix: ''
+    name: aceite
+    prefix: de oliva
   optional: false
   quantity: '60'
   recipe: 198

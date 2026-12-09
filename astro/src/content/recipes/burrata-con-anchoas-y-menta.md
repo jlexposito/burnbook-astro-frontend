@@ -12,17 +12,17 @@ ingredients:
   quantity: '1'
   recipe: 177
   unit: unit
-- id: 3036
+- id: 3038
   ingredient:
-    name: anchoas
-    prefix: ''
+    name: aceite
+    prefix: de oliva virgen extra
   optional: false
   quantity: '1'
   recipe: 177
   unit: unit
-- id: 3038
+- id: 3036
   ingredient:
-    name: aceite de oliva virgen extra
+    name: anchoas
     prefix: ''
   optional: false
   quantity: '1'

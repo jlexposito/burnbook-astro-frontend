@@ -4,6 +4,14 @@ created: '2026-03-01T11:41:28.960073+01:00'
 id: 217
 image: /media/Foie-Gras-Vegano-8-750x500.jpg
 ingredients:
+- id: 4242
+  ingredient:
+    name: aceite
+    prefix: de oliva virgen extra
+  optional: false
+  quantity: '1'
+  recipe: 217
+  unit: unit
 - id: 4234
   ingredient:
     name: setas shiitake
@@ -31,14 +39,6 @@ ingredients:
 - id: 4239
   ingredient:
     name: pimienta negra
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 217
-  unit: unit
-- id: 4242
-  ingredient:
-    name: aceite de oliva virgen extra
     prefix: ''
   optional: false
   quantity: '1'

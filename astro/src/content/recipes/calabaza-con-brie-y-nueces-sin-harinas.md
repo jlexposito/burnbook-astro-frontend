@@ -4,6 +4,14 @@ created: '2025-12-12T00:37:55.621505+01:00'
 id: 72
 image: /media/calabaza-y-brie.jpg
 ingredients:
+- id: 3340
+  ingredient:
+    name: aceite
+    prefix: de oliva virgen extra
+  optional: false
+  quantity: '1'
+  recipe: 72
+  unit: tablespoon
 - id: 3339
   ingredient:
     name: calabaza
@@ -12,14 +20,6 @@ ingredients:
   quantity: '1'
   recipe: 72
   unit: unit
-- id: 3340
-  ingredient:
-    name: aceite de oliva virgen extra
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 72
-  unit: tablespoon
 - id: 3341
   ingredient:
     name: sal

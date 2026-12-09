@@ -4,6 +4,14 @@ created: '2026-02-08T15:48:53.354030+01:00'
 id: 156
 image: null
 ingredients:
+- id: 1995
+  ingredient:
+    name: aceite
+    prefix: de oliva virgen extra
+  optional: false
+  quantity: '1'
+  recipe: 156
+  unit: tablespoon
 - id: 1990
   ingredient:
     name: pimienta
@@ -36,14 +44,6 @@ ingredients:
   quantity: '1'
   recipe: 156
   unit: unit
-- id: 1995
-  ingredient:
-    name: aceite de oliva
-    prefix: virgen extra
-  optional: false
-  quantity: '1'
-  recipe: 156
-  unit: tablespoon
 - id: 1988
   ingredient:
     name: cebolla

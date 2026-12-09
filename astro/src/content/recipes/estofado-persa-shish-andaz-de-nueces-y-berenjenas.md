@@ -4,6 +4,14 @@ created: '2026-02-21T14:23:48.544458+01:00'
 id: 194
 image: /media/Shish-Andaz-22-scaled.jpg
 ingredients:
+- id: 2653
+  ingredient:
+    name: aceite
+    prefix: de oliva virgen extra
+  optional: false
+  quantity: '4'
+  recipe: 194
+  unit: tablespoon
 - id: 2651
   ingredient:
     name: berenjenas
@@ -18,14 +26,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '2'
-  recipe: 194
-  unit: tablespoon
-- id: 2653
-  ingredient:
-    name: aceite de oliva virgen extra
-    prefix: ''
-  optional: false
-  quantity: '4'
   recipe: 194
   unit: tablespoon
 - id: 2655

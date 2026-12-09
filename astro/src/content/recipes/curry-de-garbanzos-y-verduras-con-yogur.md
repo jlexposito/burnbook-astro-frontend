@@ -44,6 +44,14 @@ ingredients:
   quantity: '1'
   recipe: 50
   unit: unit
+- id: 726
+  ingredient:
+    name: aceite
+    prefix: de oliva
+  optional: false
+  quantity: '1'
+  recipe: 50
+  unit: tablespoon
 - id: 725
   ingredient:
     name: salsa de tomate
@@ -52,14 +60,6 @@ ingredients:
   quantity: '350'
   recipe: 50
   unit: gr
-- id: 726
-  ingredient:
-    name: aceite de oliva
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 50
-  unit: tablespoon
 - id: 727
   ingredient:
     name: yogur

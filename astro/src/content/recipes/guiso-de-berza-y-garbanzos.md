@@ -4,6 +4,14 @@ created: '2026-02-14T18:54:29.107386+01:00'
 id: 178
 image: null
 ingredients:
+- id: 4098
+  ingredient:
+    name: aceite
+    prefix: de oliva virgen extra
+  optional: false
+  quantity: '4'
+  recipe: 178
+  unit: tablespoon
 - id: 4093
   ingredient:
     name: Berza
@@ -20,14 +28,6 @@ ingredients:
   quantity: '400'
   recipe: 178
   unit: ml
-- id: 4098
-  ingredient:
-    name: aceite de oliva virgen extra
-    prefix: ''
-  optional: false
-  quantity: '4'
-  recipe: 178
-  unit: tablespoon
 - id: 4096
   ingredient:
     name: garbanzos

@@ -4,6 +4,22 @@ created: '2026-02-08T16:15:56.254524+01:00'
 id: 159
 image: /media/vegan-brothy-beans-recipe-01-740x925.jpg
 ingredients:
+- id: 5064
+  ingredient:
+    name: aceite
+    prefix: de oliva
+  optional: false
+  quantity: '0.25'
+  recipe: 159
+  unit: cup
+- id: 5077
+  ingredient:
+    name: aceite
+    prefix: de oliva
+  optional: false
+  quantity: un chorrito
+  recipe: 159
+  unit: unit
 - id: 5061
   ingredient:
     name: alubias
@@ -28,14 +44,6 @@ ingredients:
   quantity: '0.25'
   recipe: 159
   unit: teaspoon
-- id: 5064
-  ingredient:
-    name: aceite de oliva
-    prefix: ''
-  optional: false
-  quantity: '0.25'
-  recipe: 159
-  unit: cup
 - id: 5065
   ingredient:
     name: cebolla
@@ -124,14 +132,6 @@ ingredients:
   quantity: '0.25'
   recipe: 159
   unit: cup
-- id: 5077
-  ingredient:
-    name: aceite de oliva
-    prefix: ''
-  optional: false
-  quantity: un chorrito
-  recipe: 159
-  unit: unit
 - id: 5078
   ingredient:
     name: perejil

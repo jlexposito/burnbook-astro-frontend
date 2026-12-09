@@ -4,6 +4,14 @@ created: '2026-02-08T15:46:07.444603+01:00'
 id: 155
 image: null
 ingredients:
+- id: 1979
+  ingredient:
+    name: aceite
+    prefix: de oliva
+  optional: false
+  quantity: '1'
+  recipe: 155
+  unit: unit
 - id: 1981
   ingredient:
     name: vinagre de Módena
@@ -42,14 +50,6 @@ ingredients:
     prefix: grandes (solo la parte blanca)
   optional: false
   quantity: '3'
-  recipe: 155
-  unit: unit
-- id: 1979
-  ingredient:
-    name: aceite de oliva
-    prefix: ''
-  optional: false
-  quantity: '1'
   recipe: 155
   unit: unit
 - id: 1980

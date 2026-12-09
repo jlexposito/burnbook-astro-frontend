@@ -6,8 +6,8 @@ image: /media/butter-chicken-323.jpg
 ingredients:
 - id: 3518
   ingredient:
-    name: aceite de oliva
-    prefix: ''
+    name: aceite
+    prefix: de oliva
   optional: false
   quantity: '1'
   recipe: 166

@@ -44,14 +44,6 @@ ingredients:
   quantity: '1'
   recipe: 275
   unit: al_gusto
-- id: 5234
-  ingredient:
-    name: aceite de oliva
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 275
-  unit: tablespoon
 - id: 5235
   ingredient:
     name: cebolla amarilla
@@ -204,6 +196,14 @@ ingredients:
   quantity: '1'
   recipe: 275
   unit: al_gusto
+- id: 5234
+  ingredient:
+    name: aceite
+    prefix: de oliva
+  optional: false
+  quantity: '1'
+  recipe: 275
+  unit: tablespoon
 references:
 - https://cooked.wiki/saved/e7ccb8b6-ea6a-4637-b38a-3c630b20fffa
 servings: 6

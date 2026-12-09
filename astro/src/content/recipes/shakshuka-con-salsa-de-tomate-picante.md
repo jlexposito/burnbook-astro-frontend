@@ -4,6 +4,14 @@ created: '2026-02-08T16:18:57.305508+01:00'
 id: 160
 image: null
 ingredients:
+- id: 2030
+  ingredient:
+    name: aceite
+    prefix: de oliva
+  optional: false
+  quantity: '1'
+  recipe: 160
+  unit: tablespoon
 - id: 2031
   ingredient:
     name: Pasta de chile
@@ -76,14 +84,6 @@ ingredients:
   quantity: '1'
   recipe: 160
   unit: teaspoon
-- id: 2030
-  ingredient:
-    name: aceite de oliva
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 160
-  unit: tablespoon
 - id: 2033
   ingredient:
     name: cebolla

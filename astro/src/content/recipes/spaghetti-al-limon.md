@@ -4,6 +4,14 @@ created: '2026-02-26T22:30:36.075457+01:00'
 id: 203
 image: /media/pasta_limon.png
 ingredients:
+- id: 3132
+  ingredient:
+    name: aceite
+    prefix: de oliva virgen extra
+  optional: false
+  quantity: '2'
+  recipe: 203
+  unit: tablespoon
 - id: 3127
   ingredient:
     name: Nata para cocinar
@@ -44,14 +52,6 @@ ingredients:
   quantity: '200'
   recipe: 203
   unit: gr
-- id: 3132
-  ingredient:
-    name: aceite de oliva virgen extra
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 203
-  unit: tablespoon
 - id: 3133
   ingredient:
     name: sal en escamas

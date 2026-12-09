@@ -4,6 +4,14 @@ created: '2026-02-12T20:46:27.789494+01:00'
 id: 171
 image: null
 ingredients:
+- id: 2148
+  ingredient:
+    name: aceite
+    prefix: de oliva suave para freír
+  optional: false
+  quantity: '1'
+  recipe: 171
+  unit: unit
 - id: 2142
   ingredient:
     name: berenjenas
@@ -104,14 +112,6 @@ ingredients:
   ingredient:
     name: ajo
     prefix: rallado
-  optional: false
-  quantity: '1'
-  recipe: 171
-  unit: unit
-- id: 2148
-  ingredient:
-    name: aceite de oliva
-    prefix: suave para freír
   optional: false
   quantity: '1'
   recipe: 171

@@ -6,8 +6,8 @@ image: /media/bravas-sauce-recipe-2.jpg
 ingredients:
 - id: 3956
   ingredient:
-    name: aceite de oliva
-    prefix: ''
+    name: aceite
+    prefix: de oliva
   optional: false
   quantity: '2'
   recipe: 215

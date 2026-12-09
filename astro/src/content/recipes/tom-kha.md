@@ -6,8 +6,8 @@ image: /media/Tom-Kha-Gai-tall2-9-1025x1536.webp
 ingredients:
 - id: 3077
   ingredient:
-    name: aceite de oliva virgen extra
-    prefix: ''
+    name: aceite
+    prefix: de oliva virgen extra
   optional: false
   quantity: '15'
   recipe: 152

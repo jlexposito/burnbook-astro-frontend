@@ -4,6 +4,14 @@ created: '2023-09-10T17:53:52.020006+02:00'
 id: 32
 image: /media/photo_2023-09-10_17-56-31.jpg
 ingredients:
+- id: 193
+  ingredient:
+    name: aceite
+    prefix: de oliva
+  optional: false
+  quantity: '1'
+  recipe: 32
+  unit: tablespoon
 - id: 188
   ingredient:
     name: patatas
@@ -23,14 +31,6 @@ ingredients:
 - id: 190
   ingredient:
     name: tomillo
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 32
-  unit: tablespoon
-- id: 193
-  ingredient:
-    name: aceite de oliva
     prefix: ''
   optional: false
   quantity: '1'
@@ -60,6 +60,14 @@ ingredients:
   quantity: '1'
   recipe: 32
   unit: tablespoon
+- id: 198
+  ingredient:
+    name: brócoli
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 32
+  unit: unit
 - id: 197
   ingredient:
     name: garbanzos
@@ -68,14 +76,6 @@ ingredients:
   quantity: '250'
   recipe: 32
   unit: gr
-- id: 198
-  ingredient:
-    name: brocoli
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 32
-  unit: unit
 - id: 199
   ingredient:
     name: tomates cherry

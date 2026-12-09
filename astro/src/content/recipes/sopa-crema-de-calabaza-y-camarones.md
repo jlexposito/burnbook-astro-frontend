@@ -6,8 +6,8 @@ image: null
 ingredients:
 - id: 1146
   ingredient:
-    name: aceite de oliva
-    prefix: ''
+    name: aceite
+    prefix: de oliva
   optional: true
   quantity: cantidad necesaria
   recipe: 94

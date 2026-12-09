@@ -4,6 +4,14 @@ created: '2023-09-10T16:54:36.337889+02:00'
 id: 18
 image: /media/Cauliflower-Fried-Rice-Recipe.jpg
 ingredients:
+- id: 4142
+  ingredient:
+    name: aceite
+    prefix: de oliva
+  optional: false
+  quantity: '2'
+  recipe: 18
+  unit: tablespoon
 - id: 4141
   ingredient:
     name: coliflor
@@ -12,14 +20,6 @@ ingredients:
   quantity: '300'
   recipe: 18
   unit: gr
-- id: 4142
-  ingredient:
-    name: aceite de oliva
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 18
-  unit: tablespoon
 - id: 4143
   ingredient:
     name: huevos

@@ -4,6 +4,14 @@ created: '2025-12-11T13:08:07.687908+01:00'
 id: 63
 image: null
 ingredients:
+- id: 821
+  ingredient:
+    name: aceite
+    prefix: de oliva virgen extra
+  optional: false
+  quantity: '2'
+  recipe: 63
+  unit: tablespoon
 - id: 809
   ingredient:
     name: coliflor
@@ -68,14 +76,6 @@ ingredients:
   quantity: '1'
   recipe: 63
   unit: teaspoon
-- id: 821
-  ingredient:
-    name: aceite de oliva virgen extra
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 63
-  unit: tablespoon
 - id: 813
   ingredient:
     name: ajo

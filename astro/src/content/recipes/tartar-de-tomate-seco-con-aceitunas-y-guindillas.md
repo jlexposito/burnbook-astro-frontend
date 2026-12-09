@@ -6,8 +6,8 @@ image: /media/tartar-tomate.jpg
 ingredients:
 - id: 3049
   ingredient:
-    name: aceite de oliva
-    prefix: ''
+    name: aceite
+    prefix: de oliva
   optional: false
   quantity: '100'
   recipe: 193

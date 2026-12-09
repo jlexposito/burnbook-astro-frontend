@@ -4,6 +4,14 @@ created: '2024-02-19T19:29:15.429411+01:00'
 id: 51
 image: /media/TOSTAS-NECTARINAS_2.jpg
 ingredients:
+- id: 421
+  ingredient:
+    name: aceite
+    prefix: de oliva
+  optional: false
+  quantity: '1'
+  recipe: 51
+  unit: teaspoon
 - id: 416
   ingredient:
     name: pan
@@ -39,14 +47,6 @@ ingredients:
 - id: 420
   ingredient:
     name: sesame seeds
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 51
-  unit: teaspoon
-- id: 421
-  ingredient:
-    name: aceite de oliva
     prefix: ''
   optional: false
   quantity: '1'

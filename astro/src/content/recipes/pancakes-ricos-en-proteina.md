@@ -4,6 +4,14 @@ created: '2024-02-19T20:06:13.359925+01:00'
 id: 55
 image: /media/pancakes.png
 ingredients:
+- id: 3278
+  ingredient:
+    name: aceite
+    prefix: de oliva
+  optional: false
+  quantity: '2'
+  recipe: 55
+  unit: tablespoon
 - id: 3275
   ingredient:
     name: tofu
@@ -28,14 +36,6 @@ ingredients:
   quantity: '130'
   recipe: 55
   unit: ml
-- id: 3278
-  ingredient:
-    name: aceite de oliva
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 55
-  unit: tablespoon
 - id: 3279
   ingredient:
     name: sal

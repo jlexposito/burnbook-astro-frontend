@@ -44,6 +44,14 @@ ingredients:
   quantity: '1'
   recipe: 261
   unit: unit
+- id: 4856
+  ingredient:
+    name: aceite
+    prefix: de oliva virgen extra
+  optional: false
+  quantity: '2'
+  recipe: 261
+  unit: tablespoon
 - id: 4855
   ingredient:
     name: pimiento rojo
@@ -52,14 +60,6 @@ ingredients:
   quantity: '160'
   recipe: 261
   unit: gr
-- id: 4856
-  ingredient:
-    name: aceite de oliva virgen extra
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 261
-  unit: tablespoon
 - id: 4857
   ingredient:
     name: cebolla roja

@@ -6,8 +6,8 @@ image: /media/Lemon-Mint-Garbanzo-Bean-Salad.jpg
 ingredients:
 - id: 735
   ingredient:
-    name: aceite de oliva
-    prefix: ''
+    name: aceite
+    prefix: de oliva
   optional: false
   quantity: '4'
   recipe: 3

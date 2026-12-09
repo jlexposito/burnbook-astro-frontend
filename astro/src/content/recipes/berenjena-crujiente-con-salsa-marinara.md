@@ -4,6 +4,14 @@ created: '2024-02-19T19:57:07.733736+01:00'
 id: 54
 image: /media/berenjenas-marinara.jpg
 ingredients:
+- id: 4166
+  ingredient:
+    name: aceite
+    prefix: de oliva
+  optional: false
+  quantity: '2'
+  recipe: 54
+  unit: tablespoon
 - id: 4160
   ingredient:
     name: berenjena
@@ -52,14 +60,6 @@ ingredients:
   quantity: '1'
   recipe: 54
   unit: teaspoon
-- id: 4166
-  ingredient:
-    name: aceite de oliva
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 54
-  unit: tablespoon
 - id: 4167
   ingredient:
     name: orégano

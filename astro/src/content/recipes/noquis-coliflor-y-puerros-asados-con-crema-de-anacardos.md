@@ -4,6 +4,14 @@ created: '2026-02-28T14:22:56.972945+01:00'
 id: 214
 image: null
 ingredients:
+- id: 3782
+  ingredient:
+    name: aceite
+    prefix: de oliva
+  optional: false
+  quantity: '13'
+  recipe: 214
+  unit: teaspoon
 - id: 3779
   ingredient:
     name: ñoquis
@@ -28,14 +36,6 @@ ingredients:
   quantity: '2'
   recipe: 214
   unit: unit
-- id: 3782
-  ingredient:
-    name: aceite de oliva
-    prefix: ''
-  optional: false
-  quantity: '13'
-  recipe: 214
-  unit: teaspoon
 - id: 3783
   ingredient:
     name: sirope de arce

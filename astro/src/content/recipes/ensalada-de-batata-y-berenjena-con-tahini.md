@@ -20,6 +20,14 @@ ingredients:
   quantity: '2'
   recipe: 190
   unit: unit
+- id: 2400
+  ingredient:
+    name: aceite
+    prefix: de oliva
+  optional: false
+  quantity: '7'
+  recipe: 190
+  unit: tablespoon
 - id: 2395
   ingredient:
     name: lechuga romana
@@ -52,14 +60,6 @@ ingredients:
   quantity: '1'
   recipe: 190
   unit: unit
-- id: 2400
-  ingredient:
-    name: aceite de oliva
-    prefix: ''
-  optional: false
-  quantity: '7'
-  recipe: 190
-  unit: tablespoon
 - id: 2401
   ingredient:
     name: vinagre de sidra de manzana

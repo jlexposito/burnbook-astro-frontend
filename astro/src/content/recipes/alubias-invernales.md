@@ -4,6 +4,14 @@ created: '2026-02-08T16:27:46.288211+01:00'
 id: 161
 image: /media/alubias-con-huevo.png
 ingredients:
+- id: 3909
+  ingredient:
+    name: aceite
+    prefix: de oliva virgen extra
+  optional: false
+  quantity: '2'
+  recipe: 161
+  unit: tablespoon
 - id: 3901
   ingredient:
     name: alubias
@@ -68,14 +76,6 @@ ingredients:
   quantity: '1'
   recipe: 161
   unit: unit
-- id: 3909
-  ingredient:
-    name: aceite de oliva virgen extra
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 161
-  unit: tablespoon
 - id: 3910
   ingredient:
     name: pimienta negra
