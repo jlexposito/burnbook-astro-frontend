@@ -70,7 +70,7 @@ export default function RecipeForm(props: {
   });
 
   const selectedStatusValue = createMemo(() => {
-    return statusOptionsArray().find((option: any) => option?.value === status);
+    return statusOptionsArray().find((option) => option.value === status);
   });
 
   const StatusesConfig = createMemo(() => {
@@ -275,7 +275,6 @@ export default function RecipeForm(props: {
                 name="title"
                 label="Nombre"
                 autocomplete="off"
-                // dynamicValue={name}
                 value={recipe?.data?.title}
                 required={true}
               />

@@ -1,5 +1,5 @@
 // solid Select
-import { Select } from "@thisbeyond/solid-select";
+import { Select, createOptions } from "@thisbeyond/solid-select";
 
 // custom css
 import "@styles/SelectInput.css";
@@ -9,17 +9,19 @@ import type { Component } from "solid-js";
 import { createUniqueId, createSignal, splitProps } from "solid-js";
 
 import LabelComponent from "@solidcomponents/formComponents/LabelComponent";
+import type { SelectOption } from "@solidcomponents/formComponents/utils";
 import { twMerge } from "tailwind-merge";
 
 const SelectInput: Component<{
-  config: any;
+  /** What createOptions() returns (options, filterable, …) */
+  config: ReturnType<typeof createOptions>;
   label: string;
   name: string;
   /** The selected option (as created by createOptionsArray) or its value */
-  initialValue: any;
+  initialValue?: SelectOption | string;
   classes?: string;
   required?: boolean;
-  format?: any;
+  format?: (item: SelectOption, type: "option" | "value") => string;
 }> = (props) => {
   const inputId = createUniqueId();
   const [local, otherProps] = splitProps(props, [
@@ -28,22 +30,16 @@ const SelectInput: Component<{
     "label",
     "initialValue",
     "format",
-    // "onChangeCallback",
   ]);
   const initialValue = local.initialValue;
 
-  const onChange = (item: any) => {
-    const onChangeCallback = props.config?.onChangeCallback;
-    if (typeof onChangeCallback !== "undefined") {
-      onChangeCallback(item);
-    }
+  const onChange = (item: SelectOption | null) => {
     if (item) {
       setValue(item?.value ? item.value : item.label);
     }
   };
 
-  // config comes from createOptions() (options, filterable, …): untyped on purpose
-  const config = (): any => ({ placeholder: "", ...otherProps.config });
+  const config = () => ({ placeholder: "", ...otherProps.config });
 
   // The hidden input needs the option's value: an option object here would
   // be sent to the API as "[object Object]"

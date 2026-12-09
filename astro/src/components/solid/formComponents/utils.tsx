@@ -45,11 +45,18 @@ export const removeElement = <T extends formValues>(
   }
 };
 
+/** An option for the select inputs: the source element plus label and value */
+export type SelectOption = Partial<Ingredient & Unit & ComboboxOption> & {
+  label?: string;
+  value?: string;
+  disabled?: boolean;
+};
+
 // Also receives ready-made ComboboxOptions: their own label/value win via ...opt
 export const createOptionsArray = (
   elements: Array<Ingredient | Unit | ComboboxOption>,
-) => {
-  const options: any[] = [];
+): SelectOption[] => {
+  const options: SelectOption[] = [];
   for (let i = 0; i < elements?.length; i++) {
     const opt = elements[i];
     if (typeof opt !== "object") {
@@ -68,15 +75,6 @@ export const createOptionsArray = (
     });
   }
   return options;
-};
-
-export const formatOptions = (item: any, type: "option" | "value") => {
-  const label = item?.label ? item.label : "error";
-  if (type === "option") {
-    return label;
-  }
-  const value = item?.value;
-  return value ? value : label;
 };
 
 /**

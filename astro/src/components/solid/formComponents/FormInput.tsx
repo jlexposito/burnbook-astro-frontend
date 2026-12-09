@@ -19,13 +19,17 @@ type Test<T extends InputTypes = InputTypes> = {
   id?: string;
   name?: string;
   label?: string;
-  dynamicValue?: any | null;
   required?: boolean;
-  onChange?: any;
+  /** Called with the field's id and new value */
+  onChange?: (id: string, value: string) => void;
   classes?: string;
 } & (T extends "textarea"
-  ? JSX.TextareaHTMLAttributes<HTMLTextAreaElement> & { type: T }
-  : JSX.InputHTMLAttributes<HTMLInputElement> & { type?: T });
+  ? Omit<JSX.TextareaHTMLAttributes<HTMLTextAreaElement>, "onChange"> & {
+      type: T;
+    }
+  : Omit<JSX.InputHTMLAttributes<HTMLInputElement>, "onChange"> & {
+      type?: T;
+    });
 
 const FormInput: Component<Test> = (props) => {
   const fallbackId = createUniqueId();
@@ -35,7 +39,7 @@ const FormInput: Component<Test> = (props) => {
   const [_local, htmlattributes] = splitProps(props, [
     "label",
     "onChange",
-  ]) as SplitProps<typeof props, ["label"[]]>;
+  ]) as SplitProps<typeof props, [("label" | "onChange")[]]>;
 
   return (
     <>
