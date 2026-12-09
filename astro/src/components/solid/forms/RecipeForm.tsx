@@ -335,7 +335,9 @@ export default function RecipeForm(props: {
                     ) : (
                       <OptimizedImage
                         class="h-[128px] w-full object-cover md:h-[256px]"
-                        width={256}
+                        // The column sizes itself to the image: start at its
+                        // minimum width (min-w-[160px]) at the desktop height
+                        width={160}
                         height={256}
                         altTitle={recipe.data?.title}
                         filename={image()}
