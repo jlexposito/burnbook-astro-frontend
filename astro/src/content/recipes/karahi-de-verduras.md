@@ -4,6 +4,14 @@ created: '2026-03-13T15:59:42.579154+01:00'
 id: 242
 image: null
 ingredients:
+- id: 4453
+  ingredient:
+    name: aceite vegetal
+    prefix: ''
+  optional: false
+  quantity: 6-7
+  recipe: 242
+  unit: tablespoon
 - id: 4449
   ingredient:
     name: semillas de cilantro
@@ -26,14 +34,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '1'
-  recipe: 242
-  unit: tablespoon
-- id: 4453
-  ingredient:
-    name: aceite o ghee
-    prefix: ''
-  optional: false
-  quantity: 6-7
   recipe: 242
   unit: tablespoon
 - id: 4454

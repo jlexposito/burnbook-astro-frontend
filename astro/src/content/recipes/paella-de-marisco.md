@@ -6,7 +6,7 @@ image: null
 ingredients:
 - id: 4676
   ingredient:
-    name: calamar
+    name: calamares
     prefix: ''
   optional: false
   quantity: '1'

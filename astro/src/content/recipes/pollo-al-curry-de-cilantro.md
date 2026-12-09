@@ -6,8 +6,8 @@ image: null
 ingredients:
 - id: 3005
   ingredient:
-    name: aceite vegetal o ghee
-    prefix: ''
+    name: aceite vegetal
+    prefix: o ghee
   optional: false
   quantity: 4-5
   recipe: 197
