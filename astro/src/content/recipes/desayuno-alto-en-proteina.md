@@ -4,6 +4,14 @@ created: '2026-10-27T23:56:12.733918+01:00'
 id: 264
 image: null
 ingredients:
+- id: 4797
+  ingredient:
+    name: canela
+    prefix: en polvo
+  optional: false
+  quantity: '0.5'
+  recipe: 264
+  unit: teaspoon
 - id: 4785
   ingredient:
     name: semillas de chía
@@ -84,14 +92,6 @@ ingredients:
   quantity: '0.5'
   recipe: 264
   unit: cup
-- id: 4797
-  ingredient:
-    name: canela en polvo
-    prefix: ''
-  optional: false
-  quantity: '0.5'
-  recipe: 264
-  unit: teaspoon
 - id: 4798
   ingredient:
     name: agua

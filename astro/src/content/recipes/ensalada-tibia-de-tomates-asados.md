@@ -36,6 +36,14 @@ ingredients:
   quantity: '1'
   recipe: 274
   unit: unit
+- id: 5224
+  ingredient:
+    name: canela
+    prefix: molida
+  optional: false
+  quantity: '1'
+  recipe: 274
+  unit: unit
 - id: 5216
   ingredient:
     name: jengibre
@@ -79,14 +87,6 @@ ingredients:
 - id: 5222
   ingredient:
     name: tomillo fresco
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 274
-  unit: unit
-- id: 5224
-  ingredient:
-    name: canela molida
     prefix: ''
   optional: false
   quantity: '1'

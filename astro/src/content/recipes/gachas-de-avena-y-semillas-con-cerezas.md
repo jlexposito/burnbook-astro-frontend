@@ -4,6 +4,14 @@ created: '2026-11-08T19:47:46.337118+01:00'
 id: 273
 image: null
 ingredients:
+- id: 5211
+  ingredient:
+    name: canela
+    prefix: molida
+  optional: false
+  quantity: '1'
+  recipe: 273
+  unit: teaspoon
 - id: 5206
   ingredient:
     name: copos de avena (laminada)
@@ -44,14 +52,6 @@ ingredients:
   quantity: '10'
   recipe: 273
   unit: gr
-- id: 5211
-  ingredient:
-    name: canela molida
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 273
-  unit: teaspoon
 - id: 5212
   ingredient:
     name: cerezas (congeladas)

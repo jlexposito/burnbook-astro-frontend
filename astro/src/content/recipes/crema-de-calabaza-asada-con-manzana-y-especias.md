@@ -116,14 +116,6 @@ ingredients:
   quantity: '0.5'
   recipe: 275
   unit: teaspoon
-- id: 5245
-  ingredient:
-    name: canela molida
-    prefix: ''
-  optional: false
-  quantity: '0.5'
-  recipe: 275
-  unit: teaspoon
 - id: 5246
   ingredient:
     name: nuez moscada
@@ -200,6 +192,14 @@ ingredients:
   ingredient:
     name: comino
     prefix: molido
+  optional: false
+  quantity: '0.5'
+  recipe: 275
+  unit: teaspoon
+- id: 5245
+  ingredient:
+    name: canela
+    prefix: molida
   optional: false
   quantity: '0.5'
   recipe: 275

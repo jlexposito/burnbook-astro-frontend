@@ -4,6 +4,14 @@ created: '2026-02-18T13:16:33.714845+01:00'
 id: 180
 image: /media/Homemade-Chunky-Granola-2-594x594.webp
 ingredients:
+- id: 3775
+  ingredient:
+    name: canela
+    prefix: en polvo
+  optional: false
+  quantity: '1'
+  recipe: 180
+  unit: al_gusto
 - id: 3774
   ingredient:
     name: frutos secos
@@ -12,14 +20,6 @@ ingredients:
   quantity: '75'
   recipe: 180
   unit: gr
-- id: 3775
-  ingredient:
-    name: canela en polvo
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 180
-  unit: al_gusto
 - id: 3776
   ingredient:
     name: sal

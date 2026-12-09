@@ -76,6 +76,14 @@ ingredients:
   quantity: '1.5'
   recipe: 24
   unit: teaspoon
+- id: 3605
+  ingredient:
+    name: canela
+    prefix: en polvo
+  optional: false
+  quantity: '1'
+  recipe: 24
+  unit: teaspoon
 - id: 3604
   ingredient:
     name: celeriac
@@ -84,14 +92,6 @@ ingredients:
   quantity: '2'
   recipe: 24
   unit: unit
-- id: 3605
-  ingredient:
-    name: canela en polvo
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 24
-  unit: teaspoon
 - id: 3607
   ingredient:
     name: cayena

@@ -20,14 +20,6 @@ ingredients:
   quantity: '1'
   recipe: 231
   unit: l
-- id: 4307
-  ingredient:
-    name: canela en rama
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 231
-  unit: unit
 - id: 4309
   ingredient:
     name: corteza de naranja
@@ -52,10 +44,18 @@ ingredients:
   quantity: '100'
   recipe: 231
   unit: gr
+- id: 4307
+  ingredient:
+    name: canela
+    prefix: en rama
+  optional: false
+  quantity: '1'
+  recipe: 231
+  unit: unit
 - id: 4312
   ingredient:
-    name: canela molida
-    prefix: ''
+    name: canela
+    prefix: molida
   optional: false
   quantity: '1'
   recipe: 231

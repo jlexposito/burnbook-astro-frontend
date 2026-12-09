@@ -76,14 +76,6 @@ ingredients:
   quantity: '1'
   recipe: 206
   unit: teaspoon
-- id: 3215
-  ingredient:
-    name: canela en polvo
-    prefix: ''
-  optional: false
-  quantity: ½
-  recipe: 206
-  unit: teaspoon
 - id: 3216
   ingredient:
     name: lentejas rojas
@@ -92,6 +84,14 @@ ingredients:
   quantity: 1 ½
   recipe: 206
   unit: cup
+- id: 3215
+  ingredient:
+    name: canela
+    prefix: en polvo
+  optional: false
+  quantity: ½
+  recipe: 206
+  unit: teaspoon
 - id: 3217
   ingredient:
     name: tomates troceados
