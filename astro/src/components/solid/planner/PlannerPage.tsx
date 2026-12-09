@@ -74,8 +74,10 @@ export default function PlannerPage() {
     setShowList(false);
     window.scrollTo(0, 0);
   };
+  // Ticked lines are what the cook already has: left out of the copy
+  const toBuy = () => groups().filter((g) => !checked().includes(g.key)).length;
   const copyList = async () => {
-    const ok = await copyText(shoppingListText(groups()));
+    const ok = await copyText(shoppingListText(groups(), checked()));
     setCopyState(ok ? "copied" : "failed");
     setTimeout(() => setCopyState(""), 2500);
   };
@@ -215,18 +217,44 @@ export default function PlannerPage() {
         <Match when={showList()}>
           <div class="mb-2 flex flex-wrap items-center justify-between gap-3">
             <h1 class="text-3xl font-bold text-primary">Lista de la compra</h1>
-            <div class="flex flex-wrap gap-2">
+            <button type="button" class="toolbar-button" onClick={goToRecipes}>
+              <span aria-hidden="true">←</span>
+              <span>Volver al plan</span>
+            </button>
+          </div>
+          <Show when={copyState() === "failed"}>
+            <p class="errors mb-2" role="alert">
+              No se ha podido copiar la lista. Selecciónala y cópiala a mano.
+            </p>
+          </Show>
+          <p class="mb-6 text-gray-700">
+            Para{" "}
+            {planned()
+              .map(
+                ({ recipe, servings }) =>
+                  `${recipe.title} (${servings} ${servings === 1 ? "ración" : "raciones"})`,
+              )
+              .join(", ")}
+            .
+          </p>
+
+          <div class="rounded-lg border-2 border-secondary-dark/40 bg-white">
+            <div class="flex items-start justify-between gap-3 border-b-2 border-secondary-dark/40 p-4">
+              <p class="min-w-0 flex-1 text-sm text-gray-700">
+                Marca lo que ya tienes: se tacha y no se copia en la lista.
+                <span class="block font-semibold text-primary">
+                  {toBuy()} de {groups().length} por comprar
+                </span>
+              </p>
               <button
                 type="button"
-                class="toolbar-button"
-                onClick={goToRecipes}
-              >
-                <span aria-hidden="true">←</span>
-                <span>Volver al plan</span>
-              </button>
-              <button
-                type="button"
-                class="toolbar-button-primary"
+                class="toolbar-button-primary shrink-0 disabled:hover:bg-primary!"
+                disabled={toBuy() === 0}
+                title={
+                  toBuy() === 0
+                    ? "Lo tienes todo: no hay nada que copiar"
+                    : "Copia lo que falta (sin lo marcado)"
+                }
                 onClick={copyList}
               >
                 <svg
@@ -250,76 +278,67 @@ export default function PlannerPage() {
                 </span>
               </button>
             </div>
-          </div>
-          <Show when={copyState() === "failed"}>
-            <p class="errors mb-2" role="alert">
-              No se ha podido copiar la lista. Selecciónala y cópiala a mano.
-            </p>
-          </Show>
-          <p class="mb-6 text-gray-700">
-            Para{" "}
-            {planned()
-              .map(
-                ({ recipe, servings }) =>
-                  `${recipe.title} (${servings} ${servings === 1 ? "ración" : "raciones"})`,
-              )
-              .join(", ")}
-            .
-          </p>
-
-          <ul class="divide-y divide-secondary-dark/40 rounded-lg border-2 border-secondary-dark/40 bg-white">
-            <For each={groups()}>
-              {(group) => {
-                const id = `plan-item-${group.key.replace(/[^a-z0-9]+/g, "-")}`;
-                const isChecked = () => checked().includes(group.key);
-                return (
-                  <li class="p-4">
-                    <label
-                      for={id}
-                      class="flex cursor-pointer items-start gap-3"
-                    >
-                      <input
-                        id={id}
-                        type="checkbox"
-                        class="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-primary"
-                        checked={isChecked()}
-                        onChange={() => togglePlanChecked(group.key)}
-                      />
-                      <span
-                        class={isChecked() ? "line-through opacity-60" : ""}
+            <ul class="divide-y divide-secondary-dark/40">
+              <For each={groups()}>
+                {(group) => {
+                  const id = `plan-item-${group.key.replace(/[^a-z0-9]+/g, "-")}`;
+                  const isChecked = () => checked().includes(group.key);
+                  return (
+                    <li class="p-4">
+                      <label
+                        for={id}
+                        class="flex cursor-pointer items-start gap-3"
                       >
-                        <span class="text-lg font-semibold">{group.name}</span>
-                        <Show when={group.total.length}>
-                          <span class="text-lg">
-                            : {group.total.join(" + ")}
+                        <input
+                          id={id}
+                          type="checkbox"
+                          class="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-primary"
+                          checked={isChecked()}
+                          onChange={() => togglePlanChecked(group.key)}
+                        />
+                        <span
+                          class={isChecked() ? "line-through opacity-60" : ""}
+                        >
+                          <span class="text-lg font-semibold">
+                            {group.name}
                           </span>
-                        </Show>
-                        <Show when={group.optionalTotal.length}>
-                          <span class="text-gray-600">
-                            {group.total.length ? " · " : ": "}
-                            opcional {group.optionalTotal.join(" + ")}
-                          </span>
-                        </Show>
-                      </span>
-                    </label>
-                    <ul class="mt-1 ml-8 space-y-0.5 text-sm text-gray-700">
-                      <For each={group.sources}>
-                        {(source) => (
-                          <li>
-                            <span class="font-medium">{source.title}:</span>{" "}
-                            {source.text}
-                            <Show when={source.optional}>
-                              <OptionalBadge />
-                            </Show>
-                          </li>
-                        )}
-                      </For>
-                    </ul>
-                  </li>
-                );
-              }}
-            </For>
-          </ul>
+                          <Show when={group.total.length}>
+                            <span class="text-lg">
+                              : {group.total.join(" + ")}
+                            </span>
+                          </Show>
+                          <Show when={group.optionalTotal.length}>
+                            <span class="text-gray-600">
+                              {group.total.length ? " · " : ": "}
+                              opcional {group.optionalTotal.join(" + ")}
+                            </span>
+                          </Show>
+                        </span>
+                      </label>
+                      <details class="mt-1 ml-8 text-sm text-gray-700">
+                        <summary class="w-fit cursor-pointer text-gray-600 select-none hover:text-primary">
+                          De qué receta ({group.sources.length})
+                        </summary>
+                        <ul class="mt-1 space-y-0.5">
+                          <For each={group.sources}>
+                            {(source) => (
+                              <li>
+                                <span class="font-medium">{source.title}:</span>{" "}
+                                {source.text}
+                                <Show when={source.optional}>
+                                  <OptionalBadge />
+                                </Show>
+                              </li>
+                            )}
+                          </For>
+                        </ul>
+                      </details>
+                    </li>
+                  );
+                }}
+              </For>
+            </ul>
+          </div>
 
           <div class="mt-6">
             <button type="button" class="toolbar-button" onClick={goToRecipes}>

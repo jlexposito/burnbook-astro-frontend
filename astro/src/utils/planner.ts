@@ -252,9 +252,16 @@ export function groupIngredients(
     .sort((a, b) => a.key.localeCompare(b.key, "es"));
 }
 
-/** The shopping list as plain text, to copy and paste. */
-export function shoppingListText(groups: PlanGroup[]): string {
+/**
+ * The shopping list as plain text, to copy and paste, without the groups in
+ * `have` (keys of what the cook already has).
+ */
+export function shoppingListText(
+  groups: PlanGroup[],
+  have: string[] = [],
+): string {
   return groups
+    .filter((group) => !have.includes(group.key))
     .map((group) => {
       const parts = [group.total.join(" + ")];
       if (group.optionalTotal.length)

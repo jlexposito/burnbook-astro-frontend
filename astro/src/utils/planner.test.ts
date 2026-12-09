@@ -156,6 +156,15 @@ describe("groupIngredients", () => {
     expect(eggs.total).toEqual(["3-4"]);
   });
 
+  it("leaves out of the text what the cook already has", () => {
+    expect(shoppingListText(groups, ["ajo", "sal", "limon"])).toBe(
+      [
+        "- cilantro: al gusto, opcional: un puñado",
+        "- leche de coco: 1.8 l",
+      ].join("\n"),
+    );
+  });
+
   it("writes a plain-text list", () => {
     expect(shoppingListText(groups)).toBe(
       [
