@@ -173,7 +173,8 @@ export function parseIngredients(
   text: string,
 ): Promise<{ status: number; data: unknown }> {
   // The DEV check first lets production builds drop the mock entirely
-  if (import.meta.env.DEV && geminiMock()) return mockParseIngredients();
+  const mock = import.meta.env.DEV && geminiMock();
+  if (mock) return mockParseIngredients(mock);
   return withSession(async (accessToken) => {
     const response = await axiosClientNoIntercept.post(
       "/ingredients/parse/",

@@ -87,11 +87,13 @@ export async function mockGetRecipeImport(): Promise<{
   return { status: 200, data: done ? importResult : { status: "pending" } };
 }
 
-export async function mockParseIngredients(): Promise<{
+/** ?mock=failed: Gemini unavailable (503); otherwise three rows. */
+export async function mockParseIngredients(mode: string): Promise<{
   status: number;
   data: unknown;
 }> {
   await wait(PASTE_MS);
+  if (mode === "failed") return { status: 503, data: {} };
   return {
     status: 200,
     data: {
