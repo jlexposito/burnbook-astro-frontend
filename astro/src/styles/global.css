@@ -117,10 +117,23 @@
   }
 }
 
-/* Recipe page toolbar (edit, cooking mode, print). The "!" beats the
-   un-layered button rule above. */
+/* Recipe page toolbar buttons (ToolbarButton.astro). The "!" beats the
+   un-layered button rule above. A segment is one half of a joined pair
+   (A−/A+), inside a toolbar-group. */
+@utility toolbar-button-colors {
+  @apply text-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-primary-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-primary aria-pressed:bg-primary aria-pressed:text-white;
+}
+
 @utility toolbar-button {
-  @apply flex items-center gap-2 rounded-full border-2! border-primary! bg-white px-4! py-1.5! text-sm text-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent disabled:cursor-not-allowed disabled:opacity-50;
+  @apply flex toolbar-button-colors items-center gap-2 rounded-full border-2! border-primary! bg-white px-4! py-1.5! text-sm focus-visible:outline-offset-2 disabled:hover:bg-white;
+}
+
+@utility toolbar-segment {
+  @apply flex toolbar-button-colors items-center gap-2 border-0! px-3! py-1.5! text-sm leading-5 focus-visible:-outline-offset-2;
+}
+
+@utility toolbar-group {
+  @apply flex items-center overflow-hidden rounded-full border-2 border-primary bg-white;
 }
 
 /* ========= Tag system ========= */

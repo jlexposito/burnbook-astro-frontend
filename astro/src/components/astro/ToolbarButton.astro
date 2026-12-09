@@ -1,0 +1,40 @@
+---
+// One button of the recipe toolbar: a link when given `href`, a button
+// otherwise. Other attributes (title, aria-*, data-*, hidden…) go on the
+// element. The label is marked with data-toolbar-label, for scripts that
+// change it. `segment` is for a joined pair inside a toolbar-group (A−/A+).
+import { Icon } from "astro-icon/components";
+import type { HTMLAttributes } from "astro/types";
+
+type Props = Omit<HTMLAttributes<"button">, "class"> & {
+  label: string;
+  /** An icon from the `ic` (Material) set, e.g. "ic:outline-print" */
+  icon?: string;
+  href?: string;
+  segment?: boolean;
+  class?: string;
+};
+
+const {
+  label,
+  icon,
+  href,
+  segment = false,
+  class: extraClass = "",
+  ...attributes
+} = Astro.props;
+
+const classes = `${segment ? "toolbar-segment" : "toolbar-button"} ${extraClass}`;
+---
+
+{href ? (
+  <a href={href} class={classes} {...(attributes as HTMLAttributes<"a">)}>
+    {icon && <Icon name={icon} class="h-5 w-5" aria-hidden="true" />}
+    <span data-toolbar-label>{label}</span>
+  </a>
+) : (
+  <button type="button" class={classes} {...attributes}>
+    {icon && <Icon name={icon} class="h-5 w-5" aria-hidden="true" />}
+    <span data-toolbar-label>{label}</span>
+  </button>
+)}

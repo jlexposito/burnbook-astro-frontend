@@ -1,32 +1,26 @@
 ---
 // "A−" / "A+": the recipe's text size, remembered between visits. The scale
 // itself is applied in <head> (MarkdownRecipeLayout) before the first paint.
+import ToolbarButton from "@astrocomponents/ToolbarButton.astro";
 ---
 
-<div
-  class="flex items-center overflow-hidden rounded-full border-2 border-primary"
-  role="group"
-  aria-label="Tamaño del texto"
->
-  <button
-    type="button"
-    class="border-0! px-3! py-1.5! text-sm leading-5 text-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-primary"
+<div class="toolbar-group" role="group" aria-label="Tamaño del texto">
+  <ToolbarButton
+    segment
+    label="A−"
     aria-label="Reducir el texto"
     title="Reducir el texto"
     data-text-step="-1"
-  >
-    A−
-  </button>
+  />
   <span class="h-5 w-0.5 bg-primary" aria-hidden="true"></span>
-  <button
-    type="button"
-    class="border-0! px-3! py-1.5! text-lg leading-5 text-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-primary"
+  <ToolbarButton
+    segment
+    label="A+"
+    class="text-lg"
     aria-label="Aumentar el texto"
     title="Aumentar el texto"
     data-text-step="1"
-  >
-    A+
-  </button>
+  />
 </div>
 
 <script>
