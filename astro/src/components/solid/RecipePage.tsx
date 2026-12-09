@@ -17,7 +17,7 @@ import { searchRecipes } from "@utils/recipeSearch";
 import RecipeCard from "@solidcomponents/RecipeCard";
 import RecipeFilters from "@solidcomponents/RecipeFilters";
 import PlannerBar from "@solidcomponents/planner/PlannerBar";
-import PlanToggleButton from "@solidcomponents/planner/PlanToggleButton";
+import PlanCardBadge from "@solidcomponents/planner/PlanCardBadge";
 
 export default function RecipePage(props: {
   recipes: RecipeSummary[];
@@ -76,6 +76,10 @@ export default function RecipePage(props: {
     }
   };
   const planCount = () => (mounted() ? Object.keys(plan()).length : 0);
+  const togglePlan = (recipe: RecipeSummary) =>
+    recipe.slug in plan()
+      ? removeFromPlan(recipe.slug)
+      : addToPlan(recipe.slug, recipe.servings);
 
   // ---- Tags ----
   const tags = () => props.tags ?? [];
@@ -236,22 +240,23 @@ export default function RecipePage(props: {
         >
           <For each={recipesToRender()}>
             {(recipe, index) => (
-              <div class="relative">
+              // In planner mode a click anywhere on the card adds the recipe
+              // to the plan (or takes it out) instead of opening it
+              <div
+                class="group relative"
+                onClick={(event) => {
+                  if (!mounted() || !plannerMode()) return;
+                  event.preventDefault();
+                  togglePlan(recipe);
+                }}
+              >
                 <RecipeCard
                   recipe={recipe}
                   lazyLoad={index() + 1 > lazyLoadStartIndex()}
                   highFetchPriority={index() + 1 <= highFetchPriorityIndex()}
                 />
                 <Show when={mounted() && plannerMode()}>
-                  <PlanToggleButton
-                    title={recipe.title}
-                    inPlan={recipe.slug in plan()}
-                    onToggle={() =>
-                      recipe.slug in plan()
-                        ? removeFromPlan(recipe.slug)
-                        : addToPlan(recipe.slug, recipe.servings)
-                    }
-                  />
+                  <PlanCardBadge inPlan={recipe.slug in plan()} />
                 </Show>
               </div>
             )}
