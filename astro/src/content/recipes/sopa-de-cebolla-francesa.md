@@ -4,6 +4,14 @@ created: '2025-12-11T13:47:35.737057+01:00'
 id: 68
 image: /media/sopa-de-cebolla.jpg
 ingredients:
+- id: 2708
+  ingredient:
+    name: pan tostado
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 68
+  unit: unit
 - id: 2702
   ingredient:
     name: cebolla
@@ -44,14 +52,6 @@ ingredients:
   quantity: '1'
   recipe: 68
   unit: l
-- id: 2708
-  ingredient:
-    name: Pan torrado
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 68
-  unit: unit
 - id: 2709
   ingredient:
     name: Queso Comté

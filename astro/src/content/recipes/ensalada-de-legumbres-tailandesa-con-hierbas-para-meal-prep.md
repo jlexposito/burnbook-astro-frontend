@@ -12,14 +12,6 @@ ingredients:
   quantity: '1'
   recipe: 133
   unit: unit
-- id: 4081
-  ingredient:
-    name: pepinos
-    prefix: pequeños, picados
-  optional: false
-  quantity: '5'
-  recipe: 133
-  unit: unit
 - id: 4083
   ingredient:
     name: repollo verde
@@ -34,6 +26,14 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '1'
+  recipe: 133
+  unit: unit
+- id: 4081
+  ingredient:
+    name: pepino
+    prefix: pequeños, picados
+  optional: false
+  quantity: '5'
   recipe: 133
   unit: unit
 - id: 4088
