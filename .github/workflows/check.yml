@@ -57,23 +57,9 @@ jobs:
       - name: Build
         run: pnpm run build
 
-      # Browser smoke tests on the build (astro/e2e/): pages load, the
-      # planner and recipe tools work, no CSP violation, offline copies
-      - name: Cache Playwright's browser
-        id: playwright-cache
-        uses: actions/cache@v5
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ hashFiles('astro/pnpm-lock.yaml') }}
-
-      - name: Install Playwright's browser
-        run: |
-          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" = "true" ]; then
-            pnpm exec playwright install-deps chromium
-          else
-            pnpm exec playwright install --with-deps chromium
-          fi
-
+      # Browser smoke tests on the build (astro/tests/e2e/): pages load, the
+      # planner and recipe tools work, no CSP violation, offline copies.
+      # They use the runner's own Google Chrome: nothing to install
       - name: Browser smoke tests
         run: pnpm run test:e2e
 

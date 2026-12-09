@@ -1,7 +1,11 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 
-import { addCspMeta, scriptSrc, styleSrc } from "./inline-csp.mjs";
+import {
+  addCspMeta,
+  scriptSrc,
+  styleSrc,
+} from "../../integrations/inline-csp.mjs";
 
 const hash = (body: string) =>
   `'sha256-${createHash("sha256").update(body, "utf8").digest("base64")}'`;
