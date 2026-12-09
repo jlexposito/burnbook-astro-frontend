@@ -7,7 +7,7 @@ import path from "path";
 import sitemap from "@astrojs/sitemap";
 import solidJs from "@astrojs/solid-js";
 
-import inlineScriptCsp from "./integrations/inline-script-csp.mjs";
+import inlineCsp from "./integrations/inline-csp.mjs";
 
 const SITE = "https://burnbook.zh0nb.com";
 
@@ -83,8 +83,8 @@ export default defineConfig({
         },
       },
     }),
-    // Last: hashes the inline scripts of the final (compressed) HTML
-    inlineScriptCsp(),
+    // Last: hashes the inline scripts and styles of the final (compressed) HTML
+    inlineCsp(),
   ],
 
   vite: {

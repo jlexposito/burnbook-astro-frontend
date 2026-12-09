@@ -154,3 +154,24 @@ export function parseQuantity(
     style: a.style !== "decimal" ? a.style : b.style,
   };
 }
+
+/**
+ * An ingredient's quantity for `factor` times the servings. Counted items
+ * ("3 huevos", unit "unit") use kitchen fractions ("2 1/3", not "2.33"); the
+ * rest keep their notation (see scaleQuantity).
+ */
+export function scaleIngredientQuantity(
+  ingredient: Pick<RecipeIngredient, "quantity" | "unit">,
+  factor: number,
+): string {
+  const quantity = ingredient.quantity ?? "";
+  if (factor === 1 || ingredient.unit !== "unit") {
+    return scaleQuantity(quantity, factor);
+  }
+  const parsed = parseQuantity(quantity);
+  if (!parsed) return quantity;
+  const [min, max] = [parsed.min * factor, parsed.max * factor];
+  return min === max
+    ? formatNumber(min, "slash")
+    : `${formatNumber(min, "slash")}-${formatNumber(max, "slash")}`;
+}

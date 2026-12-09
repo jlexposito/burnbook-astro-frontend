@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 
-import { addCspMeta, scriptSrc } from "./inline-script-csp.mjs";
+import { addCspMeta, scriptSrc, styleSrc } from "./inline-csp.mjs";
 
 const hash = (body: string) =>
   `'sha256-${createHash("sha256").update(body, "utf8").digest("base64")}'`;
@@ -25,12 +25,26 @@ describe("scriptSrc", () => {
   });
 });
 
+describe("styleSrc", () => {
+  it("hashes each <style> block once", () => {
+    const html =
+      "<style>a{color:red}</style><style media=print>b{}</style><style>a{color:red}</style>";
+    expect(styleSrc(html)).toBe(
+      `style-src 'self' ${hash("a{color:red}")} ${hash("b{}")}`,
+    );
+  });
+
+  it("is only 'self' without <style> blocks", () => {
+    expect(styleSrc("<p>hola</p>")).toBe("style-src 'self'");
+  });
+});
+
 describe("addCspMeta", () => {
   it("goes right after <meta charset>, before any script", () => {
     const html =
       "<html><head><meta charset=UTF-8><script>a()</script></head></html>";
     expect(addCspMeta(html)).toBe(
-      `<html><head><meta charset=UTF-8><meta http-equiv="Content-Security-Policy" content="script-src 'self' ${hash("a()")}"><script>a()</script></head></html>`,
+      `<html><head><meta charset=UTF-8><meta http-equiv="Content-Security-Policy" content="script-src 'self' ${hash("a()")}; style-src 'self'"><script>a()</script></head></html>`,
     );
   });
 

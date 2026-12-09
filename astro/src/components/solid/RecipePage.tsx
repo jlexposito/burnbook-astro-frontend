@@ -243,7 +243,7 @@ export default function RecipePage(props: {
             )}
           </For>
         </div>
-        <Show when={planCount() > 0}>
+        <Show when={plannerMode() && planCount() > 0}>
           <PlannerBar count={planCount()} />
         </Show>
         <Show when={filteredRecipes().length === 0}>

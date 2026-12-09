@@ -78,15 +78,7 @@ export function TagsInput(props: {
 
       {/* Suggested Tags Quick Buttons */}
       <Show when={availableTags().length > 0}>
-        <div
-          class="suggested-tags-container"
-          style={{
-            display: "flex",
-            "flex-wrap": "wrap",
-            gap: "6px",
-            "margin-bottom": "8px",
-          }}
-        >
+        <div class="suggested-tags-container mb-2 flex flex-wrap gap-1.5">
           <For each={availableTags()}>
             {(tagName) => {
               const isSelected = createMemo(() =>
@@ -98,10 +90,10 @@ export function TagsInput(props: {
                   disabled={isSelected() || merged.disabled}
                   onClick={() => api().addValue(tagName)}
                   class="suggested-tag-pill"
-                  classList={{ "is-selected": isSelected() }}
-                  style={{
-                    cursor: isSelected() ? "not-allowed" : "pointer",
-                    opacity: isSelected() ? "0.5" : "1",
+                  classList={{
+                    "is-selected": isSelected(),
+                    "cursor-not-allowed opacity-50": isSelected(),
+                    "cursor-pointer": !isSelected(),
                   }}
                 >
                   + {tagName}

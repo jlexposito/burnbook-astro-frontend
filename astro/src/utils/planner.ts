@@ -8,7 +8,7 @@ import {
   formatNumber,
   getIngredientText,
   parseQuantity,
-  scaleQuantity,
+  scaleIngredientQuantity,
   type NumberStyle,
 } from "@utils/ingredients";
 import { normalizeSearchText } from "@utils/recipeSearch";
@@ -87,23 +87,6 @@ export type PlannedLine = {
   optional: boolean;
 };
 
-/**
- * A quantity for `factor` times the servings. Counted items ("3 huevos") use
- * kitchen fractions ("2 1/3", not "2.33"); the rest keep their notation.
- */
-function scaledQuantity(ingredient: RecipeIngredient, factor: number): string {
-  const quantity = ingredient.quantity ?? "";
-  if (factor === 1 || ingredient.unit !== "unit") {
-    return scaleQuantity(quantity, factor);
-  }
-  const parsed = parseQuantity(quantity);
-  if (!parsed) return quantity;
-  const [min, max] = [parsed.min * factor, parsed.max * factor];
-  return min === max
-    ? formatNumber(min, "slash")
-    : `${formatNumber(min, "slash")}-${formatNumber(max, "slash")}`;
-}
-
 /** A recipe's ingredients for `servings` (as on the recipe page). */
 export function recipeLines(
   recipe: PlannerRecipe,
@@ -114,7 +97,7 @@ export function recipeLines(
     text: getIngredientText({
       ...ingredient,
       optional: false,
-      quantity: scaledQuantity(ingredient, factor),
+      quantity: scaleIngredientQuantity(ingredient, factor),
     }),
     optional: Boolean(ingredient.optional),
   }));
@@ -136,6 +119,15 @@ const UNIT_SCALE: Record<string, [base: string, factor: number]> = {
 };
 const BIG_UNIT: Record<string, string> = { gr: "kg", ml: "l" };
 
+// Spoons and cups are added up together, in teaspoons (1 cucharada = 3
+// cucharaditas, 1 taza = 16 cucharadas), and shown in one of the units used
+const SPOON = "spoon";
+const SPOON_SIZE: Record<string, number> = {
+  teaspoon: 1,
+  tablespoon: 3,
+  cup: 48,
+};
+
 type Amount = {
   min: number;
   max: number;
@@ -145,7 +137,27 @@ type Amount = {
   fraction: boolean;
   /** Some part was written with decimals ("0.5"): no fractions then */
   decimals: boolean;
+  /** For spoons: the units the recipes used (cup, tablespoon, teaspoon) */
+  spoonUnits: Set<string>;
 };
+
+/**
+ * The unit to show a spoon total in: the one used, if only one was; else
+ * the biggest one used in which the total is a whole number of quarters
+ * (2 cucharadas, not 6 cucharaditas; 1/2 taza), or the smallest one used.
+ */
+function spoonUnit(min: number, max: number, used: Set<string>): string {
+  const units = [...used].sort((a, b) => SPOON_SIZE[b] - SPOON_SIZE[a]);
+  if (units.length === 1) return units[0];
+  const quarters = (teaspoons: number, unit: string) => {
+    const value = (teaspoons / SPOON_SIZE[unit]) * 4;
+    return Math.abs(value - Math.round(value)) < 0.01;
+  };
+  return (
+    units.find((unit) => quarters(min, unit) && quarters(max, unit)) ??
+    units[units.length - 1]
+  );
+}
 
 export type PlanGroup = {
   /** Normalized name (no accents, lowercase): what the group is keyed by */
@@ -167,6 +179,11 @@ function formatAmount(amount: Amount): string {
     [min, max] = [Math.ceil(min - 1e-9), Math.ceil(max - 1e-9)];
   let style: NumberStyle =
     amount.fraction && !amount.decimals ? "slash" : "decimal";
+  if (unit === SPOON) {
+    unit = spoonUnit(min, max, amount.spoonUnits);
+    [min, max] = [min / SPOON_SIZE[unit], max / SPOON_SIZE[unit]];
+    if (!amount.decimals) style = "slash";
+  }
   const big = BIG_UNIT[unit];
   if (big && min >= 1000) {
     [min, max, unit] = [min / 1000, max / 1000, big];
@@ -202,8 +219,10 @@ function totals(
       continue;
     }
     let scale = factor;
+    const used = unit;
     const base = UNIT_SCALE[unit];
     if (base) [unit, scale] = [base[0], factor * base[1]];
+    if (SPOON_SIZE[unit]) [unit, scale] = [SPOON, factor * SPOON_SIZE[unit]];
     const key = `${unit}|${prefix}`;
     const amount = amounts.get(key) ?? {
       min: 0,
@@ -212,7 +231,9 @@ function totals(
       prefix,
       fraction: false,
       decimals: false,
+      spoonUnits: new Set<string>(),
     };
+    if (unit === SPOON) amount.spoonUnits.add(used);
     amount.min += parsed.min * scale;
     amount.max += parsed.max * scale;
     // Whole numbers ("1", "200") go with either notation
@@ -227,7 +248,8 @@ function totals(
 /**
  * The plan's ingredients grouped by name, ignoring the prefix and the case
  * and accents ("Sal", "sal", "diente de ajo" and "ajo" each go together), in
- * alphabetical order. Quantities with the same unit are added up.
+ * alphabetical order. Quantities with the same unit are added up (spoons
+ * and cups together).
  */
 export function groupIngredients(
   planned: { recipe: PlannerRecipe; servings: number }[],
@@ -275,7 +297,7 @@ export function groupIngredients(
           text: getIngredientText({
             ...l.ingredient,
             optional: false,
-            quantity: scaledQuantity(l.ingredient, l.factor),
+            quantity: scaleIngredientQuantity(l.ingredient, l.factor),
           }),
           optional: Boolean(l.ingredient.optional),
         })),

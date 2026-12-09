@@ -1,5 +1,8 @@
 # build output
 dist/
+# Playwright's results (pnpm test:e2e)
+test-results/
+playwright-report/
 # screenshot tool's build mount point (tools/claude/screenshots/snap.sh)
 .tmp-snap/
 

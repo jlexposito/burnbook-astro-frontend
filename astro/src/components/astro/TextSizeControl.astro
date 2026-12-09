@@ -25,28 +25,18 @@ import ToolbarButton from "@astrocomponents/ToolbarButton.astro";
 
 <script>
   import {
-    parseTextScale,
+    applyTextScale,
+    readTextScale,
+    saveTextScale,
     stepTextScale,
-    TEXT_SCALE_KEY,
     TEXT_SCALES,
   } from "@utils/textScale";
 
   const buttons =
     document.querySelectorAll<HTMLButtonElement>("[data-text-step]");
-  const read = () => {
-    try {
-      return parseTextScale(localStorage.getItem(TEXT_SCALE_KEY));
-    } catch {
-      return 1;
-    }
-  };
-  let scale = read();
+  let scale = readTextScale();
 
   const render = () => {
-    document.documentElement.style.setProperty(
-      "--recipe-text-scale",
-      String(scale),
-    );
     buttons.forEach((button) => {
       const step = Number(button.dataset.textStep);
       button.disabled =
@@ -59,13 +49,10 @@ import ToolbarButton from "@astrocomponents/ToolbarButton.astro";
   buttons.forEach((button) =>
     button.addEventListener("click", () => {
       scale = stepTextScale(scale, Number(button.dataset.textStep) as 1 | -1);
-      try {
-        localStorage.setItem(TEXT_SCALE_KEY, String(scale));
-      } catch {
-        // Private mode without storage: the size just isn't remembered
-      }
+      saveTextScale(scale);
       render();
     }),
   );
+  applyTextScale(scale);
   render();
 </script>

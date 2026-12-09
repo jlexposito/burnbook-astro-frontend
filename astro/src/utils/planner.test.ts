@@ -165,6 +165,32 @@ describe("groupIngredients", () => {
     expect(mangoGroup.sources[0].text).toBe("2 1/3 mango");
   });
 
+  it("adds spoons and cups together, in a unit that was used", () => {
+    const spoons = (...lines: RecipeIngredient[]) =>
+      groupIngredients([
+        {
+          recipe: { ...tomKha, servings: 1, ingredients: lines },
+          servings: 1,
+        },
+      ])[0].total;
+    // 1 cucharada + 3 cucharaditas = 2 cucharadas
+    expect(
+      spoons(line("sal", "1", "tablespoon"), line("sal", "3", "teaspoon")),
+    ).toEqual(["2 cucharada(s)"]);
+    // 1/4 taza + 4 cucharadas = 1/2 taza
+    expect(
+      spoons(line("azúcar", "1/4", "cup"), line("azúcar", "4", "tablespoon")),
+    ).toEqual(["1/2 taza(s)"]);
+    // 1 cucharada + 1 cucharadita: not whole quarters of a cucharada
+    expect(
+      spoons(line("sal", "1", "tablespoon"), line("sal", "1", "teaspoon")),
+    ).toEqual(["4 cucharadita(s)"]);
+    // One unit only: shown in it, as before
+    expect(spoons(line("sal", "1/2", "teaspoon"))).toEqual([
+      "1/2 cucharadita(s)",
+    ]);
+  });
+
   it("adds ranges as ranges", () => {
     const [eggs] = groupIngredients([
       {

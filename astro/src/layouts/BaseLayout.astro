@@ -98,3 +98,13 @@ const imageBase = import.meta.env.PUBLIC_IMAGE_BASE;
     </main>
   </body>
 </html>
+
+<script>
+  // Offline copies of the pages and data (public/sw.js). Not in the dev
+  // server, where a cached page would hide changes.
+  if (import.meta.env.PROD && "serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/sw.js").catch((error) => {
+      console.warn("Service worker not registered", error);
+    });
+  }
+</script>

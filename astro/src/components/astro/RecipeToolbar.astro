@@ -1,7 +1,8 @@
 ---
 // Recipe page buttons, above the steps: edit (the edit page asks for a login
-// when needed), cooking mode, print and text size. None of them is printed.
+// when needed), add to the meal plan, cooking mode, print and text size. None of them is printed.
 import CookingMode from "@astrocomponents/CookingMode.astro";
+import PlanButton from "@astrocomponents/PlanButton.astro";
 import TextSizeControl from "@astrocomponents/TextSizeControl.astro";
 import ToolbarButton from "@astrocomponents/ToolbarButton.astro";
 
@@ -16,6 +17,7 @@ const editUrl = Astro.url.pathname.replace(/\/$/, "") + "/edit";
     icon="ic:outline-edit"
     title="Editar receta"
   />
+  <PlanButton />
   <CookingMode />
   <ToolbarButton
     label="Imprimir"

@@ -29,6 +29,7 @@ import {
   type PlannerRecipe,
 } from "@utils/planner";
 import { copyText } from "@utils/clipboard";
+import TextSizeControl from "@solidcomponents/TextSizeControl";
 
 export const PLANNER_DATA_PATH = "/planner-data.json";
 // The confirmed shopping list is at /plan#lista (back and reload keep it)
@@ -102,7 +103,8 @@ export default function PlannerPage() {
   };
 
   return (
-    <div class="mx-auto max-w-3xl px-4 py-6">
+    // recipe-text: A−/A+ scale the text (not the buttons, which reset it)
+    <div class="mx-auto max-w-3xl px-4 py-6 recipe-text">
       <Switch>
         <Match when={recipes.error}>
           <p class="errors" role="alert">
@@ -127,20 +129,45 @@ export default function PlannerPage() {
 
         {/* Step 1: the recipes, their servings and their ingredients */}
         <Match when={!showList()}>
-          <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <h1 class="text-3xl font-bold text-primary">Plan</h1>
+          <h1 class="mb-2 text-3xl font-bold text-primary">Plan</h1>
+          {/* All the actions, at hand at the top however long the plan */}
+          <div class="sticky top-0 z-30 -mx-4 mb-4 flex flex-wrap items-center gap-2 border-b-2 border-secondary-dark/40 bg-page px-4 py-3 recipe-text [--recipe-text-scale:1]">
             <a href="/" class="toolbar-button">
               <span aria-hidden="true">+</span>
               <span>Añadir recetas</span>
             </a>
+            <button type="button" class="toolbar-button" onClick={emptyPlan}>
+              {/* Material "delete sweep" (outline): empties the whole plan */}
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                class="h-5 w-5"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M15 16h4v2h-4zm0-8h7v2h-7zm0 4h6v2h-6zM3 18c0 1.1.9 2 2 2h6c1.1 0 2-.9 2-2V8H3zm2-8h6v8H5zm5-6H6L5 5H2v2h12V5h-3z" />
+              </svg>
+              <span>Vaciar plan</span>
+            </button>
+            <TextSizeControl />
+            <button
+              type="button"
+              class="toolbar-button-primary sm:ml-auto"
+              onClick={goToList}
+            >
+              <span>Confirmar: lista de la compra</span>
+              <span aria-hidden="true">→</span>
+            </button>
           </div>
 
           <ul class="space-y-4">
             <For each={planned()}>
               {({ recipe, servings }) => (
                 <li class="rounded-lg border-2 border-secondary-dark/40 bg-white p-4 shadow-sm">
-                  <div class="flex flex-wrap items-center justify-between gap-3">
-                    <h2 class="text-xl font-bold">
+                  {/* The controls always top right (the title wraps instead);
+                      on phones, where there's no room, always below it */}
+                  <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                    <h2 class="min-w-0 text-xl font-bold break-words sm:flex-1">
                       <a
                         href={`/recipes/${recipe.slug}`}
                         class="text-primary hover:underline"
@@ -148,7 +175,7 @@ export default function PlannerPage() {
                         {recipe.title}
                       </a>
                     </h2>
-                    <div class="flex items-center gap-3">
+                    <div class="flex shrink-0 items-center gap-3 recipe-text [--recipe-text-scale:1]">
                       <div
                         class="toolbar-group"
                         role="group"
@@ -185,12 +212,21 @@ export default function PlannerPage() {
                       </div>
                       <button
                         type="button"
-                        class="toolbar-button"
+                        class="toolbar-button px-2.5!"
                         aria-label={`Quitar «${recipe.title}» del plan`}
                         title="Quitar del plan"
                         onClick={() => removeFromPlan(recipe.slug)}
                       >
-                        <span aria-hidden="true">✕</span>
+                        {/* Material "delete" (outline) */}
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          class="h-5 w-5"
+                          fill="currentColor"
+                          aria-hidden="true"
+                        >
+                          <path d="M16 9v10H8V9zm-1.5-6h-5l-1 1H5v2h14V4h-3.5zM18 7H6v12c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2z" />
+                        </svg>
                       </button>
                     </div>
                   </div>
@@ -210,30 +246,23 @@ export default function PlannerPage() {
               )}
             </For>
           </ul>
-
-          <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
-            <button type="button" class="toolbar-button" onClick={emptyPlan}>
-              Vaciar plan
-            </button>
-            <button
-              type="button"
-              class="toolbar-button-primary"
-              onClick={goToList}
-            >
-              <span>Confirmar: lista de la compra</span>
-              <span aria-hidden="true">→</span>
-            </button>
-          </div>
         </Match>
 
         {/* Step 2: the shopping list, grouped by ingredient */}
         <Match when={showList()}>
           <div class="mb-2 flex flex-wrap items-center justify-between gap-3">
             <h1 class="text-3xl font-bold text-primary">Lista de la compra</h1>
-            <button type="button" class="toolbar-button" onClick={goToRecipes}>
-              <span aria-hidden="true">←</span>
-              <span>Volver al plan</span>
-            </button>
+            <div class="flex flex-wrap items-center gap-2 recipe-text [--recipe-text-scale:1]">
+              <TextSizeControl />
+              <button
+                type="button"
+                class="toolbar-button"
+                onClick={goToRecipes}
+              >
+                <span aria-hidden="true">←</span>
+                <span>Volver al plan</span>
+              </button>
+            </div>
           </div>
           <Show when={copyState() === "failed"}>
             <p class="errors mb-2" role="alert">
@@ -260,7 +289,7 @@ export default function PlannerPage() {
                   {toBuy()} de {groups().length} por comprar
                 </span>
               </p>
-              <div class="flex shrink-0 flex-col items-stretch gap-2 sm:flex-row">
+              <div class="flex shrink-0 flex-col items-stretch gap-2 recipe-text [--recipe-text-scale:1] sm:flex-row">
                 <Show when={canShare()}>
                   <button
                     type="button"

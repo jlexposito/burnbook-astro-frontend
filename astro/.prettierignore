@@ -2,6 +2,8 @@
 dist/
 .astro/
 .tmp-snap/
+test-results/
+playwright-report/
 node_modules/
 pnpm-lock.yaml
 src/content/

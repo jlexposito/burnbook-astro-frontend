@@ -6,6 +6,7 @@
 @reference tailwindcss;
 
 @theme {
+  --color-page: #faf0dc;
   --color-primary: #541802;
   --color-primary-accent: #722103;
   --color-secondary: #dfb09f;
@@ -24,7 +25,11 @@
 @layer base {
   html {
     font-family: system-ui, sans-serif;
-    background-color: #faf0dc;
+    background-color: var(--color-page);
+    /* No double-tap zoom (quick taps on A+/A−, the servings − / + or the
+       planner's buttons zoomed the page); pinch zoom stays for those who
+       need it, and taps don't wait to see if a second one follows */
+    touch-action: manipulation;
     @apply pb-20 md:pb-10 print:bg-white print:pb-0;
   }
   /* Print the site's colours (photo overlay, references, notes) instead of
@@ -126,20 +131,24 @@
    is one half of a joined pair (A−/A+), inside a toolbar-group: on hover the
    group shows the border and only the segment under the pointer darkens. */
 @utility toolbar-button-colors {
-  @apply text-primary focus-visible:outline-2 focus-visible:outline-primary-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent aria-pressed:bg-primary aria-pressed:text-white aria-pressed:hover:bg-primary-accent;
+  @apply cursor-pointer text-primary focus-visible:outline-2 focus-visible:outline-primary-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent aria-pressed:bg-primary aria-pressed:text-white aria-pressed:hover:bg-primary-accent;
 }
 
 @utility toolbar-button {
-  @apply flex toolbar-button-colors items-center gap-2 rounded-full border-2! border-transparent! bg-secondary-soft px-4! py-1.5! text-sm hover:border-primary! hover:bg-secondary focus-visible:outline-offset-2 disabled:hover:bg-secondary-soft aria-pressed:border-primary!;
+  @apply flex toolbar-button-colors items-center gap-2 rounded-full border-2! border-transparent! bg-secondary-soft px-4! py-1.5! text-sm hover:border-primary! hover:bg-secondary focus-visible:ring-3! focus-visible:ring-primary! focus-visible:ring-offset-2 focus-visible:ring-offset-page disabled:hover:bg-secondary-soft aria-pressed:border-primary!;
 }
 
-/* The page's main action (Confirmar, Copiar lista): solid primary */
+/* The page's main action (Confirmar, Copiar lista): solid primary. Its
+   keyboard focus ring (toolbar-button) stands apart from the dark fill
+   thanks to the ring offset, a gap in the page's colour. */
 @utility toolbar-button-primary {
   @apply toolbar-button border-primary! bg-primary! text-white! hover:bg-primary-accent!;
 }
 
+/* The focus ring is drawn inside: the group's rounded frame (overflow-hidden)
+   would hide the outer one of the global button:focus rule. Keyboard only. */
 @utility toolbar-segment {
-  @apply flex toolbar-button-colors items-center gap-2 border-0! px-3! py-1.5! text-sm leading-5 hover:bg-secondary focus-visible:-outline-offset-2;
+  @apply flex toolbar-button-colors items-center gap-2 border-0! px-3! py-1.5! text-sm leading-5 first:rounded-l-full last:rounded-r-full hover:bg-secondary focus:ring-0! focus-visible:ring-2! focus-visible:ring-primary! focus-visible:ring-inset;
 }
 
 @utility toolbar-group {

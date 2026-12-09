@@ -8,11 +8,12 @@
 #   CDN may be used: a new external origin (script, API, CDN) must be added
 #   here or the browser blocks it. connect-src is what keeps a stolen login
 #   token from being sent elsewhere; frame-ancestors forbids framing.
-#   Its script-src keeps 'unsafe-inline' only because a header can't list
-#   each page's hashes: the build adds a second policy to every page, a
-#   <meta> with script-src 'self' and the hash of each inline script
-#   (astro/integrations/inline-script-csp.mjs). Browsers enforce both, so
-#   only the build's own inline scripts run; an injected one doesn't.
+#   Its script-src and style-src keep 'unsafe-inline' only because a header
+#   can't list each page's hashes: the build adds a second policy to every
+#   page, a <meta> with script-src/style-src 'self' and the hash of each
+#   inline <script> and <style> (astro/integrations/inline-csp.mjs).
+#   Browsers enforce both, so only the build's own inline scripts and styles
+#   apply; injected ones don't.
 #
 # /_astro/* (built JS/CSS): the file names contain a content hash, so a
 # changed file always gets a new name and can be cached for a year.

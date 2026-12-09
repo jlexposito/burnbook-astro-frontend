@@ -1,4 +1,5 @@
-// Recipe text size ("A−" / "A+" in the recipe toolbar). The chosen scale is
+// Recipe text size ("A−" / "A+" in the recipe toolbar and the planner). The
+// chosen scale, shared by both, is
 // kept in localStorage and set as --recipe-text-scale on <html> (see the
 // recipe-text utility in global.css).
 
@@ -20,4 +21,31 @@ export function stepTextScale(current: number, direction: 1 | -1): number {
   const index = scales.indexOf(parseTextScale(String(current)));
   const next = Math.min(scales.length - 1, Math.max(0, index + direction));
   return scales[next];
+}
+
+/** The scale chosen before (localStorage), or the default. */
+export function readTextScale(): number {
+  try {
+    return parseTextScale(localStorage.getItem(TEXT_SCALE_KEY));
+  } catch {
+    return DEFAULT_TEXT_SCALE;
+  }
+}
+
+/** Remembers the scale and applies it to the page. */
+export function saveTextScale(scale: number) {
+  try {
+    localStorage.setItem(TEXT_SCALE_KEY, String(scale));
+  } catch {
+    // Private mode without storage: the size just isn't remembered
+  }
+  applyTextScale(scale);
+}
+
+/** Sets --recipe-text-scale on <html>, which the recipe-text utility uses. */
+export function applyTextScale(scale: number) {
+  document.documentElement.style.setProperty(
+    "--recipe-text-scale",
+    String(scale),
+  );
 }

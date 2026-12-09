@@ -79,7 +79,9 @@ export default function RecipeFilters(props: RecipeFiltersProps) {
   });
 
   return (
-    <div class="sticky top-0 z-40 flex flex-col">
+    // Solid, so the cards don't show through when they scroll under it; the
+    // side shadows paint the page's margins (mx-3, 2xl:mx-12) too
+    <div class="sticky top-0 z-40 flex flex-col bg-page pb-2 [box-shadow:-0.75rem_0_var(--color-page),0.75rem_0_var(--color-page)] 2xl:[box-shadow:-3rem_0_var(--color-page),3rem_0_var(--color-page)]">
       {/* Search + Filtros button */}
       <div class="flex items-center gap-2 p-4 px-0 pb-1">
         <div class="relative flex-1">
@@ -112,10 +114,7 @@ export default function RecipeFilters(props: RecipeFiltersProps) {
         >
           Filtros
           <span
-            class="inline-block transition-transform duration-200"
-            style={{
-              transform: props.open ? "rotate(180deg)" : "rotate(0deg)",
-            }}
+            class={`inline-block transition-transform duration-200 ${props.open ? "rotate-180" : ""}`}
           >
             ▼
           </span>

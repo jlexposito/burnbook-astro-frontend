@@ -1,0 +1,54 @@
+---
+// "Al plan": adds the recipe to the meal plan (/plan) with the servings shown
+// by ServingsScaler, or takes it out. The label stays the same (so the button
+// keeps its size): the colour (aria-pressed) shows it is in the plan. While
+// it is, changing the servings changes them in the plan too.
+import ToolbarButton from "@astrocomponents/ToolbarButton.astro";
+
+const slug = Astro.params.slug;
+---
+
+<ToolbarButton
+  label="Al plan"
+  icon="ic:baseline-shopping-cart"
+  aria-pressed="false"
+  title="Añadir al plan de comidas"
+  data-plan-button={slug}
+/>
+
+<script>
+  import {
+    $plan,
+    addToPlan,
+    removeFromPlan,
+    setPlanServings,
+  } from "@stores/plannerStore";
+
+  const button =
+    document.querySelector<HTMLButtonElement>("[data-plan-button]");
+  const slug = button?.dataset.planButton;
+  if (button && slug) {
+    const servings = () =>
+      Number(
+        document.querySelector("[data-servings-value]")?.textContent?.trim(),
+      ) || 1;
+
+    $plan.subscribe((plan) => {
+      const inPlan = slug in plan;
+      button.setAttribute("aria-pressed", String(inPlan));
+      button.title = inPlan
+        ? `En el plan (${plan[slug]} raciones): pulsa para quitarla`
+        : "Añadir al plan de comidas";
+    });
+
+    button.addEventListener("click", () => {
+      if (slug in $plan.get()) removeFromPlan(slug);
+      else addToPlan(slug, servings());
+    });
+
+    document.addEventListener("servings-change", (event) => {
+      const { servings } = (event as CustomEvent<{ servings: number }>).detail;
+      setPlanServings(slug, servings);
+    });
+  }
+</script>

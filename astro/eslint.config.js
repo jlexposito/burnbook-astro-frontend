@@ -9,13 +9,25 @@ import globals from "globals";
 
 export default defineConfig(
   {
-    ignores: ["dist/", ".astro/", ".tmp-snap/", "src/content/", "src/env.d.ts"],
+    ignores: [
+      "dist/",
+      ".astro/",
+      ".tmp-snap/",
+      "test-results/",
+      "playwright-report/",
+      "src/content/",
+      "src/env.d.ts",
+    ],
   },
   js.configs.recommended,
   tseslint.configs.recommended,
   astro.configs.recommended,
   { files: ["**/*.{ts,tsx}"], ...solid },
   { languageOptions: { globals: { ...globals.browser, ...globals.node } } },
+  {
+    files: ["public/sw.js"],
+    languageOptions: { globals: globals.serviceworker },
+  },
   {
     rules: {
       // The select/tags libraries are loosely typed; keep `any` visible, not fatal

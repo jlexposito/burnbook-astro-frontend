@@ -151,8 +151,7 @@ export default function IngredientsForm(props: {
         <div class="my-4 flex items-end gap-4">
           <div class="flex-none">
             <button
-              class="btn btn-accent"
-              style={{ margin: "0" }}
+              class="m-0! btn btn-accent"
               onClick={addNewRecipeIngredient}
             >
               Añadir ingrediente +

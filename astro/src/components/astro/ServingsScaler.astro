@@ -1,16 +1,22 @@
 ---
 // The servings, with − / + buttons that rescale the ingredient list
-// (IngredientsList's [data-ingredient] lines) on the page.
+// (IngredientsList's [data-ingredient] lines) on the page. A recipe in the
+// meal plan starts at its planned servings ("Al plan" keeps them in step).
 export interface Props {
   servings: number;
 }
 const { servings } = Astro.props;
+const slug = Astro.params.slug;
 // The "!" beats global.css's unlayered input/button rule (1px grey border, padding)
 const buttonClasses =
   "h-9 w-9 rounded-full border-2! border-primary! p-0! text-xl leading-none text-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent disabled:cursor-not-allowed disabled:opacity-40 print:hidden";
 ---
 
-<div class="flex items-center justify-center gap-4" data-servings={servings}>
+<div
+  class="flex items-center justify-center gap-4"
+  data-servings={servings}
+  data-servings-slug={slug}
+>
   <button
     type="button"
     class={buttonClasses}
@@ -34,8 +40,12 @@ const buttonClasses =
 </div>
 
 <script>
+  import { $plan } from "@stores/plannerStore";
   import type { RecipeIngredient } from "@utils/interfaces";
-  import { getIngredientText, scaleQuantity } from "@utils/ingredients";
+  import {
+    getIngredientText,
+    scaleIngredientQuantity,
+  } from "@utils/ingredients";
 
   const MAX_SERVINGS = 50;
 
@@ -62,11 +72,21 @@ const buttonClasses =
       for (const { element, ingredient } of lines) {
         element.textContent = getIngredientText({
           ...ingredient,
-          quantity: scaleQuantity(ingredient.quantity ?? "", factor),
+          quantity: scaleIngredientQuantity(ingredient, factor),
         });
       }
       if (note) note.hidden = factor === 1;
+      // For "Al plan" in the toolbar (keeps a planned recipe's servings)
+      document.dispatchEvent(
+        new CustomEvent("servings-change", { detail: { servings: current } }),
+      );
     };
+
+    const planned = $plan.get()[root.dataset.servingsSlug ?? ""];
+    if (planned && planned !== original) {
+      current = Math.min(MAX_SERVINGS, planned);
+      update();
+    }
 
     for (const button of [less, more]) {
       button.addEventListener("click", () => {

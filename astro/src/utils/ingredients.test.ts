@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { getIngredientText, scaleQuantity } from "@utils/ingredients";
+import {
+  getIngredientText,
+  scaleIngredientQuantity,
+  scaleQuantity,
+} from "@utils/ingredients";
 
 const ingredient = (name: string, prefix = "") => ({ name, prefix });
 
@@ -136,5 +140,28 @@ describe("scaleQuantity", () => {
   it("leaves text quantities alone", () => {
     for (const q of ["al gusto", "un puñado", "2% del peso total", "c/n"])
       expect(scaleQuantity(q, 2)).toBe(q);
+  });
+});
+
+describe("scaleIngredientQuantity", () => {
+  it("uses kitchen fractions for counted items", () => {
+    expect(
+      scaleIngredientQuantity({ quantity: "3", unit: "unit" }, 7 / 9),
+    ).toBe("2 1/3");
+    expect(
+      scaleIngredientQuantity({ quantity: "2-3", unit: "unit" }, 0.5),
+    ).toBe("1-1 1/2");
+  });
+
+  it("keeps the notation of other units, and text quantities", () => {
+    expect(
+      scaleIngredientQuantity({ quantity: "200", unit: "gr" }, 7 / 6),
+    ).toBe("233");
+    expect(
+      scaleIngredientQuantity({ quantity: "un puñado", unit: "unit" }, 2),
+    ).toBe("un puñado");
+    expect(scaleIngredientQuantity({ quantity: "3", unit: "unit" }, 1)).toBe(
+      "3",
+    );
   });
 });
