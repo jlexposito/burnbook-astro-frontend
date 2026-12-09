@@ -200,6 +200,18 @@ function formatAmount(amount: Amount): string {
 }
 
 /**
+ * A measure as shown after the name in the list ("ajo: 4 dientes"): without
+ * the joining "de" and a leading "un"/"una" ("una pizca de" → "pizca").
+ */
+export function measureLabel(before: string): string {
+  return before
+    .toLowerCase()
+    .replace(/\s+(de|del|de la|de las|de los)$/, "")
+    .replace(/^(un|una|unos|unas)\s+/, "")
+    .trim();
+}
+
+/**
  * Adds the lines' quantities, per unit and measure ("2 dientes de" apart from
  * "1"); details after the name ("picado") don't split them. Text quantities
  * stay as they are.
@@ -210,9 +222,9 @@ function totals(
   const amounts = new Map<string, Amount>();
   const texts: string[] = [];
   for (const { ingredient, factor } of lines) {
-    const prefix = splitPrefix(
-      ingredient.ingredient?.prefix,
-    ).before.toLowerCase();
+    const prefix = measureLabel(
+      splitPrefix(ingredient.ingredient?.prefix).before,
+    );
     let unit = ingredient.unit || "al_gusto";
     if (unit === "al_gusto") {
       texts.push("al gusto");

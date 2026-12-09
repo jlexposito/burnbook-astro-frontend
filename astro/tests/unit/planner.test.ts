@@ -6,6 +6,7 @@ import {
   decodeChecked,
   decodePlan,
   groupIngredients,
+  measureLabel,
   planRecipes,
   recipeLines,
   shoppingListText,
@@ -132,8 +133,16 @@ describe("groupIngredients", () => {
     expect(group("leche de coco").total).toEqual(["1.8 l"]);
   });
 
+  it("shows measures without the joining 'de' or a leading 'un'/'una'", () => {
+    expect(measureLabel("dientes de")).toBe("dientes");
+    expect(measureLabel("Una pizca de")).toBe("pizca");
+    expect(measureLabel("un chorrito de")).toBe("chorrito");
+    expect(measureLabel("parte blanca de la")).toBe("parte blanca");
+    expect(measureLabel("zumo de medio")).toBe("zumo de medio");
+  });
+
   it("keeps different measures apart, but not details", () => {
-    expect(group("ajo").total).toEqual(["8 diente de", "1"]);
+    expect(group("ajo").total).toEqual(["8 diente", "1"]);
     const extra: PlannerRecipe = {
       slug: "extra",
       title: "Extra",
@@ -230,7 +239,7 @@ describe("groupIngredients", () => {
   it("writes a plain-text list", () => {
     expect(shoppingListText(groups)).toBe(
       [
-        "- ajo: 8 diente de + 1",
+        "- ajo: 8 diente + 1",
         "- cilantro: al gusto, opcional: un puñado",
         "- leche de coco: 1.8 l",
         "- limón: opcional: 1",
