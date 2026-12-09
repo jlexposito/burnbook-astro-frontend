@@ -20,6 +20,14 @@ ingredients:
   quantity: '2'
   recipe: 271
   unit: teaspoon
+- id: 5030
+  ingredient:
+    name: ajo
+    prefix: dientes de
+  optional: false
+  quantity: 2-3
+  recipe: 271
+  unit: unit
 - id: 5028
   ingredient:
     name: tomates
@@ -34,14 +42,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '1'
-  recipe: 271
-  unit: unit
-- id: 5030
-  ingredient:
-    name: dientes de ajo
-    prefix: ''
-  optional: false
-  quantity: 2-3
   recipe: 271
   unit: unit
 - id: 5032

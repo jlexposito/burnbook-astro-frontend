@@ -4,6 +4,14 @@ created: '2026-02-20T15:25:57.180573+01:00'
 id: 187
 image: null
 ingredients:
+- id: 4018
+  ingredient:
+    name: ajo
+    prefix: dientes de, picados gruesos
+  optional: false
+  quantity: '4'
+  recipe: 187
+  unit: unit
 - id: 4020
   ingredient:
     name: chiles ojo de pájaro
@@ -106,14 +114,6 @@ ingredients:
     prefix: media, su jugo
   optional: false
   quantity: '0.5'
-  recipe: 187
-  unit: unit
-- id: 4018
-  ingredient:
-    name: dientes de ajo
-    prefix: picados gruesos
-  optional: false
-  quantity: '4'
   recipe: 187
   unit: unit
 - id: 4028

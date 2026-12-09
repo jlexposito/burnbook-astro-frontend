@@ -4,6 +4,14 @@ created: '2025-12-15T23:14:19.205862+01:00'
 id: 81
 image: null
 ingredients:
+- id: 988
+  ingredient:
+    name: ajo
+    prefix: en polvo
+  optional: false
+  quantity: '1'
+  recipe: 81
+  unit: tablespoon
 - id: 985
   ingredient:
     name: setas de cardo / setas ostra
@@ -26,14 +34,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '2'
-  recipe: 81
-  unit: tablespoon
-- id: 988
-  ingredient:
-    name: ajo en polvo
-    prefix: ''
-  optional: false
-  quantity: '1'
   recipe: 81
   unit: tablespoon
 - id: 989

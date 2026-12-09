@@ -84,14 +84,6 @@ ingredients:
   quantity: al gusto
   recipe: 230
   unit: tablespoon
-- id: 4298
-  ingredient:
-    name: ajo en polvo
-    prefix: un poco de
-  optional: false
-  quantity: un poco
-  recipe: 230
-  unit: teaspoon
 - id: 4304
   ingredient:
     name: queso feta
@@ -108,6 +100,14 @@ ingredients:
   quantity: cantidad necesaria
   recipe: 230
   unit: ml
+- id: 4298
+  ingredient:
+    name: ajo
+    prefix: un poco de, en polvo
+  optional: false
+  quantity: un poco
+  recipe: 230
+  unit: teaspoon
 references:
 - https://www.instagram.com/reel/DVMGXpyDdRh/
 servings: 2

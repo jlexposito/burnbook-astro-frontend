@@ -102,8 +102,8 @@ ingredients:
   unit: teaspoon
 - id: 3608
   ingredient:
-    name: ajo en polvo
-    prefix: ''
+    name: ajo
+    prefix: en polvo
   optional: false
   quantity: '1'
   recipe: 24

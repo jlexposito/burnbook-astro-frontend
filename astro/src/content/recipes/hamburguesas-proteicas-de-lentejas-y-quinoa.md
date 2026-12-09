@@ -60,18 +60,18 @@ ingredients:
   quantity: '1'
   recipe: 267
   unit: teaspoon
-- id: 5171
+- id: 5172
   ingredient:
-    name: ajo en polvo
+    name: cebolla en polvo
     prefix: ''
   optional: false
   quantity: '1'
   recipe: 267
   unit: teaspoon
-- id: 5172
+- id: 5171
   ingredient:
-    name: cebolla en polvo
-    prefix: ''
+    name: ajo
+    prefix: en polvo
   optional: false
   quantity: '1'
   recipe: 267

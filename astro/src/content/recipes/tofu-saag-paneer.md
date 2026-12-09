@@ -4,6 +4,14 @@ created: '2023-09-10T16:54:36.271231+02:00'
 id: 17
 image: /media/saag-tofu-ready-800x1200.jpg
 ingredients:
+- id: 84
+  ingredient:
+    name: ajo
+    prefix: ''
+  optional: false
+  quantity: '4'
+  recipe: 17
+  unit: unit
 - id: 79
   ingredient:
     name: cebolla
@@ -36,14 +44,6 @@ ingredients:
   quantity: '2'
   recipe: 17
   unit: tablespoon
-- id: 84
-  ingredient:
-    name: ajos
-    prefix: ''
-  optional: false
-  quantity: '4'
-  recipe: 17
-  unit: unit
 - id: 85
   ingredient:
     name: espinacas

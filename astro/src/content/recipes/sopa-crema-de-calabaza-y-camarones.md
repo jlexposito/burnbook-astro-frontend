@@ -4,6 +4,14 @@ created: '2025-12-30T13:31:31.994317+01:00'
 id: 94
 image: null
 ingredients:
+- id: 1150
+  ingredient:
+    name: ajo
+    prefix: dientes de, picados
+  optional: false
+  quantity: 10-12
+  recipe: 94
+  unit: unit
 - id: 1146
   ingredient:
     name: aceite
@@ -114,14 +122,6 @@ ingredients:
     prefix: pequeñas, picadas
   optional: false
   quantity: '2'
-  recipe: 94
-  unit: unit
-- id: 1150
-  ingredient:
-    name: dientes de ajo
-    prefix: picados
-  optional: false
-  quantity: 10-12
   recipe: 94
   unit: unit
 - id: 1153

@@ -12,20 +12,20 @@ ingredients:
   quantity: '15'
   recipe: 152
   unit: ml
+- id: 3079
+  ingredient:
+    name: ajo
+    prefix: dientes de
+  optional: false
+  quantity: '4'
+  recipe: 152
+  unit: unit
 - id: 3078
   ingredient:
     name: cebolla
     prefix: ''
   optional: false
   quantity: '1'
-  recipe: 152
-  unit: unit
-- id: 3079
-  ingredient:
-    name: dientes de ajo
-    prefix: ''
-  optional: false
-  quantity: '4'
   recipe: 152
   unit: unit
 - id: 3080

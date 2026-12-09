@@ -60,18 +60,18 @@ ingredients:
   quantity: '1'
   recipe: 62
   unit: teaspoon
-- id: 790
+- id: 791
   ingredient:
-    name: ajo en polvo
+    name: orégano
     prefix: (mitad)
   optional: false
   quantity: '1'
   recipe: 62
   unit: teaspoon
-- id: 791
+- id: 790
   ingredient:
-    name: orégano
-    prefix: (mitad)
+    name: ajo
+    prefix: en polvo (mitad)
   optional: false
   quantity: '1'
   recipe: 62

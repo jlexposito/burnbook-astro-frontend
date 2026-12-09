@@ -12,6 +12,14 @@ ingredients:
   quantity: '2'
   recipe: 201
   unit: tablespoon
+- id: 2981
+  ingredient:
+    name: ajo
+    prefix: en polvo
+  optional: false
+  quantity: '1'
+  recipe: 201
+  unit: teaspoon
 - id: 2980
   ingredient:
     name: maicena
@@ -20,14 +28,6 @@ ingredients:
   quantity: '4'
   recipe: 201
   unit: tablespoon
-- id: 2981
-  ingredient:
-    name: ajo en polvo
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 201
-  unit: teaspoon
 - id: 2982
   ingredient:
     name: sal

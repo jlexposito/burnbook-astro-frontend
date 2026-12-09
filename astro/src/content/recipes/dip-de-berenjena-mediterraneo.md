@@ -12,6 +12,14 @@ ingredients:
   quantity: '1'
   recipe: 181
   unit: teaspoon
+- id: 2302
+  ingredient:
+    name: ajo
+    prefix: dientes de
+  optional: false
+  quantity: '2'
+  recipe: 181
+  unit: unit
 - id: 2299
   ingredient:
     name: berenjenas
@@ -34,14 +42,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '1'
-  recipe: 181
-  unit: unit
-- id: 2302
-  ingredient:
-    name: dientes de ajo
-    prefix: ''
-  optional: false
-  quantity: '2'
   recipe: 181
   unit: unit
 - id: 2304

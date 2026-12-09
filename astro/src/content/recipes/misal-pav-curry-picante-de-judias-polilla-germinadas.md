@@ -4,6 +4,14 @@ created: '2026-03-15T17:07:49.086336+01:00'
 id: 245
 image: null
 ingredients:
+- id: 4502
+  ingredient:
+    name: ajo
+    prefix: dientes de
+  optional: false
+  quantity: '7'
+  recipe: 245
+  unit: unit
 - id: 4498
   ingredient:
     name: ajonjolí
@@ -20,14 +28,6 @@ ingredients:
   quantity: '50'
   recipe: 245
   unit: gr
-- id: 4502
-  ingredient:
-    name: dientes de ajo
-    prefix: ''
-  optional: false
-  quantity: '7'
-  recipe: 245
-  unit: unit
 - id: 4504
   ingredient:
     name: semillas de cilantro

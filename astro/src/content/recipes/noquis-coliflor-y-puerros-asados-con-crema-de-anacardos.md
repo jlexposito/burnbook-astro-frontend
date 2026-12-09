@@ -12,6 +12,14 @@ ingredients:
   quantity: '13'
   recipe: 214
   unit: teaspoon
+- id: 3787
+  ingredient:
+    name: ajo
+    prefix: en polvo
+  optional: false
+  quantity: '1'
+  recipe: 214
+  unit: teaspoon
 - id: 3779
   ingredient:
     name: ñoquis
@@ -55,14 +63,6 @@ ingredients:
 - id: 3786
   ingredient:
     name: pimentón dulce en polvo
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 214
-  unit: teaspoon
-- id: 3787
-  ingredient:
-    name: ajo en polvo
     prefix: ''
   optional: false
   quantity: '1'

@@ -4,6 +4,14 @@ created: '2026-03-04T22:20:05.583806+01:00'
 id: 237
 image: null
 ingredients:
+- id: 4358
+  ingredient:
+    name: ajo
+    prefix: dientes de, grandes
+  optional: false
+  quantity: '4'
+  recipe: 237
+  unit: unit
 - id: 4357
   ingredient:
     name: pimiento serrano
@@ -76,14 +84,6 @@ ingredients:
   quantity: '6'
   recipe: 237
   unit: tablespoon
-- id: 4358
-  ingredient:
-    name: dientes de ajo
-    prefix: grandes
-  optional: false
-  quantity: '4'
-  recipe: 237
-  unit: unit
 - id: 4364
   ingredient:
     name: cúrcuma

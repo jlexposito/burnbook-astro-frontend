@@ -4,6 +4,14 @@ created: '2026-01-13T22:47:21.105380+01:00'
 id: 134
 image: /media/recipe-pulled-buffalo-chicken.webp
 ingredients:
+- id: 4207
+  ingredient:
+    name: ajo
+    prefix: en polvo
+  optional: false
+  quantity: '1.5'
+  recipe: 134
+  unit: teaspoon
 - id: 4200
   ingredient:
     name: pimiento amarillo
@@ -20,14 +28,6 @@ ingredients:
   quantity: '5'
   recipe: 134
   unit: unit
-- id: 4207
-  ingredient:
-    name: ajo en polvo
-    prefix: ''
-  optional: false
-  quantity: '1.5'
-  recipe: 134
-  unit: teaspoon
 - id: 4208
   ingredient:
     name: cebolla en polvo

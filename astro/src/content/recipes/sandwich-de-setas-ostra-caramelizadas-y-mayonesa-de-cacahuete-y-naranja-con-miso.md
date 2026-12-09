@@ -4,6 +4,14 @@ created: '2026-03-11T13:18:33.944133+01:00'
 id: 240
 image: null
 ingredients:
+- id: 4435
+  ingredient:
+    name: ajo
+    prefix: en polvo
+  optional: false
+  quantity: '1'
+  recipe: 240
+  unit: teaspoon
 - id: 4430
   ingredient:
     name: setas ostra
@@ -39,14 +47,6 @@ ingredients:
 - id: 4434
   ingredient:
     name: vinagre de arroz
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 240
-  unit: teaspoon
-- id: 4435
-  ingredient:
-    name: ajo en polvo
     prefix: ''
   optional: false
   quantity: '1'

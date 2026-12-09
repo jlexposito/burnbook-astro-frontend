@@ -4,6 +4,14 @@ created: '2026-02-08T15:43:11.517552+01:00'
 id: 153
 image: /media/tofu-bbq-skewers.jpg
 ingredients:
+- id: 2806
+  ingredient:
+    name: ajo
+    prefix: en polvo
+  optional: false
+  quantity: '0.5'
+  recipe: 153
+  unit: teaspoon
 - id: 2801
   ingredient:
     name: pasta de tomate
@@ -26,14 +34,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '1'
-  recipe: 153
-  unit: teaspoon
-- id: 2806
-  ingredient:
-    name: ajo en polvo
-    prefix: ''
-  optional: false
-  quantity: '0.5'
   recipe: 153
   unit: teaspoon
 - id: 2810

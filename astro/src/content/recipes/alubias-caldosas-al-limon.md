@@ -20,6 +20,14 @@ ingredients:
   quantity: un chorrito
   recipe: 159
   unit: unit
+- id: 5066
+  ingredient:
+    name: ajo
+    prefix: dientes de
+  optional: false
+  quantity: 6-8
+  recipe: 159
+  unit: unit
 - id: 5061
   ingredient:
     name: alubias
@@ -50,14 +58,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '1'
-  recipe: 159
-  unit: unit
-- id: 5066
-  ingredient:
-    name: dientes de ajo
-    prefix: ''
-  optional: false
-  quantity: 6-8
   recipe: 159
   unit: unit
 - id: 5067

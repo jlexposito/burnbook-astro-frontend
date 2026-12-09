@@ -4,6 +4,14 @@ created: '2025-12-15T23:54:21.932187+01:00'
 id: 83
 image: /media/VegNews.VeganOrangeChicken.PandaExpress.avif
 ingredients:
+- id: 4133
+  ingredient:
+    name: ajo
+    prefix: en polvo
+  optional: false
+  quantity: '1'
+  recipe: 83
+  unit: teaspoon
 - id: 4114
   ingredient:
     name: gluten de trigo vital
@@ -138,14 +146,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '2'
-  recipe: 83
-  unit: teaspoon
-- id: 4133
-  ingredient:
-    name: ajo en polvo
-    prefix: ''
-  optional: false
-  quantity: '1'
   recipe: 83
   unit: teaspoon
 - id: 4135

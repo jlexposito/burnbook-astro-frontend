@@ -20,14 +20,6 @@ ingredients:
   quantity: '1'
   recipe: 89
   unit: teaspoon
-- id: 3324
-  ingredient:
-    name: ajo en polvo
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 89
-  unit: teaspoon
 - id: 3325
   ingredient:
     name: pimentón
@@ -108,6 +100,14 @@ ingredients:
   quantity: 1/4
   recipe: 89
   unit: cup
+- id: 3324
+  ingredient:
+    name: ajo
+    prefix: en polvo
+  optional: false
+  quantity: '1'
+  recipe: 89
+  unit: teaspoon
 references:
 - https://www.instagram.com/reel/DQKhA37gEGR/
 servings: 4

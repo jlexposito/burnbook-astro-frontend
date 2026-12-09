@@ -44,20 +44,20 @@ ingredients:
   quantity: '1'
   recipe: 173
   unit: unit
-- id: 2170
-  ingredient:
-    name: dientes de ajo
-    prefix: ''
-  optional: false
-  quantity: '4'
-  recipe: 173
-  unit: unit
 - id: 2172
   ingredient:
     name: tallo de hierba limón
     prefix: ''
   optional: false
   quantity: '1'
+  recipe: 173
+  unit: unit
+- id: 2170
+  ingredient:
+    name: ajo
+    prefix: dientes de
+  optional: false
+  quantity: '4'
   recipe: 173
   unit: unit
 - id: 2175

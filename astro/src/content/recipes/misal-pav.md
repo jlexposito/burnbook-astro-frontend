@@ -4,6 +4,14 @@ created: '2026-03-15T17:08:54.726299+01:00'
 id: 246
 image: null
 ingredients:
+- id: 4553
+  ingredient:
+    name: ajo
+    prefix: dientes de, grandes
+  optional: false
+  quantity: '3'
+  recipe: 246
+  unit: unit
 - id: 4555
   ingredient:
     name: chiles
@@ -20,6 +28,14 @@ ingredients:
   quantity: '50'
   recipe: 246
   unit: gr
+- id: 4535
+  ingredient:
+    name: ajo
+    prefix: dientes de
+  optional: false
+  quantity: '4'
+  recipe: 246
+  unit: unit
 - id: 4531
   ingredient:
     name: semillas de sésamo
@@ -36,14 +52,6 @@ ingredients:
   quantity: '5'
   recipe: 246
   unit: tablespoon
-- id: 4535
-  ingredient:
-    name: dientes de ajo
-    prefix: ''
-  optional: false
-  quantity: '4'
-  recipe: 246
-  unit: unit
 - id: 4536
   ingredient:
     name: mezcla de especias
@@ -274,14 +282,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '1'
-  recipe: 246
-  unit: unit
-- id: 4553
-  ingredient:
-    name: dientes de ajo
-    prefix: grandes
-  optional: false
-  quantity: '3'
   recipe: 246
   unit: unit
 - id: 4559

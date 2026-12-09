@@ -46,8 +46,8 @@ ingredients:
   unit: teaspoon
 - id: 3950
   ingredient:
-    name: dientes de ajo
-    prefix: ''
+    name: ajo
+    prefix: dientes de
   optional: false
   quantity: '5'
   recipe: 73

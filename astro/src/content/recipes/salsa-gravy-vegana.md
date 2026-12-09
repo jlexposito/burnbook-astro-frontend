@@ -4,20 +4,20 @@ created: '2026-02-20T15:37:55.496019+01:00'
 id: 188
 image: null
 ingredients:
+- id: 4173
+  ingredient:
+    name: ajo
+    prefix: dientes de
+  optional: false
+  quantity: '2'
+  recipe: 188
+  unit: unit
 - id: 4172
   ingredient:
     name: cebolla
     prefix: ''
   optional: false
   quantity: '1'
-  recipe: 188
-  unit: unit
-- id: 4173
-  ingredient:
-    name: dientes de ajo
-    prefix: ''
-  optional: false
-  quantity: '2'
   recipe: 188
   unit: unit
 - id: 4174
