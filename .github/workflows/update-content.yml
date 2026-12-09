@@ -35,7 +35,7 @@ jobs:
 
       # 3️⃣ Cache pip dependencies
       - name: Cache pip
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ~/.cache/pip
           key: ${{ runner.os }}-pip-${{ hashFiles('scripts/requirements.txt') }}
@@ -63,7 +63,7 @@ jobs:
 
       # 7️⃣ Setup Node
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 
@@ -73,7 +73,7 @@ jobs:
 
       # 9️⃣ Cache pnpm store
       - name: Cache pnpm store
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ~/.local/share/pnpm/store
           key: pnpm-store-${{ hashFiles('astro/pnpm-lock.yaml') }}
