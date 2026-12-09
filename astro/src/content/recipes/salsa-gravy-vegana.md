@@ -28,6 +28,14 @@ ingredients:
   quantity: '2'
   recipe: 188
   unit: unit
+- id: 4179
+  ingredient:
+    name: vino tinto
+    prefix: ''
+  optional: false
+  quantity: '60'
+  recipe: 188
+  unit: ml
 - id: 4172
   ingredient:
     name: cebolla
@@ -68,14 +76,6 @@ ingredients:
   quantity: '2'
   recipe: 188
   unit: tablespoon
-- id: 4179
-  ingredient:
-    name: vino tinto o zumo de uva
-    prefix: ''
-  optional: false
-  quantity: '60'
-  recipe: 188
-  unit: ml
 - id: 4180
   ingredient:
     name: agua

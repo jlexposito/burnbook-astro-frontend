@@ -54,7 +54,7 @@ ingredients:
   unit: tablespoon
 - id: 595
   ingredient:
-    name: vino rojo
+    name: vino tinto
     prefix: ''
   optional: false
   quantity: '100'
