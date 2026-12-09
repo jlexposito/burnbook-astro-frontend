@@ -207,6 +207,7 @@ test.describe("new recipe from a link (with a simulated API)", () => {
     await page.goto("/recipes/new/");
     await page.getByLabel("Enlace de la receta").fill(LINK);
     await page.getByRole("button", { name: "Importar" }).click();
+    await expect(page.getByText("Importando la receta…")).toBeVisible();
     await expect(page.getByText("Receta importada.")).toBeVisible();
     expect(JSON.parse(sent[0].body)).toEqual({ url: LINK, save: false });
 

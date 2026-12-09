@@ -8,6 +8,7 @@ import {
 } from "@utils/api";
 
 import RecipeForm from "@solidcomponents/forms/RecipeForm";
+import ImportingIndicator from "@solidcomponents/forms/ImportingIndicator";
 
 // The import (cooked.wiki + Gemini) usually takes 10–40 s
 const POLL_INTERVAL_MS = 3000;
@@ -148,7 +149,22 @@ export default function NewRecipeFlow(props: { action: string }) {
 
   return (
     <Switch>
-      <Match when={step() === "link" || step() === "importing"}>
+      <Match when={step() === "importing"}>
+        <div class="p-5 md:p-8">
+          <ImportingIndicator />
+          <div class="mt-6 text-center">
+            <button
+              type="button"
+              class="btn btn-accent"
+              onClick={() => toManual()}
+            >
+              Añadir a mano
+            </button>
+          </div>
+        </div>
+      </Match>
+
+      <Match when={step() === "link"}>
         <form class="space-y-4 p-5 md:p-8" onSubmit={importLink}>
           <div>
             <label
@@ -164,7 +180,6 @@ export default function NewRecipeFlow(props: { action: string }) {
               placeholder="https://www.instagram.com/p/…"
               autocomplete="off"
               required
-              disabled={step() === "importing"}
               value={url()}
               onInput={(e) => setUrl(e.currentTarget.value)}
             />
@@ -177,15 +192,11 @@ export default function NewRecipeFlow(props: { action: string }) {
             <input
               type="checkbox"
               checked={saveDirectly()}
-              disabled={step() === "importing"}
               onChange={(e) => setSaveDirectly(e.currentTarget.checked)}
             />
             Guardar sin revisar (como borrador)
           </label>
           <div role="status" aria-live="polite">
-            <Show when={step() === "importing"}>
-              <p>Importando la receta… Puede tardar hasta un minuto.</p>
-            </Show>
             <Show when={message()}>
               <p class="errors">{message()}</p>
             </Show>
@@ -203,12 +214,8 @@ export default function NewRecipeFlow(props: { action: string }) {
             </Show>
           </div>
           <div class="flex flex-wrap gap-4">
-            <button
-              type="submit"
-              class="btn btn-primary"
-              disabled={step() === "importing"}
-            >
-              {step() === "importing" ? "Importando…" : "Importar"}
+            <button type="submit" class="btn btn-primary">
+              Importar
             </button>
             <button
               type="button"
@@ -222,17 +229,27 @@ export default function NewRecipeFlow(props: { action: string }) {
       </Match>
 
       <Match when={step() === "review"}>
-        <p class="m-3 rounded-sm border border-green-600 bg-green-50 px-4 py-3 text-green-800 sm:m-5">
-          Receta importada. Revísala y pulsa Guardar: todavía no está guardada.
-        </p>
-        <RecipeForm action={props.action} draft={draft()} />
+        <RecipeForm
+          action={props.action}
+          draft={draft()}
+          notice={
+            <p class="mb-4 rounded-sm border border-green-600 bg-green-50 px-4 py-3 text-green-800">
+              Receta importada. Revísala y pulsa Guardar: todavía no está
+              guardada.
+            </p>
+          }
+        />
       </Match>
 
       <Match when={step() === "manual"}>
-        <Show when={message()}>
-          <p class="errors m-3 sm:m-5">{message()}</p>
-        </Show>
-        <RecipeForm action={props.action} />
+        <RecipeForm
+          action={props.action}
+          notice={
+            <Show when={message()}>
+              <p class="errors mb-4">{message()}</p>
+            </Show>
+          }
+        />
       </Match>
 
       <Match when={step() === "saved"}>
