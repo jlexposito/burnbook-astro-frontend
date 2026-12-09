@@ -118,25 +118,25 @@
 }
 
 /* Recipe page toolbar buttons (ToolbarButton.astro): blush (secondary at
-   50%), white with a primary border on hover (the border is always there,
-   transparent, so nothing moves), solid primary when switched on (Modo
-   cocina). The "!" beats the un-layered button rule above. A segment is one
-   half of a joined pair (A−/A+), inside a toolbar-group: the whole group
-   turns white on hover, the segment under the pointer blush. */
+   50%), full secondary with a primary border on hover (the border is always
+   there, transparent, so nothing moves), solid primary when switched on
+   (Modo cocina). The "!" beats the un-layered button rule above. A segment
+   is one half of a joined pair (A−/A+), inside a toolbar-group: on hover the
+   group shows the border and only the segment under the pointer darkens. */
 @utility toolbar-button-colors {
   @apply text-primary focus-visible:outline-2 focus-visible:outline-primary-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent aria-pressed:bg-primary aria-pressed:text-white aria-pressed:hover:bg-primary-accent;
 }
 
 @utility toolbar-button {
-  @apply flex toolbar-button-colors items-center gap-2 rounded-full border-2! border-transparent! bg-secondary/50 px-4! py-1.5! text-sm hover:border-primary! hover:bg-white focus-visible:outline-offset-2 disabled:hover:bg-secondary/50 aria-pressed:border-primary!;
+  @apply flex toolbar-button-colors items-center gap-2 rounded-full border-2! border-transparent! bg-secondary/50 px-4! py-1.5! text-sm hover:border-primary! hover:bg-secondary focus-visible:outline-offset-2 disabled:hover:bg-secondary/50 aria-pressed:border-primary!;
 }
 
 @utility toolbar-segment {
-  @apply flex toolbar-button-colors items-center gap-2 border-0! px-3! py-1.5! text-sm leading-5 hover:bg-secondary/40 focus-visible:-outline-offset-2;
+  @apply flex toolbar-button-colors items-center gap-2 border-0! px-3! py-1.5! text-sm leading-5 hover:bg-secondary focus-visible:-outline-offset-2;
 }
 
 @utility toolbar-group {
-  @apply flex items-center overflow-hidden rounded-full border-2 border-transparent bg-secondary/50 hover:border-primary hover:bg-white;
+  @apply flex items-center overflow-hidden rounded-full border-2 border-transparent bg-secondary/50 hover:border-primary;
 }
 
 /* ========= Tag system ========= */
