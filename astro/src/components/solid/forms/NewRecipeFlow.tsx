@@ -26,7 +26,8 @@ import RecipeStepper from "@solidcomponents/forms/RecipeStepper";
 const MockBanner = import.meta.env.DEV
   ? lazy(() => import("@solidcomponents/forms/MockBanner"))
   : () => null;
-import DismissibleNotice from "@solidcomponents/DismissibleNotice";
+import Toaster from "@solidcomponents/Toaster";
+import { showToast } from "@utils/toasts";
 
 // The import (cooked.wiki + Gemini) usually takes 10–40 s
 const POLL_INTERVAL_MS = 3000;
@@ -86,8 +87,9 @@ export default function NewRecipeFlow(props: { action: string }) {
   };
   const toManual = (why = "") => {
     importRun++;
-    setMessage(why);
+    setMessage("");
     setStep("manual");
+    if (why) showToast(why, "error");
   };
   const sessionExpired = () => {
     setExpired(true);
@@ -98,6 +100,9 @@ export default function NewRecipeFlow(props: { action: string }) {
     if (result.status === "done") {
       setDraft(toDraft(result.recipe));
       setStep("review");
+      showToast(
+        "Receta importada. Revísala y pulsa Guardar: todavía no está guardada.",
+      );
     } else if (result.status === "saved") {
       setSavedTitle(result.title);
       setStep("saved");
@@ -265,29 +270,11 @@ export default function NewRecipeFlow(props: { action: string }) {
           </Match>
 
           <Match when={step() === "review"}>
-            <RecipeForm
-              action={props.action}
-              draft={draft()}
-              notice={
-                <DismissibleNotice class="rounded-sm border border-green-600 bg-green-50 px-4 py-3 text-green-800">
-                  Receta importada. Revísala y pulsa Guardar: todavía no está
-                  guardada.
-                </DismissibleNotice>
-              }
-            />
+            <RecipeForm action={props.action} draft={draft()} />
           </Match>
 
           <Match when={step() === "manual"}>
-            <RecipeForm
-              action={props.action}
-              notice={
-                <Show when={message()}>
-                  <DismissibleNotice class="errors">
-                    {message()}
-                  </DismissibleNotice>
-                </Show>
-              }
-            />
+            <RecipeForm action={props.action} />
           </Match>
 
           <Match when={step() === "saved"}>
@@ -308,6 +295,7 @@ export default function NewRecipeFlow(props: { action: string }) {
           </Match>
         </Switch>
       </Suspense>
+      <Toaster />
     </>
   );
 }

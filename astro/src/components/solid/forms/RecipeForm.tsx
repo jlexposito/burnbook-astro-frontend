@@ -56,8 +56,6 @@ export default function RecipeForm(props: {
   recipe?: CollectionEntry<"recipes">;
   /** Values for a new recipe (an imported one), saved as a new recipe */
   draft?: RecipeDraft;
-  /** Shown at the top of the form (why it is filled in, or empty) */
-  notice?: JSX.Element;
 }) {
   // The recipe the form starts from, read once: after that the inputs hold the state
   // eslint-disable-next-line solid/reactivity
@@ -276,7 +274,6 @@ export default function RecipeForm(props: {
           </div>
         </Show>
         <div class="border-2 border-secondary-dark p-3 py-5 sm:p-5 md:space-y-3">
-          {props.notice}
           <div class="flex flex-wrap gap-y-4 pb-4 md:gap-y-6 md:pb-6">
             <div class="w-full">
               <FormInput
