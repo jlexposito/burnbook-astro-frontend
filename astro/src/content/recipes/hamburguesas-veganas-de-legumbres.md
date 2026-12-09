@@ -4,14 +4,6 @@ created: '2026-02-20T15:23:04.734663+01:00'
 id: 186
 image: null
 ingredients:
-- id: 2343
-  ingredient:
-    name: frijoles negros
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 186
-  unit: unit
 - id: 2344
   ingredient:
     name: frijoles rojos
@@ -60,14 +52,6 @@ ingredients:
   quantity: ¼
   recipe: 186
   unit: cup
-- id: 2350
-  ingredient:
-    name: pimienta negra
-    prefix: recién molida
-  optional: false
-  quantity: '1'
-  recipe: 186
-  unit: tablespoon
 - id: 2351
   ingredient:
     name: aceite
@@ -84,14 +68,6 @@ ingredients:
   quantity: ½
   recipe: 186
   unit: cup
-- id: 2353
-  ingredient:
-    name: sal
-    prefix: ''
-  optional: true
-  quantity: '1'
-  recipe: 186
-  unit: unit
 - id: 2354
   ingredient:
     name: mayonesa vegana
@@ -119,6 +95,30 @@ ingredients:
 - id: 2357
   ingredient:
     name: lonchas de queso vegano
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 186
+  unit: unit
+- id: 2350
+  ingredient:
+    name: pimienta negra
+    prefix: recién molida
+  optional: false
+  quantity: '1'
+  recipe: 186
+  unit: tablespoon
+- id: 2353
+  ingredient:
+    name: sal
+    prefix: ''
+  optional: true
+  quantity: '1'
+  recipe: 186
+  unit: unit
+- id: 2343
+  ingredient:
+    name: frijoles negros
     prefix: ''
   optional: false
   quantity: '1'

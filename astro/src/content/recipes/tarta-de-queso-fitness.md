@@ -4,44 +4,44 @@ created: '2025-12-15T23:13:07.683713+01:00'
 id: 79
 image: null
 ingredients:
-- id: 977
-  ingredient:
-    name: Huevos
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 79
-  unit: unit
-- id: 978
-  ingredient:
-    name: Queso Cottage
-    prefix: ''
-  optional: false
-  quantity: '300'
-  recipe: 79
-  unit: gr
 - id: 979
   ingredient:
-    name: Queso Crema
+    name: queso crema
     prefix: light
   optional: false
   quantity: '75'
   recipe: 79
   unit: gr
+- id: 981
+  ingredient:
+    name: endulzante
+    prefix: ''
+  optional: true
+  quantity: '1'
+  recipe: 79
+  unit: unit
 - id: 980
   ingredient:
-    name: Queso Parmesano
+    name: Queso parmesano
     prefix: en polvo
   optional: false
   quantity: 5-10
   recipe: 79
   unit: gr
-- id: 981
+- id: 978
   ingredient:
-    name: Endulzante
+    name: queso cottage
     prefix: ''
-  optional: true
-  quantity: '1'
+  optional: false
+  quantity: '300'
+  recipe: 79
+  unit: gr
+- id: 977
+  ingredient:
+    name: huevos
+    prefix: ''
+  optional: false
+  quantity: '2'
   recipe: 79
   unit: unit
 references:
@@ -50,8 +50,8 @@ servings: 2
 status: Draft
 tags:
 - postre
-- alto en proteína
 - bajo en calorías
+- alto en proteína
 title: Tarta de Queso Fitness
 updated: '2025-12-15T23:13:07.683795+01:00'
 ---

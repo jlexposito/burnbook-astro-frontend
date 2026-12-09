@@ -14,7 +14,7 @@ ingredients:
   unit: unit
 - id: 1829
   ingredient:
-    name: Azúcar
+    name: azúcar
     prefix: ''
   optional: false
   quantity: '100'
@@ -22,7 +22,7 @@ ingredients:
   unit: gr
 - id: 1830
   ingredient:
-    name: Agua
+    name: agua
     prefix: ''
   optional: true
   quantity: '1'

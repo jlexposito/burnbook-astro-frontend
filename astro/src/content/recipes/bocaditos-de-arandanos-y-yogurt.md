@@ -6,7 +6,7 @@ image: /media/bovaditos_de_arandanos.png
 ingredients:
 - id: 217
   ingredient:
-    name: Arándanos
+    name: arándanos
     prefix: ''
   optional: false
   quantity: '150'
@@ -22,7 +22,7 @@ ingredients:
   unit: gr
 - id: 219
   ingredient:
-    name: Miel
+    name: miel
     prefix: ''
   optional: false
   quantity: '1'

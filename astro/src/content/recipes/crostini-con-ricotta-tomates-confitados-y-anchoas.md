@@ -20,10 +20,18 @@ ingredients:
   quantity: '1'
   recipe: 191
   unit: unit
-- id: 3761
+- id: 3763
   ingredient:
-    name: ricotta
-    prefix: fresca
+    name: anchoa
+    prefix: filete de
+  optional: false
+  quantity: '1'
+  recipe: 191
+  unit: unit
+- id: 3764
+  ingredient:
+    name: sal
+    prefix: ''
   optional: false
   quantity: '1'
   recipe: 191
@@ -36,18 +44,10 @@ ingredients:
   quantity: '1'
   recipe: 191
   unit: unit
-- id: 3763
+- id: 3761
   ingredient:
-    name: anchoa
-    prefix: filete de
-  optional: false
-  quantity: '1'
-  recipe: 191
-  unit: unit
-- id: 3764
-  ingredient:
-    name: Sal
-    prefix: ''
+    name: ricotta
+    prefix: fresca
   optional: false
   quantity: '1'
   recipe: 191
@@ -57,11 +57,11 @@ references:
 servings: 2
 status: Draft
 tags:
-- entrante
+- comida
 - merienda
 - cocina italiana
 - cena
-- comida
+- entrante
 title: Crostini con Ricotta, Tomates Confitados y Anchoas
 updated: '2026-02-28T11:42:03.932249+01:00'
 ---

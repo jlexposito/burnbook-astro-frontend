@@ -4,14 +4,6 @@ created: '2025-12-30T13:31:31.994317+01:00'
 id: 94
 image: null
 ingredients:
-- id: 1145
-  ingredient:
-    name: calabaza
-    prefix: entera, en cubos
-  optional: false
-  quantity: '1'
-  recipe: 94
-  unit: unit
 - id: 1146
   ingredient:
     name: aceite de oliva
@@ -20,68 +12,12 @@ ingredients:
   quantity: cantidad necesaria
   recipe: 94
   unit: unit
-- id: 1147
-  ingredient:
-    name: sal
-    prefix: ''
-  optional: true
-  quantity: al gusto
-  recipe: 94
-  unit: unit
 - id: 1148
   ingredient:
     name: pimienta
     prefix: ''
   optional: true
   quantity: al gusto
-  recipe: 94
-  unit: unit
-- id: 1149
-  ingredient:
-    name: cebollas
-    prefix: pequeñas, picadas
-  optional: false
-  quantity: '2'
-  recipe: 94
-  unit: unit
-- id: 1150
-  ingredient:
-    name: dientes de ajo
-    prefix: picados
-  optional: false
-  quantity: 10-12
-  recipe: 94
-  unit: unit
-- id: 1151
-  ingredient:
-    name: jengibre
-    prefix: en juliana
-  optional: false
-  quantity: '2'
-  recipe: 94
-  unit: unit
-- id: 1152
-  ingredient:
-    name: puerro
-    prefix: en rodajas
-  optional: false
-  quantity: '1'
-  recipe: 94
-  unit: unit
-- id: 1153
-  ingredient:
-    name: apio
-    prefix: picado
-  optional: false
-  quantity: '0.75'
-  recipe: 94
-  unit: cup
-- id: 1154
-  ingredient:
-    name: zanahoria
-    prefix: picada
-  optional: false
-  quantity: '1'
   recipe: 94
   unit: unit
 - id: 1155
@@ -116,14 +52,6 @@ ingredients:
   quantity: '0.33'
   recipe: 94
   unit: cup
-- id: 1159
-  ingredient:
-    name: caldo de pollo
-    prefix: ''
-  optional: true
-  quantity: cantidad necesaria
-  recipe: 94
-  unit: unit
 - id: 1160
   ingredient:
     name: rama de salvia
@@ -164,13 +92,85 @@ ingredients:
   quantity: al gusto
   recipe: 94
   unit: unit
+- id: 1151
+  ingredient:
+    name: jengibre
+    prefix: en juliana
+  optional: false
+  quantity: '2'
+  recipe: 94
+  unit: unit
+- id: 1145
+  ingredient:
+    name: calabaza
+    prefix: entera, en cubos
+  optional: false
+  quantity: '1'
+  recipe: 94
+  unit: unit
+- id: 1149
+  ingredient:
+    name: cebollas
+    prefix: pequeñas, picadas
+  optional: false
+  quantity: '2'
+  recipe: 94
+  unit: unit
+- id: 1150
+  ingredient:
+    name: dientes de ajo
+    prefix: picados
+  optional: false
+  quantity: 10-12
+  recipe: 94
+  unit: unit
+- id: 1153
+  ingredient:
+    name: apio
+    prefix: picado
+  optional: false
+  quantity: '0.75'
+  recipe: 94
+  unit: cup
+- id: 1147
+  ingredient:
+    name: sal
+    prefix: ''
+  optional: true
+  quantity: al gusto
+  recipe: 94
+  unit: unit
+- id: 1154
+  ingredient:
+    name: zanahoria
+    prefix: picada
+  optional: false
+  quantity: '1'
+  recipe: 94
+  unit: unit
+- id: 1159
+  ingredient:
+    name: caldo de pollo
+    prefix: ''
+  optional: true
+  quantity: cantidad necesaria
+  recipe: 94
+  unit: unit
+- id: 1152
+  ingredient:
+    name: puerro
+    prefix: en rodajas
+  optional: false
+  quantity: '1'
+  recipe: 94
+  unit: unit
 references:
 - https://www.instagram.com/reel/DS2N1FoEoHL/
 servings: 2
 status: Draft
 tags:
-- sopa
 - cena
+- sopa
 title: Sopa Crema de Calabaza y Camarones
 updated: '2025-12-30T13:31:32.006088+01:00'
 ---

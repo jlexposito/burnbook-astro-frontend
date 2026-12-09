@@ -68,14 +68,6 @@ ingredients:
   quantity: '1'
   recipe: 269
   unit: unit
-- id: 5010
-  ingredient:
-    name: pimiento rojo
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 269
-  unit: unit
 - id: 5011
   ingredient:
     name: tofu ahumado
@@ -116,14 +108,22 @@ ingredients:
   quantity: '1'
   recipe: 269
   unit: unit
+- id: 5010
+  ingredient:
+    name: pimiento rojo
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 269
+  unit: unit
 references:
 - https://www.thedoctorskitchen.com/recipes/thai-style-coconut-edamame-and-tofu-noodle-soup
 servings: 2
 status: Draft
 tags:
+- cocina tailandesa
 - vegetariano
 - sopa
-- cocina tailandesa
 title: Sopa de Fideos Tailandesa con Coco, Edamame y Tofu
 updated: '2026-10-30T12:34:54.076861+01:00'
 ---

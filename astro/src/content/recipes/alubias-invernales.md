@@ -6,7 +6,7 @@ image: /media/alubias-con-huevo.png
 ingredients:
 - id: 3901
   ingredient:
-    name: Alubias
+    name: alubias
     prefix: ''
   optional: false
   quantity: '1'
@@ -30,7 +30,7 @@ ingredients:
   unit: unit
 - id: 3904
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: '1'
@@ -46,7 +46,7 @@ ingredients:
   unit: tablespoon
 - id: 3906
   ingredient:
-    name: Mantequilla
+    name: mantequilla
     prefix: ''
   optional: false
   quantity: '100'

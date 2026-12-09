@@ -76,6 +76,22 @@ ingredients:
   quantity: '1'
   recipe: 274
   unit: unit
+- id: 5227
+  ingredient:
+    name: pimienta negra
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 274
+  unit: unit
+- id: 5228
+  ingredient:
+    name: aove
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 274
+  unit: unit
 - id: 5225
   ingredient:
     name: vinagre de Módena
@@ -92,29 +108,13 @@ ingredients:
   quantity: '1'
   recipe: 274
   unit: unit
-- id: 5227
-  ingredient:
-    name: pimienta negra
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 274
-  unit: unit
-- id: 5228
-  ingredient:
-    name: AOVE
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 274
-  unit: unit
 references:
 - https://gipsychef.es/receta/ensalada-tibia-de-tomates-asados/
 servings: 2
 status: Draft
 tags:
-- cocina mediterránea
 - ensalada
+- cocina mediterránea
 - saludable
 title: Ensalada tibia de tomates asados
 updated: '2026-11-16T17:52:35.503707+01:00'

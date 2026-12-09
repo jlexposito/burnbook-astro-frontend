@@ -14,7 +14,7 @@ ingredients:
   unit: unit
 - id: 2852
   ingredient:
-    name: Mantequilla de cacahuete
+    name: mantequilla de cacahuete
     prefix: ''
   optional: false
   quantity: ½
@@ -54,7 +54,7 @@ ingredients:
   unit: teaspoon
 - id: 2857
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: ¼
@@ -78,7 +78,7 @@ ingredients:
   unit: unit
 - id: 2860
   ingredient:
-    name: Arándanos
+    name: arándanos
     prefix: ''
   optional: false
   quantity: al gusto
@@ -89,9 +89,9 @@ references:
 servings: 2
 status: Draft
 tags:
+- postre
 - desayuno
 - vegetariano
-- postre
 title: Muffins de Garbanzos
 updated: '2026-02-24T18:58:53.149595+01:00'
 ---

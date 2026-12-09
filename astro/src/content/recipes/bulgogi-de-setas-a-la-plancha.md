@@ -12,36 +12,12 @@ ingredients:
   quantity: '500'
   recipe: 210
   unit: gr
-- id: 4009
-  ingredient:
-    name: ajo
-    prefix: dientes de
-  optional: false
-  quantity: '4'
-  recipe: 210
-  unit: unit
 - id: 4010
   ingredient:
     name: pera
     prefix: ''
   optional: false
   quantity: '1'
-  recipe: 210
-  unit: unit
-- id: 4011
-  ingredient:
-    name: zanahorias
-    prefix: medianas
-  optional: false
-  quantity: '2'
-  recipe: 210
-  unit: unit
-- id: 4012
-  ingredient:
-    name: cebolla
-    prefix: mediana
-  optional: false
-  quantity: '0.5'
   recipe: 210
   unit: unit
 - id: 4013
@@ -60,14 +36,6 @@ ingredients:
   quantity: '1'
   recipe: 210
   unit: tablespoon
-- id: 4015
-  ingredient:
-    name: cebolleta
-    prefix: tallo de
-  optional: false
-  quantity: '1'
-  recipe: 210
-  unit: unit
 - id: 4016
   ingredient:
     name: aceite de sésamo
@@ -84,6 +52,38 @@ ingredients:
   quantity: '1'
   recipe: 210
   unit: tablespoon
+- id: 4009
+  ingredient:
+    name: ajo
+    prefix: dientes de
+  optional: false
+  quantity: '4'
+  recipe: 210
+  unit: unit
+- id: 4012
+  ingredient:
+    name: cebolla
+    prefix: mediana
+  optional: false
+  quantity: '0.5'
+  recipe: 210
+  unit: unit
+- id: 4015
+  ingredient:
+    name: cebolleta
+    prefix: tallo de
+  optional: false
+  quantity: '1'
+  recipe: 210
+  unit: unit
+- id: 4011
+  ingredient:
+    name: zanahorias
+    prefix: medianas
+  optional: false
+  quantity: '2'
+  recipe: 210
+  unit: unit
 references:
 - https://www.instagram.com/reel/DQcfsVVjI83/?igsh=ODNieTN5Y2c0eDk5
 servings: 2
@@ -91,8 +91,8 @@ status: Draft
 tags:
 - vegetariano
 - principal
-- vegano
 - comida
+- vegano
 - cocina koreana
 title: Bulgogi de setas a la plancha
 updated: '2026-03-02T18:04:28.814757+01:00'

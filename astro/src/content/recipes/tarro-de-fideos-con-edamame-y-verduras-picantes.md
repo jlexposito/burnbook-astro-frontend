@@ -70,7 +70,7 @@ ingredients:
   unit: gr
 - id: 5099
   ingredient:
-    name: Pimiento rojo
+    name: pimiento rojo
     prefix: ''
   optional: false
   quantity: '0.5'
@@ -105,10 +105,10 @@ references:
 servings: 2
 status: Draft
 tags:
+- saludable
+- comida
 - vegetariano
 - cocina asiática
-- comida
-- saludable
 title: Tarro de Fideos con Edamame y Verduras Picantes
 updated: '2026-10-31T11:31:50.034705+01:00'
 ---

@@ -12,22 +12,6 @@ ingredients:
   quantity: '1'
   recipe: 61
   unit: unit
-- id: 4148
-  ingredient:
-    name: ajo
-    prefix: diente de
-  optional: false
-  quantity: '3'
-  recipe: 61
-  unit: unit
-- id: 4149
-  ingredient:
-    name: pimenton
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 61
-  unit: teaspoon
 - id: 4150
   ingredient:
     name: nata líquida
@@ -54,7 +38,7 @@ ingredients:
   unit: gr
 - id: 4153
   ingredient:
-    name: Caldo de pollo
+    name: caldo de pollo
     prefix: pastilla de
   optional: false
   quantity: '1'
@@ -62,7 +46,7 @@ ingredients:
   unit: unit
 - id: 4154
   ingredient:
-    name: Pechuga de pollo
+    name: pechuga de pollo
     prefix: ''
   optional: false
   quantity: '600'
@@ -86,7 +70,7 @@ ingredients:
   unit: teaspoon
 - id: 4157
   ingredient:
-    name: oregano
+    name: orégano
     prefix: ''
   optional: false
   quantity: '1'
@@ -103,6 +87,22 @@ ingredients:
 - id: 4159
   ingredient:
     name: cebollla molida
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 61
+  unit: teaspoon
+- id: 4148
+  ingredient:
+    name: ajo
+    prefix: diente de
+  optional: false
+  quantity: '3'
+  recipe: 61
+  unit: unit
+- id: 4149
+  ingredient:
+    name: pimentón
     prefix: ''
   optional: false
   quantity: '1'

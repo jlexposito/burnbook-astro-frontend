@@ -46,7 +46,7 @@ ingredients:
   unit: cup
 - id: 4119
   ingredient:
-    name: Pan rallado
+    name: pan rallado
     prefix: ''
   optional: false
   quantity: '1'
@@ -62,7 +62,7 @@ ingredients:
   unit: tablespoon
 - id: 4121
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: '1'
@@ -76,14 +76,6 @@ ingredients:
   quantity: '1'
   recipe: 83
   unit: teaspoon
-- id: 4123
-  ingredient:
-    name: caldo
-    prefix: para cocinar a fuego lento
-  optional: false
-  quantity: 2-1/2
-  recipe: 83
-  unit: cup
 - id: 4124
   ingredient:
     name: zumo de naranja
@@ -92,14 +84,6 @@ ingredients:
   quantity: '1'
   recipe: 83
   unit: cup
-- id: 4125
-  ingredient:
-    name: naranja
-    prefix: rodajas de
-  optional: false
-  quantity: '3'
-  recipe: 83
-  unit: unit
 - id: 4126
   ingredient:
     name: vinagre blanco
@@ -164,14 +148,6 @@ ingredients:
   quantity: '1'
   recipe: 83
   unit: teaspoon
-- id: 4134
-  ingredient:
-    name: jengibre
-    prefix: picado
-  optional: false
-  quantity: '2'
-  recipe: 83
-  unit: teaspoon
 - id: 4135
   ingredient:
     name: aceite
@@ -180,6 +156,22 @@ ingredients:
   quantity: '2'
   recipe: 83
   unit: tablespoon
+- id: 4134
+  ingredient:
+    name: jengibre
+    prefix: picado
+  optional: false
+  quantity: '2'
+  recipe: 83
+  unit: teaspoon
+- id: 4125
+  ingredient:
+    name: naranja
+    prefix: rodajas de
+  optional: false
+  quantity: '3'
+  recipe: 83
+  unit: unit
 - id: 4136
   ingredient:
     name: semillas de sésamo
@@ -196,6 +188,14 @@ ingredients:
   quantity: '1'
   recipe: 83
   unit: unit
+- id: 4123
+  ingredient:
+    name: caldo
+    prefix: para cocinar a fuego lento
+  optional: false
+  quantity: 2-1/2
+  recipe: 83
+  unit: cup
 references:
 - https://www.instagram.com/reel/C1M8LFyr2ka/
 servings: 2
@@ -203,9 +203,9 @@ status: New
 tags:
 - vegetariano
 - principal
-- vegano
 - cena
 - comida
+- vegano
 - por probar
 title: Pollo Naranja Vegano Estilo Panda Express
 updated: '2026-03-02T18:10:12.997318+01:00'

@@ -20,14 +20,6 @@ ingredients:
   quantity: '9'
   recipe: 251
   unit: gr
-- id: 4605
-  ingredient:
-    name: endulzante
-    prefix: ''
-  optional: true
-  quantity: '1'
-  recipe: 251
-  unit: ''
 - id: 4606
   ingredient:
     name: chips de chocolate
@@ -36,6 +28,14 @@ ingredients:
   quantity: '1'
   recipe: 251
   unit: unit
+- id: 4605
+  ingredient:
+    name: endulzante
+    prefix: ''
+  optional: true
+  quantity: '1'
+  recipe: 251
+  unit: ''
 references:
 - https://www.instagram.com/reel/DT8bAGdjZ4c/?igsh=cG1ydHRmaHV2Mzk2
 servings: 2

@@ -4,6 +4,70 @@ created: '2023-09-10T16:54:36.532479+02:00'
 id: 24
 image: /media/shawarma.png
 ingredients:
+- id: 3609
+  ingredient:
+    name: Pimentón dulce
+    prefix: ''
+  optional: false
+  quantity: '4'
+  recipe: 24
+  unit: teaspoon
+- id: 3610
+  ingredient:
+    name: comino molido
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 24
+  unit: teaspoon
+- id: 3611
+  ingredient:
+    name: cilantro en polvo
+    prefix: ''
+  optional: false
+  quantity: '0.5'
+  recipe: 24
+  unit: teaspoon
+- id: 3612
+  ingredient:
+    name: orégano
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 24
+  unit: teaspoon
+- id: 3613
+  ingredient:
+    name: cúrcuma molida
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 24
+  unit: teaspoon
+- id: 3614
+  ingredient:
+    name: sal gruesa
+    prefix: ''
+  optional: false
+  quantity: '4'
+  recipe: 24
+  unit: teaspoon
+- id: 3615
+  ingredient:
+    name: vinagre de vino tinto
+    prefix: ''
+  optional: false
+  quantity: '3'
+  recipe: 24
+  unit: tablespoon
+- id: 3616
+  ingredient:
+    name: aceite de girasol
+    prefix: ''
+  optional: false
+  quantity: '7'
+  recipe: 24
+  unit: tablespoon
 - id: 3604
   ingredient:
     name: celeriac
@@ -44,70 +108,6 @@ ingredients:
   quantity: '1'
   recipe: 24
   unit: teaspoon
-- id: 3609
-  ingredient:
-    name: Pimentón dulce
-    prefix: ''
-  optional: false
-  quantity: '4'
-  recipe: 24
-  unit: teaspoon
-- id: 3610
-  ingredient:
-    name: comino molido
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 24
-  unit: teaspoon
-- id: 3611
-  ingredient:
-    name: cilantro en polvo
-    prefix: ''
-  optional: false
-  quantity: '0.5'
-  recipe: 24
-  unit: teaspoon
-- id: 3612
-  ingredient:
-    name: oregano
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 24
-  unit: teaspoon
-- id: 3613
-  ingredient:
-    name: cúrcuma molida
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 24
-  unit: teaspoon
-- id: 3614
-  ingredient:
-    name: sal gruesa
-    prefix: ''
-  optional: false
-  quantity: '4'
-  recipe: 24
-  unit: teaspoon
-- id: 3615
-  ingredient:
-    name: vinagre de vino tinto
-    prefix: ''
-  optional: false
-  quantity: '3'
-  recipe: 24
-  unit: tablespoon
-- id: 3616
-  ingredient:
-    name: aceite de girasol
-    prefix: ''
-  optional: false
-  quantity: '7'
-  recipe: 24
-  unit: tablespoon
 references:
 - https://www.youtube.com/watch?v=BVwLpFQCbt0
 servings: 2

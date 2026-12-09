@@ -20,30 +20,6 @@ ingredients:
   quantity: '1'
   recipe: 53
   unit: unit
-- id: 303
-  ingredient:
-    name: limon
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 53
-  unit: unit
-- id: 304
-  ingredient:
-    name: pimenton
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 53
-  unit: teaspoon
-- id: 305
-  ingredient:
-    name: semillas de sesamo
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 53
-  unit: teaspoon
 - id: 306
   ingredient:
     name: aceite de oliva
@@ -68,6 +44,30 @@ ingredients:
   quantity: '1'
   recipe: 53
   unit: unit
+- id: 303
+  ingredient:
+    name: limón
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 53
+  unit: unit
+- id: 305
+  ingredient:
+    name: semillas de sésamo
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 53
+  unit: teaspoon
+- id: 304
+  ingredient:
+    name: pimentón
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 53
+  unit: teaspoon
 references:
 - https://www.saboreanda.com/blog/recetas/queso-cottage-con-alino-de-verduras
 - https://www.instagram.com/reel/CzZcu8PM7Na/

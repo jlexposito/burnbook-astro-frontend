@@ -4,38 +4,6 @@ created: '2026-02-10T22:39:03.354025+01:00'
 id: 166
 image: /media/butter-chicken-323.jpg
 ingredients:
-- id: 3514
-  ingredient:
-    name: Pechuga de pollo
-    prefix: ''
-  optional: false
-  quantity: '300'
-  recipe: 166
-  unit: gr
-- id: 3515
-  ingredient:
-    name: yogur griego
-    prefix: ''
-  optional: false
-  quantity: '7.33'
-  recipe: 166
-  unit: tablespoon
-- id: 3516
-  ingredient:
-    name: ajo
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 166
-  unit: teaspoon
-- id: 3517
-  ingredient:
-    name: jengibre
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 166
-  unit: teaspoon
 - id: 3518
   ingredient:
     name: aceite de oliva
@@ -46,7 +14,7 @@ ingredients:
   unit: teaspoon
 - id: 3519
   ingredient:
-    name: Garam Masala
+    name: garam masala
     prefix: ''
   optional: false
   quantity: '2'
@@ -78,7 +46,7 @@ ingredients:
   unit: teaspoon
 - id: 3523
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: '1'
@@ -94,7 +62,7 @@ ingredients:
   unit: teaspoon
 - id: 3525
   ingredient:
-    name: Mantequilla
+    name: mantequilla
     prefix: ''
   optional: false
   quantity: '2'
@@ -126,7 +94,7 @@ ingredients:
   unit: cup
 - id: 3529
   ingredient:
-    name: Miel
+    name: miel
     prefix: ''
   optional: false
   quantity: '2'
@@ -156,6 +124,38 @@ ingredients:
   quantity: '1'
   recipe: 166
   unit: unit
+- id: 3514
+  ingredient:
+    name: pechuga de pollo
+    prefix: ''
+  optional: false
+  quantity: '300'
+  recipe: 166
+  unit: gr
+- id: 3515
+  ingredient:
+    name: yogur griego
+    prefix: ''
+  optional: false
+  quantity: '7.33'
+  recipe: 166
+  unit: tablespoon
+- id: 3516
+  ingredient:
+    name: ajo
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 166
+  unit: teaspoon
+- id: 3517
+  ingredient:
+    name: jengibre
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 166
+  unit: teaspoon
 references:
 - https://www.instagram.com/reel/DRcljA0AJzj/
 servings: 2

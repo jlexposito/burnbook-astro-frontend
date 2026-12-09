@@ -4,22 +4,6 @@ created: '2026-04-19T19:44:59.416167+02:00'
 id: 256
 image: null
 ingredients:
-- id: 4645
-  ingredient:
-    name: atún
-    prefix: enlatado
-  optional: false
-  quantity: '3'
-  recipe: 256
-  unit: unit
-- id: 4646
-  ingredient:
-    name: mayonesa
-    prefix: ''
-  optional: false
-  quantity: '3'
-  recipe: 256
-  unit: tablespoon
 - id: 4647
   ingredient:
     name: sriracha
@@ -68,14 +52,22 @@ ingredients:
   quantity: '3'
   recipe: 256
   unit: cup
-- id: 4653
+- id: 4656
   ingredient:
-    name: vinagre de arroz
-    prefix: sazonado
-  optional: false
-  quantity: '0.25'
+    name: limón
+    prefix: ''
+  optional: true
+  quantity: al gusto
   recipe: 256
-  unit: cup
+  unit: unit
+- id: 4658
+  ingredient:
+    name: semillas de sésamo
+    prefix: ''
+  optional: true
+  quantity: al gusto
+  recipe: 256
+  unit: unit
 - id: 4654
   ingredient:
     name: aceite vegetal
@@ -92,14 +84,22 @@ ingredients:
   quantity: al gusto
   recipe: 256
   unit: unit
-- id: 4656
+- id: 4645
   ingredient:
-    name: limón
-    prefix: ''
-  optional: true
-  quantity: al gusto
+    name: atún
+    prefix: enlatado
+  optional: false
+  quantity: '3'
   recipe: 256
   unit: unit
+- id: 4646
+  ingredient:
+    name: mayonesa
+    prefix: ''
+  optional: false
+  quantity: '3'
+  recipe: 256
+  unit: tablespoon
 - id: 4657
   ingredient:
     name: sal
@@ -108,22 +108,22 @@ ingredients:
   quantity: al gusto
   recipe: 256
   unit: unit
-- id: 4658
+- id: 4653
   ingredient:
-    name: semillas de sésamo
-    prefix: ''
-  optional: true
-  quantity: al gusto
+    name: vinagre de arroz
+    prefix: sazonado
+  optional: false
+  quantity: '0.25'
   recipe: 256
-  unit: unit
+  unit: cup
 references:
 - https://www.instagram.com/reel/DWTr4cNgLKl/?igsh=MXNmbjV2M2xlYXB4bQ==
 servings: 2
 status: Draft
 tags:
-- picante
 - cocina japonesa
 - cena
+- picante
 title: Arroz Crujiente de Atún Picante
 updated: '2026-04-19T19:44:59.416221+02:00'
 ---

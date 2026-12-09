@@ -60,22 +60,6 @@ ingredients:
   quantity: '1'
   recipe: 81
   unit: unit
-- id: 992
-  ingredient:
-    name: cebolletas
-    prefix: Manojo de
-  optional: false
-  quantity: '1'
-  recipe: 81
-  unit: unit
-- id: 993
-  ingredient:
-    name: semillas de sésamo
-    prefix: Tostadas
-  optional: true
-  quantity: '1'
-  recipe: 81
-  unit: tablespoon
 - id: 994
   ingredient:
     name: tortitas chinas
@@ -84,14 +68,6 @@ ingredients:
   quantity: '4'
   recipe: 81
   unit: unit
-- id: 995
-  ingredient:
-    name: sal
-    prefix: ''
-  optional: true
-  quantity: '1'
-  recipe: 81
-  unit: teaspoon
 - id: 996
   ingredient:
     name: pimienta
@@ -108,14 +84,38 @@ ingredients:
   quantity: '0.5'
   recipe: 81
   unit: cup
+- id: 993
+  ingredient:
+    name: semillas de sésamo
+    prefix: Tostadas
+  optional: true
+  quantity: '1'
+  recipe: 81
+  unit: tablespoon
+- id: 992
+  ingredient:
+    name: cebolletas
+    prefix: Manojo de
+  optional: false
+  quantity: '1'
+  recipe: 81
+  unit: unit
+- id: 995
+  ingredient:
+    name: sal
+    prefix: ''
+  optional: true
+  quantity: '1'
+  recipe: 81
+  unit: teaspoon
 references:
 - https://www.instagram.com/reel/DEc5aGUo22m/
 servings: 4
 status: Draft
 tags:
-- vegetariano
 - cena
 - comida
+- vegetariano
 title: Tortitas Crujientes de Champiñones Estilo Pato
 updated: '2025-12-15T23:14:19.207065+01:00'
 ---

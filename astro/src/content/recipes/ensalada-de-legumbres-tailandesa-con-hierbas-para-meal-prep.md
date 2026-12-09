@@ -4,14 +4,6 @@ created: '2026-01-13T22:39:11.206872+01:00'
 id: 133
 image: null
 ingredients:
-- id: 4079
-  ingredient:
-    name: garbanzos
-    prefix: escurridos y enjuagados
-  optional: false
-  quantity: '1'
-  recipe: 133
-  unit: unit
 - id: 4080
   ingredient:
     name: alubias blancas
@@ -28,14 +20,6 @@ ingredients:
   quantity: '5'
   recipe: 133
   unit: unit
-- id: 4082
-  ingredient:
-    name: pimientos rojos
-    prefix: grandes, picados
-  optional: false
-  quantity: '2'
-  recipe: 133
-  unit: unit
 - id: 4083
   ingredient:
     name: repollo verde
@@ -44,33 +28,9 @@ ingredients:
   quantity: '0.5'
   recipe: 133
   unit: unit
-- id: 4084
-  ingredient:
-    name: cebolla roja
-    prefix: picada
-  optional: false
-  quantity: '0.25'
-  recipe: 133
-  unit: unit
-- id: 4085
-  ingredient:
-    name: leche de coco
-    prefix: entera
-  optional: false
-  quantity: '1'
-  recipe: 133
-  unit: unit
 - id: 4086
   ingredient:
     name: cilantro
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 133
-  unit: unit
-- id: 4087
-  ingredient:
-    name: albahaca
     prefix: ''
   optional: false
   quantity: '1'
@@ -100,6 +60,38 @@ ingredients:
   quantity: '2'
   recipe: 133
   unit: tablespoon
+- id: 4092
+  ingredient:
+    name: sal
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 133
+  unit: teaspoon
+- id: 4079
+  ingredient:
+    name: garbanzos
+    prefix: escurridos y enjuagados
+  optional: false
+  quantity: '1'
+  recipe: 133
+  unit: unit
+- id: 4084
+  ingredient:
+    name: cebolla roja
+    prefix: picada
+  optional: false
+  quantity: '0.25'
+  recipe: 133
+  unit: unit
+- id: 4085
+  ingredient:
+    name: leche de coco
+    prefix: entera
+  optional: false
+  quantity: '1'
+  recipe: 133
+  unit: unit
 - id: 4091
   ingredient:
     name: lima
@@ -108,22 +100,30 @@ ingredients:
   quantity: '1'
   recipe: 133
   unit: unit
-- id: 4092
+- id: 4082
   ingredient:
-    name: Sal
+    name: pimientos rojos
+    prefix: grandes, picados
+  optional: false
+  quantity: '2'
+  recipe: 133
+  unit: unit
+- id: 4087
+  ingredient:
+    name: albahaca
     prefix: ''
   optional: false
   quantity: '1'
   recipe: 133
-  unit: teaspoon
+  unit: unit
 references:
 - https://www.instagram.com/reel/DTIwTXMkROb/
 servings: 4
 status: Draft
 tags:
+- ensalada
 - vegetariano
 - cocina asiática
-- ensalada
 - principal
 - cena
 - comida

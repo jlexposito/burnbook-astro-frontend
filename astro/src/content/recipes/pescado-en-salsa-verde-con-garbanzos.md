@@ -100,20 +100,20 @@ ingredients:
   quantity: '1'
   recipe: 263
   unit: tablespoon
-- id: 5158
-  ingredient:
-    name: garbanzos
-    prefix: lata de
-  optional: false
-  quantity: '1'
-  recipe: 263
-  unit: unit
 - id: 5159
   ingredient:
     name: filete de bacalao
     prefix: ''
   optional: false
   quantity: '2'
+  recipe: 263
+  unit: unit
+- id: 5158
+  ingredient:
+    name: garbanzos
+    prefix: lata de
+  optional: false
+  quantity: '1'
   recipe: 263
   unit: unit
 references:
@@ -123,10 +123,10 @@ servings: 2
 status: Tried
 tags:
 - principal
-- alto en proteína
 - cena
 - comida
 - batch cooking
+- alto en proteína
 title: Pescado en salsa verde con garbanzos
 updated: '2026-10-31T13:39:20.339148+01:00'
 ---

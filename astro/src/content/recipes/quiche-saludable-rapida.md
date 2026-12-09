@@ -28,22 +28,6 @@ ingredients:
   quantity: un puñado
   recipe: 91
   unit: unit
-- id: 3310
-  ingredient:
-    name: tomate seco
-    prefix: picado
-  optional: false
-  quantity: '3'
-  recipe: 91
-  unit: unit
-- id: 3311
-  ingredient:
-    name: cebolleta
-    prefix: troceada
-  optional: false
-  quantity: '3'
-  recipe: 91
-  unit: unit
 - id: 3312
   ingredient:
     name: espinaca
@@ -60,6 +44,22 @@ ingredients:
   quantity: '50'
   recipe: 91
   unit: gr
+- id: 3311
+  ingredient:
+    name: cebolleta
+    prefix: troceada
+  optional: false
+  quantity: '3'
+  recipe: 91
+  unit: unit
+- id: 3310
+  ingredient:
+    name: tomate seco
+    prefix: picado
+  optional: false
+  quantity: '3'
+  recipe: 91
+  unit: unit
 references:
 - https://www.instagram.com/reel/DQpPvCmDO9L/
 servings: 2

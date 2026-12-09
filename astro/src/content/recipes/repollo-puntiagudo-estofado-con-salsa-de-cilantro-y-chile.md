@@ -12,34 +12,10 @@ ingredients:
   quantity: '1'
   recipe: 216
   unit: unit
-- id: 3834
-  ingredient:
-    name: aceite
-    prefix: para cocinar (al gusto)
-  optional: false
-  quantity: '0'
-  recipe: 216
-  unit: unit
-- id: 3835
-  ingredient:
-    name: sal
-    prefix: al gusto
-  optional: false
-  quantity: '0'
-  recipe: 216
-  unit: unit
 - id: 3836
   ingredient:
     name: cebolla
     prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 216
-  unit: unit
-- id: 3837
-  ingredient:
-    name: jengibre
-    prefix: trozo del tamaño de un pulgar
   optional: false
   quantity: '1'
   recipe: 216
@@ -52,22 +28,6 @@ ingredients:
   quantity: '1'
   recipe: 216
   unit: teaspoon
-- id: 3839
-  ingredient:
-    name: garbanzos
-    prefix: escurridos y lavados
-  optional: false
-  quantity: '1'
-  recipe: 216
-  unit: unit
-- id: 3840
-  ingredient:
-    name: tomates
-    prefix: troceados (400gr)
-  optional: false
-  quantity: '1'
-  recipe: 216
-  unit: unit
 - id: 3841
   ingredient:
     name: leche de coco
@@ -76,22 +36,6 @@ ingredients:
   quantity: '200'
   recipe: 216
   unit: ml
-- id: 3842
-  ingredient:
-    name: zumo de limón
-    prefix: al gusto
-  optional: false
-  quantity: '0'
-  recipe: 216
-  unit: unit
-- id: 3843
-  ingredient:
-    name: sirope de agave
-    prefix: al gusto
-  optional: false
-  quantity: '0'
-  recipe: 216
-  unit: unit
 - id: 3844
   ingredient:
     name: cilantro
@@ -108,14 +52,6 @@ ingredients:
   quantity: '3'
   recipe: 216
   unit: tablespoon
-- id: 3846
-  ingredient:
-    name: chile
-    prefix: pequeño
-  optional: false
-  quantity: '1'
-  recipe: 216
-  unit: unit
 - id: 3847
   ingredient:
     name: azúcar
@@ -124,15 +60,79 @@ ingredients:
   quantity: '2'
   recipe: 216
   unit: teaspoon
+- id: 3840
+  ingredient:
+    name: tomates
+    prefix: troceados (400gr)
+  optional: false
+  quantity: '1'
+  recipe: 216
+  unit: unit
+- id: 3837
+  ingredient:
+    name: jengibre
+    prefix: trozo del tamaño de un pulgar
+  optional: false
+  quantity: '1'
+  recipe: 216
+  unit: unit
+- id: 3843
+  ingredient:
+    name: sirope de agave
+    prefix: al gusto
+  optional: false
+  quantity: '0'
+  recipe: 216
+  unit: unit
+- id: 3839
+  ingredient:
+    name: garbanzos
+    prefix: escurridos y lavados
+  optional: false
+  quantity: '1'
+  recipe: 216
+  unit: unit
+- id: 3834
+  ingredient:
+    name: aceite
+    prefix: para cocinar (al gusto)
+  optional: false
+  quantity: '0'
+  recipe: 216
+  unit: unit
+- id: 3842
+  ingredient:
+    name: zumo de limón
+    prefix: al gusto
+  optional: false
+  quantity: '0'
+  recipe: 216
+  unit: unit
+- id: 3835
+  ingredient:
+    name: sal
+    prefix: al gusto
+  optional: false
+  quantity: '0'
+  recipe: 216
+  unit: unit
+- id: 3846
+  ingredient:
+    name: chile
+    prefix: pequeño
+  optional: false
+  quantity: '1'
+  recipe: 216
+  unit: unit
 references:
 - https://www.instagram.com/reel/DVUBAyoArNw/?igsh=MTdoc2J2a25rd3luMA==
 servings: 2
 status: Draft
 tags:
-- salsa
 - vegetariano
-- picante
 - cena
+- salsa
+- picante
 title: Repollo Puntiagudo Estofado con Salsa de Cilantro y Chile
 updated: '2026-02-28T21:02:09.935117+01:00'
 ---

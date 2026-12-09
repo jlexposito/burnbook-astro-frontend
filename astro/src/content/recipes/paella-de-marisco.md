@@ -28,14 +28,6 @@ ingredients:
   quantity: '12'
   recipe: 259
   unit: unit
-- id: 4679
-  ingredient:
-    name: arroz
-    prefix: bomba
-  optional: false
-  quantity: '300'
-  recipe: 259
-  unit: gr
 - id: 4680
   ingredient:
     name: caldo de pescado o fumet
@@ -68,22 +60,6 @@ ingredients:
   quantity: cantidad necesaria
   recipe: 259
   unit: unit
-- id: 4684
-  ingredient:
-    name: perejil
-    prefix: fresco
-  optional: false
-  quantity: cantidad necesaria
-  recipe: 259
-  unit: unit
-- id: 4685
-  ingredient:
-    name: ajo
-    prefix: diente de
-  optional: false
-  quantity: '1'
-  recipe: 259
-  unit: unit
 - id: 4686
   ingredient:
     name: sofrito
@@ -100,6 +76,30 @@ ingredients:
   quantity: al gusto
   recipe: 259
   unit: unit
+- id: 4685
+  ingredient:
+    name: ajo
+    prefix: diente de
+  optional: false
+  quantity: '1'
+  recipe: 259
+  unit: unit
+- id: 4684
+  ingredient:
+    name: perejil
+    prefix: fresco
+  optional: false
+  quantity: cantidad necesaria
+  recipe: 259
+  unit: unit
+- id: 4679
+  ingredient:
+    name: arroz
+    prefix: bomba
+  optional: false
+  quantity: '300'
+  recipe: 259
+  unit: gr
 references:
 - https://www.directoalpaladar.com/recetas-de-arroces/paella-marisco-receta-karlos-arguinano-al-estilo-albufera
 servings: 2

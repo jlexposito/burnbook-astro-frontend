@@ -20,14 +20,6 @@ ingredients:
   quantity: '200'
   recipe: 200
   unit: gr
-- id: 2989
-  ingredient:
-    name: cebolletas
-    prefix: ''
-  optional: false
-  quantity: '3'
-  recipe: 200
-  unit: unit
 - id: 2990
   ingredient:
     name: pasta de wonton
@@ -126,7 +118,7 @@ ingredients:
   unit: unit
 - id: 3002
   ingredient:
-    name: Aceite de chile
+    name: aceite de chile
     prefix: ''
   optional: false
   quantity: '1'
@@ -148,6 +140,14 @@ ingredients:
   quantity: al gusto
   recipe: 200
   unit: unit
+- id: 2989
+  ingredient:
+    name: cebolletas
+    prefix: ''
+  optional: false
+  quantity: '3'
+  recipe: 200
+  unit: unit
 references:
 - https://www.instagram.com/reel/DSXZ3K1iNDZ/?igsh=MWlzMzYxbzNudjB3
 - https://daigasikfaan.co/chilli-oil-wontons/
@@ -155,9 +155,9 @@ servings: 2
 status: Draft
 tags:
 - picante
-- cocina china
 - cena
 - comida
+- cocina china
 - por probar
 title: Wantones con Salsa Picante
 updated: '2026-02-26T22:05:36.904590+01:00'

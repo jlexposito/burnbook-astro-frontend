@@ -36,14 +36,6 @@ ingredients:
   quantity: '1'
   recipe: 63
   unit: unit
-- id: 813
-  ingredient:
-    name: ajo
-    prefix: dientes de
-  optional: false
-  quantity: '3'
-  recipe: 63
-  unit: unit
 - id: 814
   ingredient:
     name: caldo
@@ -52,14 +44,6 @@ ingredients:
   quantity: '750'
   recipe: 63
   unit: ml
-- id: 815
-  ingredient:
-    name: nuez moscada
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 63
-  unit: teaspoon
 - id: 816
   ingredient:
     name: levadura nutricional
@@ -76,22 +60,6 @@ ingredients:
   quantity: '1'
   recipe: 63
   unit: tablespoon
-- id: 818
-  ingredient:
-    name: tomillo
-    prefix: fresco
-  optional: true
-  quantity: '1'
-  recipe: 63
-  unit: tablespoon
-- id: 819
-  ingredient:
-    name: sal
-    prefix: ''
-  optional: true
-  quantity: '1'
-  recipe: 63
-  unit: teaspoon
 - id: 820
   ingredient:
     name: pimienta
@@ -108,6 +76,38 @@ ingredients:
   quantity: '2'
   recipe: 63
   unit: tablespoon
+- id: 813
+  ingredient:
+    name: ajo
+    prefix: dientes de
+  optional: false
+  quantity: '3'
+  recipe: 63
+  unit: unit
+- id: 818
+  ingredient:
+    name: tomillo
+    prefix: fresco
+  optional: true
+  quantity: '1'
+  recipe: 63
+  unit: tablespoon
+- id: 819
+  ingredient:
+    name: sal
+    prefix: ''
+  optional: true
+  quantity: '1'
+  recipe: 63
+  unit: teaspoon
+- id: 815
+  ingredient:
+    name: nuez moscada
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 63
+  unit: teaspoon
 references:
 - https://www.instagram.com/reel/DQkNAGZiOiR/?igsh=b3FvZmNwNmg1eWV2
 servings: 4

@@ -12,22 +12,6 @@ ingredients:
   quantity: '150'
   recipe: 218
   unit: ml
-- id: 3882
-  ingredient:
-    name: chalotas
-    prefix: cortadas en rodajas
-  optional: false
-  quantity: '2'
-  recipe: 218
-  unit: unit
-- id: 3883
-  ingredient:
-    name: ajo
-    prefix: dientes cortados en rodajas
-  optional: false
-  quantity: '3'
-  recipe: 218
-  unit: unit
 - id: 3884
   ingredient:
     name: pimienta de Alepo
@@ -36,28 +20,12 @@ ingredients:
   quantity: '3'
   recipe: 218
   unit: tablespoon
-- id: 3885
-  ingredient:
-    name: sal
-    prefix: escamas de
-  optional: false
-  quantity: '1'
-  recipe: 218
-  unit: tablespoon
 - id: 3886
   ingredient:
     name: azúcar
     prefix: ''
   optional: false
   quantity: '0.5'
-  recipe: 218
-  unit: tablespoon
-- id: 3887
-  ingredient:
-    name: semillas de sésamo
-    prefix: tostadas
-  optional: false
-  quantity: '1'
   recipe: 218
   unit: tablespoon
 - id: 3888
@@ -76,30 +44,6 @@ ingredients:
   quantity: '0.5'
   recipe: 218
   unit: cup
-- id: 3890
-  ingredient:
-    name: limón
-    prefix: ralladura de medio
-  optional: false
-  quantity: '0.5'
-  recipe: 218
-  unit: unit
-- id: 3891
-  ingredient:
-    name: ajo
-    prefix: diente rallado
-  optional: false
-  quantity: '1'
-  recipe: 218
-  unit: unit
-- id: 3892
-  ingredient:
-    name: sal
-    prefix: una pizca de
-  optional: false
-  quantity: '1'
-  recipe: 218
-  unit: unit
 - id: 3893
   ingredient:
     name: Cavolo Nero
@@ -116,18 +60,26 @@ ingredients:
   quantity: '2'
   recipe: 218
   unit: tablespoon
-- id: 3895
+- id: 3900
   ingredient:
-    name: sal
+    name: vinagre
     prefix: ''
   optional: false
-  quantity: '0.5'
+  quantity: '2'
   recipe: 218
-  unit: teaspoon
+  unit: tablespoon
 - id: 3896
   ingredient:
     name: limón
     prefix: zumo de medio
+  optional: false
+  quantity: '0.5'
+  recipe: 218
+  unit: unit
+- id: 3890
+  ingredient:
+    name: limón
+    prefix: ralladura de medio
   optional: false
   quantity: '0.5'
   recipe: 218
@@ -140,14 +92,30 @@ ingredients:
   quantity: '2'
   recipe: 218
   unit: unit
-- id: 3898
+- id: 3883
   ingredient:
-    name: huevos
-    prefix: frescos
+    name: ajo
+    prefix: dientes cortados en rodajas
   optional: false
-  quantity: '2'
+  quantity: '3'
   recipe: 218
   unit: unit
+- id: 3891
+  ingredient:
+    name: ajo
+    prefix: diente rallado
+  optional: false
+  quantity: '1'
+  recipe: 218
+  unit: unit
+- id: 3887
+  ingredient:
+    name: semillas de sésamo
+    prefix: tostadas
+  optional: false
+  quantity: '1'
+  recipe: 218
+  unit: tablespoon
 - id: 3899
   ingredient:
     name: agua
@@ -156,12 +124,44 @@ ingredients:
   quantity: suficiente
   recipe: 218
   unit: l
-- id: 3900
+- id: 3882
   ingredient:
-    name: vinagre
-    prefix: ''
+    name: chalotas
+    prefix: cortadas en rodajas
   optional: false
   quantity: '2'
+  recipe: 218
+  unit: unit
+- id: 3898
+  ingredient:
+    name: huevos
+    prefix: frescos
+  optional: false
+  quantity: '2'
+  recipe: 218
+  unit: unit
+- id: 3895
+  ingredient:
+    name: sal
+    prefix: ''
+  optional: false
+  quantity: '0.5'
+  recipe: 218
+  unit: teaspoon
+- id: 3892
+  ingredient:
+    name: sal
+    prefix: una pizca de
+  optional: false
+  quantity: '1'
+  recipe: 218
+  unit: unit
+- id: 3885
+  ingredient:
+    name: sal
+    prefix: escamas de
+  optional: false
+  quantity: '1'
   recipe: 218
   unit: tablespoon
 references:
@@ -169,9 +169,9 @@ references:
 servings: 2
 status: Draft
 tags:
-- desayuno
 - vegetariano
 - comida
+- desayuno
 title: Tostada de Huevos Escalfados con Cavolo Nero y Crujiente de Chile
 updated: '2026-03-01T11:56:44.345594+01:00'
 ---

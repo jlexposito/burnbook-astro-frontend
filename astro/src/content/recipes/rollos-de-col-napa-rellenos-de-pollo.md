@@ -4,6 +4,14 @@ created: '2026-02-27T12:13:15.056386+01:00'
 id: 208
 image: null
 ingredients:
+- id: 3698
+  ingredient:
+    name: pimienta blanca
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 208
+  unit: teaspoon
 - id: 3688
   ingredient:
     name: col Napa
@@ -20,50 +28,10 @@ ingredients:
   quantity: '1'
   recipe: 208
   unit: unit
-- id: 3690
-  ingredient:
-    name: jengibre
-    prefix: finamente picado
-  optional: false
-  quantity: '1'
-  recipe: 208
-  unit: unit
-- id: 3691
-  ingredient:
-    name: ajo
-    prefix: finamente picado
-  optional: false
-  quantity: '1'
-  recipe: 208
-  unit: unit
-- id: 3692
-  ingredient:
-    name: zanahorias
-    prefix: picadas
-  optional: false
-  quantity: '1'
-  recipe: 208
-  unit: unit
-- id: 3693
-  ingredient:
-    name: cebollas
-    prefix: picadas
-  optional: false
-  quantity: '1'
-  recipe: 208
-  unit: unit
 - id: 3694
   ingredient:
     name: cebolletas
     prefix: picadas
-  optional: false
-  quantity: '1'
-  recipe: 208
-  unit: unit
-- id: 3695
-  ingredient:
-    name: salsa de soja
-    prefix: clara
   optional: false
   quantity: '1'
   recipe: 208
@@ -84,14 +52,6 @@ ingredients:
   quantity: '1'
   recipe: 208
   unit: unit
-- id: 3698
-  ingredient:
-    name: pimienta blanca
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 208
-  unit: teaspoon
 - id: 3699
   ingredient:
     name: maicena
@@ -100,26 +60,26 @@ ingredients:
   quantity: '1'
   recipe: 208
   unit: tablespoon
-- id: 3700
-  ingredient:
-    name: sal
-    prefix: al gusto
-  optional: true
-  quantity: '1'
-  recipe: 208
-  unit: teaspoon
-- id: 3701
-  ingredient:
-    name: agua
-    prefix: caliente
-  optional: false
-  quantity: '1'
-  recipe: 208
-  unit: cup
 - id: 3702
   ingredient:
     name: vinagre
     prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 208
+  unit: unit
+- id: 3705
+  ingredient:
+    name: semillas de sésamo
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 208
+  unit: teaspoon
+- id: 3690
+  ingredient:
+    name: jengibre
+    prefix: finamente picado
   optional: false
   quantity: '1'
   recipe: 208
@@ -132,6 +92,38 @@ ingredients:
   quantity: '1'
   recipe: 208
   unit: teaspoon
+- id: 3691
+  ingredient:
+    name: ajo
+    prefix: finamente picado
+  optional: false
+  quantity: '1'
+  recipe: 208
+  unit: unit
+- id: 3693
+  ingredient:
+    name: cebollas
+    prefix: picadas
+  optional: false
+  quantity: '1'
+  recipe: 208
+  unit: unit
+- id: 3695
+  ingredient:
+    name: salsa de soja
+    prefix: clara
+  optional: false
+  quantity: '1'
+  recipe: 208
+  unit: unit
+- id: 3692
+  ingredient:
+    name: zanahorias
+    prefix: picadas
+  optional: false
+  quantity: '1'
+  recipe: 208
+  unit: unit
 - id: 3704
   ingredient:
     name: aceite de chile
@@ -140,11 +132,19 @@ ingredients:
   quantity: '1'
   recipe: 208
   unit: teaspoon
-- id: 3705
+- id: 3701
   ingredient:
-    name: semillas de sésamo
-    prefix: ''
+    name: agua
+    prefix: caliente
   optional: false
+  quantity: '1'
+  recipe: 208
+  unit: cup
+- id: 3700
+  ingredient:
+    name: sal
+    prefix: al gusto
+  optional: true
   quantity: '1'
   recipe: 208
   unit: teaspoon

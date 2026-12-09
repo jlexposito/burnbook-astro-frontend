@@ -12,14 +12,14 @@ ingredients:
   quantity: '1'
   recipe: 237
   unit: unit
-- id: 4358
+- id: 4365
   ingredient:
-    name: dientes de ajo
-    prefix: grandes
+    name: tomates
+    prefix: picados enlatados sin sal añadida con su jugo
   optional: false
-  quantity: '4'
+  quantity: '2.25'
   recipe: 237
-  unit: unit
+  unit: cup
 - id: 4359
   ingredient:
     name: jengibre
@@ -28,6 +28,38 @@ ingredients:
   quantity: '1'
   recipe: 237
   unit: unit
+- id: 4369
+  ingredient:
+    name: cilantro
+    prefix: fresco
+  optional: true
+  quantity: '0.25'
+  recipe: 237
+  unit: cup
+- id: 4362
+  ingredient:
+    name: cilantro
+    prefix: molido
+  optional: false
+  quantity: '2'
+  recipe: 237
+  unit: teaspoon
+- id: 4367
+  ingredient:
+    name: garbanzos
+    prefix: enjuagados
+  optional: false
+  quantity: '850'
+  recipe: 237
+  unit: gr
+- id: 4363
+  ingredient:
+    name: comino
+    prefix: molido
+  optional: false
+  quantity: '2'
+  recipe: 237
+  unit: teaspoon
 - id: 4360
   ingredient:
     name: cebolla
@@ -44,22 +76,14 @@ ingredients:
   quantity: '6'
   recipe: 237
   unit: tablespoon
-- id: 4362
+- id: 4358
   ingredient:
-    name: cilantro
-    prefix: molido
+    name: dientes de ajo
+    prefix: grandes
   optional: false
-  quantity: '2'
+  quantity: '4'
   recipe: 237
-  unit: teaspoon
-- id: 4363
-  ingredient:
-    name: comino
-    prefix: molido
-  optional: false
-  quantity: '2'
-  recipe: 237
-  unit: teaspoon
+  unit: unit
 - id: 4364
   ingredient:
     name: cúrcuma
@@ -68,30 +92,6 @@ ingredients:
   quantity: '0.5'
   recipe: 237
   unit: teaspoon
-- id: 4365
-  ingredient:
-    name: tomates
-    prefix: picados enlatados sin sal añadida con su jugo
-  optional: false
-  quantity: '2.25'
-  recipe: 237
-  unit: cup
-- id: 4366
-  ingredient:
-    name: sal
-    prefix: kosher
-  optional: false
-  quantity: '0.75'
-  recipe: 237
-  unit: teaspoon
-- id: 4367
-  ingredient:
-    name: garbanzos
-    prefix: enjuagados
-  optional: false
-  quantity: '850'
-  recipe: 237
-  unit: gr
 - id: 4368
   ingredient:
     name: garam masala
@@ -100,14 +100,14 @@ ingredients:
   quantity: '2'
   recipe: 237
   unit: teaspoon
-- id: 4369
+- id: 4366
   ingredient:
-    name: cilantro
-    prefix: fresco
-  optional: true
-  quantity: '0.25'
+    name: sal
+    prefix: kosher
+  optional: false
+  quantity: '0.75'
   recipe: 237
-  unit: cup
+  unit: teaspoon
 references:
 - https://www.eatingwell.com/recipe/255186/chickpea-curry-chhole/
 servings: 2

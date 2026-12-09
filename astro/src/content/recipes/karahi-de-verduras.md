@@ -28,14 +28,6 @@ ingredients:
   quantity: '1'
   recipe: 242
   unit: tablespoon
-- id: 4452
-  ingredient:
-    name: chiles rojos
-    prefix: secos
-  optional: false
-  quantity: 3-4
-  recipe: 242
-  unit: unit
 - id: 4453
   ingredient:
     name: aceite o ghee
@@ -52,30 +44,6 @@ ingredients:
   quantity: '3'
   recipe: 242
   unit: unit
-- id: 4455
-  ingredient:
-    name: cebollas
-    prefix: finamente picadas
-  optional: false
-  quantity: '2'
-  recipe: 242
-  unit: unit
-- id: 4456
-  ingredient:
-    name: jengibre
-    prefix: picado
-  optional: false
-  quantity: '2'
-  recipe: 242
-  unit: tablespoon
-- id: 4457
-  ingredient:
-    name: ajo
-    prefix: picado
-  optional: false
-  quantity: '2'
-  recipe: 242
-  unit: tablespoon
 - id: 4458
   ingredient:
     name: cúrcuma en polvo
@@ -100,38 +68,6 @@ ingredients:
   quantity: '2.17'
   recipe: 242
   unit: tablespoon
-- id: 4461
-  ingredient:
-    name: tomates
-    prefix: en puré
-  optional: false
-  quantity: '2'
-  recipe: 242
-  unit: unit
-- id: 4462
-  ingredient:
-    name: coliflor
-    prefix: en floretes
-  optional: false
-  quantity: '0.5'
-  recipe: 242
-  unit: unit
-- id: 4463
-  ingredient:
-    name: champiñones
-    prefix: cortados por la mitad
-  optional: false
-  quantity: '10'
-  recipe: 242
-  unit: unit
-- id: 4464
-  ingredient:
-    name: zanahoria
-    prefix: cortada en dados
-  optional: false
-  quantity: '1'
-  recipe: 242
-  unit: unit
 - id: 4465
   ingredient:
     name: judías verdes
@@ -140,30 +76,6 @@ ingredients:
   quantity: '150'
   recipe: 242
   unit: gr
-- id: 4466
-  ingredient:
-    name: pimiento verde
-    prefix: cortado en dados
-  optional: false
-  quantity: '1'
-  recipe: 242
-  unit: unit
-- id: 4467
-  ingredient:
-    name: cebolla roja
-    prefix: cortada en dados
-  optional: false
-  quantity: '0.5'
-  recipe: 242
-  unit: unit
-- id: 4468
-  ingredient:
-    name: tomate
-    prefix: cortado en dados sin semillas
-  optional: false
-  quantity: '1'
-  recipe: 242
-  unit: unit
 - id: 4469
   ingredient:
     name: guisantes
@@ -180,14 +92,6 @@ ingredients:
   quantity: '3'
   recipe: 242
   unit: tablespoon
-- id: 4471
-  ingredient:
-    name: chiles verdes
-    prefix: en rodajas
-  optional: false
-  quantity: '2'
-  recipe: 242
-  unit: unit
 - id: 4472
   ingredient:
     name: hojas de Kasuri methi
@@ -204,6 +108,22 @@ ingredients:
   quantity: '2'
   recipe: 242
   unit: tablespoon
+- id: 4461
+  ingredient:
+    name: tomates
+    prefix: en puré
+  optional: false
+  quantity: '2'
+  recipe: 242
+  unit: unit
+- id: 4456
+  ingredient:
+    name: jengibre
+    prefix: picado
+  optional: false
+  quantity: '2'
+  recipe: 242
+  unit: tablespoon
 - id: 4474
   ingredient:
     name: jengibre
@@ -212,12 +132,60 @@ ingredients:
   quantity: cantidad suficiente
   recipe: 242
   unit: unit
-- id: 4475
+- id: 4471
   ingredient:
-    name: sal
-    prefix: ''
+    name: chiles verdes
+    prefix: en rodajas
   optional: false
-  quantity: al gusto
+  quantity: '2'
+  recipe: 242
+  unit: unit
+- id: 4462
+  ingredient:
+    name: coliflor
+    prefix: en floretes
+  optional: false
+  quantity: '0.5'
+  recipe: 242
+  unit: unit
+- id: 4467
+  ingredient:
+    name: cebolla roja
+    prefix: cortada en dados
+  optional: false
+  quantity: '0.5'
+  recipe: 242
+  unit: unit
+- id: 4457
+  ingredient:
+    name: ajo
+    prefix: picado
+  optional: false
+  quantity: '2'
+  recipe: 242
+  unit: tablespoon
+- id: 4468
+  ingredient:
+    name: tomate
+    prefix: cortado en dados sin semillas
+  optional: false
+  quantity: '1'
+  recipe: 242
+  unit: unit
+- id: 4455
+  ingredient:
+    name: cebollas
+    prefix: finamente picadas
+  optional: false
+  quantity: '2'
+  recipe: 242
+  unit: unit
+- id: 4452
+  ingredient:
+    name: chiles rojos
+    prefix: secos
+  optional: false
+  quantity: 3-4
   recipe: 242
   unit: unit
 - id: 4476
@@ -228,6 +196,38 @@ ingredients:
   quantity: cantidad necesaria
   recipe: 242
   unit: ml
+- id: 4475
+  ingredient:
+    name: sal
+    prefix: ''
+  optional: false
+  quantity: al gusto
+  recipe: 242
+  unit: unit
+- id: 4464
+  ingredient:
+    name: zanahoria
+    prefix: cortada en dados
+  optional: false
+  quantity: '1'
+  recipe: 242
+  unit: unit
+- id: 4463
+  ingredient:
+    name: champiñones
+    prefix: cortados por la mitad
+  optional: false
+  quantity: '10'
+  recipe: 242
+  unit: unit
+- id: 4466
+  ingredient:
+    name: pimiento verde
+    prefix: cortado en dados
+  optional: false
+  quantity: '1'
+  recipe: 242
+  unit: unit
 references:
 - https://www.instagram.com/reel/DVqAFlbjVT6/?igsh=MTVvbDZkNHZ6NTRpaQ==
 servings: 2

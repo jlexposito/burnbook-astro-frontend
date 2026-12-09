@@ -4,9 +4,49 @@ created: '2026-10-27T23:46:19.876457+01:00'
 id: 261
 image: /media/redpepper_cannellini.png
 ingredients:
+- id: 4858
+  ingredient:
+    name: passata
+    prefix: ''
+  optional: false
+  quantity: '500'
+  recipe: 261
+  unit: ml
+- id: 4859
+  ingredient:
+    name: vinagre balsámico
+    prefix: ''
+  optional: false
+  quantity: 1-2
+  recipe: 261
+  unit: tablespoon
+- id: 4860
+  ingredient:
+    name: aceitunas negras
+    prefix: ''
+  optional: false
+  quantity: '50'
+  recipe: 261
+  unit: gr
+- id: 4862
+  ingredient:
+    name: chile en polvo
+    prefix: ''
+  optional: false
+  quantity: 0.5-2
+  recipe: 261
+  unit: teaspoon
+- id: 4863
+  ingredient:
+    name: alubias cannellini
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 261
+  unit: unit
 - id: 4855
   ingredient:
-    name: Pimiento rojo
+    name: pimiento rojo
     prefix: ''
   optional: false
   quantity: '160'
@@ -28,30 +68,6 @@ ingredients:
   quantity: '100'
   recipe: 261
   unit: gr
-- id: 4858
-  ingredient:
-    name: passata
-    prefix: ''
-  optional: false
-  quantity: '500'
-  recipe: 261
-  unit: ml
-- id: 4859
-  ingredient:
-    name: Vinagre balsámico
-    prefix: ''
-  optional: false
-  quantity: 1-2
-  recipe: 261
-  unit: tablespoon
-- id: 4860
-  ingredient:
-    name: aceitunas negras
-    prefix: ''
-  optional: false
-  quantity: '50'
-  recipe: 261
-  unit: gr
 - id: 4861
   ingredient:
     name: albahaca
@@ -60,32 +76,16 @@ ingredients:
   quantity: 10-20
   recipe: 261
   unit: gr
-- id: 4862
-  ingredient:
-    name: chile en polvo
-    prefix: ''
-  optional: false
-  quantity: 0.5-2
-  recipe: 261
-  unit: teaspoon
-- id: 4863
-  ingredient:
-    name: alubias cannellini
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 261
-  unit: unit
 references:
 - https://www.thedoctorskitchen.com/recipes/red-pepper-olive-and-cannellini-bake
 - https://youtu.be/Llp8pCmH4a0?t=479
 servings: 2
 status: Draft
 tags:
-- vegetariano
 - cena
-- comida
 - batch cooking
+- vegetariano
+- comida
 - por probar
 title: Horneado de Pimientos Rojos, Aceitunas y Alubias Cannellini
 updated: '2026-10-28T00:22:40.670663+01:00'

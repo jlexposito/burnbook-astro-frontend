@@ -6,7 +6,7 @@ image: /media/Pumpkin-Spice-Latte.jpg
 ingredients:
 - id: 2871
   ingredient:
-    name: Calabaza
+    name: calabaza
     prefix: ''
   optional: false
   quantity: '200'
@@ -57,8 +57,8 @@ references:
 servings: 6
 status: Draft
 tags:
-- vegetariano
 - postre
+- vegetariano
 title: Pumpkin Golden Latte Express
 updated: '2026-02-24T19:07:25.840259+01:00'
 ---

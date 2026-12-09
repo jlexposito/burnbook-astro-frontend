@@ -20,14 +20,6 @@ ingredients:
   quantity: '1'
   recipe: 135
   unit: unit
-- id: 1747
-  ingredient:
-    name: mayonesa
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 135
-  unit: tablespoon
 - id: 1748
   ingredient:
     name: pasta de frijoles negros
@@ -60,14 +52,6 @@ ingredients:
   quantity: '1'
   recipe: 135
   unit: cup
-- id: 1752
-  ingredient:
-    name: pechuga de pollo
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 135
-  unit: unit
 - id: 1753
   ingredient:
     name: semillas de sésamo tostadas
@@ -84,13 +68,29 @@ ingredients:
   quantity: '2'
   recipe: 135
   unit: unit
+- id: 1752
+  ingredient:
+    name: pechuga de pollo
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 135
+  unit: unit
+- id: 1747
+  ingredient:
+    name: mayonesa
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 135
+  unit: tablespoon
 references:
 - https://www.instagram.com/reel/DQ9p66mkXEs/
 servings: 2
 status: Draft
 tags:
-- principal
 - cena
+- principal
 title: Ramen cremoso de pollo en 30 minutos
 updated: '2026-01-13T22:50:10.652039+01:00'
 ---

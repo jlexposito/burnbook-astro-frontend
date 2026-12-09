@@ -14,7 +14,7 @@ ingredients:
   unit: gr
 - id: 3946
   ingredient:
-    name: Mantequilla de cacahuete
+    name: mantequilla de cacahuete
     prefix: ''
   optional: false
   quantity: '1.5'
@@ -97,8 +97,8 @@ references:
 servings: 2
 status: Draft
 tags:
-- vegetariano
 - picante
+- vegetariano
 - principal
 - cena
 - comida

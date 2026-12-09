@@ -6,7 +6,7 @@ image: null
 ingredients:
 - id: 3322
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: '1'
@@ -54,7 +54,7 @@ ingredients:
   unit: cup
 - id: 3328
   ingredient:
-    name: Salsa picante
+    name: salsa picante
     prefix: ''
   optional: false
   quantity: '4'
@@ -94,7 +94,7 @@ ingredients:
   unit: unit
 - id: 3333
   ingredient:
-    name: Mantequilla
+    name: mantequilla
     prefix: ''
   optional: false
   quantity: '4'
@@ -102,7 +102,7 @@ ingredients:
   unit: tablespoon
 - id: 3334
   ingredient:
-    name: Miel
+    name: miel
     prefix: ''
   optional: false
   quantity: 1/4
@@ -113,8 +113,8 @@ references:
 servings: 4
 status: Draft
 tags:
-- salsa
 - picante
+- salsa
 - principal
 - cena
 title: Pollo Crujiente con Salsa de Miel Picante y Aros de Cebolla

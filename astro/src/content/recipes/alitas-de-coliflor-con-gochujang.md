@@ -22,7 +22,7 @@ ingredients:
   unit: tablespoon
 - id: 3429
   ingredient:
-    name: Mayonesa
+    name: mayonesa
     prefix: ''
   optional: false
   quantity: '0.5'
@@ -41,8 +41,8 @@ references:
 servings: 4
 status: Draft
 tags:
-- vegetariano
 - picante
+- vegetariano
 - cena
 - comida
 title: Alitas de Coliflor con Gochujang

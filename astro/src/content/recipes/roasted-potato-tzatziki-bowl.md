@@ -14,7 +14,7 @@ ingredients:
   unit: gr
 - id: 189
   ingredient:
-    name: oregano
+    name: orégano
     prefix: ''
   optional: false
   quantity: '1'
@@ -28,22 +28,6 @@ ingredients:
   quantity: '1'
   recipe: 32
   unit: tablespoon
-- id: 191
-  ingredient:
-    name: cebolla
-    prefix: flakes de
-  optional: false
-  quantity: '1'
-  recipe: 32
-  unit: tablespoon
-- id: 192
-  ingredient:
-    name: limon
-    prefix: zumo de
-  optional: false
-  quantity: '1'
-  recipe: 32
-  unit: unit
 - id: 193
   ingredient:
     name: aceite de oliva
@@ -132,17 +116,9 @@ ingredients:
   quantity: '1'
   recipe: 32
   unit: unit
-- id: 204
-  ingredient:
-    name: limon
-    prefix: zumo de
-  optional: false
-  quantity: '2'
-  recipe: 32
-  unit: tablespoon
 - id: 205
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: '1'
@@ -156,6 +132,30 @@ ingredients:
   quantity: '1'
   recipe: 32
   unit: unit
+- id: 192
+  ingredient:
+    name: limón
+    prefix: zumo de
+  optional: false
+  quantity: '1'
+  recipe: 32
+  unit: unit
+- id: 204
+  ingredient:
+    name: limón
+    prefix: zumo de
+  optional: false
+  quantity: '2'
+  recipe: 32
+  unit: tablespoon
+- id: 191
+  ingredient:
+    name: cebolla
+    prefix: flakes de
+  optional: false
+  quantity: '1'
+  recipe: 32
+  unit: tablespoon
 references:
 - https://www.instagram.com/p/Cuy5EVGJjKy/
 servings: 2

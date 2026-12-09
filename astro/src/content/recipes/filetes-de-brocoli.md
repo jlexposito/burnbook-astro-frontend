@@ -4,22 +4,6 @@ created: '2026-02-13T21:25:58.031195+01:00'
 id: 175
 image: null
 ingredients:
-- id: 2216
-  ingredient:
-    name: brócoli
-    prefix: cabeza
-  optional: false
-  quantity: '1'
-  recipe: 175
-  unit: unit
-- id: 2217
-  ingredient:
-    name: mantequilla
-    prefix: ''
-  optional: false
-  quantity: cantidad suficiente
-  recipe: 175
-  unit: unit
 - id: 2218
   ingredient:
     name: ajo
@@ -50,6 +34,22 @@ ingredients:
     prefix: ''
   optional: false
   quantity: cantidad suficiente
+  recipe: 175
+  unit: unit
+- id: 2217
+  ingredient:
+    name: mantequilla
+    prefix: ''
+  optional: false
+  quantity: cantidad suficiente
+  recipe: 175
+  unit: unit
+- id: 2216
+  ingredient:
+    name: brócoli
+    prefix: cabeza
+  optional: false
+  quantity: '1'
   recipe: 175
   unit: unit
 references:

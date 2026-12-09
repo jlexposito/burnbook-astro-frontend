@@ -44,14 +44,6 @@ ingredients:
   quantity: '1'
   recipe: 250
   unit: tablespoon
-- id: 4598
-  ingredient:
-    name: mayonesa
-    prefix: vegana
-  optional: false
-  quantity: '1.5'
-  recipe: 250
-  unit: tablespoon
 - id: 4599
   ingredient:
     name: agua
@@ -82,6 +74,14 @@ ingredients:
     prefix: para freír
   optional: false
   quantity: '1'
+  recipe: 250
+  unit: tablespoon
+- id: 4598
+  ingredient:
+    name: mayonesa
+    prefix: vegana
+  optional: false
+  quantity: '1.5'
   recipe: 250
   unit: tablespoon
 references:

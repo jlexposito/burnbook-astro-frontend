@@ -4,22 +4,6 @@ created: '2026-02-26T17:27:28.038353+01:00'
 id: 198
 image: null
 ingredients:
-- id: 5173
-  ingredient:
-    name: aceite de oliva
-    prefix: ''
-  optional: false
-  quantity: '60'
-  recipe: 198
-  unit: ml
-- id: 5174
-  ingredient:
-    name: ajo
-    prefix: ''
-  optional: false
-  quantity: '0.5'
-  recipe: 198
-  unit: unit
 - id: 5175
   ingredient:
     name: agua
@@ -36,6 +20,22 @@ ingredients:
   quantity: '270'
   recipe: 198
   unit: gr
+- id: 5173
+  ingredient:
+    name: aceite de oliva
+    prefix: ''
+  optional: false
+  quantity: '60'
+  recipe: 198
+  unit: ml
+- id: 5174
+  ingredient:
+    name: ajo
+    prefix: ''
+  optional: false
+  quantity: '0.5'
+  recipe: 198
+  unit: unit
 - id: 5177
   ingredient:
     name: Levadura química
@@ -44,17 +44,9 @@ ingredients:
   quantity: '7'
   recipe: 198
   unit: gr
-- id: 5178
-  ingredient:
-    name: Perejil
-    prefix: fresco
-  optional: false
-  quantity: '1'
-  recipe: 198
-  unit: unit
 - id: 5179
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: '5.5'
@@ -68,13 +60,21 @@ ingredients:
   quantity: '225'
   recipe: 198
   unit: gr
+- id: 5178
+  ingredient:
+    name: perejil
+    prefix: fresco
+  optional: false
+  quantity: '1'
+  recipe: 198
+  unit: unit
 references:
 - https://www.instagram.com/reel/DVOHnG2DAlG/?igsh=ODB3Z2JseWwzbWlp
 servings: 4
 status: Draft
 tags:
-- vegetariano
 - cocina india
+- vegetariano
 - guarnición
 title: Naan Casero de Tofu Proteico
 updated: '2026-11-05T23:25:53.181121+01:00'

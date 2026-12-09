@@ -4,14 +4,6 @@ created: '2026-01-14T19:23:08.447329+01:00'
 id: 140
 image: null
 ingredients:
-- id: 1814
-  ingredient:
-    name: Tofú
-    prefix: ''
-  optional: false
-  quantity: '280'
-  recipe: 140
-  unit: gr
 - id: 1815
   ingredient:
     name: maicena
@@ -36,14 +28,6 @@ ingredients:
   quantity: '1'
   recipe: 140
   unit: unit
-- id: 1818
-  ingredient:
-    name: aceite
-    prefix: neutro
-  optional: false
-  quantity: '2'
-  recipe: 140
-  unit: tablespoon
 - id: 1819
   ingredient:
     name: granos de pimienta
@@ -52,30 +36,6 @@ ingredients:
   quantity: '1'
   recipe: 140
   unit: tablespoon
-- id: 1820
-  ingredient:
-    name: jengibre
-    prefix: molido
-  optional: false
-  quantity: '2'
-  recipe: 140
-  unit: teaspoon
-- id: 1821
-  ingredient:
-    name: ajo
-    prefix: en polvo
-  optional: false
-  quantity: '2'
-  recipe: 140
-  unit: teaspoon
-- id: 1822
-  ingredient:
-    name: zumo de naranja
-    prefix: comercial
-  optional: false
-  quantity: '250'
-  recipe: 140
-  unit: ml
 - id: 1823
   ingredient:
     name: salsa de soja
@@ -100,18 +60,58 @@ ingredients:
   quantity: '2'
   recipe: 140
   unit: teaspoon
-- id: 1826
+- id: 1814
   ingredient:
-    name: arroz
-    prefix: cocido al vapor, para servir
+    name: tofu
+    prefix: ''
   optional: false
-  quantity: '1'
+  quantity: '280'
   recipe: 140
-  unit: unit
+  unit: gr
+- id: 1820
+  ingredient:
+    name: jengibre
+    prefix: molido
+  optional: false
+  quantity: '2'
+  recipe: 140
+  unit: teaspoon
 - id: 1827
   ingredient:
     name: naranja
     prefix: cortada en rodajas, para decorar
+  optional: false
+  quantity: '1'
+  recipe: 140
+  unit: unit
+- id: 1821
+  ingredient:
+    name: ajo
+    prefix: en polvo
+  optional: false
+  quantity: '2'
+  recipe: 140
+  unit: teaspoon
+- id: 1818
+  ingredient:
+    name: aceite
+    prefix: neutro
+  optional: false
+  quantity: '2'
+  recipe: 140
+  unit: tablespoon
+- id: 1822
+  ingredient:
+    name: zumo de naranja
+    prefix: comercial
+  optional: false
+  quantity: '250'
+  recipe: 140
+  unit: ml
+- id: 1826
+  ingredient:
+    name: arroz
+    prefix: cocido al vapor, para servir
   optional: false
   quantity: '1'
   recipe: 140
@@ -121,10 +121,10 @@ references:
 servings: 2
 status: Draft
 tags:
+- cena
 - vegetariano
 - picante
 - cocina asiática
-- cena
 title: Salteado Sichuanés de Naranja
 updated: '2026-01-14T19:23:08.447379+01:00'
 ---

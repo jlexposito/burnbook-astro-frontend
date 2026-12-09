@@ -12,14 +12,6 @@ ingredients:
   quantity: '1'
   recipe: 17
   unit: unit
-- id: 80
-  ingredient:
-    name: limon
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 17
-  unit: unit
 - id: 81
   ingredient:
     name: leche de coco
@@ -38,7 +30,7 @@ ingredients:
   unit: gr
 - id: 83
   ingredient:
-    name: Mantequilla
+    name: mantequilla
     prefix: ''
   optional: false
   quantity: '2'
@@ -71,6 +63,14 @@ ingredients:
 - id: 87
   ingredient:
     name: jengibre
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 17
+  unit: unit
+- id: 80
+  ingredient:
+    name: limón
     prefix: ''
   optional: false
   quantity: '1'

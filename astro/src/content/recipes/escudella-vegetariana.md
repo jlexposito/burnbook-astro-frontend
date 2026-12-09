@@ -17,10 +17,10 @@ references:
 servings: 2
 status: New
 tags:
-- sopa
-- cocina española
 - cena
 - comida
+- cocina española
+- sopa
 title: Escudella vegetariana
 updated: '2024-08-08T01:28:15.074899+02:00'
 ---

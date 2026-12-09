@@ -20,25 +20,9 @@ ingredients:
   quantity: '1'
   recipe: 217
   unit: unit
-- id: 4236
-  ingredient:
-    name: jengibre
-    prefix: un trocito de
-  optional: false
-  quantity: '1'
-  recipe: 217
-  unit: unit
 - id: 4237
   ingredient:
     name: tomillo
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 217
-  unit: unit
-- id: 4238
-  ingredient:
-    name: orégano
     prefix: ''
   optional: false
   quantity: '1'
@@ -48,22 +32,6 @@ ingredients:
   ingredient:
     name: pimienta negra
     prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 217
-  unit: unit
-- id: 4240
-  ingredient:
-    name: anacardos
-    prefix: hidratados
-  optional: false
-  quantity: '80'
-  recipe: 217
-  unit: gr
-- id: 4241
-  ingredient:
-    name: salsa de soja
-    prefix: un chorrito de
   optional: false
   quantity: '1'
   recipe: 217
@@ -78,8 +46,24 @@ ingredients:
   unit: unit
 - id: 4243
   ingredient:
-    name: Mantequilla
+    name: mantequilla
     prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 217
+  unit: unit
+- id: 4236
+  ingredient:
+    name: jengibre
+    prefix: un trocito de
+  optional: false
+  quantity: '1'
+  recipe: 217
+  unit: unit
+- id: 4241
+  ingredient:
+    name: salsa de soja
+    prefix: un chorrito de
   optional: false
   quantity: '1'
   recipe: 217
@@ -92,6 +76,22 @@ ingredients:
   quantity: '1'
   recipe: 217
   unit: unit
+- id: 4240
+  ingredient:
+    name: anacardos
+    prefix: hidratados
+  optional: false
+  quantity: '80'
+  recipe: 217
+  unit: gr
+- id: 4238
+  ingredient:
+    name: orégano
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 217
+  unit: unit
 references:
 - https://www.instagram.com/reel/DVMY6WGDQZY/?igsh=MWoyczRxMnl3Nm9ycA==
 servings: 2
@@ -99,8 +99,8 @@ status: Draft
 tags:
 - salsa
 - vegetariano
-- merienda
 - cena
+- merienda
 - por probar
 title: Foie vegetal
 updated: '2026-03-02T20:29:34.830248+01:00'

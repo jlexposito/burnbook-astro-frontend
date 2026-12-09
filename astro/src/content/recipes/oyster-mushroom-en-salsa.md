@@ -60,14 +60,6 @@ ingredients:
   quantity: '3'
   recipe: 20
   unit: tablespoon
-- id: 664
-  ingredient:
-    name: ajo
-    prefix: dientes de
-  optional: false
-  quantity: '3'
-  recipe: 20
-  unit: unit
 - id: 665
   ingredient:
     name: caldo vegetal
@@ -116,6 +108,14 @@ ingredients:
   quantity: '250'
   recipe: 20
   unit: ml
+- id: 664
+  ingredient:
+    name: ajo
+    prefix: dientes de
+  optional: false
+  quantity: '3'
+  recipe: 20
+  unit: unit
 references: []
 servings: 4
 status: Tried

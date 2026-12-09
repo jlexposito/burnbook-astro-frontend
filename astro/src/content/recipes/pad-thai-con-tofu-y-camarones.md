@@ -44,14 +44,6 @@ ingredients:
   quantity: '1'
   recipe: 204
   unit: teaspoon
-- id: 4106
-  ingredient:
-    name: Gambas
-    prefix: frescas
-  optional: false
-  quantity: '250'
-  recipe: 204
-  unit: gr
 - id: 4107
   ingredient:
     name: huevos
@@ -78,7 +70,7 @@ ingredients:
   unit: cup
 - id: 4110
   ingredient:
-    name: Tamarindo
+    name: tamarindo
     prefix: ''
   optional: false
   quantity: '1'
@@ -86,7 +78,7 @@ ingredients:
   unit: tablespoon
 - id: 4111
   ingredient:
-    name: Brotes de soja
+    name: brotes de soja
     prefix: ''
   optional: false
   quantity: '100'
@@ -94,7 +86,7 @@ ingredients:
   unit: gr
 - id: 4112
   ingredient:
-    name: Cacahuetes
+    name: cacahuetes
     prefix: ''
   optional: false
   quantity: '50'
@@ -102,12 +94,20 @@ ingredients:
   unit: gr
 - id: 4113
   ingredient:
-    name: Zumo de lima
+    name: zumo de lima
     prefix: ''
   optional: false
   quantity: '2'
   recipe: 204
   unit: tablespoon
+- id: 4106
+  ingredient:
+    name: gambas
+    prefix: frescas
+  optional: false
+  quantity: '250'
+  recipe: 204
+  unit: gr
 references:
 - https://youtube.com/shorts/n8L9JB27T8w?si=KnTMkGt7rtU3t1nK
 servings: 2
@@ -116,9 +116,9 @@ tags:
 - picante
 - cocina asiática
 - principal
-- cocina tailandesa
 - cena
 - comida
+- cocina tailandesa
 - por probar
 title: Pad Thai con Tofu y Camarones
 updated: '2026-03-02T18:09:45.692414+01:00'

@@ -28,14 +28,6 @@ ingredients:
   quantity: '1'
   recipe: 7
   unit: gr
-- id: 3297
-  ingredient:
-    name: limon
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 7
-  unit: unit
 - id: 3298
   ingredient:
     name: leche de coco
@@ -68,14 +60,6 @@ ingredients:
   quantity: '4'
   recipe: 7
   unit: tablespoon
-- id: 3302
-  ingredient:
-    name: ajo
-    prefix: diente de
-  optional: false
-  quantity: '2'
-  recipe: 7
-  unit: unit
 - id: 3303
   ingredient:
     name: paprika
@@ -84,6 +68,22 @@ ingredients:
   quantity: '1'
   recipe: 7
   unit: tablespoon
+- id: 3297
+  ingredient:
+    name: limón
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 7
+  unit: unit
+- id: 3302
+  ingredient:
+    name: ajo
+    prefix: diente de
+  optional: false
+  quantity: '2'
+  recipe: 7
+  unit: unit
 references:
 - https://www.instagram.com/reel/CLmbjeyJb1y/
 servings: 2

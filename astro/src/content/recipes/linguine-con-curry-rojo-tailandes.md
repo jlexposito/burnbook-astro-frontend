@@ -38,7 +38,7 @@ ingredients:
   unit: teaspoon
 - id: 3389
   ingredient:
-    name: Mantequilla
+    name: mantequilla
     prefix: ''
   optional: false
   quantity: '1'
@@ -76,14 +76,6 @@ ingredients:
   quantity: '1'
   recipe: 199
   unit: teaspoon
-- id: 3394
-  ingredient:
-    name: chiles rojos
-    prefix: ''
-  optional: false
-  quantity: '3'
-  recipe: 199
-  unit: unit
 - id: 3395
   ingredient:
     name: chalotas
@@ -126,7 +118,7 @@ ingredients:
   unit: unit
 - id: 3400
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: '1'
@@ -156,13 +148,21 @@ ingredients:
   quantity: '1'
   recipe: 199
   unit: unit
+- id: 3394
+  ingredient:
+    name: chiles rojos
+    prefix: ''
+  optional: false
+  quantity: '3'
+  recipe: 199
+  unit: unit
 references:
 - https://www.instagram.com/reel/DVJfQHMjCOF/?igsh=aTNmNHd4amVpeGdu
 servings: 2
 status: Draft
 tags:
-- picante
 - cocina asiática
+- picante
 - principal
 - cocina tailandesa
 - cena

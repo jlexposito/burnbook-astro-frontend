@@ -20,28 +20,12 @@ ingredients:
   quantity: '2'
   recipe: 167
   unit: teaspoon
-- id: 2107
-  ingredient:
-    name: canela
-    prefix: en rama
-  optional: false
-  quantity: '1'
-  recipe: 167
-  unit: unit
 - id: 2108
   ingredient:
     name: cardamomo
     prefix: en vainas
   optional: false
   quantity: '2'
-  recipe: 167
-  unit: unit
-- id: 2109
-  ingredient:
-    name: jengibre
-    prefix: fresco
-  optional: false
-  quantity: '1'
   recipe: 167
   unit: unit
 - id: 2110
@@ -52,14 +36,30 @@ ingredients:
   quantity: '1'
   recipe: 167
   unit: teaspoon
+- id: 2109
+  ingredient:
+    name: jengibre
+    prefix: fresco
+  optional: false
+  quantity: '1'
+  recipe: 167
+  unit: unit
+- id: 2107
+  ingredient:
+    name: canela
+    prefix: en rama
+  optional: false
+  quantity: '1'
+  recipe: 167
+  unit: unit
 references:
 - https://www.instagram.com/reel/DUli6VOjNBr/
 servings: 2
 status: Draft
 tags:
-- dulce
-- vegetariano
 - cocina india
+- vegetariano
+- dulce
 title: Masala Chai
 updated: '2026-02-12T00:15:28.007107+01:00'
 ---

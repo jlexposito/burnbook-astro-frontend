@@ -20,14 +20,6 @@ ingredients:
   quantity: '1'
   recipe: 192
   unit: unit
-- id: 2418
-  ingredient:
-    name: sal
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 192
-  unit: unit
 - id: 2419
   ingredient:
     name: pimentón de Espelette
@@ -50,6 +42,14 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '0.25'
+  recipe: 192
+  unit: unit
+- id: 2418
+  ingredient:
+    name: sal
+    prefix: ''
+  optional: false
+  quantity: '1'
   recipe: 192
   unit: unit
 references:

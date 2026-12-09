@@ -4,6 +4,14 @@ created: '2025-12-16T19:15:11.671268+01:00'
 id: 90
 image: null
 ingredients:
+- id: 3550
+  ingredient:
+    name: yogur
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 90
+  unit: tablespoon
 - id: 3546
   ingredient:
     name: pan
@@ -14,7 +22,7 @@ ingredients:
   unit: unit
 - id: 3547
   ingredient:
-    name: Plátanos
+    name: plátanos
     prefix: ''
   optional: false
   quantity: '1'
@@ -22,7 +30,7 @@ ingredients:
   unit: unit
 - id: 3548
   ingredient:
-    name: Mantequilla de cacahuete
+    name: mantequilla de cacahuete
     prefix: ''
   optional: false
   quantity: '1'
@@ -36,14 +44,6 @@ ingredients:
   quantity: '1'
   recipe: 90
   unit: teaspoon
-- id: 3550
-  ingredient:
-    name: yogur
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 90
-  unit: tablespoon
 references:
 - https://www.instagram.com/reel/DSSozC_iI7I/
 servings: 2

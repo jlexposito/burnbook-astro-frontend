@@ -38,7 +38,7 @@ ingredients:
   unit: tablespoon
 - id: 3279
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: '1'
@@ -46,7 +46,7 @@ ingredients:
   unit: unit
 - id: 3280
   ingredient:
-    name: limon
+    name: limón
     prefix: ''
   optional: false
   quantity: '1'
@@ -57,8 +57,8 @@ references:
 servings: 2
 status: Tried
 tags:
-- dulce
 - desayuno
+- dulce
 - merienda
 title: Pancakes ricos en proteína
 updated: '2026-02-27T09:20:10.688426+01:00'

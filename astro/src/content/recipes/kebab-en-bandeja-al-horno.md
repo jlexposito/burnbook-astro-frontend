@@ -4,14 +4,6 @@ created: '2026-02-08T15:43:11.517552+01:00'
 id: 153
 image: /media/tofu-bbq-skewers.jpg
 ingredients:
-- id: 2800
-  ingredient:
-    name: tofu
-    prefix: ahumado o firme, desmenuzado
-  optional: false
-  quantity: '360'
-  recipe: 153
-  unit: gr
 - id: 2801
   ingredient:
     name: pasta de tomate
@@ -28,25 +20,9 @@ ingredients:
   quantity: '1'
   recipe: 153
   unit: tablespoon
-- id: 2803
-  ingredient:
-    name: sal
-    prefix: al gusto para las koftas, tomates y salsa
-  optional: false
-  quantity: '3'
-  recipe: 153
-  unit: teaspoon
 - id: 2804
   ingredient:
     name: pimentón
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 153
-  unit: teaspoon
-- id: 2805
-  ingredient:
-    name: Comino
     prefix: ''
   optional: false
   quantity: '1'
@@ -60,30 +36,6 @@ ingredients:
   quantity: '0.5'
   recipe: 153
   unit: teaspoon
-- id: 2807
-  ingredient:
-    name: cilantro
-    prefix: molido
-  optional: false
-  quantity: '0.5'
-  recipe: 153
-  unit: teaspoon
-- id: 2808
-  ingredient:
-    name: harina
-    prefix: de garbanzo
-  optional: false
-  quantity: '5'
-  recipe: 153
-  unit: tablespoon
-- id: 2809
-  ingredient:
-    name: cebolla
-    prefix: en rodajas
-  optional: false
-  quantity: '1'
-  recipe: 153
-  unit: unit
 - id: 2810
   ingredient:
     name: tomates cherry
@@ -92,22 +44,6 @@ ingredients:
   quantity: '200'
   recipe: 153
   unit: gr
-- id: 2811
-  ingredient:
-    name: aceite
-    prefix: para rociar
-  optional: false
-  quantity: '2'
-  recipe: 153
-  unit: tablespoon
-- id: 2812
-  ingredient:
-    name: perejil
-    prefix: fresco, picado
-  optional: false
-  quantity: '1'
-  recipe: 153
-  unit: tablespoon
 - id: 2813
   ingredient:
     name: tahini
@@ -140,14 +76,6 @@ ingredients:
   quantity: '1'
   recipe: 153
   unit: tablespoon
-- id: 2817
-  ingredient:
-    name: agua
-    prefix: para diluir la salsa
-  optional: false
-  quantity: '2'
-  recipe: 153
-  unit: tablespoon
 - id: 2818
   ingredient:
     name: pan plano
@@ -156,6 +84,78 @@ ingredients:
   quantity: '4'
   recipe: 153
   unit: unit
+- id: 2800
+  ingredient:
+    name: tofu
+    prefix: ahumado o firme, desmenuzado
+  optional: false
+  quantity: '360'
+  recipe: 153
+  unit: gr
+- id: 2808
+  ingredient:
+    name: harina
+    prefix: de garbanzo
+  optional: false
+  quantity: '5'
+  recipe: 153
+  unit: tablespoon
+- id: 2807
+  ingredient:
+    name: cilantro
+    prefix: molido
+  optional: false
+  quantity: '0.5'
+  recipe: 153
+  unit: teaspoon
+- id: 2805
+  ingredient:
+    name: comino
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 153
+  unit: teaspoon
+- id: 2809
+  ingredient:
+    name: cebolla
+    prefix: en rodajas
+  optional: false
+  quantity: '1'
+  recipe: 153
+  unit: unit
+- id: 2811
+  ingredient:
+    name: aceite
+    prefix: para rociar
+  optional: false
+  quantity: '2'
+  recipe: 153
+  unit: tablespoon
+- id: 2817
+  ingredient:
+    name: agua
+    prefix: para diluir la salsa
+  optional: false
+  quantity: '2'
+  recipe: 153
+  unit: tablespoon
+- id: 2812
+  ingredient:
+    name: perejil
+    prefix: fresco, picado
+  optional: false
+  quantity: '1'
+  recipe: 153
+  unit: tablespoon
+- id: 2803
+  ingredient:
+    name: sal
+    prefix: al gusto para las koftas, tomates y salsa
+  optional: false
+  quantity: '3'
+  recipe: 153
+  unit: teaspoon
 references:
 - https://www.instagram.com/reel/DUduXPXAsmY/
 servings: 4

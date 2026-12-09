@@ -22,7 +22,7 @@ ingredients:
   unit: gr
 - id: 5166
   ingredient:
-    name: Zanahorias
+    name: zanahorias
     prefix: ''
   optional: false
   quantity: '1'
@@ -30,7 +30,7 @@ ingredients:
   unit: unit
 - id: 5167
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: '1'
@@ -81,8 +81,8 @@ references:
 servings: 2
 status: New
 tags:
-- vegetariano
 - alto en proteína
+- vegetariano
 - comida
 title: Hamburguesas proteicas de lentejas y quinoa
 updated: '2026-11-05T23:25:20.269237+01:00'

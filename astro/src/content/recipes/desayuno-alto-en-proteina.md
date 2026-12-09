@@ -54,15 +54,7 @@ ingredients:
   unit: cup
 - id: 4791
   ingredient:
-    name: Cacao en polvo
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 264
-  unit: tablespoon
-- id: 4792
-  ingredient:
-    name: almendras
+    name: cacao en polvo
     prefix: ''
   optional: false
   quantity: '2'
@@ -92,14 +84,6 @@ ingredients:
   quantity: '0.5'
   recipe: 264
   unit: cup
-- id: 4796
-  ingredient:
-    name: avellanas
-    prefix: ''
-  optional: false
-  quantity: '0.25'
-  recipe: 264
-  unit: cup
 - id: 4797
   ingredient:
     name: canela en polvo
@@ -116,14 +100,30 @@ ingredients:
   quantity: cantidad necesaria
   recipe: 264
   unit: ml
+- id: 4792
+  ingredient:
+    name: almendras
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 264
+  unit: tablespoon
+- id: 4796
+  ingredient:
+    name: avellanas
+    prefix: ''
+  optional: false
+  quantity: '0.25'
+  recipe: 264
+  unit: cup
 references:
 - https://youtu.be/A-3-WbbmQP0
 servings: 2
 status: Draft
 tags:
+- postre
 - desayuno
 - vegetariano
-- postre
 title: Desayuno alto en proteína
 updated: '2026-10-28T00:00:02.017834+01:00'
 ---

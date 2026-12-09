@@ -36,42 +36,10 @@ ingredients:
   quantity: al gusto
   recipe: 169
   unit: unit
-- id: 2129
-  ingredient:
-    name: aceite
-    prefix: para freír
-  optional: false
-  quantity: cantidad suficiente
-  recipe: 169
-  unit: ml
 - id: 2130
   ingredient:
     name: col blanca o col china
     prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 169
-  unit: unit
-- id: 2131
-  ingredient:
-    name: mayonesa
-    prefix: japonesa
-  optional: false
-  quantity: al gusto
-  recipe: 169
-  unit: tablespoon
-- id: 2132
-  ingredient:
-    name: mostaza
-    prefix: ''
-  optional: false
-  quantity: al gusto
-  recipe: 169
-  unit: tablespoon
-- id: 2133
-  ingredient:
-    name: pepino
-    prefix: holandés
   optional: false
   quantity: '1'
   recipe: 169
@@ -124,6 +92,38 @@ ingredients:
   quantity: al gusto
   recipe: 169
   unit: tablespoon
+- id: 2132
+  ingredient:
+    name: mostaza
+    prefix: ''
+  optional: false
+  quantity: al gusto
+  recipe: 169
+  unit: tablespoon
+- id: 2129
+  ingredient:
+    name: aceite
+    prefix: para freír
+  optional: false
+  quantity: cantidad suficiente
+  recipe: 169
+  unit: ml
+- id: 2131
+  ingredient:
+    name: mayonesa
+    prefix: japonesa
+  optional: false
+  quantity: al gusto
+  recipe: 169
+  unit: tablespoon
+- id: 2133
+  ingredient:
+    name: pepino
+    prefix: holandés
+  optional: false
+  quantity: '1'
+  recipe: 169
+  unit: unit
 references:
 - https://www.instagram.com/reel/DUlvuMwjWcm/
 servings: 2

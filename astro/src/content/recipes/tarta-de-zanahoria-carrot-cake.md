@@ -50,9 +50,9 @@ references:
 servings: 8
 status: Tried
 tags:
-- dulce
-- postre
 - merienda
+- postre
+- dulce
 title: Tarta de zanahoria (carrot cake)
 updated: '2026-02-27T09:57:29.793943+01:00'
 ---

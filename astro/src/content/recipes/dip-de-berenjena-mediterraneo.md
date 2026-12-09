@@ -36,14 +36,6 @@ ingredients:
   quantity: '2'
   recipe: 181
   unit: unit
-- id: 2303
-  ingredient:
-    name: sal
-    prefix: ''
-  optional: true
-  quantity: al gusto
-  recipe: 181
-  unit: unit
 - id: 2304
   ingredient:
     name: pimienta negra
@@ -92,14 +84,22 @@ ingredients:
   quantity: '2'
   recipe: 181
   unit: tablespoon
+- id: 2303
+  ingredient:
+    name: sal
+    prefix: ''
+  optional: true
+  quantity: al gusto
+  recipe: 181
+  unit: unit
 references:
 - https://www.instagram.com/reel/DOX_MRJDZvc/
 servings: 2
 status: Draft
 tags:
 - salsa
-- cocina mediterránea
 - vegetariano
+- cocina mediterránea
 title: Dip de Berenjena Mediterráneo
 updated: '2026-02-18T14:10:44.829408+01:00'
 ---

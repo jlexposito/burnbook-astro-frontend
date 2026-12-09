@@ -12,14 +12,6 @@ ingredients:
   quantity: '400'
   recipe: 178
   unit: gr
-- id: 4094
-  ingredient:
-    name: Patatas
-    prefix: cachadas
-  optional: false
-  quantity: '2'
-  recipe: 178
-  unit: unit
 - id: 4095
   ingredient:
     name: agua
@@ -28,22 +20,6 @@ ingredients:
   quantity: '400'
   recipe: 178
   unit: ml
-- id: 4096
-  ingredient:
-    name: Garbanzos
-    prefix: cocidos
-  optional: false
-  quantity: '400'
-  recipe: 178
-  unit: gr
-- id: 4097
-  ingredient:
-    name: sal
-    prefix: al gusto
-  optional: false
-  quantity: '1'
-  recipe: 178
-  unit: unit
 - id: 4098
   ingredient:
     name: aceite de oliva virgen extra
@@ -52,6 +28,14 @@ ingredients:
   quantity: '4'
   recipe: 178
   unit: tablespoon
+- id: 4096
+  ingredient:
+    name: garbanzos
+    prefix: cocidos
+  optional: false
+  quantity: '400'
+  recipe: 178
+  unit: gr
 - id: 4099
   ingredient:
     name: ajo
@@ -60,21 +44,37 @@ ingredients:
   quantity: '3'
   recipe: 178
   unit: unit
+- id: 4094
+  ingredient:
+    name: patatas
+    prefix: cachadas
+  optional: false
+  quantity: '2'
+  recipe: 178
+  unit: unit
 - id: 4100
   ingredient:
-    name: Pimentón
+    name: pimentón
     prefix: generosa
   optional: false
   quantity: '1'
   recipe: 178
   unit: tablespoon
+- id: 4097
+  ingredient:
+    name: sal
+    prefix: al gusto
+  optional: false
+  quantity: '1'
+  recipe: 178
+  unit: unit
 references:
 - https://www.instagram.com/reel/DUq4kNPDESj/
 servings: 2
 status: Draft
 tags:
-- vegetariano
 - principal
+- vegetariano
 - comida
 title: Guiso de Berza y Garbanzos
 updated: '2026-03-02T18:09:20.140520+01:00'

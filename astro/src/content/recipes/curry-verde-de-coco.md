@@ -4,14 +4,6 @@ created: '2026-03-07T08:44:49.124340+01:00'
 id: 239
 image: null
 ingredients:
-- id: 4408
-  ingredient:
-    name: leche de coco
-    prefix: enlatada
-  optional: false
-  quantity: '1.75'
-  recipe: 239
-  unit: cup
 - id: 4409
   ingredient:
     name: caldo de verduras
@@ -36,84 +28,12 @@ ingredients:
   quantity: '2'
   recipe: 239
   unit: tablespoon
-- id: 4412
-  ingredient:
-    name: salsa de pescado
-    prefix: vegana
-  optional: false
-  quantity: '1'
-  recipe: 239
-  unit: tablespoon
-- id: 4413
-  ingredient:
-    name: limón
-    prefix: ralladura de
-  optional: false
-  quantity: '0.5'
-  recipe: 239
-  unit: unit
-- id: 4414
-  ingredient:
-    name: lima
-    prefix: zumo de
-  optional: false
-  quantity: '0.5'
-  recipe: 239
-  unit: unit
 - id: 4415
   ingredient:
     name: aceite
     prefix: ''
   optional: false
   quantity: '3'
-  recipe: 239
-  unit: tablespoon
-- id: 4416
-  ingredient:
-    name: garbanzos
-    prefix: cocidos, secados
-  optional: false
-  quantity: '1.5'
-  recipe: 239
-  unit: cup
-- id: 4417
-  ingredient:
-    name: sal
-    prefix: sazonada
-  optional: false
-  quantity: '2'
-  recipe: 239
-  unit: teaspoon
-- id: 4418
-  ingredient:
-    name: cebolla
-    prefix: amarilla mediana, picada
-  optional: false
-  quantity: '1'
-  recipe: 239
-  unit: unit
-- id: 4419
-  ingredient:
-    name: ajo
-    prefix: dientes de, picados
-  optional: false
-  quantity: '4'
-  recipe: 239
-  unit: unit
-- id: 4420
-  ingredient:
-    name: jengibre
-    prefix: trozo de, fresco, rallado
-  optional: false
-  quantity: '1'
-  recipe: 239
-  unit: unit
-- id: 4421
-  ingredient:
-    name: curry en polvo
-    prefix: amarillo
-  optional: false
-  quantity: '1.5'
   recipe: 239
   unit: tablespoon
 - id: 4422
@@ -164,12 +84,12 @@ ingredients:
   quantity: '2'
   recipe: 239
   unit: cup
-- id: 4428
+- id: 4420
   ingredient:
-    name: albahaca
-    prefix: hojas frescas
+    name: jengibre
+    prefix: trozo de, fresco, rallado
   optional: false
-  quantity: '10'
+  quantity: '1'
   recipe: 239
   unit: unit
 - id: 4429
@@ -180,14 +100,94 @@ ingredients:
   quantity: '0.25'
   recipe: 239
   unit: cup
+- id: 4416
+  ingredient:
+    name: garbanzos
+    prefix: cocidos, secados
+  optional: false
+  quantity: '1.5'
+  recipe: 239
+  unit: cup
+- id: 4413
+  ingredient:
+    name: limón
+    prefix: ralladura de
+  optional: false
+  quantity: '0.5'
+  recipe: 239
+  unit: unit
+- id: 4408
+  ingredient:
+    name: leche de coco
+    prefix: enlatada
+  optional: false
+  quantity: '1.75'
+  recipe: 239
+  unit: cup
+- id: 4419
+  ingredient:
+    name: ajo
+    prefix: dientes de, picados
+  optional: false
+  quantity: '4'
+  recipe: 239
+  unit: unit
+- id: 4414
+  ingredient:
+    name: lima
+    prefix: zumo de
+  optional: false
+  quantity: '0.5'
+  recipe: 239
+  unit: unit
+- id: 4418
+  ingredient:
+    name: cebolla
+    prefix: amarilla mediana, picada
+  optional: false
+  quantity: '1'
+  recipe: 239
+  unit: unit
+- id: 4417
+  ingredient:
+    name: sal
+    prefix: sazonada
+  optional: false
+  quantity: '2'
+  recipe: 239
+  unit: teaspoon
+- id: 4428
+  ingredient:
+    name: albahaca
+    prefix: hojas frescas
+  optional: false
+  quantity: '10'
+  recipe: 239
+  unit: unit
+- id: 4412
+  ingredient:
+    name: salsa de pescado
+    prefix: vegana
+  optional: false
+  quantity: '1'
+  recipe: 239
+  unit: tablespoon
+- id: 4421
+  ingredient:
+    name: curry en polvo
+    prefix: amarillo
+  optional: false
+  quantity: '1.5'
+  recipe: 239
+  unit: tablespoon
 references:
 - https://makeitdairyfree.com/green-coconut-curry/
 servings: 2
 status: Draft
 tags:
 - vegetariano
-- cocina asiática
 - cena
+- cocina asiática
 title: Curry Verde de Coco
 updated: '2026-03-07T08:44:49.129371+01:00'
 ---

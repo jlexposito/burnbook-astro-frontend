@@ -62,7 +62,7 @@ ingredients:
   unit: tablespoon
 - id: 4167
   ingredient:
-    name: oregano
+    name: orégano
     prefix: ''
   optional: false
   quantity: '1'
@@ -84,14 +84,6 @@ ingredients:
   quantity: '400'
   recipe: 54
   unit: gr
-- id: 4170
-  ingredient:
-    name: azucar
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 54
-  unit: teaspoon
 - id: 4171
   ingredient:
     name: albahaca
@@ -100,15 +92,23 @@ ingredients:
   quantity: '3'
   recipe: 54
   unit: unit
+- id: 4170
+  ingredient:
+    name: azúcar
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 54
+  unit: teaspoon
 references:
 - https://www.drveganblog.com/crispy-eggplant-with-marinara-sauce/
 - https://www.instagram.com/reel/C1AToC8qtDk/
 servings: 2
 status: Tried
 tags:
-- vegetariano
-- principal
 - cena
+- principal
+- vegetariano
 - comida
 - por probar
 title: Berenjena Crujiente Con Salsa Marinara

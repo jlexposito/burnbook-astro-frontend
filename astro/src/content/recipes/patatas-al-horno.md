@@ -20,17 +20,9 @@ ingredients:
   quantity: '200'
   recipe: 21
   unit: ml
-- id: 680
-  ingredient:
-    name: ajo
-    prefix: cabeza de
-  optional: false
-  quantity: '3'
-  recipe: 21
-  unit: unit
 - id: 681
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: '1'
@@ -54,10 +46,18 @@ ingredients:
   unit: unit
 - id: 684
   ingredient:
-    name: oregano
+    name: orégano
     prefix: ''
   optional: false
   quantity: '1'
+  recipe: 21
+  unit: unit
+- id: 680
+  ingredient:
+    name: ajo
+    prefix: cabeza de
+  optional: false
+  quantity: '3'
   recipe: 21
   unit: unit
 references:

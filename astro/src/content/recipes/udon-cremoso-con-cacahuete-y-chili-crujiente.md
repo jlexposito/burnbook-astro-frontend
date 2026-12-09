@@ -52,14 +52,6 @@ ingredients:
   quantity: '30'
   recipe: 139
   unit: gr
-- id: 3261
-  ingredient:
-    name: mantequilla de cacahuete
-    prefix: en polvo
-  optional: false
-  quantity: '60'
-  recipe: 139
-  unit: gr
 - id: 3262
   ingredient:
     name: agua
@@ -92,22 +84,6 @@ ingredients:
   quantity: '1'
   recipe: 139
   unit: tablespoon
-- id: 3266
-  ingredient:
-    name: lima
-    prefix: zumo de
-  optional: false
-  quantity: '0.5'
-  recipe: 139
-  unit: unit
-- id: 3267
-  ingredient:
-    name: leche de coco
-    prefix: ligera
-  optional: false
-  quantity: '250'
-  recipe: 139
-  unit: ml
 - id: 3268
   ingredient:
     name: pasta de curry
@@ -116,16 +92,40 @@ ingredients:
   quantity: '1'
   recipe: 139
   unit: teaspoon
+- id: 3267
+  ingredient:
+    name: leche de coco
+    prefix: ligera
+  optional: false
+  quantity: '250'
+  recipe: 139
+  unit: ml
+- id: 3266
+  ingredient:
+    name: lima
+    prefix: zumo de
+  optional: false
+  quantity: '0.5'
+  recipe: 139
+  unit: unit
+- id: 3261
+  ingredient:
+    name: mantequilla de cacahuete
+    prefix: en polvo
+  optional: false
+  quantity: '60'
+  recipe: 139
+  unit: gr
 references:
 - https://www.instagram.com/reel/DTQSxT6iGqi/
 servings: 2
 status: New
 tags:
 - principal
-- vegano
-- alto en proteína
 - cena
 - comida
+- vegano
+- alto en proteína
 title: Udon Cremoso con Cacahuete y Chili Crujiente
 updated: '2026-02-27T09:19:37.183287+01:00'
 ---

@@ -4,38 +4,6 @@ created: '2026-06-08T22:05:07.792604+02:00'
 id: 260
 image: null
 ingredients:
-- id: 4688
-  ingredient:
-    name: garbanzos
-    prefix: cocidos
-  optional: false
-  quantity: '1.5'
-  recipe: 260
-  unit: cup
-- id: 4689
-  ingredient:
-    name: plátanos
-    prefix: muy maduros
-  optional: false
-  quantity: '2'
-  recipe: 260
-  unit: unit
-- id: 4690
-  ingredient:
-    name: sirope de arce
-    prefix: sin azúcar
-  optional: false
-  quantity: '0.33'
-  recipe: 260
-  unit: cup
-- id: 4691
-  ingredient:
-    name: mantequilla de cacahuete
-    prefix: ''
-  optional: false
-  quantity: '3'
-  recipe: 260
-  unit: tablespoon
 - id: 4692
   ingredient:
     name: harina de almendras
@@ -68,6 +36,38 @@ ingredients:
   quantity: '0.25'
   recipe: 260
   unit: teaspoon
+- id: 4688
+  ingredient:
+    name: garbanzos
+    prefix: cocidos
+  optional: false
+  quantity: '1.5'
+  recipe: 260
+  unit: cup
+- id: 4691
+  ingredient:
+    name: mantequilla de cacahuete
+    prefix: ''
+  optional: false
+  quantity: '3'
+  recipe: 260
+  unit: tablespoon
+- id: 4690
+  ingredient:
+    name: sirope de arce
+    prefix: sin azúcar
+  optional: false
+  quantity: '0.33'
+  recipe: 260
+  unit: cup
+- id: 4689
+  ingredient:
+    name: plátanos
+    prefix: muy maduros
+  optional: false
+  quantity: '2'
+  recipe: 260
+  unit: unit
 - id: 4696
   ingredient:
     name: chips de chocolate
@@ -81,8 +81,8 @@ references:
 servings: 6
 status: Draft
 tags:
-- vegetariano
 - postre
+- vegetariano
 title: Galletas de Garbanzos y Plátano
 updated: '2026-06-08T22:05:07.793764+02:00'
 ---

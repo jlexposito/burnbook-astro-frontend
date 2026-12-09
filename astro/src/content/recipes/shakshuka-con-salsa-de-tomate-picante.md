@@ -4,14 +4,6 @@ created: '2026-02-08T16:18:57.305508+01:00'
 id: 160
 image: null
 ingredients:
-- id: 2030
-  ingredient:
-    name: Aceite de oliva
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 160
-  unit: tablespoon
 - id: 2031
   ingredient:
     name: Pasta de chile
@@ -20,89 +12,17 @@ ingredients:
   quantity: '0.5'
   recipe: 160
   unit: teaspoon
-- id: 2032
-  ingredient:
-    name: Ajo
-    prefix: en rodajas
-  optional: false
-  quantity: '1'
-  recipe: 160
-  unit: teaspoon
-- id: 2033
-  ingredient:
-    name: Cebolla
-    prefix: finamente picada
-  optional: false
-  quantity: '0.5'
-  recipe: 160
-  unit: tablespoon
-- id: 2034
-  ingredient:
-    name: Tomates cherry
-    prefix: ''
-  optional: false
-  quantity: '250'
-  recipe: 160
-  unit: gr
 - id: 2035
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
-  quantity: Al gusto
-  recipe: 160
-  unit: unit
-- id: 2036
-  ingredient:
-    name: Pimienta negra
-    prefix: ''
-  optional: false
-  quantity: Al gusto
-  recipe: 160
-  unit: unit
-- id: 2037
-  ingredient:
-    name: Cúrcuma
-    prefix: ''
-  optional: false
-  quantity: Al gusto
-  recipe: 160
-  unit: unit
-- id: 2038
-  ingredient:
-    name: Comino
-    prefix: en polvo
-  optional: false
-  quantity: '1'
-  recipe: 160
-  unit: teaspoon
-- id: 2039
-  ingredient:
-    name: Cilantro
-    prefix: en polvo
-  optional: false
-  quantity: '1'
-  recipe: 160
-  unit: teaspoon
-- id: 2040
-  ingredient:
-    name: Huevos
-    prefix: ''
-  optional: false
-  quantity: '3'
-  recipe: 160
-  unit: unit
-- id: 2041
-  ingredient:
-    name: Cilantro
-    prefix: fresco
-  optional: true
   quantity: Al gusto
   recipe: 160
   unit: unit
 - id: 2042
   ingredient:
-    name: Aceite de chile
+    name: aceite de chile
     prefix: ''
   optional: true
   quantity: Al gusto
@@ -116,14 +36,94 @@ ingredients:
   quantity: Al gusto
   recipe: 160
   unit: unit
+- id: 2034
+  ingredient:
+    name: tomates cherry
+    prefix: ''
+  optional: false
+  quantity: '250'
+  recipe: 160
+  unit: gr
+- id: 2039
+  ingredient:
+    name: cilantro
+    prefix: en polvo
+  optional: false
+  quantity: '1'
+  recipe: 160
+  unit: teaspoon
+- id: 2041
+  ingredient:
+    name: cilantro
+    prefix: fresco
+  optional: true
+  quantity: Al gusto
+  recipe: 160
+  unit: unit
+- id: 2032
+  ingredient:
+    name: ajo
+    prefix: en rodajas
+  optional: false
+  quantity: '1'
+  recipe: 160
+  unit: teaspoon
+- id: 2038
+  ingredient:
+    name: comino
+    prefix: en polvo
+  optional: false
+  quantity: '1'
+  recipe: 160
+  unit: teaspoon
+- id: 2030
+  ingredient:
+    name: aceite de oliva
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 160
+  unit: tablespoon
+- id: 2033
+  ingredient:
+    name: cebolla
+    prefix: finamente picada
+  optional: false
+  quantity: '0.5'
+  recipe: 160
+  unit: tablespoon
+- id: 2036
+  ingredient:
+    name: pimienta negra
+    prefix: ''
+  optional: false
+  quantity: Al gusto
+  recipe: 160
+  unit: unit
+- id: 2037
+  ingredient:
+    name: cúrcuma
+    prefix: ''
+  optional: false
+  quantity: Al gusto
+  recipe: 160
+  unit: unit
+- id: 2040
+  ingredient:
+    name: huevos
+    prefix: ''
+  optional: false
+  quantity: '3'
+  recipe: 160
+  unit: unit
 references:
 - https://www.instagram.com/reel/DUcBJrFEv6v/
 servings: 2
 status: Draft
 tags:
-- salsa
 - desayuno
 - vegetariano
+- salsa
 title: Shakshuka con salsa de tomate picante
 updated: '2026-02-08T16:18:57.305720+01:00'
 ---

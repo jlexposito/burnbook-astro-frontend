@@ -20,9 +20,9 @@ status: Tried
 tags:
 - picante
 - cocina asiática
-- cocina tailandesa
 - cena
 - comida
+- cocina tailandesa
 - por probar
 title: Tom Yum Goong
 updated: '2026-11-05T23:27:40.588607+01:00'

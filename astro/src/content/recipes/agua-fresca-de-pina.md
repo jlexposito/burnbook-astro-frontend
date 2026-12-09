@@ -30,7 +30,7 @@ ingredients:
   unit: gr
 - id: 3751
   ingredient:
-    name: Zumo de lima
+    name: zumo de lima
     prefix: ''
   optional: false
   quantity: '105'
@@ -49,9 +49,9 @@ references:
 servings: 2
 status: Draft
 tags:
-- vegetariano
-- cocina mexicana
 - bebida
+- cocina mexicana
+- vegetariano
 - por probar
 title: Agua Fresca de Piña
 updated: '2026-02-28T11:31:50.641788+01:00'

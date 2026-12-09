@@ -4,22 +4,6 @@ created: '2026-02-20T15:25:57.180573+01:00'
 id: 187
 image: null
 ingredients:
-- id: 4018
-  ingredient:
-    name: dientes de ajo
-    prefix: picados gruesos
-  optional: false
-  quantity: '4'
-  recipe: 187
-  unit: unit
-- id: 4019
-  ingredient:
-    name: jengibre
-    prefix: un trozo de 1 pulgada, picado grueso
-  optional: false
-  quantity: '1'
-  recipe: 187
-  unit: unit
 - id: 4020
   ingredient:
     name: chiles ojo de pájaro
@@ -34,14 +18,6 @@ ingredients:
     prefix: finamente picados (solo el tercio inferior)
   optional: false
   quantity: '3'
-  recipe: 187
-  unit: unit
-- id: 4022
-  ingredient:
-    name: cilantro
-    prefix: con tallo
-  optional: false
-  quantity: '2'
   recipe: 187
   unit: unit
 - id: 4023
@@ -60,14 +36,6 @@ ingredients:
   quantity: '4'
   recipe: 187
   unit: unit
-- id: 4025
-  ingredient:
-    name: tomates cherry
-    prefix: en rama
-  optional: false
-  quantity: '350'
-  recipe: 187
-  unit: gr
 - id: 4026
   ingredient:
     name: tomates troceados
@@ -84,14 +52,6 @@ ingredients:
   quantity: '1'
   recipe: 187
   unit: unit
-- id: 4028
-  ingredient:
-    name: albahaca
-    prefix: hojas sueltas
-  optional: false
-  quantity: '30'
-  recipe: 187
-  unit: gr
 - id: 4029
   ingredient:
     name: pak choi
@@ -102,18 +62,10 @@ ingredients:
   unit: unit
 - id: 4030
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: '1'
-  recipe: 187
-  unit: unit
-- id: 4031
-  ingredient:
-    name: lima
-    prefix: media, su jugo
-  optional: false
-  quantity: '0.5'
   recipe: 187
   unit: unit
 - id: 4032
@@ -124,10 +76,58 @@ ingredients:
   quantity: '0.5'
   recipe: 187
   unit: cup
+- id: 4025
+  ingredient:
+    name: tomates cherry
+    prefix: en rama
+  optional: false
+  quantity: '350'
+  recipe: 187
+  unit: gr
+- id: 4019
+  ingredient:
+    name: jengibre
+    prefix: un trozo de 1 pulgada, picado grueso
+  optional: false
+  quantity: '1'
+  recipe: 187
+  unit: unit
+- id: 4022
+  ingredient:
+    name: cilantro
+    prefix: con tallo
+  optional: false
+  quantity: '2'
+  recipe: 187
+  unit: unit
+- id: 4031
+  ingredient:
+    name: lima
+    prefix: media, su jugo
+  optional: false
+  quantity: '0.5'
+  recipe: 187
+  unit: unit
+- id: 4018
+  ingredient:
+    name: dientes de ajo
+    prefix: picados gruesos
+  optional: false
+  quantity: '4'
+  recipe: 187
+  unit: unit
+- id: 4028
+  ingredient:
+    name: albahaca
+    prefix: hojas sueltas
+  optional: false
+  quantity: '30'
+  recipe: 187
+  unit: gr
 - id: 4033
   ingredient:
-    name: diente de ajo
-    prefix: medio, picado muy fino
+    name: ajo
+    prefix: medio diente de, picado muy fino
   optional: false
   quantity: '0.5'
   recipe: 187
@@ -137,12 +137,12 @@ references:
 servings: 2
 status: Draft
 tags:
-- pescado
 - picante
 - cocina asiática
 - principal
 - cena
 - comida
+- pescado
 - por probar
 title: Curry de Bacalao con Leche de Coco
 updated: '2026-03-02T18:05:15.036418+01:00'

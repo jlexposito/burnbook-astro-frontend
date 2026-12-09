@@ -36,22 +36,6 @@ ingredients:
   quantity: '2'
   recipe: 205
   unit: tablespoon
-- id: 4249
-  ingredient:
-    name: orégano
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 205
-  unit: teaspoon
-- id: 4250
-  ingredient:
-    name: comino
-    prefix: molido
-  optional: false
-  quantity: '0.5'
-  recipe: 205
-  unit: teaspoon
 - id: 4251
   ingredient:
     name: chile en polvo
@@ -60,14 +44,6 @@ ingredients:
   quantity: '1'
   recipe: 205
   unit: teaspoon
-- id: 4252
-  ingredient:
-    name: tomate
-    prefix: triturado
-  optional: false
-  quantity: '100'
-  recipe: 205
-  unit: gr
 - id: 4253
   ingredient:
     name: caldo
@@ -76,14 +52,38 @@ ingredients:
   quantity: '500'
   recipe: 205
   unit: ml
+- id: 4252
+  ingredient:
+    name: tomate
+    prefix: triturado
+  optional: false
+  quantity: '100'
+  recipe: 205
+  unit: gr
+- id: 4250
+  ingredient:
+    name: comino
+    prefix: molido
+  optional: false
+  quantity: '0.5'
+  recipe: 205
+  unit: teaspoon
+- id: 4249
+  ingredient:
+    name: orégano
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 205
+  unit: teaspoon
 references:
 - https://youtube.com/shorts/GiyBUjGz6do?si=gIuAt7jed2pWtibQ
 servings: 2
 status: Tried
 tags:
-- vegetariano
 - principal
 - cocina mexicana
+- vegetariano
 - comida
 title: Pulled setas
 updated: '2026-03-02T20:32:08.498987+01:00'

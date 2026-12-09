@@ -4,14 +4,6 @@ created: '2025-12-11T21:01:54.471128+01:00'
 id: 70
 image: /media/wrap_calabacin.jpg
 ingredients:
-- id: 4001
-  ingredient:
-    name: Calabacín
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 70
-  unit: unit
 - id: 4002
   ingredient:
     name: aceite de oliva
@@ -30,7 +22,7 @@ ingredients:
   unit: tablespoon
 - id: 4004
   ingredient:
-    name: Aguacate
+    name: aguacate
     prefix: ''
   optional: false
   quantity: '1'
@@ -58,6 +50,14 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '4'
+  recipe: 70
+  unit: unit
+- id: 4001
+  ingredient:
+    name: calabacín
+    prefix: ''
+  optional: false
+  quantity: '2'
   recipe: 70
   unit: unit
 references:

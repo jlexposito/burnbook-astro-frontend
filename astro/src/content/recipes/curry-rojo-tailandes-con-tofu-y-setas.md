@@ -4,6 +4,22 @@ created: '2026-02-12T21:12:34.384596+01:00'
 id: 173
 image: null
 ingredients:
+- id: 2173
+  ingredient:
+    name: pasta de curry rojo tailandés
+    prefix: ''
+  optional: false
+  quantity: '4'
+  recipe: 173
+  unit: tablespoon
+- id: 2174
+  ingredient:
+    name: leche de coco
+    prefix: ''
+  optional: false
+  quantity: '400'
+  recipe: 173
+  unit: ml
 - id: 2167
   ingredient:
     name: cebolla
@@ -36,14 +52,6 @@ ingredients:
   quantity: '4'
   recipe: 173
   unit: unit
-- id: 2171
-  ingredient:
-    name: jengibre
-    prefix: trozo de
-  optional: false
-  quantity: '1'
-  recipe: 173
-  unit: unit
 - id: 2172
   ingredient:
     name: tallo de hierba limón
@@ -52,22 +60,6 @@ ingredients:
   quantity: '1'
   recipe: 173
   unit: unit
-- id: 2173
-  ingredient:
-    name: pasta de curry rojo tailandés
-    prefix: ''
-  optional: false
-  quantity: '4'
-  recipe: 173
-  unit: tablespoon
-- id: 2174
-  ingredient:
-    name: leche de coco
-    prefix: ''
-  optional: false
-  quantity: '400'
-  recipe: 173
-  unit: ml
 - id: 2175
   ingredient:
     name: caldo de verduras
@@ -116,14 +108,6 @@ ingredients:
   quantity: '1'
   recipe: 173
   unit: unit
-- id: 2181
-  ingredient:
-    name: cilantro fresco
-    prefix: manojo pequeño de
-  optional: false
-  quantity: '1'
-  recipe: 173
-  unit: unit
 - id: 2182
   ingredient:
     name: guindilla roja
@@ -135,14 +119,6 @@ ingredients:
 - id: 2183
   ingredient:
     name: cebolleta
-    prefix: ''
-  optional: true
-  quantity: '1'
-  recipe: 173
-  unit: unit
-- id: 2184
-  ingredient:
-    name: sal
     prefix: ''
   optional: true
   quantity: '1'
@@ -164,15 +140,39 @@ ingredients:
   quantity: '1'
   recipe: 173
   unit: unit
+- id: 2171
+  ingredient:
+    name: jengibre
+    prefix: trozo de
+  optional: false
+  quantity: '1'
+  recipe: 173
+  unit: unit
+- id: 2181
+  ingredient:
+    name: cilantro fresco
+    prefix: manojo pequeño de
+  optional: false
+  quantity: '1'
+  recipe: 173
+  unit: unit
+- id: 2184
+  ingredient:
+    name: sal
+    prefix: ''
+  optional: true
+  quantity: '1'
+  recipe: 173
+  unit: unit
 references:
 - https://www.instagram.com/reel/DB_6uiZKkU-/
 servings: 2
 status: Draft
 tags:
 - vegetariano
+- cena
 - picante
 - cocina asiática
-- cena
 title: Curry Rojo Tailandés con Tofu y Setas
 updated: '2026-02-12T21:12:34.384832+01:00'
 ---

@@ -14,7 +14,7 @@ ingredients:
   unit: unit
 - id: 2652
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: '2'
@@ -28,14 +28,6 @@ ingredients:
   quantity: '4'
   recipe: 194
   unit: tablespoon
-- id: 2654
-  ingredient:
-    name: Cebolla
-    prefix: grande
-  optional: false
-  quantity: '1'
-  recipe: 194
-  unit: unit
 - id: 2655
   ingredient:
     name: nueces
@@ -50,14 +42,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '1'
-  recipe: 194
-  unit: teaspoon
-- id: 2657
-  ingredient:
-    name: Pimienta negra
-    prefix: recién molida
-  optional: false
-  quantity: '0.5'
   recipe: 194
   unit: teaspoon
 - id: 2658
@@ -92,14 +76,22 @@ ingredients:
   quantity: '200'
   recipe: 194
   unit: gr
-- id: 2662
+- id: 2654
   ingredient:
-    name: arroz
-    prefix: para acompañar
+    name: cebolla
+    prefix: grande
   optional: false
   quantity: '1'
   recipe: 194
   unit: unit
+- id: 2657
+  ingredient:
+    name: pimienta negra
+    prefix: recién molida
+  optional: false
+  quantity: '0.5'
+  recipe: 194
+  unit: teaspoon
 - id: 2663
   ingredient:
     name: agua
@@ -108,6 +100,14 @@ ingredients:
   quantity: '500'
   recipe: 194
   unit: ml
+- id: 2662
+  ingredient:
+    name: arroz
+    prefix: para acompañar
+  optional: false
+  quantity: '1'
+  recipe: 194
+  unit: unit
 references:
 - https://bakinghermann.com/persian-shish-andaz-rich-walnut-and-aubergine-stew/
 - https://www.instagram.com/p/DN7gNczjPCg/

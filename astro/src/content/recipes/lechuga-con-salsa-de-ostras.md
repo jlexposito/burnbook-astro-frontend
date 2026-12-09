@@ -12,28 +12,12 @@ ingredients:
   quantity: '1'
   recipe: 212
   unit: unit
-- id: 3725
-  ingredient:
-    name: ajo
-    prefix: dientes de
-  optional: false
-  quantity: '3'
-  recipe: 212
-  unit: unit
 - id: 3726
   ingredient:
     name: aceite vegetal
     prefix: ''
   optional: false
   quantity: '2'
-  recipe: 212
-  unit: tablespoon
-- id: 3727
-  ingredient:
-    name: salsa de soja
-    prefix: ligera
-  optional: false
-  quantity: '1'
   recipe: 212
   unit: tablespoon
 - id: 3728
@@ -68,6 +52,22 @@ ingredients:
   quantity: '0.5'
   recipe: 212
   unit: teaspoon
+- id: 3725
+  ingredient:
+    name: ajo
+    prefix: dientes de
+  optional: false
+  quantity: '3'
+  recipe: 212
+  unit: unit
+- id: 3727
+  ingredient:
+    name: salsa de soja
+    prefix: ligera
+  optional: false
+  quantity: '1'
+  recipe: 212
+  unit: tablespoon
 references:
 - https://holasoyui.com/lechuga-con-salsa-de-ostras/?utm_source=ig&utm_medium=social&utm_content=link_in_bio
 servings: 2

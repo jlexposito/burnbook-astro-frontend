@@ -12,33 +12,9 @@ ingredients:
   quantity: '1'
   recipe: 244
   unit: unit
-- id: 4493
-  ingredient:
-    name: Leche de coco
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 244
-  unit: unit
 - id: 4494
   ingredient:
-    name: Anacardos
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 244
-  unit: unit
-- id: 4495
-  ingredient:
-    name: Guisantes
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 244
-  unit: unit
-- id: 4496
-  ingredient:
-    name: Espinacas
+    name: anacardos
     prefix: ''
   optional: false
   quantity: '1'
@@ -47,6 +23,30 @@ ingredients:
 - id: 4497
   ingredient:
     name: Especias cálidas
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 244
+  unit: unit
+- id: 4493
+  ingredient:
+    name: leche de coco
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 244
+  unit: unit
+- id: 4495
+  ingredient:
+    name: guisantes
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 244
+  unit: unit
+- id: 4496
+  ingredient:
+    name: espinacas
     prefix: ''
   optional: false
   quantity: '1'

@@ -38,7 +38,7 @@ ingredients:
   unit: gr
 - id: 3248
   ingredient:
-    name: Mantequilla
+    name: mantequilla
     prefix: ''
   optional: false
   quantity: '1'
@@ -46,7 +46,7 @@ ingredients:
   unit: tablespoon
 - id: 3249
   ingredient:
-    name: Mantequilla
+    name: mantequilla
     prefix: ''
   optional: false
   quantity: '60'
@@ -70,7 +70,7 @@ ingredients:
   unit: l
 - id: 3252
   ingredient:
-    name: Nuez moscada
+    name: nuez moscada
     prefix: ''
   optional: false
   quantity: '1'
@@ -78,7 +78,7 @@ ingredients:
   unit: teaspoon
 - id: 3253
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: '1'
@@ -97,8 +97,8 @@ references:
 servings: 23
 status: Draft
 tags:
-- principal
 - cocina española
+- principal
 - comida
 title: Canelones de San Esteban
 updated: '2026-02-27T09:19:20.090892+01:00'

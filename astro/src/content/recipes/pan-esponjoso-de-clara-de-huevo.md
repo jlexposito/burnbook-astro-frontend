@@ -20,18 +20,18 @@ ingredients:
   quantity: '9'
   recipe: 252
   unit: gr
-- id: 4609
-  ingredient:
-    name: endulzante
-    prefix: sabor vainilla
-  optional: true
-  quantity: al gusto
-  recipe: 252
-  unit: unit
 - id: 4610
   ingredient:
     name: chips de chocolate
     prefix: sin azúcar
+  optional: true
+  quantity: al gusto
+  recipe: 252
+  unit: unit
+- id: 4609
+  ingredient:
+    name: endulzante
+    prefix: sabor vainilla
   optional: true
   quantity: al gusto
   recipe: 252
@@ -41,8 +41,8 @@ references:
 servings: 2
 status: Draft
 tags:
-- vegetariano
 - postre
+- vegetariano
 title: Pan esponjoso de clara de huevo
 updated: '2026-04-15T17:39:38.560889+02:00'
 ---

@@ -4,28 +4,52 @@ created: '2026-02-08T15:48:53.354030+01:00'
 id: 156
 image: null
 ingredients:
-- id: 1988
-  ingredient:
-    name: cebolla
-    prefix: mediana, roja, finamente laminada
-  optional: false
-  quantity: '1'
-  recipe: 156
-  unit: unit
-- id: 1989
-  ingredient:
-    name: sal
-    prefix: ''
-  optional: true
-  quantity: c/n
-  recipe: 156
-  unit: unit
 - id: 1990
   ingredient:
     name: pimienta
     prefix: ''
   optional: true
   quantity: c/n
+  recipe: 156
+  unit: unit
+- id: 1992
+  ingredient:
+    name: hierbas
+    prefix: secas
+  optional: false
+  quantity: '1'
+  recipe: 156
+  unit: teaspoon
+- id: 1994
+  ingredient:
+    name: vinagre
+    prefix: ''
+  optional: false
+  quantity: 2-3
+  recipe: 156
+  unit: tablespoon
+- id: 1993
+  ingredient:
+    name: limón
+    prefix: zumo de
+  optional: false
+  quantity: '1'
+  recipe: 156
+  unit: unit
+- id: 1995
+  ingredient:
+    name: aceite de oliva
+    prefix: virgen extra
+  optional: false
+  quantity: '1'
+  recipe: 156
+  unit: tablespoon
+- id: 1988
+  ingredient:
+    name: cebolla
+    prefix: mediana, roja, finamente laminada
+  optional: false
+  quantity: '1'
   recipe: 156
   unit: unit
 - id: 1991
@@ -36,38 +60,14 @@ ingredients:
   quantity: '1'
   recipe: 156
   unit: teaspoon
-- id: 1992
+- id: 1989
   ingredient:
-    name: hierbas
-    prefix: secas
-  optional: false
-  quantity: '1'
-  recipe: 156
-  unit: teaspoon
-- id: 1993
-  ingredient:
-    name: limón
-    prefix: zumo de
-  optional: false
-  quantity: '1'
+    name: sal
+    prefix: ''
+  optional: true
+  quantity: c/n
   recipe: 156
   unit: unit
-- id: 1994
-  ingredient:
-    name: vinagre
-    prefix: ''
-  optional: false
-  quantity: 2-3
-  recipe: 156
-  unit: tablespoon
-- id: 1995
-  ingredient:
-    name: aceite de oliva
-    prefix: virgen extra
-  optional: false
-  quantity: '1'
-  recipe: 156
-  unit: tablespoon
 references:
 - https://www.instagram.com/reel/DUdDYOmjSus/
 servings: 2

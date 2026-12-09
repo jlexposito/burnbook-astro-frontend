@@ -4,9 +4,17 @@ created: '2026-02-18T14:19:40.528263+01:00'
 id: 182
 image: null
 ingredients:
+- id: 2313
+  ingredient:
+    name: Condimentos
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 182
+  unit: unit
 - id: 2310
   ingredient:
-    name: Tofu
+    name: tofu
     prefix: ''
   optional: false
   quantity: '1'
@@ -14,7 +22,7 @@ ingredients:
   unit: unit
 - id: 2311
   ingredient:
-    name: Leche de coco
+    name: leche de coco
     prefix: ''
   optional: false
   quantity: '1'
@@ -22,15 +30,7 @@ ingredients:
   unit: unit
 - id: 2312
   ingredient:
-    name: Lima
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 182
-  unit: unit
-- id: 2313
-  ingredient:
-    name: Condimentos
+    name: lima
     prefix: ''
   optional: false
   quantity: '1'

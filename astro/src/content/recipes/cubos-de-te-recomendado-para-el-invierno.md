@@ -20,14 +20,6 @@ ingredients:
   quantity: '2'
   recipe: 142
   unit: unit
-- id: 4580
-  ingredient:
-    name: jengibre
-    prefix: un trozo grande de
-  optional: false
-  quantity: '90'
-  recipe: 142
-  unit: gr
 - id: 4581
   ingredient:
     name: cúrcuma
@@ -54,12 +46,20 @@ ingredients:
   unit: teaspoon
 - id: 4584
   ingredient:
-    name: Miel
+    name: miel
     prefix: ''
   optional: false
   quantity: '2'
   recipe: 142
   unit: tablespoon
+- id: 4580
+  ingredient:
+    name: jengibre
+    prefix: un trozo grande de
+  optional: false
+  quantity: '90'
+  recipe: 142
+  unit: gr
 references:
 - https://www.instagram.com/reel/DTikCAkgtQA/
 servings: 20

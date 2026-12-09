@@ -44,9 +44,17 @@ ingredients:
   quantity: '1'
   recipe: 62
   unit: teaspoon
+- id: 792
+  ingredient:
+    name: judias negras
+    prefix: lata de
+  optional: false
+  quantity: '1'
+  recipe: 62
+  unit: unit
 - id: 789
   ingredient:
-    name: pimenton
+    name: pimentón
     prefix: ''
   optional: false
   quantity: '1'
@@ -62,20 +70,12 @@ ingredients:
   unit: teaspoon
 - id: 791
   ingredient:
-    name: oregano
+    name: orégano
     prefix: (mitad)
   optional: false
   quantity: '1'
   recipe: 62
   unit: teaspoon
-- id: 792
-  ingredient:
-    name: judias negras
-    prefix: lata de
-  optional: false
-  quantity: '1'
-  recipe: 62
-  unit: unit
 references:
 - https://www.instagram.com/reel/CncIIraghjI/?igshid=MDJmNzVkMjY%3D
 servings: 4

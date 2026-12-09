@@ -20,50 +20,10 @@ ingredients:
   quantity: '1'
   recipe: 176
   unit: unit
-- id: 2224
-  ingredient:
-    name: calabacín
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 176
-  unit: unit
 - id: 2225
   ingredient:
     name: zanahoria
     prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 176
-  unit: unit
-- id: 2226
-  ingredient:
-    name: tomates cherry
-    prefix: puñado de
-  optional: false
-  quantity: '1'
-  recipe: 176
-  unit: unit
-- id: 2227
-  ingredient:
-    name: burrata
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 176
-  unit: unit
-- id: 2228
-  ingredient:
-    name: limón
-    prefix: chorro de
-  optional: false
-  quantity: '1'
-  recipe: 176
-  unit: unit
-- id: 2229
-  ingredient:
-    name: aove
-    prefix: chorro de
   optional: false
   quantity: '1'
   recipe: 176
@@ -76,6 +36,38 @@ ingredients:
   quantity: '1'
   recipe: 176
   unit: tablespoon
+- id: 2233
+  ingredient:
+    name: pimienta
+    prefix: ''
+  optional: true
+  quantity: '1'
+  recipe: 176
+  unit: unit
+- id: 2226
+  ingredient:
+    name: tomates cherry
+    prefix: puñado de
+  optional: false
+  quantity: '1'
+  recipe: 176
+  unit: unit
+- id: 2229
+  ingredient:
+    name: aove
+    prefix: chorro de
+  optional: false
+  quantity: '1'
+  recipe: 176
+  unit: unit
+- id: 2228
+  ingredient:
+    name: limón
+    prefix: chorro de
+  optional: false
+  quantity: '1'
+  recipe: 176
+  unit: unit
 - id: 2231
   ingredient:
     name: mostaza
@@ -84,6 +76,14 @@ ingredients:
   quantity: '1'
   recipe: 176
   unit: teaspoon
+- id: 2224
+  ingredient:
+    name: calabacín
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 176
+  unit: unit
 - id: 2232
   ingredient:
     name: sal
@@ -92,11 +92,11 @@ ingredients:
   quantity: '1'
   recipe: 176
   unit: unit
-- id: 2233
+- id: 2227
   ingredient:
-    name: pimienta
+    name: burrata
     prefix: ''
-  optional: true
+  optional: false
   quantity: '1'
   recipe: 176
   unit: unit
@@ -106,9 +106,9 @@ servings: 2
 status: Draft
 tags:
 - vegetariano
-- ensalada
 - cena
 - comida
+- ensalada
 title: Ensalada de vegetales asados con burrata
 updated: '2026-02-13T21:26:19.178310+01:00'
 ---

@@ -6,7 +6,7 @@ image: /media/calabaza-y-brie.jpg
 ingredients:
 - id: 3339
   ingredient:
-    name: Calabaza
+    name: calabaza
     prefix: ''
   optional: false
   quantity: '1'
@@ -22,7 +22,7 @@ ingredients:
   unit: tablespoon
 - id: 3341
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: '1'
@@ -65,8 +65,8 @@ references:
 servings: 2
 status: New
 tags:
-- vegetariano
 - entrante
+- vegetariano
 - cena
 title: Calabaza con brie y nueces sin harinas
 updated: '2026-02-27T09:22:50.150842+01:00'

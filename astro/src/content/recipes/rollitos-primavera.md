@@ -4,6 +4,30 @@ created: '2026-02-27T12:10:15.496689+01:00'
 id: 207
 image: null
 ingredients:
+- id: 3685
+  ingredient:
+    name: sal china
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 207
+  unit: teaspoon
+- id: 3686
+  ingredient:
+    name: azúcar
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 207
+  unit: teaspoon
+- id: 3687
+  ingredient:
+    name: pimienta blanca
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 207
+  unit: teaspoon
 - id: 3667
   ingredient:
     name: cabeza de lomo
@@ -46,7 +70,7 @@ ingredients:
   unit: unit
 - id: 3672
   ingredient:
-    name: Zanahorias
+    name: zanahorias
     prefix: ''
   optional: false
   quantity: '2'
@@ -86,7 +110,7 @@ ingredients:
   unit: unit
 - id: 3677
   ingredient:
-    name: Brotes de soja
+    name: brotes de soja
     prefix: ''
   optional: false
   quantity: '2'
@@ -148,39 +172,15 @@ ingredients:
   quantity: '1'
   recipe: 207
   unit: tablespoon
-- id: 3685
-  ingredient:
-    name: sal china
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 207
-  unit: teaspoon
-- id: 3686
-  ingredient:
-    name: azúcar
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 207
-  unit: teaspoon
-- id: 3687
-  ingredient:
-    name: pimienta blanca
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 207
-  unit: teaspoon
 references:
 - https://www.instagram.com/reel/DT0n83UCLva/?igsh=MW50b2Qxa2tkY3Rxag==
 servings: 2
 status: New
 tags:
 - cocina asiática
-- cocina china
 - aperitivo
 - cena
+- cocina china
 - por probar
 title: Rollitos Primavera
 updated: '2026-02-27T12:13:07.812760+01:00'

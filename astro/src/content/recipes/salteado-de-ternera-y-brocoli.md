@@ -12,22 +12,6 @@ ingredients:
   quantity: '2'
   recipe: 168
   unit: teaspoon
-- id: 2112
-  ingredient:
-    name: ajo
-    prefix: picado
-  optional: false
-  quantity: '1'
-  recipe: 168
-  unit: tablespoon
-- id: 2113
-  ingredient:
-    name: jengibre
-    prefix: picado
-  optional: false
-  quantity: '1'
-  recipe: 168
-  unit: tablespoon
 - id: 2114
   ingredient:
     name: carne de res
@@ -42,22 +26,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '4'
-  recipe: 168
-  unit: cup
-- id: 2116
-  ingredient:
-    name: cebolla
-    prefix: picada
-  optional: false
-  quantity: '1'
-  recipe: 168
-  unit: unit
-- id: 2117
-  ingredient:
-    name: salsa de soja
-    prefix: baja en sodio
-  optional: false
-  quantity: ⅓
   recipe: 168
   unit: cup
 - id: 2118
@@ -84,12 +52,28 @@ ingredients:
   quantity: '2'
   recipe: 168
   unit: teaspoon
-- id: 2121
+- id: 2113
   ingredient:
-    name: agua
-    prefix: para la mezcla
+    name: jengibre
+    prefix: picado
   optional: false
-  quantity: '2'
+  quantity: '1'
+  recipe: 168
+  unit: tablespoon
+- id: 2124
+  ingredient:
+    name: pimienta
+    prefix: para decorar
+  optional: true
+  quantity: '1'
+  recipe: 168
+  unit: unit
+- id: 2112
+  ingredient:
+    name: ajo
+    prefix: picado
+  optional: false
+  quantity: '1'
   recipe: 168
   unit: tablespoon
 - id: 2122
@@ -100,17 +84,33 @@ ingredients:
   quantity: '1'
   recipe: 168
   unit: unit
-- id: 2123
+- id: 2116
   ingredient:
-    name: copos de chile
-    prefix: para decorar
-  optional: true
+    name: cebolla
+    prefix: picada
+  optional: false
   quantity: '1'
   recipe: 168
   unit: unit
-- id: 2124
+- id: 2117
   ingredient:
-    name: pimienta
+    name: salsa de soja
+    prefix: baja en sodio
+  optional: false
+  quantity: ⅓
+  recipe: 168
+  unit: cup
+- id: 2121
+  ingredient:
+    name: agua
+    prefix: para la mezcla
+  optional: false
+  quantity: '2'
+  recipe: 168
+  unit: tablespoon
+- id: 2123
+  ingredient:
+    name: copos de chile
     prefix: para decorar
   optional: true
   quantity: '1'
@@ -121,8 +121,8 @@ references:
 servings: 2
 status: Draft
 tags:
-- cocina asiática
 - cena
+- cocina asiática
 - por probar
 title: Salteado de Ternera y Brócoli
 updated: '2026-02-12T20:45:30.387420+01:00'

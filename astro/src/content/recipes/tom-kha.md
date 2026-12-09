@@ -102,7 +102,7 @@ ingredients:
   unit: unit
 - id: 3089
   ingredient:
-    name: Zumo de lima
+    name: zumo de lima
     prefix: ''
   optional: false
   quantity: '30'
@@ -126,7 +126,7 @@ ingredients:
   unit: gr
 - id: 3092
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: al gusto
@@ -179,9 +179,9 @@ status: Tried
 tags:
 - sopa
 - principal
-- cocina tailandesa
-- vegano
 - cena
+- vegano
+- cocina tailandesa
 - por probar
 title: Tom Kha
 updated: '2026-11-05T23:19:24.994198+01:00'

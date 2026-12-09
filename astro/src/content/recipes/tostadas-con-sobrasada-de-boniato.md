@@ -14,7 +14,7 @@ ingredients:
   unit: unit
 - id: 1012
   ingredient:
-    name: Tomate seco
+    name: tomate seco
     prefix: ''
   optional: false
   quantity: '100'
@@ -22,7 +22,7 @@ ingredients:
   unit: gr
 - id: 1013
   ingredient:
-    name: Anacardos
+    name: anacardos
     prefix: ''
   optional: false
   quantity: '40'
@@ -62,7 +62,7 @@ ingredients:
   unit: cup
 - id: 1018
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: '1'
@@ -86,7 +86,7 @@ ingredients:
   unit: unit
 - id: 1021
   ingredient:
-    name: Miel
+    name: miel
     prefix: ''
   optional: false
   quantity: '1'
@@ -94,7 +94,7 @@ ingredients:
   unit: unit
 - id: 1022
   ingredient:
-    name: Zumo de lima
+    name: zumo de lima
     prefix: ''
   optional: false
   quantity: '0.5'
@@ -107,8 +107,8 @@ status: New
 tags:
 - salsa
 - vegetariano
-- merienda
 - comida
+- merienda
 title: Tostadas con Sobrasada de Boniato
 updated: '2025-12-15T23:48:42.491187+01:00'
 ---

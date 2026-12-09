@@ -12,14 +12,6 @@ ingredients:
   quantity: '1'
   recipe: 249
   unit: unit
-- id: 4586
-  ingredient:
-    name: nata líquida
-    prefix: entera
-  optional: false
-  quantity: '150'
-  recipe: 249
-  unit: ml
 - id: 4587
   ingredient:
     name: chalotas
@@ -28,12 +20,12 @@ ingredients:
   quantity: '2'
   recipe: 249
   unit: unit
-- id: 4588
+- id: 4592
   ingredient:
-    name: sal
-    prefix: fina
+    name: perifollo
+    prefix: ''
   optional: false
-  quantity: '6'
+  quantity: '3'
   recipe: 249
   unit: unit
 - id: 4589
@@ -60,14 +52,22 @@ ingredients:
   quantity: '5'
   recipe: 249
   unit: gr
-- id: 4592
+- id: 4588
   ingredient:
-    name: perifollo
-    prefix: ''
+    name: sal
+    prefix: fina
   optional: false
-  quantity: '3'
+  quantity: '6'
   recipe: 249
   unit: unit
+- id: 4586
+  ingredient:
+    name: nata líquida
+    prefix: entera
+  optional: false
+  quantity: '150'
+  recipe: 249
+  unit: ml
 references:
 - https://www.atelierdeschefs.fr/recettes/11437/creme-de-chou-fleur-dubarry/
 servings: 2

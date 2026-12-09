@@ -4,17 +4,9 @@ created: '2023-09-10T16:54:36.643082+02:00'
 id: 27
 image: /media/caldo-de-verduras.jpg
 ingredients:
-- id: 600
-  ingredient:
-    name: Puerro
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 27
-  unit: unit
 - id: 601
   ingredient:
-    name: Zanahorias
+    name: zanahorias
     prefix: ''
   optional: false
   quantity: '2'
@@ -30,7 +22,7 @@ ingredients:
   unit: unit
 - id: 603
   ingredient:
-    name: Cebollas
+    name: cebollas
     prefix: ''
   optional: false
   quantity: '1'
@@ -44,13 +36,21 @@ ingredients:
   quantity: '1'
   recipe: 27
   unit: unit
+- id: 600
+  ingredient:
+    name: puerro
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 27
+  unit: unit
 references: []
 servings: 4
 status: New
 tags:
-- sopa
 - cena
 - comida
+- sopa
 title: Caldo de Verduras
 updated: '2024-08-08T01:16:22.058883+02:00'
 ---

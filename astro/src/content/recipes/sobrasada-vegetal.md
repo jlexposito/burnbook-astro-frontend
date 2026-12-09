@@ -4,14 +4,6 @@ created: '2023-09-10T16:54:36.549779+02:00'
 id: 25
 image: /media/sobrasada.jfif
 ingredients:
-- id: 3600
-  ingredient:
-    name: ajo
-    prefix: diente de
-  optional: false
-  quantity: '1'
-  recipe: 25
-  unit: unit
 - id: 3601
   ingredient:
     name: tomates deshidratados
@@ -20,14 +12,6 @@ ingredients:
   quantity: '160'
   recipe: 25
   unit: gr
-- id: 3602
-  ingredient:
-    name: pimenton
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 25
-  unit: tablespoon
 - id: 3603
   ingredient:
     name: frutos secos
@@ -36,13 +20,29 @@ ingredients:
   quantity: '60'
   recipe: 25
   unit: gr
+- id: 3600
+  ingredient:
+    name: ajo
+    prefix: diente de
+  optional: false
+  quantity: '1'
+  recipe: 25
+  unit: unit
+- id: 3602
+  ingredient:
+    name: pimentón
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 25
+  unit: tablespoon
 references: []
 servings: 2
 status: Tried
 tags:
-- vegetariano
 - entrante
 - merienda
+- vegetariano
 title: Sobrasada vegetal
 updated: '2026-02-27T09:57:54.065764+01:00'
 ---

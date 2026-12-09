@@ -28,17 +28,17 @@ ingredients:
   quantity: '1'
   recipe: 48
   unit: tablespoon
-- id: 312
+- id: 313
   ingredient:
-    name: pimenton
+    name: sal
     prefix: ''
   optional: false
   quantity: '1'
   recipe: 48
   unit: teaspoon
-- id: 313
+- id: 312
   ingredient:
-    name: Sal
+    name: pimentón
     prefix: ''
   optional: false
   quantity: '1'
@@ -49,8 +49,8 @@ references:
 servings: 2
 status: Tried
 tags:
-- picante
 - entrante
+- picante
 title: Tentempié picante de garbanzos
 updated: '2024-02-19T19:43:55.100981+01:00'
 ---

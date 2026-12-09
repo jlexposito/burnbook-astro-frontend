@@ -38,7 +38,7 @@ ingredients:
   unit: gr
 - id: 3565
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: '4'
@@ -102,7 +102,7 @@ ingredients:
   unit: gr
 - id: 3573
   ingredient:
-    name: salmon
+    name: salmón
     prefix: ''
   optional: false
   quantity: '200'
@@ -139,11 +139,11 @@ references:
 servings: 4
 status: Tried
 tags:
-- pescado
-- cocina japonesa
 - principal
+- pescado
 - cena
 - comida
+- cocina japonesa
 title: Sushi variado
 updated: '2026-02-27T09:54:53.683552+01:00'
 ---

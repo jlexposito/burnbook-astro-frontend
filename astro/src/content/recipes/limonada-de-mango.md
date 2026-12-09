@@ -12,14 +12,6 @@ ingredients:
   quantity: '4'
   recipe: 184
   unit: unit
-- id: 3618
-  ingredient:
-    name: agua
-    prefix: fría
-  optional: false
-  quantity: '400'
-  recipe: 184
-  unit: ml
 - id: 3619
   ingredient:
     name: hielo
@@ -44,14 +36,22 @@ ingredients:
   quantity: '1'
   recipe: 184
   unit: unit
+- id: 3618
+  ingredient:
+    name: agua
+    prefix: fría
+  optional: false
+  quantity: '400'
+  recipe: 184
+  unit: ml
 references:
 - https://www.instagram.com/reel/DT2ysEcjhOC/
 servings: 2
 status: Draft
 tags:
-- vegetariano
-- postre
 - bebida
+- postre
+- vegetariano
 title: Limonada de Mango
 updated: '2026-02-27T10:18:08.197519+01:00'
 ---

@@ -30,7 +30,7 @@ ingredients:
   unit: ml
 - id: 5131
   ingredient:
-    name: Mayonesa
+    name: mayonesa
     prefix: ''
   optional: false
   quantity: '60'
@@ -41,8 +41,8 @@ references:
 servings: 6
 status: Tried
 tags:
-- salsa
 - picante
+- salsa
 title: Salsa mango picante
 updated: '2026-10-31T13:12:23.538322+01:00'
 ---

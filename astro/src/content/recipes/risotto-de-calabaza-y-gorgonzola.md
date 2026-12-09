@@ -6,42 +6,18 @@ image: null
 ingredients:
 - id: 843
   ingredient:
-    name: Arroz
+    name: arroz
     prefix: ''
   optional: false
   quantity: '150'
   recipe: 67
   unit: gr
-- id: 844
-  ingredient:
-    name: Caldo de verduras
-    prefix: ''
-  optional: false
-  quantity: '450'
-  recipe: 67
-  unit: ml
-- id: 845
-  ingredient:
-    name: Vino blanco
-    prefix: ''
-  optional: false
-  quantity: '20'
-  recipe: 67
-  unit: ml
 - id: 846
   ingredient:
-    name: Calabaza
+    name: calabaza
     prefix: ''
   optional: false
   quantity: '150'
-  recipe: 67
-  unit: gr
-- id: 847
-  ingredient:
-    name: Cebolla
-    prefix: ''
-  optional: false
-  quantity: '100'
   recipe: 67
   unit: gr
 - id: 848
@@ -52,21 +28,45 @@ ingredients:
   quantity: '80'
   recipe: 67
   unit: gr
+- id: 847
+  ingredient:
+    name: cebolla
+    prefix: ''
+  optional: false
+  quantity: '100'
+  recipe: 67
+  unit: gr
+- id: 844
+  ingredient:
+    name: caldo de verduras
+    prefix: ''
+  optional: false
+  quantity: '450'
+  recipe: 67
+  unit: ml
 - id: 849
   ingredient:
-    name: Nueces
+    name: nueces
     prefix: Picadas
   optional: true
   quantity: '1'
   recipe: 67
   unit: unit
+- id: 845
+  ingredient:
+    name: vino blanco
+    prefix: ''
+  optional: false
+  quantity: '20'
+  recipe: 67
+  unit: ml
 references:
 - https://www.instagram.com/reel/DQbpLd-CFns/
 servings: 1
 status: Draft
 tags:
-- principal
 - cocina italiana
+- principal
 title: Risotto de calabaza y gorgonzola
 updated: '2025-12-12T00:09:03.905736+01:00'
 ---

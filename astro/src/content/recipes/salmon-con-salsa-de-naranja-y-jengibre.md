@@ -4,22 +4,6 @@ created: '2026-02-12T20:46:50.386334+01:00'
 id: 172
 image: /media/salmon_a_la_naranja.jpg
 ingredients:
-- id: 2444
-  ingredient:
-    name: salmón
-    prefix: Lomos de
-  optional: false
-  quantity: '2'
-  recipe: 172
-  unit: unit
-- id: 2445
-  ingredient:
-    name: naranja
-    prefix: Para zumo y ralladura
-  optional: false
-  quantity: '2'
-  recipe: 172
-  unit: unit
 - id: 2446
   ingredient:
     name: salsa de soja
@@ -36,14 +20,6 @@ ingredients:
   quantity: '1'
   recipe: 172
   unit: teaspoon
-- id: 2448
-  ingredient:
-    name: Jengibre
-    prefix: rallado
-  optional: false
-  quantity: '0.25'
-  recipe: 172
-  unit: teaspoon
 - id: 2449
   ingredient:
     name: cilantro o cebollino
@@ -52,14 +28,38 @@ ingredients:
   quantity: '1'
   recipe: 172
   unit: unit
+- id: 2448
+  ingredient:
+    name: jengibre
+    prefix: rallado
+  optional: false
+  quantity: '0.25'
+  recipe: 172
+  unit: teaspoon
+- id: 2445
+  ingredient:
+    name: naranja
+    prefix: Para zumo y ralladura
+  optional: false
+  quantity: '2'
+  recipe: 172
+  unit: unit
+- id: 2444
+  ingredient:
+    name: salmón
+    prefix: Lomos de
+  optional: false
+  quantity: '2'
+  recipe: 172
+  unit: unit
 references:
 - https://www.instagram.com/reel/DUZKj_miBYR/
 servings: 2
 status: New
 tags:
 - salsa
-- principal
 - cena
+- principal
 title: Salmón con salsa de naranja y jengibre
 updated: '2026-02-21T13:29:37.678584+01:00'
 ---

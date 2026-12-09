@@ -28,14 +28,6 @@ ingredients:
   quantity: '5'
   recipe: 246
   unit: tablespoon
-- id: 4534
-  ingredient:
-    name: cebolla roja
-    prefix: grande
-  optional: false
-  quantity: '1'
-  recipe: 246
-  unit: unit
 - id: 4535
   ingredient:
     name: dientes de ajo
@@ -98,14 +90,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '2'
-  recipe: 246
-  unit: unit
-- id: 4543
-  ingredient:
-    name: cardamomo negro
-    prefix: ''
-  optional: false
-  quantity: '1'
   recipe: 246
   unit: unit
 - id: 4544
@@ -180,14 +164,6 @@ ingredients:
   quantity: '10'
   recipe: 246
   unit: unit
-- id: 4553
-  ingredient:
-    name: dientes de ajo
-    prefix: grandes
-  optional: false
-  quantity: '3'
-  recipe: 246
-  unit: unit
 - id: 4554
   ingredient:
     name: jengibre
@@ -228,14 +204,6 @@ ingredients:
   quantity: '1'
   recipe: 246
   unit: unit
-- id: 4559
-  ingredient:
-    name: sal
-    prefix: ''
-  optional: false
-  quantity: '0.75'
-  recipe: 246
-  unit: tablespoon
 - id: 4560
   ingredient:
     name: azúcar de palma (jaggery) en polvo
@@ -244,14 +212,6 @@ ingredients:
   quantity: '1'
   recipe: 246
   unit: teaspoon
-- id: 4561
-  ingredient:
-    name: cebolla
-    prefix: pequeña
-  optional: false
-  quantity: '1'
-  recipe: 246
-  unit: unit
 - id: 4562
   ingredient:
     name: cilantro
@@ -292,14 +252,54 @@ ingredients:
   quantity: '4'
   recipe: 246
   unit: unit
+- id: 4534
+  ingredient:
+    name: cebolla roja
+    prefix: grande
+  optional: false
+  quantity: '1'
+  recipe: 246
+  unit: unit
+- id: 4561
+  ingredient:
+    name: cebolla
+    prefix: pequeña
+  optional: false
+  quantity: '1'
+  recipe: 246
+  unit: unit
+- id: 4543
+  ingredient:
+    name: cardamomo negro
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 246
+  unit: unit
+- id: 4553
+  ingredient:
+    name: dientes de ajo
+    prefix: grandes
+  optional: false
+  quantity: '3'
+  recipe: 246
+  unit: unit
+- id: 4559
+  ingredient:
+    name: sal
+    prefix: ''
+  optional: false
+  quantity: '0.75'
+  recipe: 246
+  unit: tablespoon
 references:
 - https://bakinghermann.com/misal-pav-fiery-sprouted-moth-bean-and-potato-curry/
 servings: 2
 status: Draft
 tags:
-- vegetariano
 - cocina india
 - comida
+- vegetariano
 title: Misal Pav
 updated: '2026-03-15T17:08:54.726418+01:00'
 ---

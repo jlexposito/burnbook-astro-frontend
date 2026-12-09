@@ -14,7 +14,7 @@ ingredients:
   unit: unit
 - id: 2703
   ingredient:
-    name: Mantequilla
+    name: mantequilla
     prefix: ''
   optional: false
   quantity: '50'
@@ -38,15 +38,7 @@ ingredients:
   unit: cup
 - id: 2706
   ingredient:
-    name: Caldo de ternera
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 68
-  unit: l
-- id: 2707
-  ingredient:
-    name: Caldo de pollo
+    name: caldo de ternera
     prefix: ''
   optional: false
   quantity: '1'
@@ -68,6 +60,14 @@ ingredients:
   quantity: '1'
   recipe: 68
   unit: unit
+- id: 2707
+  ingredient:
+    name: caldo de pollo
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 68
+  unit: l
 references:
 - https://www.instagram.com/reel/DQ9y8h2CPv3/?igsh=ODJ4NGxicjk4N3o4
 servings: 4

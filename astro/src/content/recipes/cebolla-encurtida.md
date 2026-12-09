@@ -20,14 +20,6 @@ ingredients:
   quantity: '2'
   recipe: 60
   unit: cup
-- id: 930
-  ingredient:
-    name: ajo
-    prefix: diente de
-  optional: false
-  quantity: '2'
-  recipe: 60
-  unit: unit
 - id: 931
   ingredient:
     name: pimienta negra en grano
@@ -42,6 +34,14 @@ ingredients:
     prefix: hojas de
   optional: false
   quantity: '1'
+  recipe: 60
+  unit: unit
+- id: 930
+  ingredient:
+    name: ajo
+    prefix: diente de
+  optional: false
+  quantity: '2'
   recipe: 60
   unit: unit
 references:

@@ -49,10 +49,10 @@ references:
 servings: 2
 status: New
 tags:
-- vegetariano
+- merienda
 - postre
 - cocina española
-- merienda
+- vegetariano
 title: Coca de vidre
 updated: '2026-02-27T09:50:26.891212+01:00'
 ---

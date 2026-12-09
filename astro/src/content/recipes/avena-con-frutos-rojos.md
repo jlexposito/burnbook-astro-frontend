@@ -12,14 +12,6 @@ ingredients:
   quantity: '200'
   recipe: 257
   unit: gr
-- id: 4660
-  ingredient:
-    name: mantequilla de cacahuete
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 257
-  unit: tablespoon
 - id: 4661
   ingredient:
     name: proteína en polvo de vainilla
@@ -28,14 +20,6 @@ ingredients:
   quantity: '5'
   recipe: 257
   unit: tablespoon
-- id: 4662
-  ingredient:
-    name: sal
-    prefix: una pizca de
-  optional: false
-  quantity: '1'
-  recipe: 257
-  unit: unit
 - id: 4663
   ingredient:
     name: canela
@@ -68,6 +52,14 @@ ingredients:
   quantity: '2'
   recipe: 257
   unit: teaspoon
+- id: 4660
+  ingredient:
+    name: mantequilla de cacahuete
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 257
+  unit: tablespoon
 - id: 4667
   ingredient:
     name: chocolate
@@ -76,13 +68,21 @@ ingredients:
   quantity: '1'
   recipe: 257
   unit: unit
+- id: 4662
+  ingredient:
+    name: sal
+    prefix: una pizca de
+  optional: false
+  quantity: '1'
+  recipe: 257
+  unit: unit
 references:
 - https://instagram.com/reel/DYQBAl5CuG_
 servings: 2
 status: Draft
 tags:
-- vegetariano
 - postre
+- vegetariano
 title: Avena con Frutos Rojos
 updated: '2026-05-19T20:20:58.136820+02:00'
 ---

@@ -4,14 +4,6 @@ created: '2026-02-18T16:46:54.828802+01:00'
 id: 183
 image: null
 ingredients:
-- id: 3281
-  ingredient:
-    name: gambas
-    prefix: crudas, peladas y desvenadas
-  optional: false
-  quantity: '10'
-  recipe: 183
-  unit: unit
 - id: 3282
   ingredient:
     name: aceite de chili con ajo
@@ -36,14 +28,6 @@ ingredients:
   quantity: '1'
   recipe: 183
   unit: tablespoon
-- id: 3285
-  ingredient:
-    name: mayonesa
-    prefix: Kewpie
-  optional: false
-  quantity: '1'
-  recipe: 183
-  unit: tablespoon
 - id: 3286
   ingredient:
     name: salsa de ostras
@@ -60,14 +44,6 @@ ingredients:
   quantity: '3'
   recipe: 183
   unit: unit
-- id: 3288
-  ingredient:
-    name: setas shiitake
-    prefix: en láminas
-  optional: false
-  quantity: '50'
-  recipe: 183
-  unit: gr
 - id: 3289
   ingredient:
     name: bok choy
@@ -84,14 +60,6 @@ ingredients:
   quantity: '1'
   recipe: 183
   unit: unit
-- id: 3291
-  ingredient:
-    name: caldo
-    prefix: de tu elección (pollo, ternera o verduras)
-  optional: false
-  quantity: '4'
-  recipe: 183
-  unit: cup
 - id: 3292
   ingredient:
     name: salsa de soja
@@ -100,6 +68,38 @@ ingredients:
   quantity: al gusto
   recipe: 183
   unit: unit
+- id: 3288
+  ingredient:
+    name: setas shiitake
+    prefix: en láminas
+  optional: false
+  quantity: '50'
+  recipe: 183
+  unit: gr
+- id: 3285
+  ingredient:
+    name: mayonesa
+    prefix: Kewpie
+  optional: false
+  quantity: '1'
+  recipe: 183
+  unit: tablespoon
+- id: 3281
+  ingredient:
+    name: gambas
+    prefix: crudas, peladas y desvenadas
+  optional: false
+  quantity: '10'
+  recipe: 183
+  unit: unit
+- id: 3291
+  ingredient:
+    name: caldo
+    prefix: de tu elección (pollo, ternera o verduras)
+  optional: false
+  quantity: '4'
+  recipe: 183
+  unit: cup
 references:
 - https://www.instagram.com/reel/DTLvUEtk8jt/
 servings: 2
@@ -107,10 +107,10 @@ status: Draft
 tags:
 - picante
 - cocina japonesa
-- cocina asiática
 - principal
 - cena
 - comida
+- cocina asiática
 title: Ramen picante con gambas
 updated: '2026-02-27T09:20:32.160213+01:00'
 ---

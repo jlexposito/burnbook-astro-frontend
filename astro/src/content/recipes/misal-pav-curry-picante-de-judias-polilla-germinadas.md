@@ -20,36 +20,12 @@ ingredients:
   quantity: '50'
   recipe: 245
   unit: gr
-- id: 4500
-  ingredient:
-    name: aceite
-    prefix: neutro
-  optional: false
-  quantity: '5'
-  recipe: 245
-  unit: tablespoon
-- id: 4501
-  ingredient:
-    name: cebolla
-    prefix: roja grande
-  optional: false
-  quantity: '200'
-  recipe: 245
-  unit: gr
 - id: 4502
   ingredient:
     name: dientes de ajo
     prefix: ''
   optional: false
   quantity: '7'
-  recipe: 245
-  unit: unit
-- id: 4503
-  ingredient:
-    name: chiles
-    prefix: Kashmiri secos
-  optional: false
-  quantity: '6'
   recipe: 245
   unit: unit
 - id: 4504
@@ -92,22 +68,6 @@ ingredients:
   quantity: '2'
   recipe: 245
   unit: unit
-- id: 4509
-  ingredient:
-    name: cardamomo
-    prefix: negro
-  optional: false
-  quantity: '1'
-  recipe: 245
-  unit: unit
-- id: 4510
-  ingredient:
-    name: cardamomo
-    prefix: verde
-  optional: false
-  quantity: '3'
-  recipe: 245
-  unit: unit
 - id: 4511
   ingredient:
     name: anís estrellado
@@ -140,14 +100,6 @@ ingredients:
   quantity: '1.325'
   recipe: 245
   unit: l
-- id: 4515
-  ingredient:
-    name: tamarindo
-    prefix: sin semillas
-  optional: false
-  quantity: '20'
-  recipe: 245
-  unit: gr
 - id: 4516
   ingredient:
     name: cebolla
@@ -204,14 +156,6 @@ ingredients:
   quantity: '0.25'
   recipe: 245
   unit: teaspoon
-- id: 4523
-  ingredient:
-    name: sal
-    prefix: ''
-  optional: false
-  quantity: '10'
-  recipe: 245
-  unit: gr
 - id: 4524
   ingredient:
     name: panela
@@ -220,14 +164,6 @@ ingredients:
   quantity: '1'
   recipe: 245
   unit: teaspoon
-- id: 4525
-  ingredient:
-    name: cebolla
-    prefix: pequeña
-  optional: false
-  quantity: '1'
-  recipe: 245
-  unit: unit
 - id: 4526
   ingredient:
     name: cilantro
@@ -236,14 +172,6 @@ ingredients:
   quantity: '10'
   recipe: 245
   unit: gr
-- id: 4527
-  ingredient:
-    name: patatas
-    prefix: cocidas
-  optional: true
-  quantity: '1'
-  recipe: 245
-  unit: unit
 - id: 4528
   ingredient:
     name: Farsan
@@ -268,15 +196,87 @@ ingredients:
   quantity: '4'
   recipe: 245
   unit: unit
+- id: 4503
+  ingredient:
+    name: chiles
+    prefix: Kashmiri secos
+  optional: false
+  quantity: '6'
+  recipe: 245
+  unit: unit
+- id: 4527
+  ingredient:
+    name: patatas
+    prefix: cocidas
+  optional: true
+  quantity: '1'
+  recipe: 245
+  unit: unit
+- id: 4525
+  ingredient:
+    name: cebolla
+    prefix: pequeña
+  optional: false
+  quantity: '1'
+  recipe: 245
+  unit: unit
+- id: 4501
+  ingredient:
+    name: cebolla
+    prefix: roja grande
+  optional: false
+  quantity: '200'
+  recipe: 245
+  unit: gr
+- id: 4500
+  ingredient:
+    name: aceite
+    prefix: neutro
+  optional: false
+  quantity: '5'
+  recipe: 245
+  unit: tablespoon
+- id: 4523
+  ingredient:
+    name: sal
+    prefix: ''
+  optional: false
+  quantity: '10'
+  recipe: 245
+  unit: gr
+- id: 4509
+  ingredient:
+    name: cardamomo
+    prefix: negro
+  optional: false
+  quantity: '1'
+  recipe: 245
+  unit: unit
+- id: 4510
+  ingredient:
+    name: cardamomo
+    prefix: verde
+  optional: false
+  quantity: '3'
+  recipe: 245
+  unit: unit
+- id: 4515
+  ingredient:
+    name: tamarindo
+    prefix: sin semillas
+  optional: false
+  quantity: '20'
+  recipe: 245
+  unit: gr
 references:
 - https://bakinghermann.com/misal-pav-fiery-sprouted-moth-bean-and-potato-curry/?utm_source=ig&utm_medium=social&utm_content=link_in_bio
 servings: 2
 status: Draft
 tags:
-- vegetariano
 - cocina india
-- comida
 - curry
+- vegetariano
+- comida
 title: 'Misal Pav: Curry Picante de Judías Polilla Germinadas'
 updated: '2026-03-15T17:07:49.086537+01:00'
 ---

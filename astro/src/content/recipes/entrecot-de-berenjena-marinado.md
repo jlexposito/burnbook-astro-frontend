@@ -14,23 +14,7 @@ ingredients:
   unit: unit
 - id: 2143
   ingredient:
-    name: Sal
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 171
-  unit: unit
-- id: 2144
-  ingredient:
-    name: Pimienta
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 171
-  unit: unit
-- id: 2145
-  ingredient:
-    name: Harina
+    name: sal
     prefix: ''
   optional: false
   quantity: '1'
@@ -44,42 +28,10 @@ ingredients:
   quantity: '2'
   recipe: 171
   unit: unit
-- id: 2147
-  ingredient:
-    name: Panko
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 171
-  unit: unit
-- id: 2148
-  ingredient:
-    name: Aceite de oliva
-    prefix: suave para freír
-  optional: false
-  quantity: '1'
-  recipe: 171
-  unit: unit
 - id: 2149
   ingredient:
     name: Mezclum
     prefix: para acompañar
-  optional: false
-  quantity: '1'
-  recipe: 171
-  unit: unit
-- id: 2150
-  ingredient:
-    name: ajo
-    prefix: rallado
-  optional: false
-  quantity: '1'
-  recipe: 171
-  unit: unit
-- id: 2151
-  ingredient:
-    name: Jengibre
-    prefix: rallado
   optional: false
   quantity: '1'
   recipe: 171
@@ -100,22 +52,6 @@ ingredients:
   quantity: '40'
   recipe: 171
   unit: ml
-- id: 2154
-  ingredient:
-    name: mostaza
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 171
-  unit: teaspoon
-- id: 2155
-  ingredient:
-    name: miel
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 171
-  unit: tablespoon
 - id: 2156
   ingredient:
     name: vinagre de arroz
@@ -124,14 +60,6 @@ ingredients:
   quantity: '15'
   recipe: 171
   unit: ml
-- id: 2157
-  ingredient:
-    name: Zumo de limón
-    prefix: al gusto
-  optional: false
-  quantity: '1'
-  recipe: 171
-  unit: unit
 - id: 2158
   ingredient:
     name: comino
@@ -148,6 +76,54 @@ ingredients:
   quantity: '1'
   recipe: 171
   unit: tablespoon
+- id: 2151
+  ingredient:
+    name: jengibre
+    prefix: rallado
+  optional: false
+  quantity: '1'
+  recipe: 171
+  unit: unit
+- id: 2145
+  ingredient:
+    name: harina
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 171
+  unit: unit
+- id: 2144
+  ingredient:
+    name: pimienta
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 171
+  unit: unit
+- id: 2150
+  ingredient:
+    name: ajo
+    prefix: rallado
+  optional: false
+  quantity: '1'
+  recipe: 171
+  unit: unit
+- id: 2148
+  ingredient:
+    name: aceite de oliva
+    prefix: suave para freír
+  optional: false
+  quantity: '1'
+  recipe: 171
+  unit: unit
+- id: 2154
+  ingredient:
+    name: mostaza
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 171
+  unit: teaspoon
 - id: 2160
   ingredient:
     name: mantequilla
@@ -156,14 +132,38 @@ ingredients:
   quantity: '60'
   recipe: 171
   unit: gr
+- id: 2147
+  ingredient:
+    name: panko
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 171
+  unit: unit
+- id: 2155
+  ingredient:
+    name: miel
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 171
+  unit: tablespoon
+- id: 2157
+  ingredient:
+    name: zumo de limón
+    prefix: al gusto
+  optional: false
+  quantity: '1'
+  recipe: 171
+  unit: unit
 references:
 - https://www.instagram.com/reel/DUk3VmGDJgW/
 servings: 2
 status: Draft
 tags:
-- salsa
 - vegetariano
 - cena
+- salsa
 title: Entrecot de Berenjena Marinado
 updated: '2026-02-12T20:46:27.789536+01:00'
 ---

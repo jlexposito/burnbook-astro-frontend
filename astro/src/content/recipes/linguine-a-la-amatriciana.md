@@ -12,14 +12,6 @@ ingredients:
   quantity: '320'
   recipe: 255
   unit: gr
-- id: 4639
-  ingredient:
-    name: guanciale
-    prefix: ''
-  optional: false
-  quantity: '160'
-  recipe: 255
-  unit: gr
 - id: 4640
   ingredient:
     name: salsa de tomate
@@ -44,6 +36,14 @@ ingredients:
   quantity: '4'
   recipe: 255
   unit: tablespoon
+- id: 4639
+  ingredient:
+    name: guanciale
+    prefix: ''
+  optional: false
+  quantity: '160'
+  recipe: 255
+  unit: gr
 - id: 4643
   ingredient:
     name: Pecorino Romano
@@ -65,10 +65,10 @@ references:
 servings: 2
 status: Draft
 tags:
-- picante
 - cocina italiana
 - cena
 - comida
+- picante
 title: Linguine a la Amatriciana
 updated: '2026-04-19T19:44:33.121027+02:00'
 ---

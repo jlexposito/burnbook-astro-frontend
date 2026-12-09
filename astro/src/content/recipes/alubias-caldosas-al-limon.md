@@ -6,7 +6,7 @@ image: /media/vegan-brothy-beans-recipe-01-740x925.jpg
 ingredients:
 - id: 5061
   ingredient:
-    name: Alubias
+    name: alubias
     prefix: ''
   optional: false
   quantity: '500'
@@ -94,7 +94,7 @@ ingredients:
   unit: cup
 - id: 5072
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: al gusto
@@ -124,14 +124,6 @@ ingredients:
   quantity: '0.25'
   recipe: 159
   unit: cup
-- id: 5076
-  ingredient:
-    name: parmesano
-    prefix: ''
-  optional: false
-  quantity: al gusto
-  recipe: 159
-  unit: unit
 - id: 5077
   ingredient:
     name: aceite de oliva
@@ -143,6 +135,14 @@ ingredients:
 - id: 5078
   ingredient:
     name: perejil
+    prefix: ''
+  optional: false
+  quantity: al gusto
+  recipe: 159
+  unit: unit
+- id: 5076
+  ingredient:
+    name: parmesano
     prefix: ''
   optional: false
   quantity: al gusto

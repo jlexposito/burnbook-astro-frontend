@@ -14,16 +14,8 @@ ingredients:
   unit: gr
 - id: 2535
   ingredient:
-    name: Cebollas
+    name: cebollas
     prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 88
-  unit: unit
-- id: 2536
-  ingredient:
-    name: tomates
-    prefix: rallados
   optional: false
   quantity: '2'
   recipe: 88
@@ -94,7 +86,7 @@ ingredients:
   unit: gr
 - id: 2545
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: '1'
@@ -116,14 +108,6 @@ ingredients:
   quantity: '50'
   recipe: 88
   unit: gr
-- id: 2548
-  ingredient:
-    name: chocolate
-    prefix: una pizca de
-  optional: false
-  quantity: '10'
-  recipe: 88
-  unit: gr
 - id: 2549
   ingredient:
     name: vino blanco
@@ -132,15 +116,31 @@ ingredients:
   quantity: '150'
   recipe: 88
   unit: ml
+- id: 2536
+  ingredient:
+    name: tomates
+    prefix: rallados
+  optional: false
+  quantity: '2'
+  recipe: 88
+  unit: unit
+- id: 2548
+  ingredient:
+    name: chocolate
+    prefix: una pizca de
+  optional: false
+  quantity: '10'
+  recipe: 88
+  unit: gr
 references:
 - https://www.instagram.com/reel/DOlyYekCLSc/
 servings: 4
 status: New
 tags:
-- pescado
 - cocina española
-- cena
+- pescado
 - comida
+- cena
 title: Calamares rellenos
 updated: '2026-02-21T14:18:33.490437+01:00'
 ---

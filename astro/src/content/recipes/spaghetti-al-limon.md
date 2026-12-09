@@ -22,7 +22,7 @@ ingredients:
   unit: unit
 - id: 3129
   ingredient:
-    name: Mantequilla
+    name: mantequilla
     prefix: ''
   optional: false
   quantity: '4'
@@ -83,9 +83,9 @@ status: Tried
 tags:
 - vegetariano
 - principal
-- cocina italiana
 - cena
 - comida
+- cocina italiana
 title: Spaghetti al Limón
 updated: '2026-10-28T00:28:12.431380+01:00'
 ---

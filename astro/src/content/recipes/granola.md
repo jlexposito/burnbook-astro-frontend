@@ -4,14 +4,6 @@ created: '2026-02-18T13:16:33.714845+01:00'
 id: 180
 image: /media/Homemade-Chunky-Granola-2-594x594.webp
 ingredients:
-- id: 3773
-  ingredient:
-    name: avena
-    prefix: ''
-  optional: false
-  quantity: '150'
-  recipe: 180
-  unit: gr
 - id: 3774
   ingredient:
     name: frutos secos
@@ -30,7 +22,7 @@ ingredients:
   unit: al_gusto
 - id: 3776
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: '1'
@@ -52,14 +44,22 @@ ingredients:
   quantity: '2'
   recipe: 180
   unit: tablespoon
+- id: 3773
+  ingredient:
+    name: avena
+    prefix: ''
+  optional: false
+  quantity: '150'
+  recipe: 180
+  unit: gr
 references:
 - https://www.instagram.com/reel/DUx_X1cAtcu/
 servings: 2
 status: New
 tags:
+- freidora de aire
 - desayuno
 - vegetariano
-- freidora de aire
 - comida
 title: Granola
 updated: '2026-02-28T12:58:12.980740+01:00'

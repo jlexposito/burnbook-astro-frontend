@@ -20,14 +20,6 @@ ingredients:
   quantity: '2'
   recipe: 190
   unit: unit
-- id: 2394
-  ingredient:
-    name: quinoa
-    prefix: cocida
-  optional: false
-  quantity: '2'
-  recipe: 190
-  unit: cup
 - id: 2395
   ingredient:
     name: lechuga romana
@@ -40,14 +32,6 @@ ingredients:
   ingredient:
     name: pepino
     prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 190
-  unit: unit
-- id: 2397
-  ingredient:
-    name: perejil
-    prefix: finamente picado
   optional: false
   quantity: '1'
   recipe: 190
@@ -92,38 +76,6 @@ ingredients:
   quantity: '1'
   recipe: 190
   unit: teaspoon
-- id: 2403
-  ingredient:
-    name: pimentón
-    prefix: molido
-  optional: false
-  quantity: '0.5'
-  recipe: 190
-  unit: teaspoon
-- id: 2404
-  ingredient:
-    name: cilantro
-    prefix: molido
-  optional: false
-  quantity: '0.5'
-  recipe: 190
-  unit: teaspoon
-- id: 2405
-  ingredient:
-    name: chile
-    prefix: molido
-  optional: false
-  quantity: '1'
-  recipe: 190
-  unit: unit
-- id: 2406
-  ingredient:
-    name: sal
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 190
-  unit: unit
 - id: 2407
   ingredient:
     name: tahini
@@ -140,10 +92,58 @@ ingredients:
   quantity: '1'
   recipe: 190
   unit: tablespoon
+- id: 2404
+  ingredient:
+    name: cilantro
+    prefix: molido
+  optional: false
+  quantity: '0.5'
+  recipe: 190
+  unit: teaspoon
 - id: 2409
   ingredient:
     name: limón
     prefix: zumo de
+  optional: false
+  quantity: '1'
+  recipe: 190
+  unit: unit
+- id: 2394
+  ingredient:
+    name: quinoa
+    prefix: cocida
+  optional: false
+  quantity: '2'
+  recipe: 190
+  unit: cup
+- id: 2403
+  ingredient:
+    name: pimentón
+    prefix: molido
+  optional: false
+  quantity: '0.5'
+  recipe: 190
+  unit: teaspoon
+- id: 2397
+  ingredient:
+    name: perejil
+    prefix: finamente picado
+  optional: false
+  quantity: '1'
+  recipe: 190
+  unit: unit
+- id: 2406
+  ingredient:
+    name: sal
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 190
+  unit: unit
+- id: 2405
+  ingredient:
+    name: chile
+    prefix: molido
   optional: false
   quantity: '1'
   recipe: 190
@@ -153,8 +153,8 @@ references:
 servings: 2
 status: Draft
 tags:
-- vegetariano
 - ensalada
+- vegetariano
 - cena
 title: Ensalada de Batata y Berenjena con Tahini
 updated: '2026-02-20T15:46:56.541481+01:00'

@@ -46,7 +46,7 @@ ingredients:
   unit: unit
 - id: 4146
   ingredient:
-    name: limon
+    name: limón
     prefix: zumo de
   optional: false
   quantity: '1'
@@ -57,9 +57,9 @@ references:
 servings: 2
 status: Tried
 tags:
-- vegetariano
-- principal
 - cena
+- principal
+- vegetariano
 - comida
 title: Arroz frito de coliflor
 updated: '2026-03-02T18:11:20.827388+01:00'

@@ -14,7 +14,7 @@ ingredients:
   unit: gr
 - id: 4189
   ingredient:
-    name: Cebollas
+    name: cebollas
     prefix: ''
   optional: false
   quantity: '1'
@@ -28,14 +28,6 @@ ingredients:
   quantity: '2'
   recipe: 220
   unit: unit
-- id: 4191
-  ingredient:
-    name: Caldo de verduras
-    prefix: ''
-  optional: false
-  quantity: '500'
-  recipe: 220
-  unit: ml
 - id: 4192
   ingredient:
     name: aceite de oliva
@@ -46,7 +38,7 @@ ingredients:
   unit: tablespoon
 - id: 4193
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: '1'
@@ -60,6 +52,14 @@ ingredients:
   quantity: '0.5'
   recipe: 220
   unit: teaspoon
+- id: 4191
+  ingredient:
+    name: caldo de verduras
+    prefix: ''
+  optional: false
+  quantity: '500'
+  recipe: 220
+  unit: ml
 - id: 4195
   ingredient:
     name: hierbas
@@ -73,10 +73,10 @@ references:
 servings: 2
 status: Draft
 tags:
-- crema
-- vegetariano
 - sopa
 - cena
+- crema
+- vegetariano
 title: Crema de champiñones
 updated: '2026-03-02T20:07:59.252123+01:00'
 ---

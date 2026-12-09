@@ -4,6 +4,14 @@ created: '2026-10-31T12:58:53.372301+01:00'
 id: 272
 image: null
 ingredients:
+- id: 5125
+  ingredient:
+    name: chiles jalapeños
+    prefix: ''
+  optional: false
+  quantity: '15'
+  recipe: 272
+  unit: gr
 - id: 5120
   ingredient:
     name: tomates heirloom
@@ -44,14 +52,6 @@ ingredients:
   quantity: '75'
   recipe: 272
   unit: gr
-- id: 5125
-  ingredient:
-    name: chiles jalapeños
-    prefix: ''
-  optional: false
-  quantity: '15'
-  recipe: 272
-  unit: gr
 - id: 5126
   ingredient:
     name: sal kosher Diamond Crystal
@@ -62,7 +62,7 @@ ingredients:
   unit: gr
 - id: 5127
   ingredient:
-    name: Caldo de pollo
+    name: caldo de pollo
     prefix: ''
   optional: false
   quantity: '5'
@@ -74,8 +74,8 @@ references:
 servings: 8
 status: Draft
 tags:
-- salsa
 - picante
+- salsa
 - cocina mexicana
 - aperitivo
 title: Salsa de Tomate y Chiles Asados

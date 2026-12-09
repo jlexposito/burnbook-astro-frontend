@@ -4,28 +4,12 @@ created: '2026-03-15T17:53:27.432874+01:00'
 id: 248
 image: null
 ingredients:
-- id: 4572
-  ingredient:
-    name: café
-    prefix: frío
-  optional: false
-  quantity: '80'
-  recipe: 248
-  unit: ml
 - id: 4573
   ingredient:
     name: proteína
     prefix: en polvo de chocolate
   optional: false
   quantity: '20'
-  recipe: 248
-  unit: gr
-- id: 4574
-  ingredient:
-    name: avena
-    prefix: en copos
-  optional: false
-  quantity: '40'
   recipe: 248
   unit: gr
 - id: 4575
@@ -36,14 +20,6 @@ ingredients:
   quantity: '5'
   recipe: 248
   unit: gr
-- id: 4576
-  ingredient:
-    name: yogur
-    prefix: griego
-  optional: false
-  quantity: '40'
-  recipe: 248
-  unit: gr
 - id: 4577
   ingredient:
     name: extracto de vainilla
@@ -52,6 +28,30 @@ ingredients:
   quantity: '1'
   recipe: 248
   unit: unit
+- id: 4576
+  ingredient:
+    name: yogur
+    prefix: griego
+  optional: false
+  quantity: '40'
+  recipe: 248
+  unit: gr
+- id: 4572
+  ingredient:
+    name: café
+    prefix: frío
+  optional: false
+  quantity: '80'
+  recipe: 248
+  unit: ml
+- id: 4574
+  ingredient:
+    name: avena
+    prefix: en copos
+  optional: false
+  quantity: '40'
+  recipe: 248
+  unit: gr
 references:
 - https://www.instagram.com/reel/DVGYFmQjMF2/?igsh=MzlieDNtN3c2NG1q
 servings: 2

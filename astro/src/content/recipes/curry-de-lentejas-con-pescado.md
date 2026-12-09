@@ -52,14 +52,6 @@ ingredients:
   quantity: '2'
   recipe: 271
   unit: teaspoon
-- id: 5034
-  ingredient:
-    name: sal
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 271
-  unit: unit
 - id: 5035
   ingredient:
     name: pimienta negra
@@ -169,6 +161,14 @@ ingredients:
     name: lima
     prefix: ''
   optional: true
+  quantity: '1'
+  recipe: 271
+  unit: unit
+- id: 5034
+  ingredient:
+    name: sal
+    prefix: ''
+  optional: false
   quantity: '1'
   recipe: 271
   unit: unit

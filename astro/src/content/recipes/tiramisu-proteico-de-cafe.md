@@ -4,17 +4,9 @@ created: '2026-02-08T15:57:45.595377+01:00'
 id: 157
 image: /media/Tiramisu-proteico-golosissimo-720x1080.jpg
 ingredients:
-- id: 3753
-  ingredient:
-    name: Yogur
-    prefix: proteico o griego
-  optional: false
-  quantity: '1'
-  recipe: 157
-  unit: unit
 - id: 3754
   ingredient:
-    name: Café
+    name: café
     prefix: frío
   optional: false
   quantity: '1'
@@ -30,7 +22,7 @@ ingredients:
   unit: unit
 - id: 3756
   ingredient:
-    name: Miel
+    name: miel
     prefix: ''
   optional: false
   quantity: '1'
@@ -38,7 +30,7 @@ ingredients:
   unit: unit
 - id: 3757
   ingredient:
-    name: Cacao en polvo
+    name: cacao en polvo
     prefix: ''
   optional: false
   quantity: '1'
@@ -46,8 +38,16 @@ ingredients:
   unit: unit
 - id: 3758
   ingredient:
-    name: Chocolate negro
+    name: chocolate negro
     prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 157
+  unit: unit
+- id: 3753
+  ingredient:
+    name: yogur
+    prefix: proteico o griego
   optional: false
   quantity: '1'
   recipe: 157
@@ -57,9 +57,9 @@ references:
 servings: 2
 status: New
 tags:
-- dulce
-- postre
 - merienda
+- postre
+- dulce
 title: Tiramisú proteico de café
 updated: '2026-02-28T11:38:35.142407+01:00'
 ---

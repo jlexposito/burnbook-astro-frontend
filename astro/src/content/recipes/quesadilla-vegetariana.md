@@ -28,14 +28,6 @@ ingredients:
   quantity: '1'
   recipe: 10
   unit: unit
-- id: 51
-  ingredient:
-    name: azucar moreno
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 10
-  unit: tablespoon
 - id: 52
   ingredient:
     name: queso para gratinar
@@ -44,6 +36,14 @@ ingredients:
   quantity: '400'
   recipe: 10
   unit: gr
+- id: 51
+  ingredient:
+    name: azúcar moreno
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 10
+  unit: tablespoon
 references:
 - https://www.allrecipes.com/recipe/104850/black-bean-and-corn-quesadillas/
 servings: 2

@@ -4,14 +4,6 @@ created: '2026-03-13T16:11:14.320582+01:00'
 id: 243
 image: null
 ingredients:
-- id: 4477
-  ingredient:
-    name: fideos de arroz
-    prefix: Frescos
-  optional: false
-  quantity: '300'
-  recipe: 243
-  unit: gr
 - id: 4478
   ingredient:
     name: pimiento
@@ -52,14 +44,6 @@ ingredients:
   quantity: '1'
   recipe: 243
   unit: cup
-- id: 4483
-  ingredient:
-    name: cebolleta
-    prefix: Parte blanca de la
-  optional: false
-  quantity: '5'
-  recipe: 243
-  unit: unit
 - id: 4484
   ingredient:
     name: ajo
@@ -76,28 +60,12 @@ ingredients:
   quantity: '1'
   recipe: 243
   unit: tablespoon
-- id: 4486
-  ingredient:
-    name: salsa de soja
-    prefix: Ligera
-  optional: false
-  quantity: '2'
-  recipe: 243
-  unit: tablespoon
 - id: 4487
   ingredient:
     name: salsa de pescado
     prefix: ''
   optional: false
   quantity: '2'
-  recipe: 243
-  unit: tablespoon
-- id: 4488
-  ingredient:
-    name: salsa de soja
-    prefix: Oscura
-  optional: false
-  quantity: '1'
   recipe: 243
   unit: tablespoon
 - id: 4489
@@ -124,14 +92,46 @@ ingredients:
   quantity: '0.5'
   recipe: 243
   unit: teaspoon
+- id: 4483
+  ingredient:
+    name: cebolleta
+    prefix: Parte blanca de la
+  optional: false
+  quantity: '5'
+  recipe: 243
+  unit: unit
+- id: 4488
+  ingredient:
+    name: salsa de soja
+    prefix: Oscura
+  optional: false
+  quantity: '1'
+  recipe: 243
+  unit: tablespoon
+- id: 4486
+  ingredient:
+    name: salsa de soja
+    prefix: Ligera
+  optional: false
+  quantity: '2'
+  recipe: 243
+  unit: tablespoon
+- id: 4477
+  ingredient:
+    name: fideos de arroz
+    prefix: Frescos
+  optional: false
+  quantity: '300'
+  recipe: 243
+  unit: gr
 references:
 - https://www.instagram.com/reel/DVrYXipkhV5/?igsh=MWtqbzdidHVsY2s2OA==
 servings: 2
 status: Draft
 tags:
-- picante
 - cocina tailandesa
 - cena
+- picante
 title: Salteado de Fideos Tailandés con Pollo
 updated: '2026-03-13T16:11:14.320624+01:00'
 ---

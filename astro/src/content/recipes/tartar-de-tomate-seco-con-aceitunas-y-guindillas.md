@@ -22,7 +22,7 @@ ingredients:
   unit: unit
 - id: 3051
   ingredient:
-    name: Tomate seco
+    name: tomate seco
     prefix: ''
   optional: false
   quantity: '260'
@@ -78,7 +78,7 @@ ingredients:
   unit: tablespoon
 - id: 3058
   ingredient:
-    name: Mostaza
+    name: mostaza
     prefix: ''
   optional: false
   quantity: '1'
@@ -137,10 +137,10 @@ references:
 servings: 2
 status: Draft
 tags:
-- vegetariano
-- picante
 - entrante
 - aperitivo
+- vegetariano
+- picante
 title: Tartar de Tomate Seco con Aceitunas y Guindillas
 updated: '2026-02-26T22:15:37.442275+01:00'
 ---

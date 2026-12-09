@@ -44,14 +44,6 @@ ingredients:
   quantity: '400'
   recipe: 95
   unit: gr
-- id: 3418
-  ingredient:
-    name: Leche de coco
-    prefix: light
-  optional: false
-  quantity: '250'
-  recipe: 95
-  unit: ml
 - id: 3419
   ingredient:
     name: Copos de levadura nutricional
@@ -76,17 +68,9 @@ ingredients:
   quantity: '2'
   recipe: 95
   unit: teaspoon
-- id: 3422
-  ingredient:
-    name: Comino
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 95
-  unit: teaspoon
 - id: 3423
   ingredient:
-    name: Garam Masala
+    name: garam masala
     prefix: ''
   optional: false
   quantity: '1'
@@ -116,6 +100,22 @@ ingredients:
   quantity: '140'
   recipe: 95
   unit: gr
+- id: 3418
+  ingredient:
+    name: leche de coco
+    prefix: light
+  optional: false
+  quantity: '250'
+  recipe: 95
+  unit: ml
+- id: 3422
+  ingredient:
+    name: comino
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 95
+  unit: teaspoon
 references:
 - https://www.instagram.com/reel/DTIirDxCOqM/
 servings: 2

@@ -54,7 +54,7 @@ ingredients:
   unit: cup
 - id: 3962
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: '1'
@@ -65,8 +65,8 @@ references:
 servings: 2
 status: New
 tags:
-- salsa
 - picante
+- salsa
 - cocina española
 title: Salsa brava
 updated: '2026-03-01T13:58:01.454738+01:00'

@@ -6,7 +6,7 @@ image: /media/carbonara__compressed.jpg
 ingredients:
 - id: 3335
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: '1'
@@ -20,14 +20,6 @@ ingredients:
   quantity: '2'
   recipe: 9
   unit: unit
-- id: 3337
-  ingredient:
-    name: perejil
-    prefix: hojas de
-  optional: false
-  quantity: '1'
-  recipe: 9
-  unit: unit
 - id: 3338
   ingredient:
     name: Espaguetis
@@ -36,6 +28,14 @@ ingredients:
   quantity: '300'
   recipe: 9
   unit: gr
+- id: 3337
+  ingredient:
+    name: perejil
+    prefix: hojas de
+  optional: false
+  quantity: '1'
+  recipe: 9
+  unit: unit
 references:
 - https://www.youtube.com/watch?v=H2LJuSG2K3Y
 servings: 2

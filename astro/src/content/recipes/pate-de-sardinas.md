@@ -22,7 +22,7 @@ ingredients:
   unit: unit
 - id: 3553
   ingredient:
-    name: Mantequilla
+    name: mantequilla
     prefix: ''
   optional: false
   quantity: '3'
@@ -46,7 +46,7 @@ ingredients:
   unit: teaspoon
 - id: 3556
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: '1'
@@ -70,7 +70,7 @@ ingredients:
   unit: unit
 - id: 3559
   ingredient:
-    name: Mostaza
+    name: mostaza
     prefix: ''
   optional: false
   quantity: '2'

@@ -12,14 +12,6 @@ ingredients:
   quantity: '2'
   recipe: 12
   unit: tablespoon
-- id: 3432
-  ingredient:
-    name: limon
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 12
-  unit: unit
 - id: 3433
   ingredient:
     name: Mostaza Dijon
@@ -28,10 +20,18 @@ ingredients:
   quantity: '2'
   recipe: 12
   unit: tablespoon
-- id: 3434
+- id: 3436
   ingredient:
-    name: ajo
-    prefix: diente de
+    name: pasta
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 12
+  unit: unit
+- id: 3432
+  ingredient:
+    name: limón
+    prefix: ''
   optional: false
   quantity: '1'
   recipe: 12
@@ -44,10 +44,10 @@ ingredients:
   quantity: '1'
   recipe: 12
   unit: unit
-- id: 3436
+- id: 3434
   ingredient:
-    name: pasta
-    prefix: ''
+    name: ajo
+    prefix: diente de
   optional: false
   quantity: '1'
   recipe: 12

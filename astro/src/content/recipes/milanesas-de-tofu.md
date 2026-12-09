@@ -4,14 +4,6 @@ created: '2026-02-26T17:51:29.106449+01:00'
 id: 201
 image: /media/milanesitas_de_tofu_1.jpg
 ingredients:
-- id: 2979
-  ingredient:
-    name: tofu
-    prefix: firme
-  optional: false
-  quantity: '200'
-  recipe: 201
-  unit: gr
 - id: 2980
   ingredient:
     name: maicena
@@ -30,18 +22,10 @@ ingredients:
   unit: teaspoon
 - id: 2982
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: '0.5'
-  recipe: 201
-  unit: teaspoon
-- id: 2983
-  ingredient:
-    name: orégano
-    prefix: ''
-  optional: false
-  quantity: '1'
   recipe: 201
   unit: teaspoon
 - id: 2984
@@ -62,12 +46,28 @@ ingredients:
   unit: unit
 - id: 2986
   ingredient:
-    name: Pan rallado
+    name: pan rallado
     prefix: ''
   optional: false
   quantity: '1'
   recipe: 201
   unit: unit
+- id: 2979
+  ingredient:
+    name: tofu
+    prefix: firme
+  optional: false
+  quantity: '200'
+  recipe: 201
+  unit: gr
+- id: 2983
+  ingredient:
+    name: orégano
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 201
+  unit: teaspoon
 references:
 - https://www.instagram.com/reel/DVI1p6hgoLC/?igsh=OWh1d215YW1paWww
 servings: 4

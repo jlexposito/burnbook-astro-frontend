@@ -4,38 +4,6 @@ created: '2025-12-15T22:43:45.435527+01:00'
 id: 75
 image: null
 ingredients:
-- id: 933
-  ingredient:
-    name: coliflor
-    prefix: una pequeña
-  optional: false
-  quantity: '1'
-  recipe: 75
-  unit: unit
-- id: 934
-  ingredient:
-    name: aceite de oliva
-    prefix: en spray
-  optional: false
-  quantity: '1'
-  recipe: 75
-  unit: unit
-- id: 935
-  ingredient:
-    name: tofu
-    prefix: sedoso
-  optional: false
-  quantity: '300'
-  recipe: 75
-  unit: gr
-- id: 936
-  ingredient:
-    name: aceite
-    prefix: un chorrito de
-  optional: false
-  quantity: '1'
-  recipe: 75
-  unit: unit
 - id: 937
   ingredient:
     name: pasta de miso
@@ -68,36 +36,12 @@ ingredients:
   quantity: '400'
   recipe: 75
   unit: ml
-- id: 941
-  ingredient:
-    name: ajo
-    prefix: dientes de
-  optional: false
-  quantity: '2'
-  recipe: 75
-  unit: unit
-- id: 942
-  ingredient:
-    name: jengibre
-    prefix: un trozo del tamaño de un pulgar de
-  optional: false
-  quantity: '1'
-  recipe: 75
-  unit: unit
 - id: 943
   ingredient:
     name: fideos ramen
     prefix: paquetes de 100g de
   optional: false
   quantity: '3'
-  recipe: 75
-  unit: unit
-- id: 944
-  ingredient:
-    name: chile
-    prefix: aceite de
-  optional: false
-  quantity: '1'
   recipe: 75
   unit: unit
 - id: 945
@@ -108,16 +52,72 @@ ingredients:
   quantity: '1'
   recipe: 75
   unit: unit
+- id: 935
+  ingredient:
+    name: tofu
+    prefix: sedoso
+  optional: false
+  quantity: '300'
+  recipe: 75
+  unit: gr
+- id: 942
+  ingredient:
+    name: jengibre
+    prefix: un trozo del tamaño de un pulgar de
+  optional: false
+  quantity: '1'
+  recipe: 75
+  unit: unit
+- id: 933
+  ingredient:
+    name: coliflor
+    prefix: una pequeña
+  optional: false
+  quantity: '1'
+  recipe: 75
+  unit: unit
+- id: 941
+  ingredient:
+    name: ajo
+    prefix: dientes de
+  optional: false
+  quantity: '2'
+  recipe: 75
+  unit: unit
+- id: 934
+  ingredient:
+    name: aceite de oliva
+    prefix: en spray
+  optional: false
+  quantity: '1'
+  recipe: 75
+  unit: unit
+- id: 936
+  ingredient:
+    name: aceite
+    prefix: un chorrito de
+  optional: false
+  quantity: '1'
+  recipe: 75
+  unit: unit
+- id: 944
+  ingredient:
+    name: chile
+    prefix: aceite de
+  optional: false
+  quantity: '1'
+  recipe: 75
+  unit: unit
 references:
 - https://www.instagram.com/reel/DR1uig_jP8u/
 servings: 3
 status: Draft
 tags:
-- vegetariano
-- cocina asiática
-- principal
 - cena
 - comida
+- vegetariano
+- principal
+- cocina asiática
 title: Ramen Cremoso de Coliflor
 updated: '2025-12-15T22:43:45.436433+01:00'
 ---

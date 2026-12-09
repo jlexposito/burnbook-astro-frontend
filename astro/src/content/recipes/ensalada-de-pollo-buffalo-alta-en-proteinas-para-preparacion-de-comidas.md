@@ -4,38 +4,6 @@ created: '2026-01-13T22:47:21.105380+01:00'
 id: 134
 image: /media/recipe-pulled-buffalo-chicken.webp
 ingredients:
-- id: 4196
-  ingredient:
-    name: pechuga de pollo
-    prefix: sellado
-  optional: false
-  quantity: '900'
-  recipe: 134
-  unit: gr
-- id: 4197
-  ingredient:
-    name: aceite
-    prefix: neutro
-  optional: false
-  quantity: '1'
-  recipe: 134
-  unit: tablespoon
-- id: 4198
-  ingredient:
-    name: garbanzos
-    prefix: escurridos y enjuagados
-  optional: false
-  quantity: '800'
-  recipe: 134
-  unit: gr
-- id: 4199
-  ingredient:
-    name: pimiento rojo
-    prefix: grande, picado
-  optional: false
-  quantity: '1'
-  recipe: 134
-  unit: unit
 - id: 4200
   ingredient:
     name: pimiento amarillo
@@ -52,46 +20,6 @@ ingredients:
   quantity: '5'
   recipe: 134
   unit: unit
-- id: 4202
-  ingredient:
-    name: cebolla roja
-    prefix: picada y remojada en agua para suavizar
-  optional: false
-  quantity: '0.5'
-  recipe: 134
-  unit: unit
-- id: 4203
-  ingredient:
-    name: eneldo
-    prefix: picado
-  optional: false
-  quantity: '1'
-  recipe: 134
-  unit: cup
-- id: 4204
-  ingredient:
-    name: sal
-    prefix: al gusto
-  optional: false
-  quantity: '1'
-  recipe: 134
-  unit: unit
-- id: 4205
-  ingredient:
-    name: yogur
-    prefix: griego 0%
-  optional: false
-  quantity: '1.5'
-  recipe: 134
-  unit: cup
-- id: 4206
-  ingredient:
-    name: salsa picante
-    prefix: Frank's para alitas de búfalo
-  optional: false
-  quantity: '0.75'
-  recipe: 134
-  unit: cup
 - id: 4207
   ingredient:
     name: ajo en polvo
@@ -116,14 +44,70 @@ ingredients:
   quantity: '3'
   recipe: 134
   unit: tablespoon
-- id: 4210
+- id: 4196
   ingredient:
-    name: sal
-    prefix: kosher Diamond Crystal
+    name: pechuga de pollo
+    prefix: sellado
+  optional: false
+  quantity: '900'
+  recipe: 134
+  unit: gr
+- id: 4203
+  ingredient:
+    name: eneldo
+    prefix: picado
+  optional: false
+  quantity: '1'
+  recipe: 134
+  unit: cup
+- id: 4198
+  ingredient:
+    name: garbanzos
+    prefix: escurridos y enjuagados
+  optional: false
+  quantity: '800'
+  recipe: 134
+  unit: gr
+- id: 4202
+  ingredient:
+    name: cebolla roja
+    prefix: picada y remojada en agua para suavizar
+  optional: false
+  quantity: '0.5'
+  recipe: 134
+  unit: unit
+- id: 4205
+  ingredient:
+    name: yogur
+    prefix: griego 0%
   optional: false
   quantity: '1.5'
   recipe: 134
-  unit: teaspoon
+  unit: cup
+- id: 4197
+  ingredient:
+    name: aceite
+    prefix: neutro
+  optional: false
+  quantity: '1'
+  recipe: 134
+  unit: tablespoon
+- id: 4199
+  ingredient:
+    name: pimiento rojo
+    prefix: grande, picado
+  optional: false
+  quantity: '1'
+  recipe: 134
+  unit: unit
+- id: 4206
+  ingredient:
+    name: salsa picante
+    prefix: Frank's para alitas de búfalo
+  optional: false
+  quantity: '0.75'
+  recipe: 134
+  unit: cup
 - id: 4211
   ingredient:
     name: agua
@@ -132,6 +116,22 @@ ingredients:
   quantity: '1'
   recipe: 134
   unit: ml
+- id: 4210
+  ingredient:
+    name: sal
+    prefix: kosher Diamond Crystal
+  optional: false
+  quantity: '1.5'
+  recipe: 134
+  unit: teaspoon
+- id: 4204
+  ingredient:
+    name: sal
+    prefix: al gusto
+  optional: false
+  quantity: '1'
+  recipe: 134
+  unit: unit
 references:
 - https://www.instagram.com/reel/DTF2LmhjdvC/
 servings: 5

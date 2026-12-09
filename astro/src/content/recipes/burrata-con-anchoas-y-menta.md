@@ -20,18 +20,18 @@ ingredients:
   quantity: '1'
   recipe: 177
   unit: unit
-- id: 3037
-  ingredient:
-    name: menta
-    prefix: fresca
-  optional: false
-  quantity: '1'
-  recipe: 177
-  unit: unit
 - id: 3038
   ingredient:
     name: aceite de oliva virgen extra
     prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 177
+  unit: unit
+- id: 3037
+  ingredient:
+    name: menta
+    prefix: fresca
   optional: false
   quantity: '1'
   recipe: 177

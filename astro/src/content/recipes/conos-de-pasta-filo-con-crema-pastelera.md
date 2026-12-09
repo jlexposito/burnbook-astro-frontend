@@ -4,14 +4,6 @@ created: '2026-03-04T22:02:06.215836+01:00'
 id: 236
 image: null
 ingredients:
-- id: 4346
-  ingredient:
-    name: leche
-    prefix: entera
-  optional: false
-  quantity: '500'
-  recipe: 236
-  unit: gr
 - id: 4347
   ingredient:
     name: yemas de huevo
@@ -34,14 +26,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '50'
-  recipe: 236
-  unit: gr
-- id: 4350
-  ingredient:
-    name: mantequilla
-    prefix: sin sal
-  optional: false
-  quantity: '40'
   recipe: 236
   unit: gr
 - id: 4351
@@ -68,14 +52,6 @@ ingredients:
   quantity: '1'
   recipe: 236
   unit: unit
-- id: 4354
-  ingredient:
-    name: pistachos
-    prefix: troceados
-  optional: false
-  quantity: '1'
-  recipe: 236
-  unit: unit
 - id: 4355
   ingredient:
     name: agua
@@ -92,6 +68,30 @@ ingredients:
   quantity: '200'
   recipe: 236
   unit: gr
+- id: 4350
+  ingredient:
+    name: mantequilla
+    prefix: sin sal
+  optional: false
+  quantity: '40'
+  recipe: 236
+  unit: gr
+- id: 4346
+  ingredient:
+    name: leche
+    prefix: entera
+  optional: false
+  quantity: '500'
+  recipe: 236
+  unit: gr
+- id: 4354
+  ingredient:
+    name: pistachos
+    prefix: troceados
+  optional: false
+  quantity: '1'
+  recipe: 236
+  unit: unit
 references:
 - https://www.instagram.com/reel/DVWa8YQjJU1/?igsh=MTN2NzdkdXIxdGl1YQ==
 servings: 2

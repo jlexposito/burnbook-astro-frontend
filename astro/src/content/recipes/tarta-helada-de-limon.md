@@ -14,7 +14,7 @@ ingredients:
   unit: unit
 - id: 140
   ingredient:
-    name: Mantequilla
+    name: mantequilla
     prefix: ''
   optional: false
   quantity: '75'
@@ -62,7 +62,7 @@ ingredients:
   unit: ml
 - id: 146
   ingredient:
-    name: Mantequilla
+    name: mantequilla
     prefix: ''
   optional: false
   quantity: '80'
@@ -98,8 +98,8 @@ references:
 servings: 12
 status: Tried
 tags:
-- dulce
 - postre
+- dulce
 title: Tarta helada de limón
 updated: '2024-02-19T20:47:17.276695+01:00'
 ---

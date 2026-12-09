@@ -4,14 +4,6 @@ created: '2024-02-19T19:34:29.339673+01:00'
 id: 52
 image: /media/melitzanosala.png
 ingredients:
-- id: 296
-  ingredient:
-    name: ajo
-    prefix: diente de
-  optional: false
-  quantity: '1'
-  recipe: 52
-  unit: unit
 - id: 297
   ingredient:
     name: berenjena
@@ -38,12 +30,20 @@ ingredients:
   unit: teaspoon
 - id: 300
   ingredient:
-    name: limon
+    name: limón
     prefix: zumo de
   optional: false
   quantity: '50'
   recipe: 52
   unit: ml
+- id: 296
+  ingredient:
+    name: ajo
+    prefix: diente de
+  optional: false
+  quantity: '1'
+  recipe: 52
+  unit: unit
 references:
 - https://www.saboreanda.com/blog/recetas/ensalada-griega-de-berenjena
 - https://www.instagram.com/reel/Cx8pXiNsS17/

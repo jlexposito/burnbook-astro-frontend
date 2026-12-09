@@ -4,14 +4,6 @@ created: '2026-03-01T16:08:42.378863+01:00'
 id: 219
 image: null
 ingredients:
-- id: 3963
-  ingredient:
-    name: limón
-    prefix: orgánico mediano
-  optional: false
-  quantity: '1'
-  recipe: 219
-  unit: unit
 - id: 3964
   ingredient:
     name: huevos
@@ -28,14 +20,6 @@ ingredients:
   quantity: '120'
   recipe: 219
   unit: gr
-- id: 3966
-  ingredient:
-    name: leche
-    prefix: sin lactosa
-  optional: false
-  quantity: '100'
-  recipe: 219
-  unit: ml
 - id: 3967
   ingredient:
     name: aceite de arroz
@@ -68,14 +52,6 @@ ingredients:
   quantity: '75'
   recipe: 219
   unit: gr
-- id: 3971
-  ingredient:
-    name: levadura en polvo
-    prefix: para bizcochos
-  optional: false
-  quantity: '1'
-  recipe: 219
-  unit: unit
 - id: 3972
   ingredient:
     name: extracto de vainilla
@@ -100,13 +76,37 @@ ingredients:
   quantity: ½
   recipe: 219
   unit: unit
+- id: 3963
+  ingredient:
+    name: limón
+    prefix: orgánico mediano
+  optional: false
+  quantity: '1'
+  recipe: 219
+  unit: unit
+- id: 3971
+  ingredient:
+    name: levadura en polvo
+    prefix: para bizcochos
+  optional: false
+  quantity: '1'
+  recipe: 219
+  unit: unit
+- id: 3966
+  ingredient:
+    name: leche
+    prefix: sin lactosa
+  optional: false
+  quantity: '100'
+  recipe: 219
+  unit: ml
 references:
 - https://www.instagram.com/reel/DVRICMuCFi6/?igsh=dmZyOTVmZzlyODIy
 servings: 2
 status: Draft
 tags:
-- vegetariano
 - postre
+- vegetariano
 - por probar
 title: Bizcocho de Limón
 updated: '2026-03-01T16:08:42.378938+01:00'

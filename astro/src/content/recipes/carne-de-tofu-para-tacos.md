@@ -86,7 +86,7 @@ ingredients:
   unit: teaspoon
 - id: 3075
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: al gusto

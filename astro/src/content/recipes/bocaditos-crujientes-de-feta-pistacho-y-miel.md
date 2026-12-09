@@ -20,30 +20,14 @@ ingredients:
   quantity: '120'
   recipe: 85
   unit: gr
-- id: 2459
-  ingredient:
-    name: pistachos
-    prefix: picados
-  optional: false
-  quantity: '2'
-  recipe: 85
-  unit: tablespoon
 - id: 2460
   ingredient:
-    name: Miel
+    name: miel
     prefix: ''
   optional: false
   quantity: '1'
   recipe: 85
   unit: teaspoon
-- id: 2461
-  ingredient:
-    name: limón
-    prefix: ralladura de
-  optional: false
-  quantity: 1/4
-  recipe: 85
-  unit: unit
 - id: 2462
   ingredient:
     name: pimienta negra
@@ -62,20 +46,36 @@ ingredients:
   unit: unit
 - id: 2464
   ingredient:
-    name: Aove
+    name: aove
     prefix: ''
   optional: false
   quantity: '1'
   recipe: 85
   unit: teaspoon
+- id: 2461
+  ingredient:
+    name: limón
+    prefix: ralladura de
+  optional: false
+  quantity: 1/4
+  recipe: 85
+  unit: unit
+- id: 2459
+  ingredient:
+    name: pistachos
+    prefix: picados
+  optional: false
+  quantity: '2'
+  recipe: 85
+  unit: tablespoon
 references:
 - https://www.instagram.com/reel/DSH8PAfDCaZ/
 servings: 12
 status: New
 tags:
 - vegetariano
-- entrante
 - aperitivo
+- entrante
 title: Bocaditos crujientes de feta, pistacho y miel
 updated: '2026-02-21T13:37:06.178994+01:00'
 ---

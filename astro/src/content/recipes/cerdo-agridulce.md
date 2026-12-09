@@ -4,6 +4,14 @@ created: '2026-03-06T16:27:24.174432+01:00'
 id: 238
 image: null
 ingredients:
+- id: 4406
+  ingredient:
+    name: tomate concentrado
+    prefix: ''
+  optional: false
+  quantity: '30'
+  recipe: 238
+  unit: gr
 - id: 4389
   ingredient:
     name: carne de cerdo
@@ -22,7 +30,7 @@ ingredients:
   unit: tablespoon
 - id: 4391
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: pizca
@@ -60,14 +68,6 @@ ingredients:
   quantity: '25'
   recipe: 238
   unit: gr
-- id: 4396
-  ingredient:
-    name: huevo
-    prefix: clara de
-  optional: false
-  quantity: '1'
-  recipe: 238
-  unit: unit
 - id: 4397
   ingredient:
     name: polvo de hornear
@@ -140,14 +140,6 @@ ingredients:
   quantity: '45'
   recipe: 238
   unit: gr
-- id: 4406
-  ingredient:
-    name: tomate concentrado
-    prefix: ''
-  optional: false
-  quantity: '30'
-  recipe: 238
-  unit: gr
 - id: 4407
   ingredient:
     name: maicena
@@ -156,6 +148,14 @@ ingredients:
   quantity: '1'
   recipe: 238
   unit: teaspoon
+- id: 4396
+  ingredient:
+    name: huevo
+    prefix: clara de
+  optional: false
+  quantity: '1'
+  recipe: 238
+  unit: unit
 references:
 - https://www.instagram.com/reel/DVEaeG1CJG_/?igsh=OTIyM29veG50MWxq
 servings: 2

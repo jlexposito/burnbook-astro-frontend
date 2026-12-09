@@ -14,7 +14,7 @@ ingredients:
   unit: unit
 - id: 3405
   ingredient:
-    name: Mantequilla
+    name: mantequilla
     prefix: ''
   optional: false
   quantity: '1'
@@ -38,7 +38,7 @@ ingredients:
   unit: unit
 - id: 3408
   ingredient:
-    name: Burrata
+    name: burrata
     prefix: ''
   optional: false
   quantity: '1'
@@ -46,7 +46,7 @@ ingredients:
   unit: unit
 - id: 3409
   ingredient:
-    name: Mayonesa
+    name: mayonesa
     prefix: ''
   optional: false
   quantity: '2'
@@ -54,7 +54,7 @@ ingredients:
   unit: tablespoon
 - id: 3410
   ingredient:
-    name: Mostaza
+    name: mostaza
     prefix: ''
   optional: false
   quantity: '1'
@@ -62,7 +62,7 @@ ingredients:
   unit: tablespoon
 - id: 3411
   ingredient:
-    name: Aove
+    name: aove
     prefix: ''
   optional: false
   quantity: '2'
@@ -70,7 +70,7 @@ ingredients:
   unit: tablespoon
 - id: 3412
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: '1'

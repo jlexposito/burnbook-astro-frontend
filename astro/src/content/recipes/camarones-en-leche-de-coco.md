@@ -36,14 +36,6 @@ ingredients:
   quantity: '1'
   recipe: 45
   unit: tablespoon
-- id: 3350
-  ingredient:
-    name: ajo
-    prefix: dientes de
-  optional: false
-  quantity: '1'
-  recipe: 45
-  unit: unit
 - id: 3351
   ingredient:
     name: paprika
@@ -72,6 +64,14 @@ ingredients:
   ingredient:
     name: cilantro
     prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 45
+  unit: unit
+- id: 3350
+  ingredient:
+    name: ajo
+    prefix: dientes de
   optional: false
   quantity: '1'
   recipe: 45

@@ -4,28 +4,12 @@ created: '2026-02-04T00:13:29.504179+01:00'
 id: 147
 image: null
 ingredients:
-- id: 4216
-  ingredient:
-    name: calabacín
-    prefix: entero
-  optional: false
-  quantity: '1'
-  recipe: 147
-  unit: unit
 - id: 4217
   ingredient:
     name: cebolla amarilla
     prefix: mediana
   optional: false
   quantity: '1'
-  recipe: 147
-  unit: unit
-- id: 4218
-  ingredient:
-    name: tofu
-    prefix: semifirme
-  optional: false
-  quantity: '0.5'
   recipe: 147
   unit: unit
 - id: 4219
@@ -68,14 +52,6 @@ ingredients:
   quantity: '1'
   recipe: 147
   unit: tablespoon
-- id: 4224
-  ingredient:
-    name: ajo
-    prefix: picado
-  optional: false
-  quantity: '1'
-  recipe: 147
-  unit: tablespoon
 - id: 4225
   ingredient:
     name: salsa de soja
@@ -84,16 +60,40 @@ ingredients:
   quantity: '1'
   recipe: 147
   unit: tablespoon
+- id: 4218
+  ingredient:
+    name: tofu
+    prefix: semifirme
+  optional: false
+  quantity: '0.5'
+  recipe: 147
+  unit: unit
+- id: 4224
+  ingredient:
+    name: ajo
+    prefix: picado
+  optional: false
+  quantity: '1'
+  recipe: 147
+  unit: tablespoon
+- id: 4216
+  ingredient:
+    name: calabacín
+    prefix: entero
+  optional: false
+  quantity: '1'
+  recipe: 147
+  unit: unit
 references:
 - https://www.instagram.com/reel/DSa5uCTkpbo/
 servings: 2
 status: Draft
 tags:
-- cocina asiática
 - preparación de comidas
-- alto en proteína
-- bajo en calorías
+- cocina asiática
 - cena
+- bajo en calorías
+- alto en proteína
 - por probar
 title: Estofado de Pasta de Chili
 updated: '2026-03-02T20:13:04.262363+01:00'

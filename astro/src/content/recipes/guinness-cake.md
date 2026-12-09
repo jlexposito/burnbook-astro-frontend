@@ -22,7 +22,7 @@ ingredients:
   unit: ml
 - id: 5194
   ingredient:
-    name: Mantequilla
+    name: mantequilla
     prefix: ''
   optional: false
   quantity: '1'
@@ -30,7 +30,7 @@ ingredients:
   unit: tablespoon
 - id: 5195
   ingredient:
-    name: Mantequilla
+    name: mantequilla
     prefix: ''
   optional: false
   quantity: '142'
@@ -113,8 +113,8 @@ references:
 servings: 12
 status: Tried
 tags:
-- dulce
 - postre
+- dulce
 title: Guinness Cake
 updated: '2026-11-05T23:27:19.205285+01:00'
 ---

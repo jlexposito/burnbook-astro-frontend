@@ -52,14 +52,6 @@ ingredients:
   quantity: '1'
   recipe: 214
   unit: teaspoon
-- id: 3785
-  ingredient:
-    name: sal
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 214
-  unit: teaspoon
 - id: 3786
   ingredient:
     name: pimentón dulce en polvo
@@ -76,14 +68,6 @@ ingredients:
   quantity: '1'
   recipe: 214
   unit: teaspoon
-- id: 3788
-  ingredient:
-    name: anacardos
-    prefix: ''
-  optional: false
-  quantity: '120'
-  recipe: 214
-  unit: gr
 - id: 3789
   ingredient:
     name: yogur
@@ -100,14 +84,6 @@ ingredients:
   quantity: '100'
   recipe: 214
   unit: ml
-- id: 3791
-  ingredient:
-    name: ajo
-    prefix: un diente de
-  optional: false
-  quantity: '1'
-  recipe: 214
-  unit: unit
 - id: 3792
   ingredient:
     name: zumo de limón
@@ -124,14 +100,38 @@ ingredients:
   quantity: '1'
   recipe: 214
   unit: unit
+- id: 3791
+  ingredient:
+    name: ajo
+    prefix: un diente de
+  optional: false
+  quantity: '1'
+  recipe: 214
+  unit: unit
+- id: 3788
+  ingredient:
+    name: anacardos
+    prefix: ''
+  optional: false
+  quantity: '120'
+  recipe: 214
+  unit: gr
+- id: 3785
+  ingredient:
+    name: sal
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 214
+  unit: teaspoon
 references:
 - https://www.instagram.com/reel/DS0O87NDE4k/?igsh=MXN0aHYwZ3d6ZmtkNw==
 servings: 2
 status: Draft
 tags:
-- salsa
 - vegetariano
 - cena
+- salsa
 title: Ñoquis, Coliflor y Puerros Asados con Crema de Anacardos
 updated: '2026-02-28T14:22:56.973013+01:00'
 ---

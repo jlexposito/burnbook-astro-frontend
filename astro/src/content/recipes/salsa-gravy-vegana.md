@@ -86,7 +86,7 @@ ingredients:
   unit: tablespoon
 - id: 4182
   ingredient:
-    name: Mostaza
+    name: mostaza
     prefix: ''
   optional: false
   quantity: '1'
@@ -108,22 +108,6 @@ ingredients:
   quantity: '1'
   recipe: 188
   unit: teaspoon
-- id: 4185
-  ingredient:
-    name: sal
-    prefix: al gusto
-  optional: false
-  quantity: '1'
-  recipe: 188
-  unit: unit
-- id: 4186
-  ingredient:
-    name: pimienta
-    prefix: al gusto
-  optional: false
-  quantity: '1'
-  recipe: 188
-  unit: unit
 - id: 4187
   ingredient:
     name: azúcar
@@ -132,6 +116,22 @@ ingredients:
   quantity: '0.25'
   recipe: 188
   unit: teaspoon
+- id: 4186
+  ingredient:
+    name: pimienta
+    prefix: al gusto
+  optional: false
+  quantity: '1'
+  recipe: 188
+  unit: unit
+- id: 4185
+  ingredient:
+    name: sal
+    prefix: al gusto
+  optional: false
+  quantity: '1'
+  recipe: 188
+  unit: unit
 references:
 - https://www.instagram.com/reel/DSDWJTGDbYX/
 servings: 2

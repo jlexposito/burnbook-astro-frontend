@@ -4,14 +4,6 @@ created: '2023-09-10T16:54:35.820261+02:00'
 id: 4
 image: /media/salsa-ajo.jpg
 ingredients:
-- id: 16
-  ingredient:
-    name: ajo
-    prefix: cabeza de
-  optional: false
-  quantity: '1'
-  recipe: 4
-  unit: unit
 - id: 17
   ingredient:
     name: leche de soja
@@ -28,14 +20,6 @@ ingredients:
   quantity: '300'
   recipe: 4
   unit: ml
-- id: 19
-  ingredient:
-    name: limon
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 4
-  unit: unit
 - id: 20
   ingredient:
     name: Dijon
@@ -44,6 +28,22 @@ ingredients:
   quantity: '1'
   recipe: 4
   unit: tablespoon
+- id: 19
+  ingredient:
+    name: limón
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 4
+  unit: unit
+- id: 16
+  ingredient:
+    name: ajo
+    prefix: cabeza de
+  optional: false
+  quantity: '1'
+  recipe: 4
+  unit: unit
 references:
 - https://youtu.be/xVke3F-_GAM?t=201
 servings: 2

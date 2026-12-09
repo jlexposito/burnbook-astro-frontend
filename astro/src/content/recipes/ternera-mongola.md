@@ -44,14 +44,6 @@ ingredients:
   quantity: '1'
   recipe: 195
   unit: tablespoon
-- id: 2568
-  ingredient:
-    name: azúcar
-    prefix: granulado
-  optional: false
-  quantity: '1'
-  recipe: 195
-  unit: teaspoon
 - id: 2569
   ingredient:
     name: aceite neutro
@@ -68,14 +60,6 @@ ingredients:
   quantity: '2'
   recipe: 195
   unit: tablespoon
-- id: 2571
-  ingredient:
-    name: sal
-    prefix: y más al gusto
-  optional: false
-  quantity: '0.25'
-  recipe: 195
-  unit: teaspoon
 - id: 2572
   ingredient:
     name: pimienta blanca
@@ -100,14 +84,6 @@ ingredients:
   quantity: '3'
   recipe: 195
   unit: tablespoon
-- id: 2575
-  ingredient:
-    name: caldo de ternera
-    prefix: bajo en sodio
-  optional: false
-  quantity: '0.66'
-  recipe: 195
-  unit: cup
 - id: 2576
   ingredient:
     name: aceite de sésamo
@@ -116,44 +92,12 @@ ingredients:
   quantity: '0.5'
   recipe: 195
   unit: teaspoon
-- id: 2577
-  ingredient:
-    name: ajo
-    prefix: picados
-  optional: false
-  quantity: '4'
-  recipe: 195
-  unit: unit
-- id: 2578
-  ingredient:
-    name: jengibre
-    prefix: picado
-  optional: false
-  quantity: '1'
-  recipe: 195
-  unit: tablespoon
-- id: 2579
-  ingredient:
-    name: cebolla amarilla
-    prefix: rebanada
-  optional: false
-  quantity: '0.5'
-  recipe: 195
-  unit: unit
 - id: 2580
   ingredient:
     name: chiles rojos secos
     prefix: ''
   optional: false
   quantity: '5'
-  recipe: 195
-  unit: unit
-- id: 2581
-  ingredient:
-    name: cebolletas
-    prefix: cortadas en trozos de 5 cm
-  optional: false
-  quantity: '4'
   recipe: 195
   unit: unit
 - id: 2582
@@ -164,6 +108,62 @@ ingredients:
   quantity: '1'
   recipe: 195
   unit: unit
+- id: 2578
+  ingredient:
+    name: jengibre
+    prefix: picado
+  optional: false
+  quantity: '1'
+  recipe: 195
+  unit: tablespoon
+- id: 2568
+  ingredient:
+    name: azúcar
+    prefix: granulado
+  optional: false
+  quantity: '1'
+  recipe: 195
+  unit: teaspoon
+- id: 2577
+  ingredient:
+    name: ajo
+    prefix: picados
+  optional: false
+  quantity: '4'
+  recipe: 195
+  unit: unit
+- id: 2579
+  ingredient:
+    name: cebolla amarilla
+    prefix: rebanada
+  optional: false
+  quantity: '0.5'
+  recipe: 195
+  unit: unit
+- id: 2581
+  ingredient:
+    name: cebolletas
+    prefix: cortadas en trozos de 5 cm
+  optional: false
+  quantity: '4'
+  recipe: 195
+  unit: unit
+- id: 2571
+  ingredient:
+    name: sal
+    prefix: y más al gusto
+  optional: false
+  quantity: '0.25'
+  recipe: 195
+  unit: teaspoon
+- id: 2575
+  ingredient:
+    name: caldo de ternera
+    prefix: bajo en sodio
+  optional: false
+  quantity: '0.66'
+  recipe: 195
+  unit: cup
 - id: 2583
   ingredient:
     name: verduras
@@ -177,9 +177,9 @@ references:
 servings: 2
 status: Draft
 tags:
-- salsa
 - cocina asiática
 - cena
+- salsa
 - por probar
 title: Ternera mongola
 updated: '2026-02-21T14:27:02.872550+01:00'

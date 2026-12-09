@@ -14,7 +14,7 @@ ingredients:
   unit: unit
 - id: 3294
   ingredient:
-    name: Plátanos
+    name: plátanos
     prefix: ''
   optional: false
   quantity: '2'
@@ -22,7 +22,7 @@ ingredients:
   unit: unit
 - id: 3295
   ingredient:
-    name: Mantequilla de cacahuete
+    name: mantequilla de cacahuete
     prefix: ''
   optional: false
   quantity: '250'
@@ -30,7 +30,7 @@ ingredients:
   unit: gr
 - id: 3296
   ingredient:
-    name: Arándanos
+    name: arándanos
     prefix: ''
   optional: false
   quantity: '150'
@@ -41,9 +41,9 @@ references:
 servings: 11
 status: Draft
 tags:
-- dulce
-- desayuno
 - merienda
+- desayuno
+- dulce
 title: Muffins de arándanos
 updated: '2026-02-27T09:20:48.101503+01:00'
 ---

@@ -4,14 +4,6 @@ created: '2026-02-27T18:40:06.467104+01:00'
 id: 211
 image: null
 ingredients:
-- id: 5103
-  ingredient:
-    name: arroz
-    prefix: sobrado o recalentado
-  optional: false
-  quantity: '1'
-  recipe: 211
-  unit: unit
 - id: 5104
   ingredient:
     name: jamón
@@ -30,7 +22,7 @@ ingredients:
   unit: unit
 - id: 5106
   ingredient:
-    name: Aguacate
+    name: aguacate
     prefix: ''
   optional: false
   quantity: '1'
@@ -44,13 +36,21 @@ ingredients:
   quantity: '1'
   recipe: 211
   unit: unit
+- id: 5103
+  ingredient:
+    name: arroz
+    prefix: sobrado o recalentado
+  optional: false
+  quantity: '1'
+  recipe: 211
+  unit: unit
 references:
 - https://www.instagram.com/reel/DSiHTEPEaQF/?igsh=MXNtb2phYms1dTNubg==
 servings: 2
 status: Draft
 tags:
-- guarnición
 - cena
+- guarnición
 - comida
 title: Arepas de Arroz
 updated: '2026-10-31T12:49:39.574516+01:00'

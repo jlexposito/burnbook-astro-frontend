@@ -9,8 +9,8 @@ references:
 servings: 2
 status: Draft
 tags:
-- salsa
 - picante
+- salsa
 title: Salsa Cremosa de Habanero
 updated: '2026-02-24T18:59:43.010174+01:00'
 ---

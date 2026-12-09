@@ -12,14 +12,6 @@ ingredients:
   quantity: '1'
   recipe: 206
   unit: tablespoon
-- id: 3207
-  ingredient:
-    name: cebolla amarilla
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 206
-  unit: unit
 - id: 3208
   ingredient:
     name: ajo
@@ -38,7 +30,7 @@ ingredients:
   unit: tablespoon
 - id: 3210
   ingredient:
-    name: Garam Masala
+    name: garam masala
     prefix: ''
   optional: false
   quantity: '1'
@@ -108,17 +100,9 @@ ingredients:
   quantity: '240'
   recipe: 206
   unit: ml
-- id: 3219
-  ingredient:
-    name: Caldo de verduras
-    prefix: ''
-  optional: false
-  quantity: '3'
-  recipe: 206
-  unit: cup
 - id: 3220
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: ½
@@ -156,17 +140,33 @@ ingredients:
   quantity: '2'
   recipe: 206
   unit: unit
+- id: 3207
+  ingredient:
+    name: cebolla amarilla
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 206
+  unit: unit
+- id: 3219
+  ingredient:
+    name: caldo de verduras
+    prefix: ''
+  optional: false
+  quantity: '3'
+  recipe: 206
+  unit: cup
 references:
 - https://youtu.be/X9XYJN17jZk?si=VnDGaQJe-WBIqxmU
 servings: 4
 status: Tried
 tags:
-- vegetariano
 - sopa
-- cocina india
+- vegetariano
 - principal
 - cena
 - comida
+- cocina india
 title: Dal de Lentejas Rojas Vegano
 updated: '2026-10-28T00:30:45.746032+01:00'
 ---

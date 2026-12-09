@@ -36,14 +36,6 @@ ingredients:
   quantity: '1'
   recipe: 262
   unit: teaspoon
-- id: 4845
-  ingredient:
-    name: comino
-    prefix: en semillas o molido
-  optional: false
-  quantity: '2'
-  recipe: 262
-  unit: teaspoon
 - id: 4846
   ingredient:
     name: tomates cherry
@@ -92,14 +84,6 @@ ingredients:
   quantity: '4'
   recipe: 262
   unit: unit
-- id: 4852
-  ingredient:
-    name: leche de coco
-    prefix: lata de
-  optional: false
-  quantity: '1'
-  recipe: 262
-  unit: unit
 - id: 4853
   ingredient:
     name: garbanzos
@@ -116,16 +100,32 @@ ingredients:
   quantity: 1-2
   recipe: 262
   unit: unit
+- id: 4852
+  ingredient:
+    name: leche de coco
+    prefix: lata de
+  optional: false
+  quantity: '1'
+  recipe: 262
+  unit: unit
+- id: 4845
+  ingredient:
+    name: comino
+    prefix: en semillas o molido
+  optional: false
+  quantity: '2'
+  recipe: 262
+  unit: teaspoon
 references:
 - https://www.thedoctorskitchen.com/recipes/coconut-chickpea-daal
 - https://youtu.be/Llp8pCmH4a0?t=365
 servings: 2
 status: Draft
 tags:
-- vegetariano
-- cocina india
 - cena
+- cocina india
 - batch cooking
+- vegetariano
 - por probar
 title: Daal de Garbanzos y Coco
 updated: '2026-10-28T00:21:24.833039+01:00'

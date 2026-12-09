@@ -65,8 +65,8 @@ references:
 servings: 2
 status: Draft
 tags:
-- vegetariano
 - postre
+- vegetariano
 - cocina española
 title: Leche frita
 updated: '2026-03-03T19:01:48.189175+01:00'

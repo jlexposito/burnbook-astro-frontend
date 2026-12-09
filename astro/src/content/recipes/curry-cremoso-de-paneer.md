@@ -20,14 +20,6 @@ ingredients:
   quantity: '250'
   recipe: 174
   unit: gr
-- id: 4052
-  ingredient:
-    name: Cebollas
-    prefix: medianas
-  optional: false
-  quantity: '4'
-  recipe: 174
-  unit: unit
 - id: 4053
   ingredient:
     name: ajo
@@ -38,7 +30,7 @@ ingredients:
   unit: cup
 - id: 4054
   ingredient:
-    name: Chiles verdes
+    name: chiles verdes
     prefix: partidos
   optional: false
   quantity: '2'
@@ -50,14 +42,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: 1/4
-  recipe: 174
-  unit: cup
-- id: 4056
-  ingredient:
-    name: Cilantro
-    prefix: fresco
-  optional: false
-  quantity: 1/2
   recipe: 174
   unit: cup
 - id: 4057
@@ -86,20 +70,12 @@ ingredients:
   unit: cup
 - id: 4060
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: al gusto
   recipe: 174
   unit: unit
-- id: 4061
-  ingredient:
-    name: Comino
-    prefix: en grano
-  optional: false
-  quantity: '1'
-  recipe: 174
-  unit: teaspoon
 - id: 4062
   ingredient:
     name: Clavos de olor
@@ -110,23 +86,15 @@ ingredients:
   unit: unit
 - id: 4063
   ingredient:
-    name: Cardamomo negro
+    name: cardamomo negro
     prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 174
-  unit: unit
-- id: 4064
-  ingredient:
-    name: Canela
-    prefix: pequeña
   optional: false
   quantity: '1'
   recipe: 174
   unit: unit
 - id: 4065
   ingredient:
-    name: Chiles rojos
+    name: chiles rojos
     prefix: secos
   optional: false
   quantity: '2'
@@ -140,62 +108,14 @@ ingredients:
   quantity: '1'
   recipe: 174
   unit: unit
-- id: 4067
-  ingredient:
-    name: Laurel
-    prefix: hoja de
-  optional: false
-  quantity: '1'
-  recipe: 174
-  unit: unit
-- id: 4068
-  ingredient:
-    name: Cilantro
-    prefix: en polvo
-  optional: false
-  quantity: '1'
-  recipe: 174
-  unit: teaspoon
 - id: 4069
   ingredient:
-    name: Garam Masala
+    name: garam masala
     prefix: ''
   optional: false
   quantity: '1'
   recipe: 174
   unit: teaspoon
-- id: 4070
-  ingredient:
-    name: Comino
-    prefix: en polvo
-  optional: false
-  quantity: '1'
-  recipe: 174
-  unit: teaspoon
-- id: 4071
-  ingredient:
-    name: Cúrcuma
-    prefix: en polvo
-  optional: false
-  quantity: 1/2
-  recipe: 174
-  unit: teaspoon
-- id: 4072
-  ingredient:
-    name: Pimienta negra
-    prefix: en polvo
-  optional: false
-  quantity: '1'
-  recipe: 174
-  unit: teaspoon
-- id: 4073
-  ingredient:
-    name: Agua
-    prefix: caliente
-  optional: false
-  quantity: 1 1/2
-  recipe: 174
-  unit: cup
 - id: 4074
   ingredient:
     name: Nata fresca
@@ -204,14 +124,6 @@ ingredients:
   quantity: '3'
   recipe: 174
   unit: tablespoon
-- id: 4075
-  ingredient:
-    name: Cilantro
-    prefix: picado
-  optional: false
-  quantity: al gusto
-  recipe: 174
-  unit: unit
 - id: 4076
   ingredient:
     name: Kasturi Methi
@@ -220,6 +132,30 @@ ingredients:
   quantity: '2'
   recipe: 174
   unit: teaspoon
+- id: 4068
+  ingredient:
+    name: cilantro
+    prefix: en polvo
+  optional: false
+  quantity: '1'
+  recipe: 174
+  unit: teaspoon
+- id: 4056
+  ingredient:
+    name: cilantro
+    prefix: fresco
+  optional: false
+  quantity: 1/2
+  recipe: 174
+  unit: cup
+- id: 4075
+  ingredient:
+    name: cilantro
+    prefix: picado
+  optional: false
+  quantity: al gusto
+  recipe: 174
+  unit: unit
 - id: 4077
   ingredient:
     name: Nata fresca
@@ -228,24 +164,88 @@ ingredients:
   quantity: al gusto
   recipe: 174
   unit: unit
+- id: 4064
+  ingredient:
+    name: canela
+    prefix: pequeña
+  optional: false
+  quantity: '1'
+  recipe: 174
+  unit: unit
+- id: 4067
+  ingredient:
+    name: laurel
+    prefix: hoja de
+  optional: false
+  quantity: '1'
+  recipe: 174
+  unit: unit
+- id: 4061
+  ingredient:
+    name: comino
+    prefix: en grano
+  optional: false
+  quantity: '1'
+  recipe: 174
+  unit: teaspoon
+- id: 4070
+  ingredient:
+    name: comino
+    prefix: en polvo
+  optional: false
+  quantity: '1'
+  recipe: 174
+  unit: teaspoon
+- id: 4072
+  ingredient:
+    name: pimienta negra
+    prefix: en polvo
+  optional: false
+  quantity: '1'
+  recipe: 174
+  unit: teaspoon
+- id: 4052
+  ingredient:
+    name: cebollas
+    prefix: medianas
+  optional: false
+  quantity: '4'
+  recipe: 174
+  unit: unit
 - id: 4078
   ingredient:
-    name: Aceite de chile
+    name: aceite de chile
     prefix: para decorar
   optional: false
   quantity: al gusto
   recipe: 174
   unit: unit
+- id: 4071
+  ingredient:
+    name: cúrcuma
+    prefix: en polvo
+  optional: false
+  quantity: 1/2
+  recipe: 174
+  unit: teaspoon
+- id: 4073
+  ingredient:
+    name: agua
+    prefix: caliente
+  optional: false
+  quantity: 1 1/2
+  recipe: 174
+  unit: cup
 references:
 - https://www.instagram.com/reel/C0T2mE0sSKk/
 servings: 2
 status: Draft
 tags:
 - vegetariano
-- cocina india
 - principal
 - cena
 - comida
+- cocina india
 - por probar
 title: Curry Cremoso de Paneer
 updated: '2026-03-02T18:08:01.357179+01:00'

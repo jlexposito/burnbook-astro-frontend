@@ -4,14 +4,6 @@ created: '2023-09-10T16:54:36.093691+02:00'
 id: 11
 image: /media/Pizza-shoarma-met-knoflooksaus.jpg
 ingredients:
-- id: 3438
-  ingredient:
-    name: cebolla
-    prefix: media
-  optional: false
-  quantity: '1'
-  recipe: 11
-  unit: unit
 - id: 3439
   ingredient:
     name: salsa de ajo
@@ -24,6 +16,14 @@ ingredients:
   ingredient:
     name: masa de pizza
     prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 11
+  unit: unit
+- id: 3438
+  ingredient:
+    name: cebolla
+    prefix: media
   optional: false
   quantity: '1'
   recipe: 11

@@ -4,33 +4,17 @@ created: '2024-02-19T20:37:50.664445+01:00'
 id: 57
 image: /media/gnocchi-ragu.jpg
 ingredients:
-- id: 587
-  ingredient:
-    name: apio
-    prefix: ''
-  optional: false
-  quantity: '4'
-  recipe: 57
-  unit: unit
 - id: 588
   ingredient:
-    name: Cebollas
+    name: cebollas
     prefix: ''
   optional: false
   quantity: '1'
   recipe: 57
   unit: unit
-- id: 589
-  ingredient:
-    name: ajo
-    prefix: diente de
-  optional: false
-  quantity: '2'
-  recipe: 57
-  unit: unit
 - id: 590
   ingredient:
-    name: Zanahorias
+    name: zanahorias
     prefix: ''
   optional: false
   quantity: '3'
@@ -76,14 +60,6 @@ ingredients:
   quantity: '100'
   recipe: 57
   unit: ml
-- id: 596
-  ingredient:
-    name: caldo de verduras
-    prefix: pastilla de
-  optional: false
-  quantity: '1'
-  recipe: 57
-  unit: unit
 - id: 597
   ingredient:
     name: tomates cortados
@@ -106,6 +82,30 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '3'
+  recipe: 57
+  unit: unit
+- id: 587
+  ingredient:
+    name: apio
+    prefix: ''
+  optional: false
+  quantity: '4'
+  recipe: 57
+  unit: unit
+- id: 589
+  ingredient:
+    name: ajo
+    prefix: diente de
+  optional: false
+  quantity: '2'
+  recipe: 57
+  unit: unit
+- id: 596
+  ingredient:
+    name: caldo de verduras
+    prefix: pastilla de
+  optional: false
+  quantity: '1'
   recipe: 57
   unit: unit
 references:

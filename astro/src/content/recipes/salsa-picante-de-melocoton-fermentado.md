@@ -90,8 +90,8 @@ servings: 2
 status: Draft
 tags:
 - salsa
-- vegetariano
 - picante
+- vegetariano
 title: Salsa picante de melocotón fermentado
 updated: '2026-03-03T18:58:14.635336+01:00'
 ---

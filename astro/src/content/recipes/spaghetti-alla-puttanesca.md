@@ -4,6 +4,14 @@ created: '2026-02-10T18:50:57.484284+01:00'
 id: 165
 image: /media/Spaghetti-Puttanesca_64.jpg
 ingredients:
+- id: 3540
+  ingredient:
+    name: ajo
+    prefix: diente de
+  optional: false
+  quantity: '1'
+  recipe: 165
+  unit: unit
 - id: 3538
   ingredient:
     name: tonnarelli o espagueti
@@ -18,14 +26,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '5'
-  recipe: 165
-  unit: unit
-- id: 3540
-  ingredient:
-    name: diente de ajo
-    prefix: ''
-  optional: false
-  quantity: '1'
   recipe: 165
   unit: unit
 - id: 3541
@@ -76,8 +76,8 @@ tags:
 - pasta
 - vegetariano
 - principal
-- cocina italiana
 - cena
+- cocina italiana
 - por probar
 title: Spaghetti Alla Puttanesca
 updated: '2026-02-27T09:51:06.380056+01:00'

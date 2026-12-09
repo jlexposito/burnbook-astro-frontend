@@ -34,9 +34,9 @@ servings: 2
 status: Tried
 tags:
 - vegetariano
-- principal
 - cena
 - comida
+- principal
 title: Albóndigas vegetarianas
 updated: '2024-08-09T15:36:39.224974+02:00'
 ---

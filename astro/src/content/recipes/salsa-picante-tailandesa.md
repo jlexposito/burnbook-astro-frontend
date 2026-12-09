@@ -4,25 +4,9 @@ created: '2026-03-03T19:07:24.530751+01:00'
 id: 234
 image: null
 ingredients:
-- id: 4336
-  ingredient:
-    name: chiles
-    prefix: tailandeses
-  optional: false
-  quantity: '2'
-  recipe: 234
-  unit: unit
 - id: 4337
   ingredient:
     name: salsa de pescado
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 234
-  unit: tablespoon
-- id: 4338
-  ingredient:
-    name: zumo de lima
     prefix: ''
   optional: false
   quantity: '1'
@@ -36,6 +20,22 @@ ingredients:
   quantity: '1'
   recipe: 234
   unit: unit
+- id: 4336
+  ingredient:
+    name: chiles
+    prefix: tailandeses
+  optional: false
+  quantity: '2'
+  recipe: 234
+  unit: unit
+- id: 4338
+  ingredient:
+    name: zumo de lima
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 234
+  unit: tablespoon
 references:
 - https://www.instagram.com/reel/DVUMQzYFU2n/
 servings: 2

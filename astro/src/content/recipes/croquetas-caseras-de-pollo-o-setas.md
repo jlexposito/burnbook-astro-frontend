@@ -14,7 +14,7 @@ ingredients:
   unit: tablespoon
 - id: 435
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: '1'
@@ -30,7 +30,7 @@ ingredients:
   unit: gr
 - id: 437
   ingredient:
-    name: Mantequilla
+    name: mantequilla
     prefix: ''
   optional: false
   quantity: '200'
@@ -46,7 +46,7 @@ ingredients:
   unit: gr
 - id: 439
   ingredient:
-    name: Cebollas
+    name: cebollas
     prefix: ''
   optional: false
   quantity: '4'
@@ -54,7 +54,7 @@ ingredients:
   unit: unit
 - id: 440
   ingredient:
-    name: Pechuga de pollo
+    name: pechuga de pollo
     prefix: ''
   optional: false
   quantity: '4'
@@ -86,7 +86,7 @@ ingredients:
   unit: tablespoon
 - id: 444
   ingredient:
-    name: Nuez moscada
+    name: nuez moscada
     prefix: ''
   optional: false
   quantity: '4'
@@ -102,7 +102,7 @@ ingredients:
   unit: tablespoon
 - id: 446
   ingredient:
-    name: Pan rallado
+    name: pan rallado
     prefix: ''
   optional: false
   quantity: '800'
@@ -118,7 +118,7 @@ ingredients:
   unit: unit
 - id: 448
   ingredient:
-    name: Caldo de pollo
+    name: caldo de pollo
     prefix: pastilla de
   optional: false
   quantity: '2'

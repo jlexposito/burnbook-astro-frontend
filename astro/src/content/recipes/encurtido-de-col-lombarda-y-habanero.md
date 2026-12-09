@@ -12,14 +12,6 @@ ingredients:
   quantity: '0.5'
   recipe: 232
   unit: unit
-- id: 4314
-  ingredient:
-    name: cebolla
-    prefix: roja
-  optional: false
-  quantity: '1'
-  recipe: 232
-  unit: unit
 - id: 4315
   ingredient:
     name: cilantro
@@ -44,14 +36,6 @@ ingredients:
   quantity: 2-3
   recipe: 232
   unit: unit
-- id: 4318
-  ingredient:
-    name: vinagre
-    prefix: blanco
-  optional: false
-  quantity: '0.25'
-  recipe: 232
-  unit: cup
 - id: 4319
   ingredient:
     name: pimienta
@@ -68,14 +52,22 @@ ingredients:
   quantity: '1'
   recipe: 232
   unit: teaspoon
-- id: 4321
+- id: 4318
   ingredient:
-    name: orégano
-    prefix: mexicano
+    name: vinagre
+    prefix: blanco
   optional: false
-  quantity: '0.5'
+  quantity: '0.25'
   recipe: 232
-  unit: teaspoon
+  unit: cup
+- id: 4314
+  ingredient:
+    name: cebolla
+    prefix: roja
+  optional: false
+  quantity: '1'
+  recipe: 232
+  unit: unit
 - id: 4322
   ingredient:
     name: sal
@@ -84,15 +76,23 @@ ingredients:
   quantity: al gusto
   recipe: 232
   unit: unit
+- id: 4321
+  ingredient:
+    name: orégano
+    prefix: mexicano
+  optional: false
+  quantity: '0.5'
+  recipe: 232
+  unit: teaspoon
 references:
 - https://www.instagram.com/reel/DVZ4zZRCS2z/
 servings: 2
 status: Draft
 tags:
 - salsa
-- vegetariano
 - picante
 - cocina mexicana
+- vegetariano
 title: Encurtido de Col Lombarda y Habanero
 updated: '2026-03-03T19:02:10.873295+01:00'
 ---

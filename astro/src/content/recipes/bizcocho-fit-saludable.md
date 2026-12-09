@@ -12,14 +12,6 @@ ingredients:
   quantity: '2'
   recipe: 93
   unit: unit
-- id: 1133
-  ingredient:
-    name: plátanos
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 93
-  unit: unit
 - id: 1134
   ingredient:
     name: esencia de vainilla
@@ -36,28 +28,12 @@ ingredients:
   quantity: '180'
   recipe: 93
   unit: gr
-- id: 1136
-  ingredient:
-    name: levadura
-    prefix: un sobre de
-  optional: false
-  quantity: '1'
-  recipe: 93
-  unit: unit
 - id: 1137
   ingredient:
     name: canela
     prefix: ''
   optional: false
   quantity: al gusto
-  recipe: 93
-  unit: unit
-- id: 1138
-  ingredient:
-    name: sal
-    prefix: una pizca de
-  optional: false
-  quantity: '1'
   recipe: 93
   unit: unit
 - id: 1139
@@ -68,26 +44,10 @@ ingredients:
   quantity: '10'
   recipe: 93
   unit: ml
-- id: 1140
-  ingredient:
-    name: chocolate negro
-    prefix: 85%, en chispas
-  optional: false
-  quantity: al gusto
-  recipe: 93
-  unit: unit
 - id: 1141
   ingredient:
     name: plátano
     prefix: ''
-  optional: false
-  quantity: al gusto
-  recipe: 93
-  unit: unit
-- id: 1142
-  ingredient:
-    name: chocolate negro
-    prefix: a trozos
   optional: false
   quantity: al gusto
   recipe: 93
@@ -106,6 +66,46 @@ ingredients:
     prefix: sabor caramelo
   optional: false
   quantity: al gusto
+  recipe: 93
+  unit: unit
+- id: 1142
+  ingredient:
+    name: chocolate negro
+    prefix: a trozos
+  optional: false
+  quantity: al gusto
+  recipe: 93
+  unit: unit
+- id: 1140
+  ingredient:
+    name: chocolate negro
+    prefix: 85%, en chispas
+  optional: false
+  quantity: al gusto
+  recipe: 93
+  unit: unit
+- id: 1136
+  ingredient:
+    name: levadura
+    prefix: un sobre de
+  optional: false
+  quantity: '1'
+  recipe: 93
+  unit: unit
+- id: 1133
+  ingredient:
+    name: plátanos
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 93
+  unit: unit
+- id: 1138
+  ingredient:
+    name: sal
+    prefix: una pizca de
+  optional: false
+  quantity: '1'
   recipe: 93
   unit: unit
 references:

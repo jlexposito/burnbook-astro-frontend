@@ -4,22 +4,6 @@ created: '2026-03-03T19:07:06.066845+01:00'
 id: 233
 image: null
 ingredients:
-- id: 4323
-  ingredient:
-    name: brócoli
-    prefix: entero, en floretes pequeños
-  optional: false
-  quantity: '1'
-  recipe: 233
-  unit: unit
-- id: 4324
-  ingredient:
-    name: patatas
-    prefix: medianas, en cubos grandes
-  optional: false
-  quantity: '2'
-  recipe: 233
-  unit: unit
 - id: 4325
   ingredient:
     name: mezcla de lechugas
@@ -28,41 +12,9 @@ ingredients:
   quantity: al gusto
   recipe: 233
   unit: unit
-- id: 4326
-  ingredient:
-    name: garbanzos
-    prefix: cocidos
-  optional: false
-  quantity: '1'
-  recipe: 233
-  unit: cup
-- id: 4327
-  ingredient:
-    name: cacahuetes
-    prefix: tostados
-  optional: false
-  quantity: un puñado
-  recipe: 233
-  unit: unit
-- id: 4328
-  ingredient:
-    name: arándanos
-    prefix: ''
-  optional: false
-  quantity: un puñado
-  recipe: 233
-  unit: unit
 - id: 4329
   ingredient:
     name: pimentón
-    prefix: ''
-  optional: false
-  quantity: al gusto
-  recipe: 233
-  unit: unit
-- id: 4330
-  ingredient:
-    name: sal
     prefix: ''
   optional: false
   quantity: al gusto
@@ -100,6 +52,22 @@ ingredients:
   quantity: 1-2
   recipe: 233
   unit: unit
+- id: 4326
+  ingredient:
+    name: garbanzos
+    prefix: cocidos
+  optional: false
+  quantity: '1'
+  recipe: 233
+  unit: cup
+- id: 4324
+  ingredient:
+    name: patatas
+    prefix: medianas, en cubos grandes
+  optional: false
+  quantity: '2'
+  recipe: 233
+  unit: unit
 - id: 4335
   ingredient:
     name: mostaza
@@ -108,6 +76,38 @@ ingredients:
   quantity: '1'
   recipe: 233
   unit: tablespoon
+- id: 4330
+  ingredient:
+    name: sal
+    prefix: ''
+  optional: false
+  quantity: al gusto
+  recipe: 233
+  unit: unit
+- id: 4323
+  ingredient:
+    name: brócoli
+    prefix: entero, en floretes pequeños
+  optional: false
+  quantity: '1'
+  recipe: 233
+  unit: unit
+- id: 4327
+  ingredient:
+    name: cacahuetes
+    prefix: tostados
+  optional: false
+  quantity: un puñado
+  recipe: 233
+  unit: unit
+- id: 4328
+  ingredient:
+    name: arándanos
+    prefix: ''
+  optional: false
+  quantity: un puñado
+  recipe: 233
+  unit: unit
 references:
 - https://www.instagram.com/reel/DVY-QOkDjvb/
 servings: 2

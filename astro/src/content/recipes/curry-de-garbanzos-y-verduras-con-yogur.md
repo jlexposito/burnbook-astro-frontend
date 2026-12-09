@@ -14,7 +14,7 @@ ingredients:
   unit: gr
 - id: 720
   ingredient:
-    name: Cebollas
+    name: cebollas
     prefix: ''
   optional: false
   quantity: '1'
@@ -22,20 +22,12 @@ ingredients:
   unit: unit
 - id: 721
   ingredient:
-    name: calabacin
+    name: calabacín
     prefix: ''
   optional: false
   quantity: '1'
   recipe: 50
   unit: unit
-- id: 722
-  ingredient:
-    name: curry
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 50
-  unit: tablespoon
 - id: 723
   ingredient:
     name: pimienta negra
@@ -76,6 +68,14 @@ ingredients:
   quantity: '250'
   recipe: 50
   unit: gr
+- id: 722
+  ingredient:
+    name: curry
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 50
+  unit: tablespoon
 references:
 - https://www.saboreanda.com/blog/recetas/curry-de-garbanzos-y-verduras-con-yogur
 - https://www.instagram.com/reel/Czo5mu0MML8/

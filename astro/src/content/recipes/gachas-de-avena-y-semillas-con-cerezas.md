@@ -90,9 +90,9 @@ servings: 2
 status: Draft
 tags:
 - desayuno
+- saludable
 - vegano
 - alto en proteína
-- saludable
 title: Gachas de Avena y Semillas con Cerezas
 updated: '2026-11-08T19:47:46.337951+01:00'
 ---

@@ -14,7 +14,7 @@ ingredients:
   unit: unit
 - id: 625
   ingredient:
-    name: Mantequilla
+    name: mantequilla
     prefix: ''
   optional: false
   quantity: '75'

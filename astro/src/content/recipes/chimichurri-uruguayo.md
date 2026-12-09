@@ -4,14 +4,6 @@ created: '2026-02-06T20:38:00.994408+01:00'
 id: 151
 image: null
 ingredients:
-- id: 1926
-  ingredient:
-    name: orégano
-    prefix: ''
-  optional: false
-  quantity: '3'
-  recipe: 151
-  unit: tablespoon
 - id: 1927
   ingredient:
     name: pimiento calabrés
@@ -20,14 +12,6 @@ ingredients:
   quantity: '1'
   recipe: 151
   unit: teaspoon
-- id: 1928
-  ingredient:
-    name: ajo
-    prefix: bien picados
-  optional: false
-  quantity: '4'
-  recipe: 151
-  unit: unit
 - id: 1929
   ingredient:
     name: perejil
@@ -36,14 +20,6 @@ ingredients:
   quantity: '3'
   recipe: 151
   unit: tablespoon
-- id: 1930
-  ingredient:
-    name: sal
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 151
-  unit: teaspoon
 - id: 1931
   ingredient:
     name: aceite
@@ -60,6 +36,30 @@ ingredients:
   quantity: '0.25'
   recipe: 151
   unit: cup
+- id: 1928
+  ingredient:
+    name: ajo
+    prefix: bien picados
+  optional: false
+  quantity: '4'
+  recipe: 151
+  unit: unit
+- id: 1930
+  ingredient:
+    name: sal
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 151
+  unit: teaspoon
+- id: 1926
+  ingredient:
+    name: orégano
+    prefix: ''
+  optional: false
+  quantity: '3'
+  recipe: 151
+  unit: tablespoon
 references:
 - https://www.instagram.com/reel/DR48lgrgEb1/
 servings: 2

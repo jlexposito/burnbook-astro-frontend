@@ -4,49 +4,9 @@ created: '2026-02-10T18:50:36.649070+01:00'
 id: 164
 image: /media/salsa-chipotle.jfif
 ingredients:
-- id: 2861
-  ingredient:
-    name: queso fresco batido 0%
-    prefix: ''
-  optional: false
-  quantity: '120'
-  recipe: 164
-  unit: gr
-- id: 2862
-  ingredient:
-    name: mayonesa
-    prefix: light
-  optional: false
-  quantity: '120'
-  recipe: 164
-  unit: gr
-- id: 2863
-  ingredient:
-    name: chiles chipotles
-    prefix: de una lata con salsa de adobo
-  optional: false
-  quantity: '4'
-  recipe: 164
-  unit: unit
-- id: 2864
-  ingredient:
-    name: zumo de lima
-    prefix: recién exprimido
-  optional: false
-  quantity: '1'
-  recipe: 164
-  unit: unit
-- id: 2865
-  ingredient:
-    name: ajo
-    prefix: diente de
-  optional: false
-  quantity: '1'
-  recipe: 164
-  unit: unit
 - id: 2866
   ingredient:
-    name: Miel
+    name: miel
     prefix: ''
   optional: false
   quantity: '1'
@@ -54,7 +14,7 @@ ingredients:
   unit: tablespoon
 - id: 2867
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: al gusto
@@ -76,6 +36,22 @@ ingredients:
   quantity: cantidad necesaria
   recipe: 164
   unit: ml
+- id: 2861
+  ingredient:
+    name: queso fresco batido 0%
+    prefix: ''
+  optional: false
+  quantity: '120'
+  recipe: 164
+  unit: gr
+- id: 2863
+  ingredient:
+    name: chiles chipotles
+    prefix: de una lata con salsa de adobo
+  optional: false
+  quantity: '4'
+  recipe: 164
+  unit: unit
 - id: 2870
   ingredient:
     name: agua
@@ -84,15 +60,39 @@ ingredients:
   quantity: cantidad necesaria
   recipe: 164
   unit: ml
+- id: 2865
+  ingredient:
+    name: ajo
+    prefix: diente de
+  optional: false
+  quantity: '1'
+  recipe: 164
+  unit: unit
+- id: 2862
+  ingredient:
+    name: mayonesa
+    prefix: light
+  optional: false
+  quantity: '120'
+  recipe: 164
+  unit: gr
+- id: 2864
+  ingredient:
+    name: zumo de lima
+    prefix: recién exprimido
+  optional: false
+  quantity: '1'
+  recipe: 164
+  unit: unit
 references:
 - https://www.instagram.com/reel/DUlScQgja6H/
 servings: 2
 status: Draft
 tags:
-- salsa
-- vegetariano
 - picante
+- salsa
 - alto en proteína
+- vegetariano
 - por probar
 title: Salsa chipotle proteica
 updated: '2026-02-24T19:06:43.539182+01:00'

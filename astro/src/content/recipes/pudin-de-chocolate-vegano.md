@@ -4,14 +4,6 @@ created: '2026-10-29T13:07:59.042708+01:00'
 id: 265
 image: /media/pudin_chocolate.png
 ingredients:
-- id: 4946
-  ingredient:
-    name: garbanzos
-    prefix: lata de
-  optional: false
-  quantity: '1'
-  recipe: 265
-  unit: unit
 - id: 4947
   ingredient:
     name: dátiles Medjool
@@ -30,7 +22,7 @@ ingredients:
   unit: gr
 - id: 4949
   ingredient:
-    name: Cacao en polvo
+    name: cacao en polvo
     prefix: ''
   optional: false
   quantity: '45'
@@ -54,7 +46,7 @@ ingredients:
   unit: ml
 - id: 4952
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: '0.25'
@@ -62,20 +54,28 @@ ingredients:
   unit: teaspoon
 - id: 4953
   ingredient:
-    name: Chocolate negro
+    name: chocolate negro
     prefix: ''
   optional: false
   quantity: '45'
   recipe: 265
   unit: gr
+- id: 4946
+  ingredient:
+    name: garbanzos
+    prefix: lata de
+  optional: false
+  quantity: '1'
+  recipe: 265
+  unit: unit
 references:
 - https://youtu.be/wg808UsbcAo
 servings: 4
 status: Tried
 tags:
-- vegetariano
-- postre
 - vegano
+- postre
+- vegetariano
 title: Pudín de chocolate vegano
 updated: '2026-10-30T10:14:32.982899+01:00'
 ---

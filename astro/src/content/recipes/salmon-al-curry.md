@@ -20,14 +20,6 @@ ingredients:
   quantity: '450'
   recipe: 46
   unit: gr
-- id: 5183
-  ingredient:
-    name: ajo
-    prefix: diente de
-  optional: false
-  quantity: '2'
-  recipe: 46
-  unit: unit
 - id: 5184
   ingredient:
     name: jengibre
@@ -76,14 +68,6 @@ ingredients:
   quantity: '1'
   recipe: 46
   unit: unit
-- id: 5190
-  ingredient:
-    name: salmon
-    prefix: filetes de
-  optional: false
-  quantity: '2'
-  recipe: 46
-  unit: unit
 - id: 5191
   ingredient:
     name: curry
@@ -92,14 +76,30 @@ ingredients:
   quantity: '2'
   recipe: 46
   unit: tablespoon
+- id: 5183
+  ingredient:
+    name: ajo
+    prefix: diente de
+  optional: false
+  quantity: '2'
+  recipe: 46
+  unit: unit
+- id: 5190
+  ingredient:
+    name: salmón
+    prefix: filetes de
+  optional: false
+  quantity: '2'
+  recipe: 46
+  unit: unit
 references:
 - https://somethingnutritiousblog.com/coconut-curry-salmon/
 - https://www.instagram.com/reel/CtHEUz3xh2k/
 servings: 2
 status: Tried
 tags:
-- pescado
 - principal
+- pescado
 title: Salmón al curry
 updated: '2026-11-05T23:26:14.657296+01:00'
 ---

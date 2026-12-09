@@ -20,18 +20,18 @@ ingredients:
   quantity: '200'
   recipe: 22
   unit: gr
-- id: 687
-  ingredient:
-    name: vino blanco
-    prefix: vaso de
-  optional: false
-  quantity: '1'
-  recipe: 22
-  unit: unit
 - id: 688
   ingredient:
     name: caldo de verduras
     prefix: pastilla de
+  optional: false
+  quantity: '1'
+  recipe: 22
+  unit: unit
+- id: 687
+  ingredient:
+    name: vino blanco
+    prefix: vaso de
   optional: false
   quantity: '1'
   recipe: 22
@@ -42,9 +42,9 @@ servings: 2
 status: Tried
 tags:
 - pasta
-- principal
 - cena
 - comida
+- principal
 title: Risotto
 updated: '2024-08-09T15:39:07.300017+02:00'
 ---

@@ -20,14 +20,6 @@ ingredients:
   quantity: '1'
   recipe: 49
   unit: tablespoon
-- id: 778
-  ingredient:
-    name: semillas de chia
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 49
-  unit: teaspoon
 - id: 779
   ingredient:
     name: canela
@@ -46,7 +38,7 @@ ingredients:
   unit: unit
 - id: 781
   ingredient:
-    name: Miel
+    name: miel
     prefix: ''
   optional: false
   quantity: '1'
@@ -68,15 +60,23 @@ ingredients:
   quantity: '4'
   recipe: 49
   unit: tablespoon
+- id: 778
+  ingredient:
+    name: semillas de chía
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 49
+  unit: teaspoon
 references:
 - https://www.instagram.com/reel/C14Z313I39u/?igsh=MTE4NDNoejZvYm16dg%3D%3D
 servings: 1
 status: Tried
 tags:
-- dulce
-- desayuno
-- merienda
 - cena
+- desayuno
+- dulce
+- merienda
 title: Overnight Oats - Chocolate
 updated: '2024-08-13T13:48:12.800108+02:00'
 ---

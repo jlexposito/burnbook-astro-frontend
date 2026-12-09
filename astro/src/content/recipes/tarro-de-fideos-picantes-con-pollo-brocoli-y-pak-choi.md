@@ -22,7 +22,7 @@ ingredients:
   unit: tablespoon
 - id: 4991
   ingredient:
-    name: Aceite de chile
+    name: aceite de chile
     prefix: ''
   optional: false
   quantity: '1'
@@ -68,14 +68,6 @@ ingredients:
   quantity: '80'
   recipe: 268
   unit: gr
-- id: 4997
-  ingredient:
-    name: pak choi
-    prefix: ''
-  optional: false
-  quantity: '80'
-  recipe: 268
-  unit: gr
 - id: 4998
   ingredient:
     name: edamame fresco
@@ -108,14 +100,22 @@ ingredients:
   quantity: '1'
   recipe: 268
   unit: unit
+- id: 4997
+  ingredient:
+    name: pak choi
+    prefix: ''
+  optional: false
+  quantity: '80'
+  recipe: 268
+  unit: gr
 references:
 - https://thedoctorskitchen.com/recipes/spicy-chicken-noodle-jar-with-broccoli-and-pak-choy
 servings: 2
 status: Draft
 tags:
 - picante
-- cocina asiática
 - comida
+- cocina asiática
 title: Tarro de Fideos Picantes con Pollo, Brócoli y Pak Choi
 updated: '2026-10-30T12:30:49.340009+01:00'
 ---

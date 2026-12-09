@@ -9,10 +9,10 @@ references:
 servings: 2
 status: Draft
 tags:
-- entrante
-- cocina española
-- aperitivo
 - navidad
+- entrante
+- aperitivo
+- cocina española
 title: Ideas de canapés de Navidad
 updated: '2026-10-31T12:53:00.562375+01:00'
 ---

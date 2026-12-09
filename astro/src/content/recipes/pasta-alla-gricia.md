@@ -22,7 +22,7 @@ ingredients:
   unit: tablespoon
 - id: 2047
   ingredient:
-    name: Guanciale
+    name: guanciale
     prefix: ''
   optional: false
   quantity: '100'
@@ -30,7 +30,7 @@ ingredients:
   unit: gr
 - id: 2048
   ingredient:
-    name: Pimienta negra
+    name: pimienta negra
     prefix: recién molida
   optional: false
   quantity: cantidad necesaria
@@ -41,11 +41,11 @@ references:
 servings: 1
 status: Draft
 tags:
-- pasta
-- principal
-- cocina italiana
 - cena
 - comida
+- pasta
+- cocina italiana
+- principal
 title: Pasta Alla Gricia
 updated: '2026-02-08T16:33:54.773226+01:00'
 ---

@@ -12,22 +12,6 @@ ingredients:
   quantity: '3'
   recipe: 148
   unit: tablespoon
-- id: 2466
-  ingredient:
-    name: cebolla roja
-    prefix: media finamente picada
-  optional: false
-  quantity: '1'
-  recipe: 148
-  unit: unit
-- id: 2467
-  ingredient:
-    name: ajo
-    prefix: finamente picados
-  optional: false
-  quantity: '2'
-  recipe: 148
-  unit: unit
 - id: 2468
   ingredient:
     name: anchoas
@@ -60,36 +44,12 @@ ingredients:
   quantity: '1'
   recipe: 148
   unit: unit
-- id: 2472
-  ingredient:
-    name: tomates
-    prefix: una lata de
-  optional: false
-  quantity: '1'
-  recipe: 148
-  unit: unit
-- id: 2473
-  ingredient:
-    name: sal
-    prefix: una pizca de
-  optional: false
-  quantity: '1'
-  recipe: 148
-  unit: unit
 - id: 2474
   ingredient:
     name: pasta
     prefix: ''
   optional: false
   quantity: suficiente
-  recipe: 148
-  unit: unit
-- id: 2475
-  ingredient:
-    name: atún
-    prefix: una lata de
-  optional: false
-  quantity: '1'
   recipe: 148
   unit: unit
 - id: 2476
@@ -100,6 +60,38 @@ ingredients:
   quantity: '1'
   recipe: 148
   unit: tablespoon
+- id: 2472
+  ingredient:
+    name: tomates
+    prefix: una lata de
+  optional: false
+  quantity: '1'
+  recipe: 148
+  unit: unit
+- id: 2466
+  ingredient:
+    name: cebolla roja
+    prefix: media finamente picada
+  optional: false
+  quantity: '1'
+  recipe: 148
+  unit: unit
+- id: 2467
+  ingredient:
+    name: ajo
+    prefix: finamente picados
+  optional: false
+  quantity: '2'
+  recipe: 148
+  unit: unit
+- id: 2475
+  ingredient:
+    name: atún
+    prefix: una lata de
+  optional: false
+  quantity: '1'
+  recipe: 148
+  unit: unit
 - id: 2477
   ingredient:
     name: perejil
@@ -108,16 +100,24 @@ ingredients:
   quantity: suficiente
   recipe: 148
   unit: unit
+- id: 2473
+  ingredient:
+    name: sal
+    prefix: una pizca de
+  optional: false
+  quantity: '1'
+  recipe: 148
+  unit: unit
 references:
 - https://www.instagram.com/reel/DT0tpRuDTA9/
 servings: 2
 status: Tried
 tags:
+- pasta
 - salsa
 - pescado
-- pasta
-- principal
 - cena
+- principal
 title: Pasta con atún
 updated: '2026-11-05T23:19:24.989373+01:00'
 ---

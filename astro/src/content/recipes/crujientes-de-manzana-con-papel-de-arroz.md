@@ -12,14 +12,6 @@ ingredients:
   quantity: '8'
   recipe: 149
   unit: unit
-- id: 2839
-  ingredient:
-    name: manzanas
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 149
-  unit: unit
 - id: 2840
   ingredient:
     name: canela
@@ -46,21 +38,29 @@ ingredients:
   unit: ml
 - id: 2843
   ingredient:
-    name: Mantequilla
+    name: mantequilla
     prefix: ''
   optional: false
   quantity: '1'
   recipe: 149
   unit: teaspoon
+- id: 2839
+  ingredient:
+    name: manzanas
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 149
+  unit: unit
 references:
 - https://www.instagram.com/reel/DTiBd9ciPQc/
 servings: 2
 status: New
 tags:
-- vegetariano
-- postre
-- freidora de aire
 - merienda
+- freidora de aire
+- postre
+- vegetariano
 title: Crujientes de manzana con papel de arroz
 updated: '2026-02-24T18:56:55.589571+01:00'
 ---

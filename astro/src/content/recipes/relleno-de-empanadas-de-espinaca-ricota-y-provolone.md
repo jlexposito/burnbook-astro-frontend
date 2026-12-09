@@ -4,14 +4,6 @@ created: '2026-02-27T17:00:57.026452+01:00'
 id: 209
 image: null
 ingredients:
-- id: 3765
-  ingredient:
-    name: espinaca
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 209
-  unit: unit
 - id: 3766
   ingredient:
     name: ricota
@@ -28,14 +20,22 @@ ingredients:
   quantity: '1'
   recipe: 209
   unit: unit
+- id: 3765
+  ingredient:
+    name: espinaca
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 209
+  unit: unit
 references:
 - https://www.instagram.com/reel/DOMzsTGj58P/?igsh=MWowMjZkdDlpam01MA==
 servings: 2
 status: Draft
 tags:
-- vegetariano
-- cocina española
 - cena
+- cocina española
+- vegetariano
 - comida
 - por probar
 title: Relleno de empanadas de espinaca, ricota y provolone

@@ -36,14 +36,6 @@ ingredients:
   quantity: '3'
   recipe: 197
   unit: unit
-- id: 3009
-  ingredient:
-    name: rama de canela
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 197
-  unit: unit
 - id: 3010
   ingredient:
     name: cebollas blancas
@@ -102,7 +94,7 @@ ingredients:
   unit: gr
 - id: 3017
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: '1.25'
@@ -134,7 +126,7 @@ ingredients:
   unit: unit
 - id: 3021
   ingredient:
-    name: Anacardos
+    name: anacardos
     prefix: ''
   optional: false
   quantity: '1'
@@ -150,7 +142,7 @@ ingredients:
   unit: tablespoon
 - id: 3023
   ingredient:
-    name: Garam Masala
+    name: garam masala
     prefix: ''
   optional: false
   quantity: '1'
@@ -164,6 +156,14 @@ ingredients:
   quantity: '1'
   recipe: 197
   unit: unit
+- id: 3009
+  ingredient:
+    name: rama de canela
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 197
+  unit: unit
 references:
 - https://www.instagram.com/reel/DTQhnXNDQWT/?igsh=ejM0eTJvZjhqdmEz
 servings: 4
@@ -171,8 +171,8 @@ status: Draft
 tags:
 - picante
 - cocina india
-- principal
 - cena
+- principal
 title: Pollo al curry de cilantro
 updated: '2026-02-26T22:10:00.518961+01:00'
 ---

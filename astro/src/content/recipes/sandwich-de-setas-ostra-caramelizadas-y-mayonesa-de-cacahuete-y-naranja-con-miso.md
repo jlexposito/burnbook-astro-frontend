@@ -52,14 +52,6 @@ ingredients:
   quantity: '1'
   recipe: 240
   unit: teaspoon
-- id: 4436
-  ingredient:
-    name: ajo
-    prefix: fresco rallado
-  optional: true
-  quantity: '2'
-  recipe: 240
-  unit: unit
 - id: 4437
   ingredient:
     name: jengibre en polvo
@@ -76,20 +68,36 @@ ingredients:
   quantity: '1'
   recipe: 240
   unit: teaspoon
-- id: 4439
+- id: 4436
   ingredient:
-    name: mayonesa
-    prefix: ''
-  optional: false
+    name: ajo
+    prefix: fresco rallado
+  optional: true
   quantity: '2'
   recipe: 240
-  unit: tablespoon
+  unit: unit
 - id: 4440
   ingredient:
     name: mantequilla de cacahuete
     prefix: ''
   optional: false
   quantity: '1'
+  recipe: 240
+  unit: tablespoon
+- id: 4443
+  ingredient:
+    name: aceite
+    prefix: para freír
+  optional: false
+  quantity: '1'
+  recipe: 240
+  unit: ''
+- id: 4439
+  ingredient:
+    name: mayonesa
+    prefix: ''
+  optional: false
+  quantity: '2'
   recipe: 240
   unit: tablespoon
 - id: 4441
@@ -108,22 +116,14 @@ ingredients:
   quantity: '1.5'
   recipe: 240
   unit: teaspoon
-- id: 4443
-  ingredient:
-    name: aceite
-    prefix: para freír
-  optional: false
-  quantity: '1'
-  recipe: 240
-  unit: ''
 references:
 - https://www.instagram.com/reel/DViRZ_ijHjN/?igsh=MTNxZjh4NXAwdnQ1bg==
 servings: 2
 status: Draft
 tags:
-- salsa
 - vegetariano
 - cena
+- salsa
 title: Sándwich de Setas Ostra Caramelizadas y Mayonesa de Cacahuete y Naranja con
   Miso
 updated: '2026-03-11T13:18:33.944504+01:00'

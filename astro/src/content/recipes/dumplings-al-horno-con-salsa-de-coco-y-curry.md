@@ -4,14 +4,6 @@ created: '2026-04-15T22:40:44.878554+02:00'
 id: 254
 image: null
 ingredients:
-- id: 4621
-  ingredient:
-    name: leche de coco
-    prefix: entera
-  optional: false
-  quantity: '1'
-  recipe: 254
-  unit: unit
 - id: 4622
   ingredient:
     name: pasta de curry rojo
@@ -20,22 +12,6 @@ ingredients:
   quantity: '2'
   recipe: 254
   unit: tablespoon
-- id: 4623
-  ingredient:
-    name: ajo
-    prefix: picados
-  optional: false
-  quantity: '3'
-  recipe: 254
-  unit: unit
-- id: 4624
-  ingredient:
-    name: jengibre
-    prefix: fresco, picado
-  optional: false
-  quantity: '2'
-  recipe: 254
-  unit: teaspoon
 - id: 4625
   ingredient:
     name: salsa de soja
@@ -47,14 +23,6 @@ ingredients:
 - id: 4626
   ingredient:
     name: salsa de ostras
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 254
-  unit: tablespoon
-- id: 4627
-  ingredient:
-    name: mantequilla de cacahuete
     prefix: ''
   optional: false
   quantity: '1'
@@ -76,22 +44,6 @@ ingredients:
   quantity: '2'
   recipe: 254
   unit: teaspoon
-- id: 4630
-  ingredient:
-    name: lima
-    prefix: zumo de
-  optional: false
-  quantity: '1'
-  recipe: 254
-  unit: unit
-- id: 4631
-  ingredient:
-    name: bok choy
-    prefix: picado
-  optional: false
-  quantity: '4'
-  recipe: 254
-  unit: cup
 - id: 4632
   ingredient:
     name: dumplings
@@ -103,14 +55,6 @@ ingredients:
 - id: 4633
   ingredient:
     name: chili crujiente
-    prefix: ''
-  optional: true
-  quantity: '1'
-  recipe: 254
-  unit: unit
-- id: 4634
-  ingredient:
-    name: cebolletas
     prefix: ''
   optional: true
   quantity: '1'
@@ -132,10 +76,66 @@ ingredients:
   quantity: '1'
   recipe: 254
   unit: unit
+- id: 4624
+  ingredient:
+    name: jengibre
+    prefix: fresco, picado
+  optional: false
+  quantity: '2'
+  recipe: 254
+  unit: teaspoon
+- id: 4621
+  ingredient:
+    name: leche de coco
+    prefix: entera
+  optional: false
+  quantity: '1'
+  recipe: 254
+  unit: unit
+- id: 4623
+  ingredient:
+    name: ajo
+    prefix: picados
+  optional: false
+  quantity: '3'
+  recipe: 254
+  unit: unit
 - id: 4637
   ingredient:
     name: lima
     prefix: para servir
+  optional: true
+  quantity: '1'
+  recipe: 254
+  unit: unit
+- id: 4630
+  ingredient:
+    name: lima
+    prefix: zumo de
+  optional: false
+  quantity: '1'
+  recipe: 254
+  unit: unit
+- id: 4627
+  ingredient:
+    name: mantequilla de cacahuete
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 254
+  unit: tablespoon
+- id: 4631
+  ingredient:
+    name: bok choy
+    prefix: picado
+  optional: false
+  quantity: '4'
+  recipe: 254
+  unit: cup
+- id: 4634
+  ingredient:
+    name: cebolletas
+    prefix: ''
   optional: true
   quantity: '1'
   recipe: 254

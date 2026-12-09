@@ -4,25 +4,9 @@ created: '2026-03-03T19:01:08.434995+01:00'
 id: 230
 image: null
 ingredients:
-- id: 4293
-  ingredient:
-    name: Zanahorias
-    prefix: frescas con sus hojas
-  optional: false
-  quantity: varias
-  recipe: 230
-  unit: unit
-- id: 4294
-  ingredient:
-    name: Aceite de oliva virgen extra
-    prefix: ''
-  optional: false
-  quantity: cantidad necesaria
-  recipe: 230
-  unit: ml
 - id: 4295
   ingredient:
-    name: Vinagre balsámico
+    name: vinagre balsámico
     prefix: ''
   optional: false
   quantity: cantidad generosa
@@ -30,7 +14,7 @@ ingredients:
   unit: ml
 - id: 4296
   ingredient:
-    name: Miel
+    name: miel
     prefix: ''
   optional: false
   quantity: cantidad generosa
@@ -38,18 +22,10 @@ ingredients:
   unit: tablespoon
 - id: 4297
   ingredient:
-    name: Sal
+    name: sal
     prefix: ''
   optional: false
   quantity: cantidad necesaria
-  recipe: 230
-  unit: teaspoon
-- id: 4298
-  ingredient:
-    name: Ajo en polvo
-    prefix: un poco de
-  optional: false
-  quantity: un poco
   recipe: 230
   unit: teaspoon
 - id: 4299
@@ -76,30 +52,6 @@ ingredients:
   quantity: cantidad necesaria
   recipe: 230
   unit: ml
-- id: 4302
-  ingredient:
-    name: Zumo de limón
-    prefix: ''
-  optional: false
-  quantity: al gusto
-  recipe: 230
-  unit: tablespoon
-- id: 4303
-  ingredient:
-    name: Queso Parmesano
-    prefix: rallado
-  optional: true
-  quantity: al gusto
-  recipe: 230
-  unit: gr
-- id: 4304
-  ingredient:
-    name: Queso feta
-    prefix: desmenuzado
-  optional: false
-  quantity: al gusto
-  recipe: 230
-  unit: gr
 - id: 4305
   ingredient:
     name: Semillas de calabaza
@@ -108,6 +60,54 @@ ingredients:
   quantity: al gusto
   recipe: 230
   unit: gr
+- id: 4303
+  ingredient:
+    name: Queso parmesano
+    prefix: rallado
+  optional: true
+  quantity: al gusto
+  recipe: 230
+  unit: gr
+- id: 4293
+  ingredient:
+    name: zanahorias
+    prefix: frescas con sus hojas
+  optional: false
+  quantity: varias
+  recipe: 230
+  unit: unit
+- id: 4302
+  ingredient:
+    name: zumo de limón
+    prefix: ''
+  optional: false
+  quantity: al gusto
+  recipe: 230
+  unit: tablespoon
+- id: 4298
+  ingredient:
+    name: ajo en polvo
+    prefix: un poco de
+  optional: false
+  quantity: un poco
+  recipe: 230
+  unit: teaspoon
+- id: 4304
+  ingredient:
+    name: queso feta
+    prefix: desmenuzado
+  optional: false
+  quantity: al gusto
+  recipe: 230
+  unit: gr
+- id: 4294
+  ingredient:
+    name: aceite de oliva virgen extra
+    prefix: ''
+  optional: false
+  quantity: cantidad necesaria
+  recipe: 230
+  unit: ml
 references:
 - https://www.instagram.com/reel/DVMGXpyDdRh/
 servings: 2

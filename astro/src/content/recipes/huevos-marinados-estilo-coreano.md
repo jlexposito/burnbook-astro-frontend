@@ -20,22 +20,6 @@ ingredients:
   quantity: '3'
   recipe: 253
   unit: unit
-- id: 4613
-  ingredient:
-    name: ajo
-    prefix: dientes de
-  optional: false
-  quantity: '5'
-  recipe: 253
-  unit: unit
-- id: 4614
-  ingredient:
-    name: cebolla
-    prefix: pequeña
-  optional: false
-  quantity: '0.5'
-  recipe: 253
-  unit: unit
 - id: 4615
   ingredient:
     name: jalapeño
@@ -60,14 +44,6 @@ ingredients:
   quantity: '1'
   recipe: 253
   unit: teaspoon
-- id: 4618
-  ingredient:
-    name: miel
-    prefix: ''
-  optional: false
-  quantity: '3'
-  recipe: 253
-  unit: tablespoon
 - id: 4619
   ingredient:
     name: salsa de soja
@@ -84,15 +60,39 @@ ingredients:
   quantity: '75'
   recipe: 253
   unit: ml
+- id: 4613
+  ingredient:
+    name: ajo
+    prefix: dientes de
+  optional: false
+  quantity: '5'
+  recipe: 253
+  unit: unit
+- id: 4614
+  ingredient:
+    name: cebolla
+    prefix: pequeña
+  optional: false
+  quantity: '0.5'
+  recipe: 253
+  unit: unit
+- id: 4618
+  ingredient:
+    name: miel
+    prefix: ''
+  optional: false
+  quantity: '3'
+  recipe: 253
+  unit: tablespoon
 references:
 - https://www.instagram.com/reel/DW3mqnXjTTj/?igsh=MW5iNGRpcDM0cGZ1dg==
 servings: 2
 status: Draft
 tags:
-- vegetariano
-- picante
-- comida
 - cocina coreana
+- vegetariano
+- comida
+- picante
 title: Huevos Marinados Estilo Coreano
 updated: '2026-04-15T17:43:30.784583+02:00'
 ---

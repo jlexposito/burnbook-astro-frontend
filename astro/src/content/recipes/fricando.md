@@ -28,14 +28,6 @@ ingredients:
   quantity: '1'
   recipe: 76
   unit: unit
-- id: 949
-  ingredient:
-    name: zanahorias
-    prefix: ''
-  optional: false
-  quantity: '3'
-  recipe: 76
-  unit: unit
 - id: 950
   ingredient:
     name: apio
@@ -52,26 +44,10 @@ ingredients:
   quantity: '1'
   recipe: 76
   unit: unit
-- id: 952
-  ingredient:
-    name: tomate
-    prefix: rallado al gusto
-  optional: false
-  quantity: '1'
-  recipe: 76
-  unit: unit
 - id: 953
   ingredient:
     name: hoja de laurel
     prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 76
-  unit: unit
-- id: 954
-  ingredient:
-    name: harina
-    prefix: para rebozar la carne
   optional: false
   quantity: '1'
   recipe: 76
@@ -124,6 +100,22 @@ ingredients:
   quantity: '1'
   recipe: 76
   unit: unit
+- id: 954
+  ingredient:
+    name: harina
+    prefix: para rebozar la carne
+  optional: false
+  quantity: '1'
+  recipe: 76
+  unit: unit
+- id: 952
+  ingredient:
+    name: tomate
+    prefix: rallado al gusto
+  optional: false
+  quantity: '1'
+  recipe: 76
+  unit: unit
 - id: 961
   ingredient:
     name: chocolate negro
@@ -132,15 +124,23 @@ ingredients:
   quantity: '1'
   recipe: 76
   unit: unit
+- id: 949
+  ingredient:
+    name: zanahorias
+    prefix: ''
+  optional: false
+  quantity: '3'
+  recipe: 76
+  unit: unit
 references:
 - https://www.instagram.com/reel/DIO_iC0odiW/
 servings: 2
 status: Draft
 tags:
-- principal
-- cocina española
-- cena
 - comida
+- cena
+- cocina española
+- principal
 title: Fricandó
 updated: '2025-12-15T22:57:56.421162+01:00'
 ---
