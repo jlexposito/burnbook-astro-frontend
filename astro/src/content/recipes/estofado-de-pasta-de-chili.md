@@ -4,6 +4,14 @@ created: '2026-02-04T00:13:29.504179+01:00'
 id: 147
 image: null
 ingredients:
+- id: 4220
+  ingredient:
+    name: caldo de pollo
+    prefix: ''
+  optional: false
+  quantity: '3'
+  recipe: 147
+  unit: cup
 - id: 4217
   ingredient:
     name: cebolla amarilla
@@ -20,14 +28,6 @@ ingredients:
   quantity: '113.4'
   recipe: 147
   unit: gr
-- id: 4220
-  ingredient:
-    name: caldo de huesos de pollo
-    prefix: ''
-  optional: false
-  quantity: '3'
-  recipe: 147
-  unit: cup
 - id: 4221
   ingredient:
     name: gochujang (pasta de chili rojo coreana)

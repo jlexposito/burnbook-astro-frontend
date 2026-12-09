@@ -4,6 +4,14 @@ created: '2026-02-26T17:45:40.721100+01:00'
 id: 200
 image: null
 ingredients:
+- id: 2995
+  ingredient:
+    name: caldo de pollo
+    prefix: en polvo
+  optional: false
+  quantity: '1'
+  recipe: 200
+  unit: teaspoon
 - id: 2987
   ingredient:
     name: camarón
@@ -60,14 +68,6 @@ ingredients:
   quantity: '3'
   recipe: 200
   unit: tablespoon
-- id: 2995
-  ingredient:
-    name: caldo de pollo en polvo
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 200
-  unit: teaspoon
 - id: 2996
   ingredient:
     name: azúcar

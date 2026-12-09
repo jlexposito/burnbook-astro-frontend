@@ -4,6 +4,14 @@ created: '2026-01-13T22:50:10.651992+01:00'
 id: 135
 image: null
 ingredients:
+- id: 1751
+  ingredient:
+    name: caldo de pollo
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 135
+  unit: cup
 - id: 1745
   ingredient:
     name: huevos
@@ -44,14 +52,6 @@ ingredients:
   quantity: '1'
   recipe: 135
   unit: teaspoon
-- id: 1751
-  ingredient:
-    name: caldo de huesos
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 135
-  unit: cup
 - id: 1753
   ingredient:
     name: semillas de sésamo tostadas
