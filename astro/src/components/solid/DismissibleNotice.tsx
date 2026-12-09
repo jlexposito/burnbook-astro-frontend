@@ -23,19 +23,30 @@ export default function DismissibleNotice(props: {
     <Show when={!closed()}>
       <div
         class={twMerge(
-          "mb-4 flex items-start gap-3 motion-safe:transition-opacity motion-safe:duration-300",
+          "mb-4 flex items-center gap-3 motion-safe:transition-opacity motion-safe:duration-300",
           props.class,
         )}
         classList={{ "opacity-0": closing() }}
       >
         <div class="grow">{props.children}</div>
+        {/* The "!" beats the global button rule (border and padding) */}
         <button
           type="button"
-          class="-my-1 shrink-0 rounded-sm px-1 text-lg leading-none opacity-70 hover:opacity-100"
+          class="-my-0.5 flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full border-0! p-0! opacity-70 transition hover:bg-current/10 hover:opacity-100 focus-visible:ring-2 focus-visible:ring-current focus-visible:outline-none"
           aria-label="Cerrar aviso"
           onClick={close}
         >
-          ✕
+          <svg
+            viewBox="0 0 16 16"
+            class="size-3.5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 4l8 8M12 4l-8 8" />
+          </svg>
         </button>
       </div>
     </Show>

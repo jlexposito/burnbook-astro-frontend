@@ -4,8 +4,6 @@ import { createSignal, For, onCleanup, onMount } from "solid-js";
 const PHRASES = [
   "Picando cebolla sin llorar…",
   "Contando los dientes de ajo…",
-  "Traduciendo «a pinch» a «una pizca»…",
-  "Saltándome la historia de la abuela del blog…",
   "Precalentando el horno a 180 °C…",
   "Buscando la cucharilla que siempre falta…",
   "Probando la salsa (solo un poquito)…",
@@ -16,12 +14,23 @@ const PHRASES = [
 ];
 const PHRASE_MS = 2800;
 
+/** The phrases in a new random order (Fisher–Yates), for each import. */
+function shuffled(phrases: string[]): string[] {
+  const result = [...phrases];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
 /** A spinner with rotating (silly) phrases, for the import from a link. */
 export default function ImportingIndicator() {
+  const phrases = shuffled(PHRASES);
   const [index, setIndex] = createSignal(0);
   onMount(() => {
     const timer = window.setInterval(
-      () => setIndex((i) => (i + 1) % PHRASES.length),
+      () => setIndex((i) => (i + 1) % phrases.length),
       PHRASE_MS,
     );
     onCleanup(() => window.clearInterval(timer));
@@ -39,7 +48,7 @@ export default function ImportingIndicator() {
       {/* Decorative: not announced, so screen readers hear the status once */}
       {/* Stacked in one grid cell: as tall as the longest, even when wrapped */}
       <p class="grid w-full text-gray-600" aria-hidden="true">
-        <For each={PHRASES}>
+        <For each={phrases}>
           {(phrase, i) => (
             <span
               class="col-start-1 row-start-1 transition-opacity duration-500"

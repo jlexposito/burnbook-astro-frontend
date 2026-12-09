@@ -12,6 +12,12 @@ import {
 import { axiosClient, axiosClientNoIntercept } from "@utils/apiClient";
 import { $tokens } from "@stores/apiStore";
 import { isTokenFresh } from "@utils/auth";
+import {
+  geminiMock,
+  mockGetRecipeImport,
+  mockParseIngredients,
+  mockStartRecipeImport,
+} from "@utils/mockGemini";
 
 export function getRecipes(): Promise<Recipe[] | null> {
   return axiosClient.get("/recipes/");
@@ -163,6 +169,8 @@ export type ParsedIngredient = {
 export function parseIngredients(
   text: string,
 ): Promise<{ status: number; data: unknown }> {
+  // The DEV check first lets production builds drop the mock entirely
+  if (import.meta.env.DEV && geminiMock()) return mockParseIngredients();
   return withSession(async (accessToken) => {
     const response = await axiosClientNoIntercept.post(
       "/ingredients/parse/",
@@ -217,6 +225,8 @@ export function startRecipeImport(
   url: string,
   save: boolean,
 ): Promise<{ status: number; data: unknown }> {
+  const mock = import.meta.env.DEV && geminiMock();
+  if (mock) return mockStartRecipeImport(mock, url, save);
   return withSession(async (accessToken) => {
     const response = await axiosClientNoIntercept.post(
       "/recipes/import/",
@@ -234,6 +244,7 @@ export function startRecipeImport(
 export function getRecipeImport(
   task: string,
 ): Promise<{ status: number; data: unknown }> {
+  if (import.meta.env.DEV && geminiMock()) return mockGetRecipeImport();
   return withSession(async (accessToken) => {
     const response = await axiosClientNoIntercept.get(
       `/recipes/import/${encodeURIComponent(task)}/`,
