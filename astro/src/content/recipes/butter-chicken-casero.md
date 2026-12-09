@@ -126,8 +126,8 @@ ingredients:
   unit: unit
 - id: 3514
   ingredient:
-    name: pechuga de pollo
-    prefix: ''
+    name: pollo
+    prefix: pechuga de
   optional: false
   quantity: '300'
   recipe: 166

@@ -4,6 +4,14 @@ created: '2026-03-13T16:11:14.320582+01:00'
 id: 243
 image: null
 ingredients:
+- id: 4480
+  ingredient:
+    name: pollo
+    prefix: muslos de, Deshuesados
+  optional: false
+  quantity: '3'
+  recipe: 243
+  unit: unit
 - id: 4478
   ingredient:
     name: pimiento
@@ -18,14 +26,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '0.25'
-  recipe: 243
-  unit: unit
-- id: 4480
-  ingredient:
-    name: muslos de pollo
-    prefix: Deshuesados
-  optional: false
-  quantity: '3'
   recipe: 243
   unit: unit
 - id: 4481

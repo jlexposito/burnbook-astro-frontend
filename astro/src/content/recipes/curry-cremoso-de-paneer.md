@@ -4,20 +4,28 @@ created: '2026-02-13T21:25:41.633744+01:00'
 id: 174
 image: null
 ingredients:
-- id: 4066
-  ingredient:
-    name: cardamomos verdes
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 174
-  unit: unit
 - id: 4065
   ingredient:
     name: chile rojo
     prefix: secos
   optional: false
   quantity: '2'
+  recipe: 174
+  unit: unit
+- id: 4063
+  ingredient:
+    name: cardamomo
+    prefix: negro
+  optional: false
+  quantity: '1'
+  recipe: 174
+  unit: unit
+- id: 4066
+  ingredient:
+    name: cardamomo
+    prefix: ''
+  optional: false
+  quantity: '1'
   recipe: 174
   unit: unit
 - id: 4050
@@ -98,14 +106,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: 2-3
-  recipe: 174
-  unit: unit
-- id: 4063
-  ingredient:
-    name: cardamomo negro
-    prefix: ''
-  optional: false
-  quantity: '1'
   recipe: 174
   unit: unit
 - id: 4069

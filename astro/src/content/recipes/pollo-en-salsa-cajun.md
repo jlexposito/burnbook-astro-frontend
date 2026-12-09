@@ -28,6 +28,14 @@ ingredients:
   quantity: '100'
   recipe: 61
   unit: gr
+- id: 4154
+  ingredient:
+    name: pollo
+    prefix: pechuga de
+  optional: false
+  quantity: '600'
+  recipe: 61
+  unit: gr
 - id: 4150
   ingredient:
     name: nata líquida
@@ -52,14 +60,6 @@ ingredients:
   quantity: '1'
   recipe: 61
   unit: unit
-- id: 4154
-  ingredient:
-    name: pechuga de pollo
-    prefix: ''
-  optional: false
-  quantity: '600'
-  recipe: 61
-  unit: gr
 - id: 4155
   ingredient:
     name: arroz arborio

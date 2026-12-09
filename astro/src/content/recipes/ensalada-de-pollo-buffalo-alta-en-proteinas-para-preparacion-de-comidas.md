@@ -44,14 +44,6 @@ ingredients:
   quantity: '3'
   recipe: 134
   unit: tablespoon
-- id: 4196
-  ingredient:
-    name: pechuga de pollo
-    prefix: sellado
-  optional: false
-  quantity: '900'
-  recipe: 134
-  unit: gr
 - id: 4203
   ingredient:
     name: eneldo
@@ -66,6 +58,14 @@ ingredients:
     prefix: escurridos y enjuagados
   optional: false
   quantity: '800'
+  recipe: 134
+  unit: gr
+- id: 4196
+  ingredient:
+    name: pollo
+    prefix: pechuga de, sellado
+  optional: false
+  quantity: '900'
   recipe: 134
   unit: gr
 - id: 4202

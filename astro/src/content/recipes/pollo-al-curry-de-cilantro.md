@@ -60,14 +60,6 @@ ingredients:
   quantity: '1'
   recipe: 197
   unit: teaspoon
-- id: 3016
-  ingredient:
-    name: Contramuslos de pollo
-    prefix: ''
-  optional: false
-  quantity: '800'
-  recipe: 197
-  unit: gr
 - id: 3017
   ingredient:
     name: sal
@@ -116,6 +108,14 @@ ingredients:
   quantity: '2'
   recipe: 197
   unit: teaspoon
+- id: 3016
+  ingredient:
+    name: pollo
+    prefix: Contramuslos de
+  optional: false
+  quantity: '800'
+  recipe: 197
+  unit: gr
 - id: 3020
   ingredient:
     name: menta fresca

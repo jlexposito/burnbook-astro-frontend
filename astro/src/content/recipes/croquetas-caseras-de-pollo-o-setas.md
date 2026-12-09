@@ -20,6 +20,14 @@ ingredients:
   quantity: '4'
   recipe: 30
   unit: unit
+- id: 440
+  ingredient:
+    name: pollo
+    prefix: pechuga de
+  optional: false
+  quantity: '4'
+  recipe: 30
+  unit: unit
 - id: 435
   ingredient:
     name: sal
@@ -52,14 +60,6 @@ ingredients:
   quantity: '340'
   recipe: 30
   unit: gr
-- id: 440
-  ingredient:
-    name: pechuga de pollo
-    prefix: ''
-  optional: false
-  quantity: '4'
-  recipe: 30
-  unit: unit
 - id: 441
   ingredient:
     name: Setas

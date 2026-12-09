@@ -108,14 +108,6 @@ ingredients:
   quantity: '2'
   recipe: 246
   unit: unit
-- id: 4544
-  ingredient:
-    name: cardamomos verdes
-    prefix: ''
-  optional: false
-  quantity: '3'
-  recipe: 246
-  unit: unit
 - id: 4545
   ingredient:
     name: anís estrellado
@@ -212,6 +204,14 @@ ingredients:
   quantity: '1'
   recipe: 246
   unit: unit
+- id: 4544
+  ingredient:
+    name: cardamomo
+    prefix: ''
+  optional: false
+  quantity: '3'
+  recipe: 246
+  unit: unit
 - id: 4560
   ingredient:
     name: azúcar de palma (jaggery) en polvo
@@ -278,8 +278,8 @@ ingredients:
   unit: unit
 - id: 4543
   ingredient:
-    name: cardamomo negro
-    prefix: ''
+    name: cardamomo
+    prefix: negro
   optional: false
   quantity: '1'
   recipe: 246

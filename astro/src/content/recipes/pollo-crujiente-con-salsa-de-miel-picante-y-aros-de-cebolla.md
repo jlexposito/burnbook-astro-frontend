@@ -28,14 +28,6 @@ ingredients:
   quantity: '1'
   recipe: 89
   unit: teaspoon
-- id: 3326
-  ingredient:
-    name: Contramuslos de pollo
-    prefix: ''
-  optional: false
-  quantity: '4'
-  recipe: 89
-  unit: unit
 - id: 3327
   ingredient:
     name: Suero de leche
@@ -108,6 +100,14 @@ ingredients:
   quantity: '1'
   recipe: 89
   unit: tablespoon
+- id: 3326
+  ingredient:
+    name: pollo
+    prefix: Contramuslos de
+  optional: false
+  quantity: '4'
+  recipe: 89
+  unit: unit
 references:
 - https://www.instagram.com/reel/DQKhA37gEGR/
 servings: 4

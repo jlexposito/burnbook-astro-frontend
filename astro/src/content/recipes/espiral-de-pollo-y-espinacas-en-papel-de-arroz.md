@@ -36,14 +36,6 @@ ingredients:
   quantity: '1'
   recipe: 228
   unit: teaspoon
-- id: 4278
-  ingredient:
-    name: pechuga de pollo
-    prefix: desmenuzada
-  optional: false
-  quantity: '125'
-  recipe: 228
-  unit: gr
 - id: 4279
   ingredient:
     name: eneldo
@@ -52,6 +44,14 @@ ingredients:
   quantity: '1'
   recipe: 228
   unit: teaspoon
+- id: 4278
+  ingredient:
+    name: pollo
+    prefix: pechuga de, desmenuzada
+  optional: false
+  quantity: '125'
+  recipe: 228
+  unit: gr
 - id: 4283
   ingredient:
     name: semillas de sésamo

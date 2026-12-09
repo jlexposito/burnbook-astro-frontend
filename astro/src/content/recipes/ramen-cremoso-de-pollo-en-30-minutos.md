@@ -70,8 +70,8 @@ ingredients:
   unit: unit
 - id: 1752
   ingredient:
-    name: pechuga de pollo
-    prefix: ''
+    name: pollo
+    prefix: pechuga de
   optional: false
   quantity: '1'
   recipe: 135
