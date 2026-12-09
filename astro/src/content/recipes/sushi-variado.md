@@ -20,14 +20,6 @@ ingredients:
   quantity: '400'
   recipe: 29
   unit: ml
-- id: 3563
-  ingredient:
-    name: vinagre para arroz
-    prefix: ''
-  optional: false
-  quantity: '53'
-  recipe: 29
-  unit: ml
 - id: 3564
   ingredient:
     name: azúcar
@@ -60,6 +52,14 @@ ingredients:
   quantity: '4'
   recipe: 29
   unit: unit
+- id: 3563
+  ingredient:
+    name: vinagre de arroz
+    prefix: ''
+  optional: false
+  quantity: '53'
+  recipe: 29
+  unit: ml
 - id: 3568
   ingredient:
     name: masago

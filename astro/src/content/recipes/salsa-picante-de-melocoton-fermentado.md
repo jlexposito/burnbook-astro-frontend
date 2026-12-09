@@ -20,6 +20,14 @@ ingredients:
   quantity: '200'
   recipe: 227
   unit: gr
+- id: 4271
+  ingredient:
+    name: vinagre de manzana
+    prefix: ''
+  optional: false
+  quantity: '20'
+  recipe: 227
+  unit: gr
 - id: 4264
   ingredient:
     name: chiles variados
@@ -58,14 +66,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: 2% del peso total
-  recipe: 227
-  unit: gr
-- id: 4271
-  ingredient:
-    name: vinagre de sidra de manzana
-    prefix: ''
-  optional: false
-  quantity: '20'
   recipe: 227
   unit: gr
 - id: 4272

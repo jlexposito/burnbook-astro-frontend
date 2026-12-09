@@ -44,14 +44,6 @@ ingredients:
   quantity: '1'
   recipe: 190
   unit: unit
-- id: 2401
-  ingredient:
-    name: vinagre de sidra de manzana
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 190
-  unit: tablespoon
 - id: 2402
   ingredient:
     name: comino
@@ -92,6 +84,14 @@ ingredients:
   quantity: '2'
   recipe: 190
   unit: unit
+- id: 2401
+  ingredient:
+    name: vinagre de manzana
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 190
+  unit: tablespoon
 - id: 2404
   ingredient:
     name: cilantro
