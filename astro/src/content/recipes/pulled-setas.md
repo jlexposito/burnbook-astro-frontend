@@ -4,6 +4,14 @@ created: '2026-02-26T22:33:44.845781+01:00'
 id: 205
 image: /media/pulled_setas.jpg
 ingredients:
+- id: 4251
+  ingredient:
+    name: chiles
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 205
+  unit: teaspoon
 - id: 4245
   ingredient:
     name: setas Cardo
@@ -36,14 +44,6 @@ ingredients:
   quantity: '2'
   recipe: 205
   unit: tablespoon
-- id: 4251
-  ingredient:
-    name: chile en polvo
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 205
-  unit: teaspoon
 - id: 4253
   ingredient:
     name: caldo

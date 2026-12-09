@@ -102,7 +102,7 @@ ingredients:
   unit: unit
 - id: 944
   ingredient:
-    name: chile
+    name: chiles
     prefix: aceite de
   optional: false
   quantity: '1'

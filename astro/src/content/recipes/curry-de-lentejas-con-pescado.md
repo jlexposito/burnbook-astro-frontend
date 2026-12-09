@@ -4,6 +4,14 @@ created: '2026-10-30T19:11:08.323900+01:00'
 id: 271
 image: null
 ingredients:
+- id: 5031
+  ingredient:
+    name: chiles
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 271
+  unit: teaspoon
 - id: 5028
   ingredient:
     name: tomates
@@ -28,14 +36,6 @@ ingredients:
   quantity: 2-3
   recipe: 271
   unit: unit
-- id: 5031
-  ingredient:
-    name: chile
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 271
-  unit: teaspoon
 - id: 5032
   ingredient:
     name: cebolla

@@ -12,6 +12,14 @@ ingredients:
   quantity: '2'
   recipe: 263
   unit: tablespoon
+- id: 5155
+  ingredient:
+    name: chiles verdes
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 263
+  unit: unit
 - id: 5147
   ingredient:
     name: jengibre
@@ -76,14 +84,6 @@ ingredients:
   quantity: '0.5'
   recipe: 263
   unit: cup
-- id: 5155
-  ingredient:
-    name: chile verde
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 263
-  unit: unit
 - id: 5156
   ingredient:
     name: caldo de pescado

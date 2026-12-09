@@ -12,6 +12,14 @@ ingredients:
   quantity: '1'
   recipe: 206
   unit: tablespoon
+- id: 3222
+  ingredient:
+    name: chiles verdes
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 206
+  unit: unit
 - id: 3208
   ingredient:
     name: ajo
@@ -114,14 +122,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: ½
-  recipe: 206
-  unit: unit
-- id: 3222
-  ingredient:
-    name: chile verde
-    prefix: ''
-  optional: false
-  quantity: '1'
   recipe: 206
   unit: unit
 - id: 3223

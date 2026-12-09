@@ -142,7 +142,7 @@ ingredients:
   unit: unit
 - id: 2405
   ingredient:
-    name: chile
+    name: chiles
     prefix: molido
   optional: false
   quantity: '1'

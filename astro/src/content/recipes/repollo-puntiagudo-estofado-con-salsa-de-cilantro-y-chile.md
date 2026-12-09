@@ -118,7 +118,7 @@ ingredients:
   unit: unit
 - id: 3846
   ingredient:
-    name: chile
+    name: chiles
     prefix: pequeño
   optional: false
   quantity: '1'

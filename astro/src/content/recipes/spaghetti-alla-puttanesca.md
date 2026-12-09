@@ -12,6 +12,14 @@ ingredients:
   quantity: '1'
   recipe: 165
   unit: unit
+- id: 3542
+  ingredient:
+    name: chiles
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 165
+  unit: unit
 - id: 3538
   ingredient:
     name: tonnarelli o espagueti
@@ -36,14 +44,6 @@ ingredients:
   quantity: '4'
   recipe: 165
   unit: teaspoon
-- id: 3542
-  ingredient:
-    name: chile
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 165
-  unit: unit
 - id: 3543
   ingredient:
     name: perejil

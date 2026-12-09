@@ -132,14 +132,6 @@ ingredients:
   quantity: '30'
   recipe: 245
   unit: gr
-- id: 4520
-  ingredient:
-    name: chile Kashmiri en polvo
-    prefix: ''
-  optional: false
-  quantity: '1.5'
-  recipe: 245
-  unit: teaspoon
 - id: 4521
   ingredient:
     name: cúrcuma
@@ -154,6 +146,14 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '0.25'
+  recipe: 245
+  unit: teaspoon
+- id: 4520
+  ingredient:
+    name: chiles
+    prefix: ''
+  optional: false
+  quantity: '1.5'
   recipe: 245
   unit: teaspoon
 - id: 4524

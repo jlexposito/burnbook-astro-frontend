@@ -4,6 +4,14 @@ created: '2026-02-18T14:10:44.829300+01:00'
 id: 181
 image: null
 ingredients:
+- id: 2306
+  ingredient:
+    name: chiles
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 181
+  unit: teaspoon
 - id: 2299
   ingredient:
     name: berenjenas
@@ -47,14 +55,6 @@ ingredients:
 - id: 2305
   ingredient:
     name: cilantro en polvo
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 181
-  unit: teaspoon
-- id: 2306
-  ingredient:
-    name: chile en polvo
     prefix: ''
   optional: false
   quantity: '1'

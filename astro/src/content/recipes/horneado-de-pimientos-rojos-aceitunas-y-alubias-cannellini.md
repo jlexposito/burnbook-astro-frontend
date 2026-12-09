@@ -4,6 +4,14 @@ created: '2026-10-27T23:46:19.876457+01:00'
 id: 261
 image: /media/redpepper_cannellini.png
 ingredients:
+- id: 4862
+  ingredient:
+    name: chiles
+    prefix: ''
+  optional: false
+  quantity: 0.5-2
+  recipe: 261
+  unit: teaspoon
 - id: 4858
   ingredient:
     name: passata
@@ -28,14 +36,6 @@ ingredients:
   quantity: '50'
   recipe: 261
   unit: gr
-- id: 4862
-  ingredient:
-    name: chile en polvo
-    prefix: ''
-  optional: false
-  quantity: 0.5-2
-  recipe: 261
-  unit: teaspoon
 - id: 4863
   ingredient:
     name: alubias cannellini

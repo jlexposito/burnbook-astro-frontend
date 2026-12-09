@@ -20,6 +20,14 @@ ingredients:
   quantity: '2'
   recipe: 166
   unit: tablespoon
+- id: 3522
+  ingredient:
+    name: chiles
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 166
+  unit: teaspoon
 - id: 3520
   ingredient:
     name: cúrcuma
@@ -31,14 +39,6 @@ ingredients:
 - id: 3521
   ingredient:
     name: pimentón
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 166
-  unit: teaspoon
-- id: 3522
-  ingredient:
-    name: chile en polvo
     prefix: ''
   optional: false
   quantity: '1'

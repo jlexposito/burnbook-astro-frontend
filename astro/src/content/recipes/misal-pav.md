@@ -4,6 +4,14 @@ created: '2026-03-15T17:08:54.726299+01:00'
 id: 246
 image: null
 ingredients:
+- id: 4555
+  ingredient:
+    name: chiles
+    prefix: ''
+  optional: false
+  quantity: '1.5'
+  recipe: 246
+  unit: teaspoon
 - id: 4531
   ingredient:
     name: semillas de sésamo
@@ -172,14 +180,6 @@ ingredients:
   quantity: '30'
   recipe: 246
   unit: gr
-- id: 4555
-  ingredient:
-    name: chile en polvo Kashmiri
-    prefix: ''
-  optional: false
-  quantity: '1.5'
-  recipe: 246
-  unit: teaspoon
 - id: 4556
   ingredient:
     name: cúrcuma
