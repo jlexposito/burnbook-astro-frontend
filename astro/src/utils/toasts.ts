@@ -2,7 +2,7 @@
 // apart from the page. Plain DOM, so any page can show one without a
 // framework island; BaseLayout shows the one left by showToastAfterNavigation.
 
-export type ToastKind = "success" | "error";
+export type ToastKind = "success" | "info" | "error";
 
 const SUCCESS_MS = 6000; // errors stay until closed
 const FADE_MS = 300;
@@ -11,6 +11,7 @@ const PENDING_KEY = "pendingToast";
 const HIDDEN = ["translate-y-2", "opacity-0"];
 const ICONS: Record<ToastKind, string> = {
   success: '<path d="M3.5 8.5l3 3 6-7" />',
+  info: '<path d="M8 7v5M8 4h.01" />',
   error: '<path d="M8 4v5M8 12h.01" />',
 };
 const CLOSE_ICON =
@@ -39,13 +40,22 @@ export function showToast(text: string, kind: ToastKind = "success"): number {
   card.setAttribute("role", error ? "alert" : "status");
   card.className = [
     "pointer-events-auto flex w-full items-start gap-3 rounded-lg border-l-4 bg-white px-4 py-3 shadow-lg ring-1 ring-black/5 motion-safe:transition motion-safe:duration-300 sm:w-96",
-    error ? "border-red-500 text-red-800" : "border-green-600 text-green-900",
+    {
+      success: "border-green-600 text-green-900",
+      info: "border-primary text-primary",
+      error: "border-red-500 text-red-800",
+    }[kind],
     ...HIDDEN,
   ].join(" ");
 
   const icon = document.createElement("span");
   icon.setAttribute("aria-hidden", "true");
-  icon.className = `mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full text-white ${error ? "bg-red-500" : "bg-green-600"}`;
+  const iconColor = {
+    success: "bg-green-600",
+    info: "bg-primary",
+    error: "bg-red-500",
+  }[kind];
+  icon.className = `mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full text-white ${iconColor}`;
   icon.innerHTML = `<svg viewBox="0 0 16 16" class="size-3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${ICONS[kind]}</svg>`;
 
   const message = document.createElement("p");
@@ -103,5 +113,10 @@ export function showPendingToast(): void {
     return;
   }
   if (pending && typeof pending.text === "string")
-    showToast(pending.text, pending.kind === "error" ? "error" : "success");
+    showToast(
+      pending.text,
+      pending.kind === "error" || pending.kind === "info"
+        ? pending.kind
+        : "success",
+    );
 }

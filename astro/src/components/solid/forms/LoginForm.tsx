@@ -6,6 +6,7 @@ import { type LoginResult } from "@utils/interfaces";
 
 import { doLogin } from "@utils/api";
 import { safeRedirectPath } from "@utils/auth";
+import { showToastAfterNavigation } from "@utils/toasts";
 
 // Cloudflare blocks repeated logins (rate limit) with a 429 that has no CORS
 // headers, so the browser can't read it: it looks like no answer at all.
@@ -33,6 +34,7 @@ export default function LoginForm() {
     res
       .then((res) => {
         updateTokens(res.data);
+        showToastAfterNavigation("Sesión iniciada.");
         // Back to the page that asked for the login (this site only)
         const next = new URLSearchParams(window.location.search).get("next");
         window.location.replace(safeRedirectPath(next, window.location.origin));

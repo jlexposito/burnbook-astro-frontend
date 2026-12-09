@@ -29,6 +29,7 @@ import {
   type PlannerRecipe,
 } from "@utils/planner";
 import { copyText } from "@utils/clipboard";
+import { showToast } from "@utils/toasts";
 import TextSizeControl from "@solidcomponents/TextSizeControl";
 
 export const PLANNER_DATA_PATH = "/planner-data.json";
@@ -93,12 +94,18 @@ export default function PlannerPage() {
   const copyList = async () => {
     const ok = await copyText(shoppingListText(groups(), checked()));
     setCopyState(ok ? "copied" : "failed");
+    if (!ok)
+      showToast(
+        "No se ha podido copiar la lista. Selecciónala y cópiala a mano.",
+        "error",
+      );
     setTimeout(() => setCopyState(""), 2500);
   };
   const emptyPlan = () => {
     if (confirm("¿Quitar todas las recetas del plan?")) {
       clearPlan();
       goToRecipes();
+      showToast("Plan vaciado.", "info");
     }
   };
 
@@ -264,11 +271,6 @@ export default function PlannerPage() {
               </button>
             </div>
           </div>
-          <Show when={copyState() === "failed"}>
-            <p class="errors mb-2" role="alert">
-              No se ha podido copiar la lista. Selecciónala y cópiala a mano.
-            </p>
-          </Show>
           <p class="mb-6 text-gray-700">
             Para{" "}
             {planned()
