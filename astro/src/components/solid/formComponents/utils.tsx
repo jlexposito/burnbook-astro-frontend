@@ -78,3 +78,15 @@ export const formatOptions = (item: any, type: "option" | "value") => {
   const value = item?.value;
   return value ? value : label;
 };
+
+/**
+ * The form's current contents as a string, to tell whether anything changed
+ * (a chosen file counts by name and size).
+ */
+export const serializeForm = (form: HTMLFormElement): string =>
+  JSON.stringify(
+    [...new FormData(form)].map(([name, value]) => [
+      name,
+      typeof value === "string" ? value : `${value.name}:${value.size}`,
+    ]),
+  );

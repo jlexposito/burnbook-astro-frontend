@@ -7,6 +7,8 @@ import {
   For,
   Index,
   type JSX,
+  onCleanup,
+  onMount,
   Show,
 } from "solid-js";
 import { isServer } from "solid-js/web";
@@ -16,6 +18,7 @@ import { type referenceFormValue } from "@utils/interfaces";
 import {
   removeElement,
   createOptionsArray,
+  serializeForm,
 } from "@solidcomponents/formComponents/utils";
 
 // Components
@@ -214,9 +217,30 @@ export default function RecipeForm(props: {
     }, 2000);
   };
 
+  // Warn before leaving with unsaved changes. The snapshot is taken the first
+  // time the user clicks or focuses inside the form, before any change.
+  let formElement!: HTMLFormElement;
+  let initialContents: string | undefined;
+  const takeSnapshot = (): void => {
+    initialContents ??= serializeForm(formElement);
+  };
+  const warnIfUnsaved = (event: BeforeUnloadEvent): void => {
+    if (initialContents === undefined || saveState() === "saved") return;
+    if (serializeForm(formElement) === initialContents) return;
+    event.preventDefault();
+    event.returnValue = ""; // older browsers need this to show the prompt
+  };
+  onMount(() => window.addEventListener("beforeunload", warnIfUnsaved));
+  onCleanup(() => {
+    if (!isServer) window.removeEventListener("beforeunload", warnIfUnsaved);
+  });
+
   return (
     <>
       <form
+        ref={formElement}
+        onFocusIn={takeSnapshot}
+        onPointerDown={takeSnapshot}
         id="new-recipe"
         class="space-y-4 md:space-y-6"
         method="post"
