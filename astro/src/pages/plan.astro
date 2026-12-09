@@ -1,0 +1,22 @@
+---
+import Layout from "@layouts/BaseLayout.astro";
+import PlannerPage, {
+  PLANNER_DATA_PATH,
+} from "@solidcomponents/planner/PlannerPage";
+---
+
+<Layout
+  pagename="plan"
+  title="Plan y lista de la compra"
+  description="Las recetas elegidas, sus raciones y la lista de la compra."
+  noindex
+>
+  <link
+    slot="preload"
+    rel="preload"
+    href={PLANNER_DATA_PATH}
+    as="fetch"
+    crossorigin="anonymous"
+  />
+  <PlannerPage client:only="solid-js" />
+</Layout>

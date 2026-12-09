@@ -1,0 +1,300 @@
+import { useStore } from "@nanostores/solid";
+import {
+  createMemo,
+  createResource,
+  createSignal,
+  For,
+  Match,
+  onCleanup,
+  onMount,
+  Show,
+  Switch,
+} from "solid-js";
+
+import {
+  $plan,
+  $planChecked,
+  clearPlan,
+  removeFromPlan,
+  setPlanServings,
+  togglePlanChecked,
+} from "@stores/plannerStore";
+import {
+  groupIngredients,
+  MAX_SERVINGS,
+  MIN_SERVINGS,
+  planRecipes,
+  recipeLines,
+  shoppingListText,
+  type PlannerRecipe,
+} from "@utils/planner";
+
+export const PLANNER_DATA_PATH = "/planner-data.json";
+// The confirmed shopping list is at /plan#lista (back and reload keep it)
+const LIST_HASH = "#lista";
+
+async function fetchRecipes(): Promise<PlannerRecipe[]> {
+  const response = await fetch(PLANNER_DATA_PATH);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.json();
+}
+
+function OptionalBadge() {
+  return (
+    <span class="ml-2 rounded-sm bg-secondary/50 px-1.5 py-0.5 text-xs font-semibold text-primary">
+      opcional
+    </span>
+  );
+}
+
+export default function PlannerPage() {
+  const plan = useStore($plan);
+  const checked = useStore($planChecked);
+  const [recipes] = createResource(fetchRecipes);
+  const [showList, setShowList] = createSignal(false);
+  const [copied, setCopied] = createSignal(false);
+
+  onMount(() => {
+    const sync = () => setShowList(window.location.hash === LIST_HASH);
+    sync();
+    window.addEventListener("hashchange", sync);
+    onCleanup(() => window.removeEventListener("hashchange", sync));
+  });
+
+  const planned = createMemo(() => planRecipes(plan(), recipes() ?? []));
+  const groups = createMemo(() => groupIngredients(planned()));
+
+  const goToList = () => {
+    window.location.hash = LIST_HASH;
+    window.scrollTo(0, 0);
+  };
+  const goToRecipes = () => {
+    history.pushState(null, "", window.location.pathname);
+    setShowList(false);
+    window.scrollTo(0, 0);
+  };
+  const copyList = async () => {
+    try {
+      await navigator.clipboard.writeText(shoppingListText(groups()));
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard refused: nothing to do, the list is on screen
+    }
+  };
+  const emptyPlan = () => {
+    if (confirm("¿Quitar todas las recetas del plan?")) {
+      clearPlan();
+      goToRecipes();
+    }
+  };
+
+  return (
+    <div class="mx-auto max-w-3xl px-4 py-6">
+      <Switch>
+        <Match when={recipes.error}>
+          <p class="errors" role="alert">
+            No se han podido cargar las recetas. Recarga la página para volver a
+            intentarlo.
+          </p>
+        </Match>
+        <Match when={recipes.loading}>
+          <p class="text-primary">Cargando el plan…</p>
+        </Match>
+        <Match when={planned().length === 0}>
+          <h1 class="mb-4 text-3xl font-bold text-primary">Plan</h1>
+          <p class="mb-6 text-lg">
+            Aún no has elegido recetas. En la página principal, pulsa
+            «Planificar» y añade las que quieras cocinar.
+          </p>
+          <a href="/" class="toolbar-button inline-flex">
+            <span aria-hidden="true">←</span>
+            <span>Elegir recetas</span>
+          </a>
+        </Match>
+
+        {/* Step 1: the recipes, their servings and their ingredients */}
+        <Match when={!showList()}>
+          <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <h1 class="text-3xl font-bold text-primary">Plan</h1>
+            <a href="/" class="toolbar-button">
+              <span aria-hidden="true">+</span>
+              <span>Añadir recetas</span>
+            </a>
+          </div>
+
+          <ul class="space-y-4">
+            <For each={planned()}>
+              {({ recipe, servings }) => (
+                <li class="rounded-lg border-2 border-secondary-dark/40 bg-white p-4 shadow-sm">
+                  <div class="flex flex-wrap items-center justify-between gap-3">
+                    <h2 class="text-xl font-bold">
+                      <a
+                        href={`/recipes/${recipe.slug}`}
+                        class="text-primary hover:underline"
+                      >
+                        {recipe.title}
+                      </a>
+                    </h2>
+                    <div class="flex items-center gap-3">
+                      <div
+                        class="toolbar-group"
+                        role="group"
+                        aria-label={`Raciones de «${recipe.title}»`}
+                      >
+                        <button
+                          type="button"
+                          class="toolbar-segment text-lg"
+                          aria-label="Una ración menos"
+                          disabled={servings <= MIN_SERVINGS}
+                          onClick={() =>
+                            setPlanServings(recipe.slug, servings - 1)
+                          }
+                        >
+                          −
+                        </button>
+                        <span
+                          class="min-w-24 text-center text-sm font-semibold text-primary"
+                          aria-live="polite"
+                        >
+                          {servings} {servings === 1 ? "ración" : "raciones"}
+                        </span>
+                        <button
+                          type="button"
+                          class="toolbar-segment text-lg"
+                          aria-label="Una ración más"
+                          disabled={servings >= MAX_SERVINGS}
+                          onClick={() =>
+                            setPlanServings(recipe.slug, servings + 1)
+                          }
+                        >
+                          +
+                        </button>
+                      </div>
+                      <button
+                        type="button"
+                        class="toolbar-button"
+                        aria-label={`Quitar «${recipe.title}» del plan`}
+                        title="Quitar del plan"
+                        onClick={() => removeFromPlan(recipe.slug)}
+                      >
+                        <span aria-hidden="true">✕</span>
+                      </button>
+                    </div>
+                  </div>
+                  <ul class="mt-3 space-y-1">
+                    <For each={recipeLines(recipe, servings)}>
+                      {(line) => (
+                        <li class={line.optional ? "text-gray-600" : ""}>
+                          {line.text}
+                          <Show when={line.optional}>
+                            <OptionalBadge />
+                          </Show>
+                        </li>
+                      )}
+                    </For>
+                  </ul>
+                </li>
+              )}
+            </For>
+          </ul>
+
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+            <button type="button" class="toolbar-button" onClick={emptyPlan}>
+              Vaciar plan
+            </button>
+            <button
+              type="button"
+              class="toolbar-button border-primary! bg-primary! text-white! hover:bg-primary-accent!"
+              onClick={goToList}
+            >
+              <span>Confirmar: lista de la compra</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </Match>
+
+        {/* Step 2: the shopping list, grouped by ingredient */}
+        <Match when={showList()}>
+          <div class="mb-2 flex flex-wrap items-center justify-between gap-3">
+            <h1 class="text-3xl font-bold text-primary">Lista de la compra</h1>
+            <button type="button" class="toolbar-button" onClick={copyList}>
+              <span>{copied() ? "Copiada" : "Copiar lista"}</span>
+            </button>
+          </div>
+          <p class="mb-6 text-gray-700">
+            Para{" "}
+            {planned()
+              .map(
+                ({ recipe, servings }) =>
+                  `${recipe.title} (${servings} ${servings === 1 ? "ración" : "raciones"})`,
+              )
+              .join(", ")}
+            .
+          </p>
+
+          <ul class="divide-y divide-secondary-dark/40 rounded-lg border-2 border-secondary-dark/40 bg-white">
+            <For each={groups()}>
+              {(group) => {
+                const id = `plan-item-${group.key.replace(/[^a-z0-9]+/g, "-")}`;
+                const isChecked = () => checked().includes(group.key);
+                return (
+                  <li class="p-4">
+                    <label
+                      for={id}
+                      class="flex cursor-pointer items-start gap-3"
+                    >
+                      <input
+                        id={id}
+                        type="checkbox"
+                        class="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-primary"
+                        checked={isChecked()}
+                        onChange={() => togglePlanChecked(group.key)}
+                      />
+                      <span
+                        class={isChecked() ? "line-through opacity-60" : ""}
+                      >
+                        <span class="text-lg font-semibold">{group.name}</span>
+                        <Show when={group.total.length}>
+                          <span class="text-lg">
+                            : {group.total.join(" + ")}
+                          </span>
+                        </Show>
+                        <Show when={group.optionalTotal.length}>
+                          <span class="text-gray-600">
+                            {group.total.length ? " · " : ": "}
+                            opcional {group.optionalTotal.join(" + ")}
+                          </span>
+                        </Show>
+                      </span>
+                    </label>
+                    <ul class="mt-1 ml-8 space-y-0.5 text-sm text-gray-700">
+                      <For each={group.sources}>
+                        {(source) => (
+                          <li>
+                            <span class="font-medium">{source.title}:</span>{" "}
+                            {source.text}
+                            <Show when={source.optional}>
+                              <OptionalBadge />
+                            </Show>
+                          </li>
+                        )}
+                      </For>
+                    </ul>
+                  </li>
+                );
+              }}
+            </For>
+          </ul>
+
+          <div class="mt-6">
+            <button type="button" class="toolbar-button" onClick={goToRecipes}>
+              <span aria-hidden="true">←</span>
+              <span>Volver al plan</span>
+            </button>
+          </div>
+        </Match>
+      </Switch>
+    </div>
+  );
+}

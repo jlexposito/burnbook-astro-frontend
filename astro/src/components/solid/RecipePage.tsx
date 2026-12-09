@@ -7,12 +7,17 @@ import {
   Show,
 } from "solid-js";
 
+import { useStore } from "@nanostores/solid";
+
+import { $plan, addToPlan, removeFromPlan } from "@stores/plannerStore";
 import type { RecipeSummary, Tag } from "@utils/interfaces";
 import { isMobileDevice } from "@utils/mobileHelper";
 import { searchRecipes } from "@utils/recipeSearch";
 
 import RecipeCard from "@solidcomponents/RecipeCard";
 import RecipeFilters from "@solidcomponents/RecipeFilters";
+import PlannerBar from "@solidcomponents/planner/PlannerBar";
+import PlanToggleButton from "@solidcomponents/planner/PlanToggleButton";
 
 export default function RecipePage(props: {
   recipes: RecipeSummary[];
@@ -54,6 +59,24 @@ export default function RecipePage(props: {
   const [columns, setColumns] = createSignal(SERVER_COLUMNS);
   const [isMobile, setIsMobile] = createSignal(false);
 
+  // ---- Planner ----
+  // The plan is in localStorage: nothing of it is rendered before onMount,
+  // so the server and the first client render stay identical.
+  const plan = useStore($plan);
+  const [mounted, setMounted] = createSignal(false);
+  const [plannerMode, setPlannerMode] = createSignal(false);
+  const PLANNER_MODE_KEY = "plannerMode";
+  const togglePlannerMode = () => {
+    const on = !plannerMode();
+    setPlannerMode(on);
+    try {
+      sessionStorage.setItem(PLANNER_MODE_KEY, on ? "1" : "");
+    } catch {
+      // No storage: the mode just isn't remembered
+    }
+  };
+  const planCount = () => (mounted() ? Object.keys(plan()).length : 0);
+
   // ---- Tags ----
   const tags = () => props.tags ?? [];
 
@@ -81,6 +104,12 @@ export default function RecipePage(props: {
   // ---- Mount logic ----
   onMount(() => {
     // Values that need the browser (see SERVER_COLUMNS above)
+    setMounted(true);
+    try {
+      setPlannerMode(sessionStorage.getItem(PLANNER_MODE_KEY) === "1");
+    } catch {
+      // No storage: planner mode starts off
+    }
     setIsMobile(isMobileDevice());
     setColumns(getColumns());
 
@@ -179,6 +208,27 @@ export default function RecipePage(props: {
           tags={tags()}
         />
 
+        <div class="mt-3 flex justify-end">
+          <button
+            type="button"
+            class="toolbar-button"
+            aria-pressed={plannerMode()}
+            title="Elige recetas y obtén la lista de la compra"
+            onClick={togglePlannerMode}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              class="h-5 w-5"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2M1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H5.21l-.94-2zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2" />
+            </svg>
+            <span>Planificar</span>
+          </button>
+        </div>
+
         {/* Recipes grid */}
         <div
           role="main"
@@ -186,14 +236,30 @@ export default function RecipePage(props: {
         >
           <For each={recipesToRender()}>
             {(recipe, index) => (
-              <RecipeCard
-                recipe={recipe}
-                lazyLoad={index() + 1 > lazyLoadStartIndex()}
-                highFetchPriority={index() + 1 <= highFetchPriorityIndex()}
-              />
+              <div class="relative">
+                <RecipeCard
+                  recipe={recipe}
+                  lazyLoad={index() + 1 > lazyLoadStartIndex()}
+                  highFetchPriority={index() + 1 <= highFetchPriorityIndex()}
+                />
+                <Show when={mounted() && plannerMode()}>
+                  <PlanToggleButton
+                    title={recipe.title}
+                    inPlan={recipe.slug in plan()}
+                    onToggle={() =>
+                      recipe.slug in plan()
+                        ? removeFromPlan(recipe.slug)
+                        : addToPlan(recipe.slug, recipe.servings)
+                    }
+                  />
+                </Show>
+              </div>
             )}
           </For>
         </div>
+        <Show when={planCount() > 0}>
+          <PlannerBar count={planCount()} />
+        </Show>
         <Show when={filteredRecipes().length === 0}>
           <p class="mt-8 text-center text-gray-600">
             No hay recetas que coincidan con la búsqueda y los filtros.

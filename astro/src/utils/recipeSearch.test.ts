@@ -13,6 +13,7 @@ const recipe = (
   title,
   image: "",
   cooking_time: 10,
+  servings: 2,
   ingredients,
   tags,
 });

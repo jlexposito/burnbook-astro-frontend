@@ -36,7 +36,7 @@ function ingredientText(recipeIngredient: RecipeIngredient): string {
 
 // ---- Scaling quantities (servings) ----
 
-type NumberStyle = "decimal" | "slash" | "glyph";
+export type NumberStyle = "decimal" | "slash" | "glyph";
 type ParsedNumber = { value: number; style: NumberStyle };
 
 const GLYPHS: Record<string, number> = {
@@ -59,7 +59,7 @@ const FRACTIONS: [number, string, string][] = [
   [3 / 4, "3/4", "¾"],
 ];
 
-function parseNumber(text: string): ParsedNumber | null {
+export function parseNumber(text: string): ParsedNumber | null {
   const s = text.trim();
   let m = s.match(/^(\d+)\s+(\d+)\/(\d+)$/); // 1 1/2
   if (m) return { value: +m[1] + +m[2] / +m[3], style: "slash" };
@@ -72,7 +72,7 @@ function parseNumber(text: string): ParsedNumber | null {
   return null;
 }
 
-function formatNumber(value: number, style: NumberStyle): string {
+export function formatNumber(value: number, style: NumberStyle): string {
   if (value >= 10) return String(Math.round(value));
   if (style === "decimal") return String(Math.round(value * 100) / 100);
 
@@ -125,4 +125,32 @@ export function scaleQuantity(quantity: string, factor: number): string {
     separator +
     formatNumber(b.value * factor, style)
   );
+}
+
+/**
+ * A numeric quantity as a range (min = max for a single number): "200",
+ * "1 1/2", "½", "6-8", "2-1/2" (two and a half). Null for text quantities
+ * ("al gusto", "un puñado").
+ */
+export function parseQuantity(
+  quantity: string,
+): { min: number; max: number; style: NumberStyle } | null {
+  const single = parseNumber(quantity);
+  if (single)
+    return { min: single.value, max: single.value, style: single.style };
+
+  const m = quantity.match(/^(.+?)\s*-\s*(.+)$/);
+  if (!m) return null;
+  const a = parseNumber(m[1]);
+  const b = parseNumber(m[2]);
+  if (!a || !b) return null;
+  if (b.value < 1 && b.value < a.value && b.style === "slash") {
+    const value = a.value + b.value;
+    return { min: value, max: value, style: "slash" };
+  }
+  return {
+    min: a.value,
+    max: b.value,
+    style: a.style !== "decimal" ? a.style : b.style,
+  };
 }

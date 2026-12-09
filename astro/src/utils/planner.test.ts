@@ -1,0 +1,170 @@
+import { describe, expect, it } from "vitest";
+
+import type { RecipeIngredient } from "@utils/interfaces";
+import {
+  clampServings,
+  groupIngredients,
+  planRecipes,
+  recipeLines,
+  shoppingListText,
+  type PlannerRecipe,
+} from "@utils/planner";
+
+const line = (
+  name: string,
+  quantity: string,
+  unit: string,
+  extra: Partial<RecipeIngredient> & { prefix?: string } = {},
+): RecipeIngredient => ({
+  quantity,
+  unit,
+  optional: extra.optional ?? false,
+  ingredient: { name, prefix: extra.prefix ?? "" },
+});
+
+const tomKha: PlannerRecipe = {
+  slug: "tom-kha",
+  title: "Tom Kha",
+  servings: 2,
+  ingredients: [
+    line("Sal", "1", "teaspoon"),
+    line("leche de coco", "400", "ml"),
+    line("ajo", "4", "unit", { prefix: "diente de" }),
+    line("cilantro", "un puñado", "unit", { optional: true }),
+  ],
+};
+
+const curry: PlannerRecipe = {
+  slug: "curry",
+  title: "Curry",
+  servings: 4,
+  ingredients: [
+    line("sal", "1/2", "teaspoon"),
+    line("Leche de coco", "1", "l"),
+    line("ajo", "1", "unit"),
+    line("cilantro", "", "al_gusto"),
+    line("limón", "1", "unit", { optional: true }),
+  ],
+};
+
+describe("clampServings", () => {
+  it("keeps servings between 1 and 50, whole", () => {
+    expect(clampServings(0)).toBe(1);
+    expect(clampServings(3.4)).toBe(3);
+    expect(clampServings(99)).toBe(50);
+    expect(clampServings(NaN)).toBe(1);
+  });
+});
+
+describe("planRecipes", () => {
+  it("keeps the plan order and skips recipes that no longer exist", () => {
+    const planned = planRecipes({ curry: 2, gone: 3, "tom-kha": 4 }, [
+      tomKha,
+      curry,
+    ]);
+    expect(planned.map((p) => [p.recipe.slug, p.servings])).toEqual([
+      ["curry", 2],
+      ["tom-kha", 4],
+    ]);
+  });
+});
+
+describe("recipeLines", () => {
+  it("scales the quantities and marks the optional lines", () => {
+    expect(recipeLines(tomKha, 4)).toEqual([
+      { text: "2 cucharadita(s) de sal", optional: false },
+      { text: "800 ml leche de coco", optional: false },
+      { text: "8 diente de ajo", optional: false },
+      { text: "un puñado cilantro", optional: true },
+    ]);
+  });
+});
+
+describe("groupIngredients", () => {
+  const groups = groupIngredients([
+    { recipe: tomKha, servings: 4 }, // double
+    { recipe: curry, servings: 4 }, // as written
+  ]);
+  const group = (key: string) => groups.find((g) => g.key === key)!;
+
+  it("groups by name, ignoring case, accents and the prefix", () => {
+    expect(groups.map((g) => g.key)).toEqual([
+      "ajo",
+      "cilantro",
+      "leche de coco",
+      "limon",
+      "sal",
+    ]);
+    expect(group("sal").sources.map((s) => s.title)).toEqual([
+      "Tom Kha",
+      "Curry",
+    ]);
+  });
+
+  it("adds up quantities with the same unit, in fractions when written so", () => {
+    expect(group("sal").total).toEqual(["2 1/2 cucharadita(s)"]);
+  });
+
+  it("adds kilos and litres to grams and millilitres, shown big from 1000", () => {
+    expect(group("leche de coco").total).toEqual(["1.8 l"]);
+  });
+
+  it("keeps different prefixes apart", () => {
+    expect(group("ajo").total).toEqual(["8 diente de", "1"]);
+  });
+
+  it("keeps text quantities and 'al gusto' as they are", () => {
+    expect(group("cilantro").total).toEqual(["al gusto"]);
+    expect(group("cilantro").optionalTotal).toEqual(["un puñado"]);
+  });
+
+  it("totals the optional lines apart, and says which recipe they are for", () => {
+    expect(group("limon").total).toEqual([]);
+    expect(group("limon").optionalTotal).toEqual(["1"]);
+    expect(group("limon").sources).toEqual([
+      { slug: "curry", title: "Curry", text: "limón", optional: true },
+    ]);
+  });
+
+  it("rounds counted items up to whole ones, in the total only", () => {
+    const mango: PlannerRecipe = {
+      slug: "salsa",
+      title: "Salsa",
+      servings: 6,
+      ingredients: [line("mango", "2", "unit"), line("agua", "60", "ml")],
+    };
+    expect(recipeLines(mango, 7)).toEqual([
+      { text: "2 1/3 mango", optional: false },
+      { text: "70 ml agua", optional: false },
+    ]);
+    const [, mangoGroup] = groupIngredients([{ recipe: mango, servings: 7 }]);
+    expect(mangoGroup.total).toEqual(["3"]);
+    expect(mangoGroup.sources[0].text).toBe("2 1/3 mango");
+  });
+
+  it("adds ranges as ranges", () => {
+    const [eggs] = groupIngredients([
+      {
+        recipe: { ...curry, ingredients: [line("huevos", "2-3", "unit")] },
+        servings: 4,
+      },
+      {
+        recipe: { ...tomKha, ingredients: [line("huevos", "1", "unit")] },
+        servings: 2,
+      },
+    ]);
+    expect(eggs.total).toEqual(["3-4"]);
+  });
+
+  it("writes a plain-text list", () => {
+    expect(shoppingListText(groups)).toBe(
+      [
+        "- ajo: 8 diente de + 1",
+        "- cilantro: al gusto, opcional: un puñado",
+        "- leche de coco: 1.8 l",
+        "- limón: opcional: 1",
+        "- sal: 2 1/2 cucharadita(s)",
+      ].join("\n"),
+    );
+  });
+});

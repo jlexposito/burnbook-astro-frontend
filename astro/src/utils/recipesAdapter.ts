@@ -10,6 +10,7 @@ export function adaptRecipes(
     ...(r.data.status && { status: r.data.status }),
     image: r.data.image ?? "",
     cooking_time: r.data.cooking_time,
+    servings: r.data.servings,
     tags: r.data.tags ?? [],
     // The cards list only what the recipe needs: optional ingredients are left out
     ingredients: r.data.ingredients

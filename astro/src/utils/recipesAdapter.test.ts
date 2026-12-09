@@ -41,6 +41,7 @@ describe("adaptRecipes", () => {
         status: "Tried",
         image: "/media/tom_kha.jpg",
         cooking_time: 30,
+        servings: 2,
         tags: ["tailandesa"],
         ingredients: ["leche de coco"],
       },

@@ -31,6 +31,8 @@ export type RecipeSummary = {
   status?: string;
   image: string;
   cooking_time: number;
+  /** What the recipe is written for (the planner starts from it) */
+  servings: number;
   tags: string[];
   /** Names of the ingredients that are not optional, lowercase */
   ingredients: string[];

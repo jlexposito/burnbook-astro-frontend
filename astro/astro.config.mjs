@@ -51,6 +51,9 @@ export default defineConfig({
         // Exclude login page(s)
         if (pathname === "/login" || pathname === "/login/") return false;
 
+        // The planner only shows what this browser saved
+        if (pathname === "/plan" || pathname === "/plan/") return false;
+
         // Exclude all /recipes/*/edit pages and the new-recipe form
         if (pathname.startsWith("/recipes/") && pathname.includes("/edit"))
           return false;
