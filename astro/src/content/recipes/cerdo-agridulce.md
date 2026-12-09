@@ -12,6 +12,14 @@ ingredients:
   quantity: '30'
   recipe: 238
   unit: gr
+- id: 4392
+  ingredient:
+    name: pimienta
+    prefix: negra
+  optional: false
+  quantity: pizca
+  recipe: 238
+  unit: unit
 - id: 4389
   ingredient:
     name: carne de cerdo
@@ -31,14 +39,6 @@ ingredients:
 - id: 4391
   ingredient:
     name: sal
-    prefix: ''
-  optional: false
-  quantity: pizca
-  recipe: 238
-  unit: unit
-- id: 4392
-  ingredient:
-    name: pimienta negra
     prefix: ''
   optional: false
   quantity: pizca

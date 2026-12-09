@@ -44,14 +44,6 @@ ingredients:
   quantity: '1'
   recipe: 45
   unit: tablespoon
-- id: 3353
-  ingredient:
-    name: pimienta negra
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 45
-  unit: tablespoon
 - id: 3354
   ingredient:
     name: cilantro
@@ -64,6 +56,14 @@ ingredients:
   ingredient:
     name: ajo
     prefix: en polvo
+  optional: false
+  quantity: '1'
+  recipe: 45
+  unit: tablespoon
+- id: 3353
+  ingredient:
+    name: pimienta
+    prefix: negra
   optional: false
   quantity: '1'
   recipe: 45

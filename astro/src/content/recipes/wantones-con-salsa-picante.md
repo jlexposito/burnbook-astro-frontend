@@ -84,14 +84,6 @@ ingredients:
   quantity: '4'
   recipe: 200
   unit: teaspoon
-- id: 2998
-  ingredient:
-    name: pimienta negra
-    prefix: ''
-  optional: false
-  quantity: una pizca
-  recipe: 200
-  unit: unit
 - id: 2999
   ingredient:
     name: aceite vegetal
@@ -138,6 +130,14 @@ ingredients:
     prefix: ''
   optional: false
   quantity: al gusto
+  recipe: 200
+  unit: unit
+- id: 2998
+  ingredient:
+    name: pimienta
+    prefix: negra
+  optional: false
+  quantity: una pizca
   recipe: 200
   unit: unit
 - id: 2989

@@ -30,8 +30,8 @@ ingredients:
   unit: gr
 - id: 2048
   ingredient:
-    name: pimienta negra
-    prefix: recién molida
+    name: pimienta
+    prefix: negra recién molida
   optional: false
   quantity: cantidad necesaria
   recipe: 163

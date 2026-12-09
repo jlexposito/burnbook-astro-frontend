@@ -12,6 +12,14 @@ ingredients:
   quantity: '1'
   recipe: 51
   unit: teaspoon
+- id: 422
+  ingredient:
+    name: pimienta
+    prefix: negra
+  optional: false
+  quantity: '1'
+  recipe: 51
+  unit: teaspoon
 - id: 416
   ingredient:
     name: pan
@@ -47,14 +55,6 @@ ingredients:
 - id: 420
   ingredient:
     name: sesame seeds
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 51
-  unit: teaspoon
-- id: 422
-  ingredient:
-    name: pimienta negra
     prefix: ''
   optional: false
   quantity: '1'

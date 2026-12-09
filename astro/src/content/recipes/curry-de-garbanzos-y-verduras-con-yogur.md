@@ -20,6 +20,14 @@ ingredients:
   quantity: '1'
   recipe: 50
   unit: unit
+- id: 723
+  ingredient:
+    name: pimienta
+    prefix: negra
+  optional: false
+  quantity: '2'
+  recipe: 50
+  unit: teaspoon
 - id: 721
   ingredient:
     name: calabacín
@@ -28,14 +36,6 @@ ingredients:
   quantity: '1'
   recipe: 50
   unit: unit
-- id: 723
-  ingredient:
-    name: pimienta negra
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 50
-  unit: teaspoon
 - id: 724
   ingredient:
     name: lima

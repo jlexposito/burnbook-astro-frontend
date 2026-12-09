@@ -140,14 +140,6 @@ ingredients:
   quantity: al gusto
   recipe: 94
   unit: unit
-- id: 1154
-  ingredient:
-    name: zanahoria
-    prefix: picada
-  optional: false
-  quantity: '1'
-  recipe: 94
-  unit: unit
 - id: 1159
   ingredient:
     name: caldo de pollo
@@ -160,6 +152,14 @@ ingredients:
   ingredient:
     name: puerro
     prefix: en rodajas
+  optional: false
+  quantity: '1'
+  recipe: 94
+  unit: unit
+- id: 1154
+  ingredient:
+    name: zanahorias
+    prefix: picada
   optional: false
   quantity: '1'
   recipe: 94

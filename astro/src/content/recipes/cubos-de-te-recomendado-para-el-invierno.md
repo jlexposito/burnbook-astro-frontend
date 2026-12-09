@@ -4,6 +4,14 @@ created: '2026-02-04T00:09:21.347575+01:00'
 id: 142
 image: /media/cubos_de_te.png
 ingredients:
+- id: 4583
+  ingredient:
+    name: pimienta
+    prefix: negra
+  optional: false
+  quantity: '0.5'
+  recipe: 142
+  unit: teaspoon
 - id: 4578
   ingredient:
     name: naranja
@@ -34,14 +42,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '1'
-  recipe: 142
-  unit: teaspoon
-- id: 4583
-  ingredient:
-    name: pimienta negra
-    prefix: ''
-  optional: false
-  quantity: '0.5'
   recipe: 142
   unit: teaspoon
 - id: 4584

@@ -4,6 +4,14 @@ created: '2026-02-18T17:25:45.278138+01:00'
 id: 185
 image: /media/gambas-con-tempura.jpg
 ingredients:
+- id: 4214
+  ingredient:
+    name: pimienta
+    prefix: negra
+  optional: false
+  quantity: '1'
+  recipe: 185
+  unit: unit
 - id: 4212
   ingredient:
     name: gambas
@@ -15,14 +23,6 @@ ingredients:
 - id: 4213
   ingredient:
     name: limón
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 185
-  unit: unit
-- id: 4214
-  ingredient:
-    name: pimienta negra
     prefix: ''
   optional: false
   quantity: '1'

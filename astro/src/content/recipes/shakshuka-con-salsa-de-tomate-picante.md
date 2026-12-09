@@ -12,6 +12,14 @@ ingredients:
   quantity: '1'
   recipe: 160
   unit: tablespoon
+- id: 2036
+  ingredient:
+    name: pimienta
+    prefix: negra
+  optional: false
+  quantity: Al gusto
+  recipe: 160
+  unit: unit
 - id: 2031
   ingredient:
     name: Pasta de chile
@@ -92,14 +100,6 @@ ingredients:
   quantity: '0.5'
   recipe: 160
   unit: tablespoon
-- id: 2036
-  ingredient:
-    name: pimienta negra
-    prefix: ''
-  optional: false
-  quantity: Al gusto
-  recipe: 160
-  unit: unit
 - id: 2037
   ingredient:
     name: cúrcuma

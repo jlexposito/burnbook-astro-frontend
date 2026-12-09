@@ -20,6 +20,22 @@ ingredients:
   quantity: '1'
   recipe: 270
   unit: teaspoon
+- id: 5096
+  ingredient:
+    name: zanahorias
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 270
+  unit: unit
+- id: 5102
+  ingredient:
+    name: semillas de sésamo tostadas
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 270
+  unit: teaspoon
 - id: 5093
   ingredient:
     name: lima
@@ -44,14 +60,6 @@ ingredients:
   quantity: '100'
   recipe: 270
   unit: gr
-- id: 5096
-  ingredient:
-    name: zanahoria
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 270
-  unit: unit
 - id: 5097
   ingredient:
     name: edamame fresco
@@ -92,14 +100,6 @@ ingredients:
   quantity: '150'
   recipe: 270
   unit: gr
-- id: 5102
-  ingredient:
-    name: semillas de sésamo blanco tostadas
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 270
-  unit: teaspoon
 references:
 - https://www.thedoctorskitchen.com/recipes/zingy-edamame-pepper-and-carrot-noodle-jar
 servings: 2

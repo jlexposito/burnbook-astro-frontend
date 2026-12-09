@@ -92,14 +92,6 @@ ingredients:
   quantity: al gusto
   recipe: 193
   unit: unit
-- id: 3060
-  ingredient:
-    name: pimienta negra
-    prefix: ''
-  optional: false
-  quantity: al gusto
-  recipe: 193
-  unit: unit
 - id: 3061
   ingredient:
     name: pepinillo encurtido
@@ -120,6 +112,14 @@ ingredients:
   ingredient:
     name: brotes
     prefix: ''
+  optional: false
+  quantity: al gusto
+  recipe: 193
+  unit: unit
+- id: 3060
+  ingredient:
+    name: pimienta
+    prefix: negra
   optional: false
   quantity: al gusto
   recipe: 193

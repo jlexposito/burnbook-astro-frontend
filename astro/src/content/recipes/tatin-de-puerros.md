@@ -14,7 +14,7 @@ ingredients:
   unit: unit
 - id: 1981
   ingredient:
-    name: vinagre de Módena
+    name: vinagre balsámico
     prefix: ''
   optional: false
   quantity: '1'

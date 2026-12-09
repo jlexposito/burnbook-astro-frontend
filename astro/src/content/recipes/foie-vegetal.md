@@ -12,6 +12,14 @@ ingredients:
   quantity: '1'
   recipe: 217
   unit: unit
+- id: 4239
+  ingredient:
+    name: pimienta
+    prefix: negra
+  optional: false
+  quantity: '1'
+  recipe: 217
+  unit: unit
 - id: 4234
   ingredient:
     name: setas shiitake
@@ -31,14 +39,6 @@ ingredients:
 - id: 4237
   ingredient:
     name: tomillo
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 217
-  unit: unit
-- id: 4239
-  ingredient:
-    name: pimienta negra
     prefix: ''
   optional: false
   quantity: '1'

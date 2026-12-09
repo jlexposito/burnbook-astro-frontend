@@ -4,6 +4,14 @@ created: '2025-12-16T09:19:46.883503+01:00'
 id: 85
 image: /media/bocados_de_queso_y_feta.jpeg
 ingredients:
+- id: 2462
+  ingredient:
+    name: pimienta
+    prefix: negra
+  optional: false
+  quantity: '1'
+  recipe: 85
+  unit: teaspoon
 - id: 2457
   ingredient:
     name: obleas de arroz
@@ -23,14 +31,6 @@ ingredients:
 - id: 2460
   ingredient:
     name: miel
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 85
-  unit: teaspoon
-- id: 2462
-  ingredient:
-    name: pimienta negra
     prefix: ''
   optional: false
   quantity: '1'

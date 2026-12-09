@@ -204,14 +204,6 @@ ingredients:
   quantity: al gusto
   recipe: 242
   unit: unit
-- id: 4464
-  ingredient:
-    name: zanahoria
-    prefix: cortada en dados
-  optional: false
-  quantity: '1'
-  recipe: 242
-  unit: unit
 - id: 4463
   ingredient:
     name: champiñones
@@ -224,6 +216,14 @@ ingredients:
   ingredient:
     name: pimiento verde
     prefix: cortado en dados
+  optional: false
+  quantity: '1'
+  recipe: 242
+  unit: unit
+- id: 4464
+  ingredient:
+    name: zanahorias
+    prefix: cortada en dados
   optional: false
   quantity: '1'
   recipe: 242

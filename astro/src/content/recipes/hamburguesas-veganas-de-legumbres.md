@@ -102,8 +102,8 @@ ingredients:
   unit: unit
 - id: 2350
   ingredient:
-    name: pimienta negra
-    prefix: recién molida
+    name: pimienta
+    prefix: negra recién molida
   optional: false
   quantity: '1'
   recipe: 186

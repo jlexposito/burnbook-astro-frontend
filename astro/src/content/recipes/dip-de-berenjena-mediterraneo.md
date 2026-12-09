@@ -20,6 +20,14 @@ ingredients:
   quantity: '2'
   recipe: 181
   unit: unit
+- id: 2304
+  ingredient:
+    name: pimienta
+    prefix: negra
+  optional: true
+  quantity: al gusto
+  recipe: 181
+  unit: unit
 - id: 2299
   ingredient:
     name: berenjenas
@@ -42,14 +50,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '1'
-  recipe: 181
-  unit: unit
-- id: 2304
-  ingredient:
-    name: pimienta negra
-    prefix: ''
-  optional: true
-  quantity: al gusto
   recipe: 181
   unit: unit
 - id: 2305

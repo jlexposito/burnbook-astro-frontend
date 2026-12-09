@@ -4,6 +4,14 @@ created: '2026-03-30T18:03:44.165684+02:00'
 id: 249
 image: null
 ingredients:
+- id: 4589
+  ingredient:
+    name: pimienta
+    prefix: negra recién molida
+  optional: false
+  quantity: '6'
+  recipe: 249
+  unit: unit
 - id: 4585
   ingredient:
     name: coliflor
@@ -26,14 +34,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '3'
-  recipe: 249
-  unit: unit
-- id: 4589
-  ingredient:
-    name: pimienta negra
-    prefix: recién molida
-  optional: false
-  quantity: '6'
   recipe: 249
   unit: unit
 - id: 4590

@@ -54,7 +54,7 @@ ingredients:
   unit: unit
 - id: 5008
   ingredient:
-    name: zanahoria
+    name: zanahorias
     prefix: ''
   optional: false
   quantity: '1'

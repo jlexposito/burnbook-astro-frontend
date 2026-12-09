@@ -20,6 +20,14 @@ ingredients:
   quantity: '1'
   recipe: 161
   unit: tablespoon
+- id: 3910
+  ingredient:
+    name: pimienta
+    prefix: negra
+  optional: false
+  quantity: '1'
+  recipe: 161
+  unit: teaspoon
 - id: 3901
   ingredient:
     name: alubias
@@ -84,14 +92,6 @@ ingredients:
   quantity: '1'
   recipe: 161
   unit: unit
-- id: 3910
-  ingredient:
-    name: pimienta negra
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 161
-  unit: teaspoon
 references:
 - https://www.instagram.com/reel/DR1wbhrjKEm/
 - https://gipsychef.es/receta/alubias-con-huevo/

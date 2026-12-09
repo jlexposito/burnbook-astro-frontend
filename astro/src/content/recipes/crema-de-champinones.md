@@ -46,8 +46,8 @@ ingredients:
   unit: teaspoon
 - id: 4194
   ingredient:
-    name: pimienta negra
-    prefix: ''
+    name: pimienta
+    prefix: negra
   optional: false
   quantity: '0.5'
   recipe: 220

@@ -4,6 +4,14 @@ created: '2026-02-13T21:26:19.178253+01:00'
 id: 176
 image: null
 ingredients:
+- id: 2225
+  ingredient:
+    name: zanahorias
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 176
+  unit: unit
 - id: 2222
   ingredient:
     name: boniato
@@ -15,14 +23,6 @@ ingredients:
 - id: 2223
   ingredient:
     name: berenjena
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 176
-  unit: unit
-- id: 2225
-  ingredient:
-    name: zanahoria
     prefix: ''
   optional: false
   quantity: '1'

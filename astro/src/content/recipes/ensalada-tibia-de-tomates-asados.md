@@ -4,10 +4,26 @@ created: '2026-11-16T17:52:35.503193+01:00'
 id: 274
 image: null
 ingredients:
+- id: 5225
+  ingredient:
+    name: vinagre balsámico
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 274
+  unit: unit
 - id: 5223
   ingredient:
     name: comino
     prefix: molido
+  optional: false
+  quantity: '1'
+  recipe: 274
+  unit: unit
+- id: 5227
+  ingredient:
+    name: pimienta
+    prefix: negra
   optional: false
   quantity: '1'
   recipe: 274
@@ -76,25 +92,9 @@ ingredients:
   quantity: '1'
   recipe: 274
   unit: unit
-- id: 5227
-  ingredient:
-    name: pimienta negra
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 274
-  unit: unit
 - id: 5228
   ingredient:
     name: aove
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 274
-  unit: unit
-- id: 5225
-  ingredient:
-    name: vinagre de Módena
     prefix: ''
   optional: false
   quantity: '1'

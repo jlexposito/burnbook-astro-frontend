@@ -4,6 +4,14 @@ created: '2024-08-13T12:46:32.088503+02:00'
 id: 60
 image: /media/Pickled-Red-Onions-1200-3094.jpg
 ingredients:
+- id: 931
+  ingredient:
+    name: pimienta
+    prefix: negra en grano
+  optional: false
+  quantity: '2'
+  recipe: 60
+  unit: teaspoon
 - id: 928
   ingredient:
     name: cebolla morada
@@ -20,14 +28,6 @@ ingredients:
   quantity: '2'
   recipe: 60
   unit: cup
-- id: 931
-  ingredient:
-    name: pimienta negra en grano
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 60
-  unit: teaspoon
 - id: 932
   ingredient:
     name: laurel

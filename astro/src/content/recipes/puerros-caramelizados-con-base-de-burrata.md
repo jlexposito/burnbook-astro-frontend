@@ -20,14 +20,6 @@ ingredients:
   quantity: '1'
   recipe: 84
   unit: tablespoon
-- id: 3406
-  ingredient:
-    name: pimienta negra
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 84
-  unit: unit
 - id: 3407
   ingredient:
     name: agua
@@ -76,6 +68,14 @@ ingredients:
   quantity: '1'
   recipe: 84
   unit: teaspoon
+- id: 3406
+  ingredient:
+    name: pimienta
+    prefix: negra
+  optional: false
+  quantity: '1'
+  recipe: 84
+  unit: unit
 references:
 - https://www.instagram.com/reel/DMLSQJhNYpH/
 servings: 2

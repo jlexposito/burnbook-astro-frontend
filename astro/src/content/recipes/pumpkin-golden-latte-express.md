@@ -4,6 +4,14 @@ created: '2025-12-12T00:26:10.917138+01:00'
 id: 71
 image: /media/Pumpkin-Spice-Latte.jpg
 ingredients:
+- id: 2873
+  ingredient:
+    name: pimienta
+    prefix: negra
+  optional: false
+  quantity: '1'
+  recipe: 71
+  unit: unit
 - id: 2871
   ingredient:
     name: calabaza
@@ -20,14 +28,6 @@ ingredients:
   quantity: '1'
   recipe: 71
   unit: teaspoon
-- id: 2873
-  ingredient:
-    name: pimienta negra
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 71
-  unit: unit
 - id: 2874
   ingredient:
     name: canela

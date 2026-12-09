@@ -28,6 +28,14 @@ ingredients:
   quantity: 2-3
   recipe: 271
   unit: unit
+- id: 5035
+  ingredient:
+    name: pimienta
+    prefix: negra
+  optional: false
+  quantity: '1'
+  recipe: 271
+  unit: unit
 - id: 5028
   ingredient:
     name: tomates
@@ -47,14 +55,6 @@ ingredients:
 - id: 5032
   ingredient:
     name: cebolla
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 271
-  unit: unit
-- id: 5035
-  ingredient:
-    name: pimienta negra
     prefix: ''
   optional: false
   quantity: '1'

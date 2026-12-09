@@ -68,6 +68,14 @@ ingredients:
   quantity: '7'
   recipe: 24
   unit: tablespoon
+- id: 3606
+  ingredient:
+    name: pimienta
+    prefix: negra
+  optional: false
+  quantity: '1.5'
+  recipe: 24
+  unit: teaspoon
 - id: 3604
   ingredient:
     name: celeriac
@@ -82,14 +90,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '1'
-  recipe: 24
-  unit: teaspoon
-- id: 3606
-  ingredient:
-    name: pimienta negra
-    prefix: ''
-  optional: false
-  quantity: '1.5'
   recipe: 24
   unit: teaspoon
 - id: 3607

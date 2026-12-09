@@ -12,17 +12,17 @@ ingredients:
   quantity: '2'
   recipe: 188
   unit: unit
-- id: 4172
+- id: 4174
   ingredient:
-    name: cebolla
+    name: zanahorias
     prefix: ''
   optional: false
   quantity: '1'
   recipe: 188
   unit: unit
-- id: 4174
+- id: 4172
   ingredient:
-    name: zanahoria
+    name: cebolla
     prefix: ''
   optional: false
   quantity: '1'

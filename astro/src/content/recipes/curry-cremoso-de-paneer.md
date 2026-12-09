@@ -196,14 +196,6 @@ ingredients:
   quantity: '1'
   recipe: 174
   unit: teaspoon
-- id: 4072
-  ingredient:
-    name: pimienta negra
-    prefix: en polvo
-  optional: false
-  quantity: '1'
-  recipe: 174
-  unit: teaspoon
 - id: 4052
   ingredient:
     name: cebollas
@@ -212,6 +204,14 @@ ingredients:
   quantity: '4'
   recipe: 174
   unit: unit
+- id: 4072
+  ingredient:
+    name: pimienta
+    prefix: negra en polvo
+  optional: false
+  quantity: '1'
+  recipe: 174
+  unit: teaspoon
 - id: 4078
   ingredient:
     name: aceite de chile

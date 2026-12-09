@@ -36,6 +36,14 @@ ingredients:
   quantity: '2'
   recipe: 239
   unit: tablespoon
+- id: 4424
+  ingredient:
+    name: pimienta
+    prefix: negra
+  optional: false
+  quantity: '0.5'
+  recipe: 239
+  unit: teaspoon
 - id: 4415
   ingredient:
     name: aceite
@@ -56,14 +64,6 @@ ingredients:
   ingredient:
     name: coriandro
     prefix: molido
-  optional: false
-  quantity: '0.5'
-  recipe: 239
-  unit: teaspoon
-- id: 4424
-  ingredient:
-    name: pimienta negra
-    prefix: ''
   optional: false
   quantity: '0.5'
   recipe: 239

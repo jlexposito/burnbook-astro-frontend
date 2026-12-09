@@ -28,14 +28,6 @@ ingredients:
   quantity: '1'
   recipe: 173
   unit: unit
-- id: 2168
-  ingredient:
-    name: zanahoria
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 173
-  unit: unit
 - id: 2169
   ingredient:
     name: pimiento
@@ -58,6 +50,14 @@ ingredients:
     prefix: dientes de
   optional: false
   quantity: '4'
+  recipe: 173
+  unit: unit
+- id: 2168
+  ingredient:
+    name: zanahorias
+    prefix: ''
+  optional: false
+  quantity: '1'
   recipe: 173
   unit: unit
 - id: 2175

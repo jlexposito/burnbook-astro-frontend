@@ -12,6 +12,14 @@ ingredients:
   quantity: '2'
   recipe: 54
   unit: tablespoon
+- id: 4162
+  ingredient:
+    name: pimienta
+    prefix: negra
+  optional: false
+  quantity: '1'
+  recipe: 54
+  unit: teaspoon
 - id: 4160
   ingredient:
     name: berenjena
@@ -28,14 +36,6 @@ ingredients:
   quantity: '230'
   recipe: 54
   unit: ml
-- id: 4162
-  ingredient:
-    name: pimienta negra
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 54
-  unit: teaspoon
 - id: 4163
   ingredient:
     name: paprika
