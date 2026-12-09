@@ -9,6 +9,7 @@ import {
 
 import RecipeForm from "@solidcomponents/forms/RecipeForm";
 import ImportingIndicator from "@solidcomponents/forms/ImportingIndicator";
+import DismissibleNotice from "@solidcomponents/DismissibleNotice";
 
 // The import (cooked.wiki + Gemini) usually takes 10–40 s
 const POLL_INTERVAL_MS = 3000;
@@ -233,10 +234,10 @@ export default function NewRecipeFlow(props: { action: string }) {
           action={props.action}
           draft={draft()}
           notice={
-            <p class="mb-4 rounded-sm border border-green-600 bg-green-50 px-4 py-3 text-green-800">
+            <DismissibleNotice class="rounded-sm border border-green-600 bg-green-50 px-4 py-3 text-green-800">
               Receta importada. Revísala y pulsa Guardar: todavía no está
               guardada.
-            </p>
+            </DismissibleNotice>
           }
         />
       </Match>
@@ -246,7 +247,7 @@ export default function NewRecipeFlow(props: { action: string }) {
           action={props.action}
           notice={
             <Show when={message()}>
-              <p class="errors mb-4">{message()}</p>
+              <DismissibleNotice class="errors">{message()}</DismissibleNotice>
             </Show>
           }
         />
