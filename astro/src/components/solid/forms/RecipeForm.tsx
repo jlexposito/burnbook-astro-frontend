@@ -312,6 +312,8 @@ export default function RecipeForm(props: {
                     ) : (
                       <OptimizedImage
                         class="h-[128px] w-full object-cover md:h-[256px]"
+                        width={256}
+                        height={256}
                         altTitle={recipe.data?.title}
                         filename={image()}
                         highPriority={false}

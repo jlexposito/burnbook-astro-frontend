@@ -5,6 +5,13 @@ import type { ImageSlot } from "@utils/images/imageSlots";
 type Props = {
   filename: string;
   slot?: ImageSlot;
+  /**
+   * Intrinsic size attributes: they only give the browser the image's shape
+   * before it loads (Lighthouse asks for them). The CSS class sets the real
+   * size, so pick values with roughly the shape of the box the image fills.
+   */
+  width: number;
+  height: number;
   altTitle?: string;
   class?: string;
   loading?: "lazy" | "eager";
@@ -32,6 +39,8 @@ export default function OptimizedImage(props: Props) {
         // src={fallback.src}
         srcset={fallback().srcSet}
         sizes={fallback().sizes}
+        width={props.width}
+        height={props.height}
         alt={props.altTitle ?? ""}
         class={props.class}
         loading={props.loading ?? "lazy"}

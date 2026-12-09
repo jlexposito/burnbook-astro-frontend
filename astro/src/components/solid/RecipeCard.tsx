@@ -49,6 +49,8 @@ export default function RecipeCard(props: {
                 loading={props.lazyLoad ? "lazy" : "eager"}
                 slot="card"
                 class="h-full min-w-full object-cover"
+                width={140}
+                height={220}
                 altTitle={props.recipe.title}
                 filename={props.recipe.image ?? ""}
                 highPriority={props.highFetchPriority}
