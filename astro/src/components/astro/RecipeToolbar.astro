@@ -1,6 +1,6 @@
 ---
 // Recipe page buttons, above the steps: edit (the edit page asks for a login
-// when needed), cooking mode, text size and print. None of them is printed.
+// when needed), cooking mode, print and text size. None of them is printed.
 import CookingMode from "@astrocomponents/CookingMode.astro";
 import TextSizeControl from "@astrocomponents/TextSizeControl.astro";
 
@@ -32,7 +32,6 @@ const editUrl = Astro.url.pathname.replace(/\/$/, "") + "/edit";
     <span>Editar</span>
   </a>
   <CookingMode />
-  <TextSizeControl />
   <button
     type="button"
     class="toolbar-button"
@@ -56,6 +55,7 @@ const editUrl = Astro.url.pathname.replace(/\/$/, "") + "/edit";
     </svg>
     <span>Imprimir</span>
   </button>
+  <TextSizeControl />
 </div>
 
 <script>

@@ -75,7 +75,11 @@ const image = (): string => {
   </div>
   <div class="col-span-1 md:col-span-2">
     <RecipeToolbar />
-    <slot />
+    {/* The steps: a bit bigger than the rest, more on big screens (and
+        scaled by A−/A+ through the text-* variables of recipe-text) */}
+    <div class="text-[length:calc(1.0625rem*var(--recipe-text-scale-used))] leading-relaxed md:text-lg md:leading-relaxed xl:text-xl xl:leading-relaxed print:text-base print:leading-normal">
+      <slot />
+    </div>
   </div>
   <div class="col-span-1 g:m-0">
     <article>
