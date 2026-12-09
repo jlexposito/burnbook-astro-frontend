@@ -36,6 +36,14 @@ ingredients:
   quantity: '2'
   recipe: 181
   unit: unit
+- id: 2305
+  ingredient:
+    name: cilantro
+    prefix: en polvo
+  optional: false
+  quantity: '1'
+  recipe: 181
+  unit: teaspoon
 - id: 2300
   ingredient:
     name: cebolla
@@ -52,14 +60,6 @@ ingredients:
   quantity: '1'
   recipe: 181
   unit: unit
-- id: 2305
-  ingredient:
-    name: cilantro en polvo
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 181
-  unit: teaspoon
 - id: 2307
   ingredient:
     name: zumaque

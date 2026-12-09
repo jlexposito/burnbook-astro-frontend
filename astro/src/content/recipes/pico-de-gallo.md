@@ -6,8 +6,8 @@ image: /media/Pico-de-Gallo-Recipe.jpg
 ingredients:
 - id: 41
   ingredient:
-    name: cilantro en polvo
-    prefix: ''
+    name: cilantro
+    prefix: en polvo
   optional: false
   quantity: '1'
   recipe: 8

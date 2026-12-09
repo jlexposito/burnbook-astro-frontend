@@ -28,6 +28,14 @@ ingredients:
   quantity: '1'
   recipe: 161
   unit: teaspoon
+- id: 3908
+  ingredient:
+    name: cilantro
+    prefix: fresco
+  optional: false
+  quantity: '1'
+  recipe: 161
+  unit: unit
 - id: 3901
   ingredient:
     name: alubias
@@ -79,14 +87,6 @@ ingredients:
 - id: 3907
   ingredient:
     name: huevo
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 161
-  unit: unit
-- id: 3908
-  ingredient:
-    name: cilantro fresco
     prefix: ''
   optional: false
   quantity: '1'

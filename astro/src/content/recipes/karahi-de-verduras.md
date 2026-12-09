@@ -28,6 +28,14 @@ ingredients:
   quantity: '3'
   recipe: 242
   unit: unit
+- id: 4473
+  ingredient:
+    name: cilantro
+    prefix: hojas de, picadas
+  optional: false
+  quantity: '2'
+  recipe: 242
+  unit: tablespoon
 - id: 4449
   ingredient:
     name: semillas de cilantro
@@ -108,14 +116,6 @@ ingredients:
   quantity: '2'
   recipe: 242
   unit: teaspoon
-- id: 4473
-  ingredient:
-    name: hojas de cilantro
-    prefix: picadas
-  optional: false
-  quantity: '2'
-  recipe: 242
-  unit: tablespoon
 - id: 4456
   ingredient:
     name: jengibre

@@ -12,20 +12,20 @@ ingredients:
   quantity: '1'
   recipe: 24
   unit: teaspoon
+- id: 3611
+  ingredient:
+    name: cilantro
+    prefix: en polvo
+  optional: false
+  quantity: '0.5'
+  recipe: 24
+  unit: teaspoon
 - id: 3609
   ingredient:
     name: Pimentón dulce
     prefix: ''
   optional: false
   quantity: '4'
-  recipe: 24
-  unit: teaspoon
-- id: 3611
-  ingredient:
-    name: cilantro en polvo
-    prefix: ''
-  optional: false
-  quantity: '0.5'
   recipe: 24
   unit: teaspoon
 - id: 3612

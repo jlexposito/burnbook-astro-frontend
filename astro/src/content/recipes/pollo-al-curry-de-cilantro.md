@@ -52,14 +52,6 @@ ingredients:
   quantity: '1.25'
   recipe: 197
   unit: teaspoon
-- id: 3014
-  ingredient:
-    name: cilantro en polvo
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 197
-  unit: teaspoon
 - id: 3015
   ingredient:
     name: guindilla en polvo
@@ -92,14 +84,6 @@ ingredients:
   quantity: '4'
   recipe: 197
   unit: unit
-- id: 3019
-  ingredient:
-    name: cilantro fresco
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 197
-  unit: unit
 - id: 3010
   ingredient:
     name: cebolla blanca
@@ -116,6 +100,22 @@ ingredients:
   quantity: '2'
   recipe: 197
   unit: unit
+- id: 3019
+  ingredient:
+    name: cilantro
+    prefix: fresco
+  optional: false
+  quantity: '1'
+  recipe: 197
+  unit: unit
+- id: 3014
+  ingredient:
+    name: cilantro
+    prefix: en polvo
+  optional: false
+  quantity: '2'
+  recipe: 197
+  unit: teaspoon
 - id: 3020
   ingredient:
     name: menta fresca

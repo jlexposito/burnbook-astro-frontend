@@ -44,6 +44,14 @@ ingredients:
   quantity: al gusto
   recipe: 152
   unit: unit
+- id: 3095
+  ingredient:
+    name: cilantro
+    prefix: fresco
+  optional: false
+  quantity: al gusto
+  recipe: 152
+  unit: unit
 - id: 3081
   ingredient:
     name: guindilla roja
@@ -151,14 +159,6 @@ ingredients:
 - id: 3094
   ingredient:
     name: cebolleta
-    prefix: ''
-  optional: false
-  quantity: al gusto
-  recipe: 152
-  unit: unit
-- id: 3095
-  ingredient:
-    name: cilantro fresco
     prefix: ''
   optional: false
   quantity: al gusto

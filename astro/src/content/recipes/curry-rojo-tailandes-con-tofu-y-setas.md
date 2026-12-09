@@ -150,8 +150,8 @@ ingredients:
   unit: unit
 - id: 2181
   ingredient:
-    name: cilantro fresco
-    prefix: manojo pequeño de
+    name: cilantro
+    prefix: manojo pequeño de, fresco
   optional: false
   quantity: '1'
   recipe: 173

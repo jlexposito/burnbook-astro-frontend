@@ -108,14 +108,6 @@ ingredients:
   quantity: '1'
   recipe: 199
   unit: teaspoon
-- id: 3399
-  ingredient:
-    name: tallos de cilantro
-    prefix: ''
-  optional: false
-  quantity: '5'
-  recipe: 199
-  unit: unit
 - id: 3400
   ingredient:
     name: sal
@@ -146,6 +138,14 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '2'
+  recipe: 199
+  unit: unit
+- id: 3399
+  ingredient:
+    name: cilantro
+    prefix: tallos de
+  optional: false
+  quantity: '5'
   recipe: 199
   unit: unit
 - id: 3394

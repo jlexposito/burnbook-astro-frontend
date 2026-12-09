@@ -28,6 +28,14 @@ ingredients:
   quantity: '1'
   recipe: 166
   unit: teaspoon
+- id: 3531
+  ingredient:
+    name: cilantro
+    prefix: fresco
+  optional: false
+  quantity: '1'
+  recipe: 166
+  unit: unit
 - id: 3520
   ingredient:
     name: cúrcuma
@@ -108,14 +116,6 @@ ingredients:
   quantity: '0.5'
   recipe: 166
   unit: cup
-- id: 3531
-  ingredient:
-    name: cilantro fresco
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 166
-  unit: unit
 - id: 3532
   ingredient:
     name: leche de coco

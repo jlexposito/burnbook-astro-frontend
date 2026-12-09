@@ -4,14 +4,6 @@ created: '2023-09-10T16:54:35.929773+02:00'
 id: 7
 image: /media/peanut_butter_curry.jpg
 ingredients:
-- id: 3304
-  ingredient:
-    name: cilantro en polvo
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 7
-  unit: tablespoon
 - id: 3305
   ingredient:
     name: cayena
@@ -28,6 +20,14 @@ ingredients:
   quantity: '1'
   recipe: 7
   unit: gr
+- id: 3304
+  ingredient:
+    name: cilantro
+    prefix: en polvo
+  optional: false
+  quantity: '1'
+  recipe: 7
+  unit: tablespoon
 - id: 3298
   ingredient:
     name: leche de coco
