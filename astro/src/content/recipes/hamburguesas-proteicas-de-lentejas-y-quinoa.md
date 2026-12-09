@@ -4,6 +4,14 @@ created: '2026-10-30T10:28:40.807409+01:00'
 id: 267
 image: null
 ingredients:
+- id: 5170
+  ingredient:
+    name: comino
+    prefix: molido
+  optional: false
+  quantity: '1'
+  recipe: 267
+  unit: teaspoon
 - id: 5164
   ingredient:
     name: lentejas
@@ -47,14 +55,6 @@ ingredients:
 - id: 5169
   ingredient:
     name: perejil
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 267
-  unit: teaspoon
-- id: 5170
-  ingredient:
-    name: comino molido
     prefix: ''
   optional: false
   quantity: '1'

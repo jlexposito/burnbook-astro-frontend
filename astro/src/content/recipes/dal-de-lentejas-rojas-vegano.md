@@ -20,6 +20,14 @@ ingredients:
   quantity: '1'
   recipe: 206
   unit: unit
+- id: 3213
+  ingredient:
+    name: comino
+    prefix: en polvo
+  optional: false
+  quantity: '1'
+  recipe: 206
+  unit: teaspoon
 - id: 3208
   ingredient:
     name: ajo
@@ -55,14 +63,6 @@ ingredients:
 - id: 3212
   ingredient:
     name: cilantro
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 206
-  unit: teaspoon
-- id: 3213
-  ingredient:
-    name: comino en polvo
     prefix: ''
   optional: false
   quantity: '1'

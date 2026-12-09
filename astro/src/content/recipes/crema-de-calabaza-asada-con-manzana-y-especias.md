@@ -116,14 +116,6 @@ ingredients:
   quantity: '0.5'
   recipe: 275
   unit: teaspoon
-- id: 5244
-  ingredient:
-    name: comino molido
-    prefix: ''
-  optional: false
-  quantity: '0.5'
-  recipe: 275
-  unit: teaspoon
 - id: 5245
   ingredient:
     name: canela molida
@@ -204,6 +196,14 @@ ingredients:
   quantity: '1'
   recipe: 275
   unit: tablespoon
+- id: 5244
+  ingredient:
+    name: comino
+    prefix: molido
+  optional: false
+  quantity: '0.5'
+  recipe: 275
+  unit: teaspoon
 references:
 - https://cooked.wiki/saved/e7ccb8b6-ea6a-4637-b38a-3c630b20fffa
 servings: 6

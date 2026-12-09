@@ -4,6 +4,14 @@ created: '2026-11-16T17:52:35.503193+01:00'
 id: 274
 image: null
 ingredients:
+- id: 5223
+  ingredient:
+    name: comino
+    prefix: molido
+  optional: false
+  quantity: '1'
+  recipe: 274
+  unit: unit
 - id: 5216
   ingredient:
     name: jengibre
@@ -55,14 +63,6 @@ ingredients:
 - id: 5222
   ingredient:
     name: tomillo fresco
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 274
-  unit: unit
-- id: 5223
-  ingredient:
-    name: comino molido
     prefix: ''
   optional: false
   quantity: '1'

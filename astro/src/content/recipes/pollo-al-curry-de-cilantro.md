@@ -12,6 +12,14 @@ ingredients:
   quantity: 4-5
   recipe: 197
   unit: tablespoon
+- id: 3013
+  ingredient:
+    name: comino
+    prefix: en polvo
+  optional: false
+  quantity: '1.5'
+  recipe: 197
+  unit: teaspoon
 - id: 3006
   ingredient:
     name: hojas de laurel
@@ -58,14 +66,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '1.25'
-  recipe: 197
-  unit: teaspoon
-- id: 3013
-  ingredient:
-    name: comino en polvo
-    prefix: ''
-  optional: false
-  quantity: '1.5'
   recipe: 197
   unit: teaspoon
 - id: 3014

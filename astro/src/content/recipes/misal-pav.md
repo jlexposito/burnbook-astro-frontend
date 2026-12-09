@@ -12,6 +12,14 @@ ingredients:
   quantity: '1.5'
   recipe: 246
   unit: teaspoon
+- id: 4532
+  ingredient:
+    name: coco
+    prefix: deshidratado
+  optional: false
+  quantity: '50'
+  recipe: 246
+  unit: gr
 - id: 4531
   ingredient:
     name: semillas de sésamo
@@ -20,14 +28,6 @@ ingredients:
   quantity: '2'
   recipe: 246
   unit: tablespoon
-- id: 4532
-  ingredient:
-    name: coco deshidratado
-    prefix: ''
-  optional: false
-  quantity: '50'
-  recipe: 246
-  unit: gr
 - id: 4533
   ingredient:
     name: aceite neutro

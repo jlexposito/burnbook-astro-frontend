@@ -12,6 +12,14 @@ ingredients:
   quantity: '2'
   recipe: 271
   unit: teaspoon
+- id: 5033
+  ingredient:
+    name: coco
+    prefix: rallado
+  optional: false
+  quantity: '2'
+  recipe: 271
+  unit: teaspoon
 - id: 5028
   ingredient:
     name: tomates
@@ -44,14 +52,6 @@ ingredients:
   quantity: '1'
   recipe: 271
   unit: unit
-- id: 5033
-  ingredient:
-    name: coco rallado
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 271
-  unit: teaspoon
 - id: 5035
   ingredient:
     name: pimienta negra

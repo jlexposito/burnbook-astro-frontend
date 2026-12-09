@@ -12,6 +12,14 @@ ingredients:
   quantity: '2'
   recipe: 161
   unit: tablespoon
+- id: 3911
+  ingredient:
+    name: comino
+    prefix: molido
+  optional: false
+  quantity: '1'
+  recipe: 161
+  unit: tablespoon
 - id: 3901
   ingredient:
     name: alubias
@@ -84,14 +92,6 @@ ingredients:
   quantity: '1'
   recipe: 161
   unit: teaspoon
-- id: 3911
-  ingredient:
-    name: comino molido
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 161
-  unit: tablespoon
 references:
 - https://www.instagram.com/reel/DR1wbhrjKEm/
 - https://gipsychef.es/receta/alubias-con-huevo/

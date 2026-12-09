@@ -4,20 +4,20 @@ created: '2023-09-10T16:54:36.532479+02:00'
 id: 24
 image: /media/shawarma.png
 ingredients:
+- id: 3610
+  ingredient:
+    name: comino
+    prefix: molido
+  optional: false
+  quantity: '1'
+  recipe: 24
+  unit: teaspoon
 - id: 3609
   ingredient:
     name: Pimentón dulce
     prefix: ''
   optional: false
   quantity: '4'
-  recipe: 24
-  unit: teaspoon
-- id: 3610
-  ingredient:
-    name: comino molido
-    prefix: ''
-  optional: false
-  quantity: '1'
   recipe: 24
   unit: teaspoon
 - id: 3611

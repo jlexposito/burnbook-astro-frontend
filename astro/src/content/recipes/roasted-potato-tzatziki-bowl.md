@@ -12,6 +12,14 @@ ingredients:
   quantity: '1'
   recipe: 32
   unit: tablespoon
+- id: 196
+  ingredient:
+    name: comino
+    prefix: molido
+  optional: false
+  quantity: '1'
+  recipe: 32
+  unit: tablespoon
 - id: 188
   ingredient:
     name: patatas
@@ -47,14 +55,6 @@ ingredients:
 - id: 195
   ingredient:
     name: maple syrup
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 32
-  unit: tablespoon
-- id: 196
-  ingredient:
-    name: comino molido
     prefix: ''
   optional: false
   quantity: '1'

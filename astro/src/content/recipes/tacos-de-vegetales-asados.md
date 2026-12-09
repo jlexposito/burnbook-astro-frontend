@@ -12,6 +12,14 @@ ingredients:
   quantity: '1'
   recipe: 62
   unit: tablespoon
+- id: 788
+  ingredient:
+    name: comino
+    prefix: molido
+  optional: false
+  quantity: '1'
+  recipe: 62
+  unit: teaspoon
 - id: 784
   ingredient:
     name: coliflor
@@ -31,14 +39,6 @@ ingredients:
 - id: 787
   ingredient:
     name: copos de chili
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 62
-  unit: teaspoon
-- id: 788
-  ingredient:
-    name: comino molido
     prefix: ''
   optional: false
   quantity: '1'
