@@ -155,7 +155,7 @@ describe("groupIngredients", () => {
     ]).find((g) => g.key === "ajo")!;
     // "1 ajo picado" + "2 ajo": 3 to buy
     expect(ajo.total).toEqual(["3"]);
-    expect(ajo.sources.map((s) => s.text)).toEqual(["ajo picado", "2 ajo"]);
+    expect(ajo.sources.map((s) => s.text)).toEqual(["ajo picado", "2 ajos"]);
   });
 
   it("keeps text quantities and 'al gusto' as they are", () => {
@@ -179,12 +179,12 @@ describe("groupIngredients", () => {
       ingredients: [line("mango", "2", "unit"), line("agua", "60", "ml")],
     };
     expect(recipeLines(mango, 7)).toEqual([
-      { text: "2 1/3 mango", optional: false },
+      { text: "2 1/3 mangos", optional: false },
       { text: "70 ml agua", optional: false },
     ]);
     const [, mangoGroup] = groupIngredients([{ recipe: mango, servings: 7 }]);
     expect(mangoGroup.total).toEqual(["3"]);
-    expect(mangoGroup.sources[0].text).toBe("2 1/3 mango");
+    expect(mangoGroup.sources[0].text).toBe("2 1/3 mangos");
   });
 
   it("adds spoons and cups together, in a unit that was used", () => {
