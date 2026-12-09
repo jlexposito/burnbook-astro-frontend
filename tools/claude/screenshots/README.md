@@ -17,8 +17,9 @@ static build, `astro/` instead of `frontend/`, no themes. Every part was run her
   - Pages: `home`, `recipe` (`/recipes/tom-kha/`), `edit` (its edit page), `new`, `login`, `notfound`.
     `SNAP_RECIPE=<slug>` picks another recipe if that one is ever renamed.
   - Viewports: desktop 1280×900 and mobile 390×844.
-  - `ONLY=<page>` limits it to one page. `CSP_ENFORCE=1` enforces the report-only CSP from
-    `public/_headers`, so anything the policy would block shows up as a violation.
+  - `ONLY=<page>` limits it to one page. The CSP in `public/_headers` is enforced, so
+    anything it blocks shows up as a violation. (`CSP_ENFORCE=1` only matters for a
+    `Content-Security-Policy-Report-Only` header, which this site no longer has.)
   - `outRoot` defaults to `$SNAP_OUT`, else `/tmp/burnbook-snap`. Use the session scratchpad.
   - A full run takes about 1 minute on jexpositoLaptop (the edit/new pages wait for the API).
 - `compare.sh <before> <after> [diffDir]`: compares two screenshot sets. For each pair it prints
