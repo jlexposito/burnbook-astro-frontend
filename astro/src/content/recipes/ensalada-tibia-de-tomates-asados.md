@@ -94,7 +94,7 @@ ingredients:
   unit: unit
 - id: 5228
   ingredient:
-    name: aove
+    name: aceite
     prefix: ''
   optional: false
   quantity: '1'

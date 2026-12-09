@@ -44,14 +44,6 @@ ingredients:
   quantity: '1'
   recipe: 84
   unit: tablespoon
-- id: 3411
-  ingredient:
-    name: aove
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 84
-  unit: tablespoon
 - id: 3412
   ingredient:
     name: sal
@@ -76,6 +68,14 @@ ingredients:
   quantity: '2'
   recipe: 84
   unit: unit
+- id: 3411
+  ingredient:
+    name: aceite
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 84
+  unit: tablespoon
 references:
 - https://www.instagram.com/reel/DMLSQJhNYpH/
 servings: 2
