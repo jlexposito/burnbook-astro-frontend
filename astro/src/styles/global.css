@@ -100,6 +100,23 @@
   @apply primary-hover-active-focus rounded-lg border bg-primary px-5 py-2.5 text-center text-sm font-normal text-white;
 }
 
+/* Recipe text size (TextSizeControl): scales the text inside, not the
+   spacing, so a phone keeps its width for the text. Printing uses the
+   default size, which the print layout is made for. */
+@utility recipe-text {
+  --recipe-text-scale-used: var(--recipe-text-scale, 1);
+  font-size: calc(1rem * var(--recipe-text-scale-used));
+  --text-xs: calc(0.75rem * var(--recipe-text-scale-used));
+  --text-sm: calc(0.875rem * var(--recipe-text-scale-used));
+  --text-base: calc(1rem * var(--recipe-text-scale-used));
+  --text-lg: calc(1.125rem * var(--recipe-text-scale-used));
+  --text-xl: calc(1.25rem * var(--recipe-text-scale-used));
+  --text-2xl: calc(1.5rem * var(--recipe-text-scale-used));
+  @media print {
+    --recipe-text-scale-used: 1;
+  }
+}
+
 /* Recipe page toolbar (edit, cooking mode, print). The "!" beats the
    un-layered button rule above. */
 @utility toolbar-button {

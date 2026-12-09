@@ -1,12 +1,14 @@
 ---
 // Recipe page buttons, above the steps: edit (the edit page asks for a login
-// when needed), cooking mode and print. None of them is printed.
+// when needed), cooking mode, text size and print. None of them is printed.
 import CookingMode from "@astrocomponents/CookingMode.astro";
+import TextSizeControl from "@astrocomponents/TextSizeControl.astro";
 
 const editUrl = Astro.url.pathname.replace(/\/$/, "") + "/edit";
 ---
 
-<div class="mb-4 flex flex-wrap gap-2 print:hidden">
+{/* The buttons keep their size when the recipe text is scaled */}
+<div class="recipe-text mb-4 flex flex-wrap gap-2 [--recipe-text-scale:1] print:hidden">
   <a
     href={editUrl}
     class="toolbar-button"
@@ -30,6 +32,7 @@ const editUrl = Astro.url.pathname.replace(/\/$/, "") + "/edit";
     <span>Editar</span>
   </a>
   <CookingMode />
+  <TextSizeControl />
   <button
     type="button"
     class="toolbar-button"

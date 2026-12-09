@@ -1,0 +1,77 @@
+---
+// "A−" / "A+": the recipe's text size, remembered between visits. The scale
+// itself is applied in <head> (MarkdownRecipeLayout) before the first paint.
+---
+
+<div
+  class="flex items-center overflow-hidden rounded-full border-2 border-primary"
+  role="group"
+  aria-label="Tamaño del texto"
+>
+  <button
+    type="button"
+    class="border-0! px-3! py-1.5! text-sm leading-5 text-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-primary"
+    aria-label="Reducir el texto"
+    title="Reducir el texto"
+    data-text-step="-1"
+  >
+    A−
+  </button>
+  <span class="h-5 w-0.5 bg-primary" aria-hidden="true"></span>
+  <button
+    type="button"
+    class="border-0! px-3! py-1.5! text-lg leading-5 text-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-primary"
+    aria-label="Aumentar el texto"
+    title="Aumentar el texto"
+    data-text-step="1"
+  >
+    A+
+  </button>
+</div>
+
+<script>
+  import {
+    parseTextScale,
+    stepTextScale,
+    TEXT_SCALE_KEY,
+    TEXT_SCALES,
+  } from "@utils/textScale";
+
+  const buttons =
+    document.querySelectorAll<HTMLButtonElement>("[data-text-step]");
+  const read = () => {
+    try {
+      return parseTextScale(localStorage.getItem(TEXT_SCALE_KEY));
+    } catch {
+      return 1;
+    }
+  };
+  let scale = read();
+
+  const render = () => {
+    document.documentElement.style.setProperty(
+      "--recipe-text-scale",
+      String(scale),
+    );
+    buttons.forEach((button) => {
+      const step = Number(button.dataset.textStep);
+      button.disabled =
+        step < 0
+          ? scale === TEXT_SCALES[0]
+          : scale === TEXT_SCALES[TEXT_SCALES.length - 1];
+    });
+  };
+
+  buttons.forEach((button) =>
+    button.addEventListener("click", () => {
+      scale = stepTextScale(scale, Number(button.dataset.textStep) as 1 | -1);
+      try {
+        localStorage.setItem(TEXT_SCALE_KEY, String(scale));
+      } catch {
+        // Private mode without storage: the size just isn't remembered
+      }
+      render();
+    }),
+  );
+  render();
+</script>

@@ -3,6 +3,7 @@ import type { CollectionEntry } from "astro:content";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import RecipeMarkdown from "@astrocomponents/RecipeMarkdown.astro";
 import { recipeDescription, recipeJsonLd, shareImageUrl } from "@utils/seo";
+import { TEXT_SCALE_KEY, TEXT_SCALES } from "@utils/textScale";
 
 export interface Props {
   frontmatter: CollectionEntry<"recipes">["data"];
@@ -22,6 +23,24 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
   ogType="article"
   jsonLd={recipeJsonLd(frontmatter, { url, body })}
 >
+  {/* The chosen text size, before the first paint (nothing moves) */}
+  <script
+    slot="preload"
+    is:inline
+    define:vars={{ key: TEXT_SCALE_KEY, scales: TEXT_SCALES }}
+  >
+    try {
+      const scale = Number(localStorage.getItem(key));
+      if (scales.includes(scale) && scale !== 1) {
+        document.documentElement.style.setProperty(
+          "--recipe-text-scale",
+          String(scale),
+        );
+      }
+    } catch {
+      // No storage: default size
+    }
+  </script>
   <RecipeMarkdown recipe={frontmatter}>
     <slot />
   </RecipeMarkdown>
