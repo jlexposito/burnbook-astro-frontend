@@ -2,7 +2,6 @@
 import { getCollection } from "astro:content";
 
 import RecipeForm from "@solidcomponents/forms/RecipeForm";
-import Toaster from "@solidcomponents/Toaster";
 
 import BaseLayout from "@layouts/BaseLayout.astro";
 import NotFoundLayout from "@layouts/NotFoundLayout.astro";
@@ -62,7 +61,5 @@ if (!recipe) {
         </div>
       </div>
     </section>
-    {/* RecipeForm's toasts (the new-recipe page has its own, in NewRecipeFlow) */}
-    <Toaster client:only="solid-js" />
   </BaseLayout>
 )}

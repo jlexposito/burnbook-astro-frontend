@@ -107,4 +107,13 @@ const imageBase = import.meta.env.PUBLIC_IMAGE_BASE;
       console.warn("Service worker not registered", error);
     });
   }
+
+  // A toast left for this page (utils/toasts.ts, e.g. "Receta guardada"
+  // before a redirect). Only then is the toast code downloaded.
+  try {
+    if (sessionStorage.getItem("pendingToast"))
+      void import("@utils/toasts").then((toasts) => toasts.showPendingToast());
+  } catch {
+    // No storage: nothing pending
+  }
 </script>

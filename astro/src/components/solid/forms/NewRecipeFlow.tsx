@@ -26,7 +26,6 @@ import RecipeStepper from "@solidcomponents/forms/RecipeStepper";
 const MockBanner = import.meta.env.DEV
   ? lazy(() => import("@solidcomponents/forms/MockBanner"))
   : () => null;
-import Toaster from "@solidcomponents/Toaster";
 import { showToast } from "@utils/toasts";
 
 // The import (cooked.wiki + Gemini) usually takes 10–40 s
@@ -295,7 +294,6 @@ export default function NewRecipeFlow(props: { action: string }) {
           </Match>
         </Switch>
       </Suspense>
-      <Toaster />
     </>
   );
 }

@@ -30,7 +30,11 @@ import { SelectInput } from "@solidcomponents/formComponents/SelectInput";
 
 // Stores
 import { saveRecipeAuthenticated } from "@utils/api";
-import { dismissToast, showToast } from "@utils/toasts";
+import {
+  dismissToast,
+  showToast,
+  showToastAfterNavigation,
+} from "@utils/toasts";
 import IngredientsForm from "@solidcomponents/forms/IngredientsForm";
 import OptimizedImage from "@solidcomponents/OptimizedImage";
 import { getOptimizedImage } from "@utils/images/getOptimizedImage";
@@ -223,9 +227,11 @@ export default function RecipeForm(props: {
     }
 
     setSaveState("saved");
-    showToast(
-      "Receta guardada. Los cambios aparecerán en la web en unos minutos.",
-    );
+    // Shown now and again on the page the form goes to
+    const saved =
+      "Receta guardada. Los cambios aparecerán en la web en unos minutos.";
+    showToast(saved);
+    showToastAfterNavigation(saved);
     // The site is static: the change is published by the next CI build
     setTimeout(() => {
       window.location.replace(recipe?.id ? `/recipes/${recipe.id}/` : "/");
