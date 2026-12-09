@@ -125,7 +125,7 @@
 }
 
 @utility toolbar-button {
-  @apply flex toolbar-button-colors items-center gap-2 rounded-full border-2! border-primary! bg-transparent px-4! py-1.5! text-sm focus-visible:outline-offset-2;
+  @apply flex toolbar-button-colors items-center gap-2 rounded-full border-2! border-primary! bg-secondary/30 px-4! py-1.5! text-sm focus-visible:outline-offset-2 disabled:hover:bg-secondary/30;
 }
 
 @utility toolbar-segment {
@@ -133,7 +133,7 @@
 }
 
 @utility toolbar-group {
-  @apply flex items-center overflow-hidden rounded-full border-2 border-primary;
+  @apply flex items-center overflow-hidden rounded-full border-2 border-primary bg-secondary/30;
 }
 
 /* ========= Tag system ========= */
