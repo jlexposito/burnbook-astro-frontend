@@ -1,4 +1,4 @@
-import { For } from "solid-js";
+import { createMemo, For } from "solid-js";
 import { getOptimizedImage } from "@utils/images/getOptimizedImage";
 import type { ImageSlot } from "@utils/images/imageSlots";
 
@@ -12,14 +12,13 @@ type Props = {
 };
 
 export default function OptimizedImage(props: Props) {
-  const image = getOptimizedImage(props.filename, props.slot ?? "full");
-
-  if (!image) return null;
-
-  const fallback = image.fallback;
+  const image = createMemo(() =>
+    getOptimizedImage(props.filename, props.slot ?? "full"),
+  );
+  const fallback = () => image().fallback;
   return (
     <picture class={props.class}>
-      <For each={image.sources}>
+      <For each={image().sources}>
         {(source) => (
           <source
             srcset={source.srcSet}
@@ -31,8 +30,8 @@ export default function OptimizedImage(props: Props) {
 
       <img
         // src={fallback.src}
-        srcset={fallback.srcSet}
-        sizes={fallback.sizes}
+        srcset={fallback().srcSet}
+        sizes={fallback().sizes}
         alt={props.altTitle ?? ""}
         class={props.class}
         loading={props.loading ?? "lazy"}

@@ -1,4 +1,4 @@
-import { createMemo, createSignal } from "solid-js";
+import { createMemo, createSignal, untrack } from "solid-js";
 
 import type { Component } from "solid-js";
 import type {
@@ -22,9 +22,11 @@ const RecipeIngredientForm: Component<{
   ingredientData?: RecipeIngredient | null;
   ingredientOptions: Ingredient[];
 }> = (props) => {
-  const ingredient = props?.ingredientData?.ingredient;
-  const quantity = props?.ingredientData?.quantity;
-  const unit = props?.ingredientData?.unit;
+  // The row's saved values, read once: after that the inputs hold the state
+  const initialData = untrack(() => props.ingredientData);
+  const ingredient = initialData?.ingredient;
+  const quantity = initialData?.quantity;
+  const unit = initialData?.unit;
 
   const unitOptionsArray = createMemo(() => {
     return createOptionsArray(props.unitOptions);
@@ -47,7 +49,7 @@ const RecipeIngredientForm: Component<{
     return unitOptionsArray().find((option: item) => option?.value === unit);
   });
 
-  const initialPrefix = props?.ingredientData?.ingredient?.prefix;
+  const initialPrefix = ingredient?.prefix;
   const [prefix, setPrefix] = createSignal(initialPrefix ? initialPrefix : "");
 
   const onNameChange = (item: Ingredient) => {

@@ -6,7 +6,7 @@ import "@styles/SelectInput.css";
 
 // types
 import type { Component } from "solid-js";
-import { createUniqueId, createSignal, splitProps, mergeProps } from "solid-js";
+import { createUniqueId, createSignal, splitProps } from "solid-js";
 
 import LabelComponent from "@solidcomponents/formComponents/LabelComponent";
 import { twMerge } from "tailwind-merge";
@@ -30,8 +30,6 @@ const SelectInput: Component<{
     "format",
     // "onChangeCallback",
   ]);
-  const classes = twMerge("custom", local.classes);
-  const required = local?.required === true;
   const initialValue = local.initialValue;
 
   const onChange = (item: any) => {
@@ -45,12 +43,7 @@ const SelectInput: Component<{
   };
 
   // config comes from createOptions() (options, filterable, …): untyped on purpose
-  const config: any = mergeProps(
-    {
-      placeholder: "",
-    },
-    otherProps.config,
-  );
+  const config = (): any => ({ placeholder: "", ...otherProps.config });
 
   // The hidden input needs the option's value: an option object here would
   // be sent to the API as "[object Object]"
@@ -65,11 +58,15 @@ const SelectInput: Component<{
 
   return (
     <div class="recipe-ingredient">
-      <LabelComponent required={required} label={props.label} id={inputId} />
+      <LabelComponent
+        required={local.required === true}
+        label={props.label}
+        id={inputId}
+      />
       <Select
         id={inputId}
-        class={classes}
-        {...config}
+        class={twMerge("custom", local.classes)}
+        {...config()}
         onChange={onChange}
         format={local?.format}
         initialValue={initialValue}

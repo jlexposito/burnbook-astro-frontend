@@ -28,11 +28,10 @@ type Test<T extends InputTypes = InputTypes> = {
   : JSX.InputHTMLAttributes<HTMLInputElement> & { type?: T });
 
 const FormInput: Component<Test> = (props) => {
-  const id = props.id || createUniqueId();
-  const classes = twMerge("max-w-full w-full px-3", props?.classes);
-  // merged.classes = twMerge("max-w-full w-full px-3", props?.classes);
-
-  const label = props.label || props.name;
+  const fallbackId = createUniqueId();
+  const id = () => props.id || fallbackId;
+  const classes = () => twMerge("max-w-full w-full px-3", props.classes);
+  const label = () => props.label || props.name;
   const [_local, htmlattributes] = splitProps(props, [
     "label",
     "onChange",
@@ -40,19 +39,19 @@ const FormInput: Component<Test> = (props) => {
 
   return (
     <>
-      <LabelComponent id={id} label={label} required={props.required} />
+      <LabelComponent id={id()} label={label()} required={props.required} />
       {htmlattributes.type === "textarea" ? (
-        <textarea id={id} class={classes} {...htmlattributes}>
+        <textarea id={id()} class={classes()} {...htmlattributes}>
           {props?.value ? props.value : ""}
         </textarea>
       ) : (
         <input
-          id={id}
-          class={classes}
+          id={id()}
+          class={classes()}
           {...htmlattributes}
           onChange={(e) => {
             if (typeof props.onChange === "function") {
-              props.onChange(id, e.target.value);
+              props.onChange(id(), e.target.value);
             }
           }}
         />

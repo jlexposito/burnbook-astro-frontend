@@ -23,7 +23,6 @@ const IngredientSelect: Component<{
   const inputId = createUniqueId();
   const initialName = props?.initialValue?.name;
   const initialPrefix = props?.initialValue?.prefix;
-  const required = props?.required ? props.required : true;
 
   const createOptionsArray = (elements: Ingredient[]) => {
     const options: item[] = [];
@@ -102,7 +101,11 @@ const IngredientSelect: Component<{
 
   return (
     <div class="recipe-ingredient">
-      <LabelComponent label={props.label} id={inputId} required={required} />
+      <LabelComponent
+        label={props.label}
+        id={inputId}
+        required={props.required ?? true}
+      />
       <Select
         id={inputId}
         class="custom"

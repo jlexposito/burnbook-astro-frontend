@@ -31,6 +31,8 @@ import type { CollectionEntry } from "astro:content";
 export default function IngredientsForm(props: {
   recipe?: CollectionEntry<"recipes">;
 }) {
+  // The recipe the form starts from, read once: after that the inputs hold the state
+  // eslint-disable-next-line solid/reactivity
   const recipe = props.recipe;
 
   // units

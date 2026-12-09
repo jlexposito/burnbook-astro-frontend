@@ -14,13 +14,11 @@ const LabelComponent: Component<{
     },
     props,
   );
-  let label = props.label;
-  if (merged.required) label = `${label} *`;
 
   return (
     <>
       <label class={merged.classes} for={props.id}>
-        {label}
+        {merged.required ? `${props.label} *` : props.label}
       </label>
     </>
   );

@@ -8,21 +8,19 @@ export default function RecipeCard(props: {
   lazyLoad?: boolean;
   highFetchPriority?: boolean;
 }) {
-  const recipe = props.recipe;
-
   const ingredientsString = createMemo(() => {
-    return recipe?.ingredients?.join(", ") ?? "";
+    return props.recipe?.ingredients?.join(", ") ?? "";
   });
 
   return (
     <a
-      href={`/recipes/${recipe.slug}`}
+      href={`/recipes/${props.recipe.slug}`}
       class="block h-[200px] overflow-hidden rounded-tl-xl hover:shadow-sm hover:outline-2 hover:outline-primary-accent focus:ring-0 focus:ring-offset-2 focus:outline-primary-accent min-[440px]:h-[240px] sm:h-[220px]"
     >
       <div class="relative grid h-full grid-cols-3 overflow-hidden bg-white shadow-md">
         {/* Image */}
         <div class="col-span-1 min-h-full">
-          <Show when={recipe.status?.toLowerCase() === "draft"}>
+          <Show when={props.recipe.status?.toLowerCase() === "draft"}>
             <span class="absolute left-0 bk-accent px-3 py-1 text-xs shadow-md">
               Borrador
             </span>
@@ -30,7 +28,7 @@ export default function RecipeCard(props: {
 
           <figure class="h-full">
             <Show
-              when={recipe.image}
+              when={props.recipe.image}
               fallback={
                 <div class="flex h-full w-full items-center justify-center bg-gray-100">
                   <svg
@@ -51,8 +49,8 @@ export default function RecipeCard(props: {
                 loading={props.lazyLoad ? "lazy" : "eager"}
                 slot="card"
                 class="h-full min-w-full object-cover"
-                altTitle={recipe.title}
-                filename={recipe.image ?? ""}
+                altTitle={props.recipe.title}
+                filename={props.recipe.image ?? ""}
                 highPriority={props.highFetchPriority}
               />
             </Show>
@@ -63,7 +61,7 @@ export default function RecipeCard(props: {
         <div class="col-span-2 flex h-full flex-col justify-between px-2 py-3">
           <div>
             <h2 class="line-clamp-2 text-2xl font-bold tracking-tight">
-              {recipe.title}
+              {props.recipe.title}
             </h2>
 
             <div class="mt-4 mb-3 font-semibold text-primary">
@@ -81,7 +79,7 @@ export default function RecipeCard(props: {
                 />
               </svg>
               <span class="ml-1 text-xl font-medium text-primary">
-                {recipe.cooking_time} m
+                {props.recipe.cooking_time} m
               </span>
             </div>
           </div>

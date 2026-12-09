@@ -54,6 +54,8 @@ export function TagsInput(props: {
 
   const initialValue = merged.initialValue.filter((v) => v.trim().length > 0);
 
+  // The machine is configured once, when the field is created
+  /* eslint-disable solid/reactivity */
   const service = useMachine(tagsInput.machine, {
     id: createUniqueId(),
     name: merged.name,
@@ -66,6 +68,7 @@ export function TagsInput(props: {
       return !value.includes(inputValue);
     },
   });
+  /* eslint-enable solid/reactivity */
 
   const api = createMemo(() => tagsInput.connect(service, normalizeProps));
 

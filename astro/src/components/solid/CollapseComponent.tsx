@@ -10,16 +10,13 @@ const CollapseComponent: Component<{
   classes?: string;
   children: JSX.Element;
 }> = (props) => {
-  const expanded = props.expanded || false;
-  const [isExpanded, setIsExpanded] = createSignal(expanded);
+  // Only the initial state: after that the user opens and closes it
+  // eslint-disable-next-line solid/reactivity
+  const [isExpanded, setIsExpanded] = createSignal(props.expanded ?? false);
   const toggleExpanded = (event: Event): void => {
     event.preventDefault();
     setIsExpanded(!isExpanded());
   };
-  let classes = "CollapseTransition";
-  if (props.classes) {
-    classes = `${classes} ${props.classes}`;
-  }
 
   return (
     <div
@@ -55,7 +52,10 @@ const CollapseComponent: Component<{
           </svg>
         </span>
       </div>
-      <Collapse value={isExpanded()} class={classes}>
+      <Collapse
+        value={isExpanded()}
+        class={`CollapseTransition ${props.classes ?? ""}`.trim()}
+      >
         {props.children}
       </Collapse>
     </div>

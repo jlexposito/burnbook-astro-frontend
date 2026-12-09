@@ -29,6 +29,7 @@ import { SelectInput } from "@solidcomponents/formComponents/SelectInput";
 import { saveRecipeAuthenticated } from "@utils/api";
 import IngredientsForm from "@solidcomponents/forms/IngredientsForm";
 import OptimizedImage from "@solidcomponents/OptimizedImage";
+import { getOptimizedImage } from "@utils/images/getOptimizedImage";
 
 // name is the value the API stores; label is what the form shows
 const statusOptions = [
@@ -50,6 +51,8 @@ export default function RecipeForm(props: {
   action: string;
   recipe?: CollectionEntry<"recipes">;
 }) {
+  // The recipe the form starts from, read once: after that the inputs hold the state
+  // eslint-disable-next-line solid/reactivity
   const recipe = props.recipe;
 
   const noImage = import.meta.env.PUBLIC_DEFAULT_IMAGE;
@@ -298,7 +301,10 @@ export default function RecipeForm(props: {
                   <p class="mb-2 block text-xs font-bold tracking-wide text-gray-700 uppercase hover:cursor-pointer">
                     Imagen actual
                   </p>
-                  <a href={image()} target="_blank">
+                  <a
+                    href={getOptimizedImage(image(), "full").fallback.src}
+                    target="_blank"
+                  >
                     {!image() ? (
                       <div>
                         <span>(Sin imagen)</span>
