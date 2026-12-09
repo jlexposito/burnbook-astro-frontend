@@ -167,7 +167,7 @@ tags:
 - cena
 - comida
 title: Cerdo agridulce
-updated: '2026-03-06T18:31:39.876481+01:00'
+updated: '2026-12-09T23:58:26.128470+01:00'
 ---
 1. Mezcla la carne picada de cerdo con la salsa de soja, la sal, la pimienta negra y las cinco especias.
 2. Forma albóndigas con la carne marinada.
