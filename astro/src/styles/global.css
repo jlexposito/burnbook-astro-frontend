@@ -23,7 +23,15 @@
   html {
     font-family: system-ui, sans-serif;
     background-color: #faf0dc;
-    @apply pb-20 md:pb-10;
+    @apply pb-20 md:pb-10 print:bg-white print:pb-0;
+  }
+  /* Print the site's colours (photo overlay, references, notes) instead of
+     letting the browser drop backgrounds; the page itself stays white */
+  @media print {
+    html {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
   }
   *,
   *::before,

@@ -1,0 +1,89 @@
+---
+// "Modo cocina": keeps the screen on while the recipe is open (Screen Wake
+// Lock API). The browser releases the lock when the tab is hidden; it is taken
+// again when the tab comes back while the mode is on.
+---
+
+<div class="mb-4 flex justify-end print:hidden" data-cooking-mode-row>
+  <button
+    type="button"
+    class="flex items-center gap-2 rounded-full border-2! border-primary! px-4! py-1.5! text-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent disabled:cursor-not-allowed disabled:opacity-50 aria-pressed:bg-primary aria-pressed:text-white"
+    aria-pressed="false"
+    title="Evita que la pantalla se apague mientras cocinas"
+    data-cooking-mode
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="h-5 w-5"
+      aria-hidden="true"
+    >
+      <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+      <path d="M12 18h.01"></path>
+    </svg>
+    <span data-cooking-mode-label>Modo cocina</span>
+  </button>
+</div>
+
+<script is:inline>
+  // Hide the button where the browser can't keep the screen on. Inline and
+  // right after the markup: it runs before the first paint, so nothing moves.
+  if (!("wakeLock" in navigator)) {
+    document.querySelector("[data-cooking-mode-row]").hidden = true;
+  }
+</script>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>(
+    "[data-cooking-mode]",
+  );
+  const label = button?.querySelector<HTMLElement>("[data-cooking-mode-label]");
+
+  if (button && label) {
+    const OFF = "Modo cocina";
+    const ON = "Modo cocina activado";
+    let wanted = false;
+    let lock: WakeLockSentinel | null = null;
+
+    const render = () => {
+      button.setAttribute("aria-pressed", String(wanted));
+      label.textContent = wanted ? ON : OFF;
+    };
+
+    const acquire = async () => {
+      try {
+        lock = await navigator.wakeLock.request("screen");
+        lock.addEventListener("release", () => {
+          lock = null;
+        });
+      } catch (error) {
+        // Refused (e.g. battery saver): show the mode as off
+        console.warn("Screen wake lock refused", error);
+        wanted = false;
+        render();
+      }
+    };
+
+    // Unsupported browsers never see the button (hidden by the inline script)
+    if ("wakeLock" in navigator) {
+      button.addEventListener("click", async () => {
+        wanted = !wanted;
+        render();
+        if (wanted) await acquire();
+        else {
+          await lock?.release();
+          lock = null;
+        }
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (wanted && !lock && document.visibilityState === "visible")
+          void acquire();
+      });
+    }
+  }
+</script>

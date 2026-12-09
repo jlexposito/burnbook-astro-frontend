@@ -11,7 +11,7 @@ const { RecipeIngredients = [] } = Astro.props;
 
 <div class="ingredient text-base">
   {RecipeIngredients.map((recipeIngredient, index) => (
-    <label class="ingredient-row mb-2 flex items-center gap-2 cursor-pointer select-none rounded px-1 py-0.5">
+    <label class="ingredient-row break-inside-avoid mb-2 print:mb-0.5 flex items-center gap-2 cursor-pointer select-none rounded px-1 py-0.5">
       <input
         type="checkbox"
         id={`ingredient-${index}`}
@@ -19,7 +19,17 @@ const { RecipeIngredients = [] } = Astro.props;
         value={index}
         class="ingredient-checkbox"
       />
-      <span class="ingredient-text">{getIngredientText(recipeIngredient)}</span>
+      <span
+        class="ingredient-text"
+        data-ingredient={JSON.stringify({
+          quantity: recipeIngredient.quantity,
+          unit: recipeIngredient.unit,
+          optional: recipeIngredient.optional,
+          ingredient: recipeIngredient.ingredient,
+        })}
+      >
+        {getIngredientText(recipeIngredient)}
+      </span>
     </label>
   ))}
 </div>

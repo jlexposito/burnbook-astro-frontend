@@ -33,3 +33,96 @@ function ingredientText(recipeIngredient: RecipeIngredient): string {
   if (unit === "unit" && parseInt(quantity) === 1) return name;
   return [quantity, translateUnit(unit), name].filter(Boolean).join(" ");
 }
+
+// ---- Scaling quantities (servings) ----
+
+type NumberStyle = "decimal" | "slash" | "glyph";
+type ParsedNumber = { value: number; style: NumberStyle };
+
+const GLYPHS: Record<string, number> = {
+  "⅛": 1 / 8,
+  "¼": 1 / 4,
+  "⅓": 1 / 3,
+  "½": 1 / 2,
+  "⅔": 2 / 3,
+  "¾": 3 / 4,
+};
+const GLYPH_CLASS = `[${Object.keys(GLYPHS).join("")}]`;
+
+// Fractions a cook can measure, as [value, "n/d", glyph]
+const FRACTIONS: [number, string, string][] = [
+  [1 / 8, "1/8", "⅛"],
+  [1 / 4, "1/4", "¼"],
+  [1 / 3, "1/3", "⅓"],
+  [1 / 2, "1/2", "½"],
+  [2 / 3, "2/3", "⅔"],
+  [3 / 4, "3/4", "¾"],
+];
+
+function parseNumber(text: string): ParsedNumber | null {
+  const s = text.trim();
+  let m = s.match(/^(\d+)\s+(\d+)\/(\d+)$/); // 1 1/2
+  if (m) return { value: +m[1] + +m[2] / +m[3], style: "slash" };
+  m = s.match(/^(\d+)\/(\d+)$/); // 1/4
+  if (m && +m[2] !== 0) return { value: +m[1] / +m[2], style: "slash" };
+  m = s.match(new RegExp(`^(\\d+)?\\s*(${GLYPH_CLASS})$`)); // ½, 1 ½, 1½
+  if (m) return { value: +(m[1] ?? 0) + GLYPHS[m[2]], style: "glyph" };
+  m = s.match(/^\d+(?:[.,]\d+)?$/); // 200, 0.5, 0,5
+  if (m) return { value: parseFloat(s.replace(",", ".")), style: "decimal" };
+  return null;
+}
+
+function formatNumber(value: number, style: NumberStyle): string {
+  if (value >= 10) return String(Math.round(value));
+  if (style === "decimal") return String(Math.round(value * 100) / 100);
+
+  let whole = Math.floor(value);
+  const rest = value - whole;
+  // Nearest measurable fraction (or none / the next whole number)
+  const candidates: [number, string, string][] = [
+    [0, "", ""],
+    ...FRACTIONS,
+    [1, "", ""],
+  ];
+  let [fraction, slash, glyph] = candidates.reduce((best, c) =>
+    Math.abs(c[0] - rest) < Math.abs(best[0] - rest) ? c : best,
+  );
+  if (fraction === 1) {
+    whole += 1;
+    fraction = 0;
+  }
+  if (whole === 0 && fraction === 0) [, slash, glyph] = FRACTIONS[0]; // never "0"
+  if (style === "glyph") return `${whole || ""}${glyph}` || "0";
+  if (!slash) return String(whole);
+  return whole ? `${whole} ${slash}` : slash;
+}
+
+/**
+ * A quantity multiplied by `factor` (new servings / original servings), in the
+ * same notation: "200" → "300", "1/2" → "3/4", "½" → "¾", "6-8" → "9-12".
+ * Text quantities ("al gusto", "un puñado", "2% del peso total") are returned
+ * unchanged.
+ */
+export function scaleQuantity(quantity: string, factor: number): string {
+  if (factor === 1 || !quantity) return quantity;
+
+  const single = parseNumber(quantity);
+  if (single) return formatNumber(single.value * factor, single.style);
+
+  // A range "6-8" / "3/4 - 1", or "2-1/2" written for two and a half
+  const m = quantity.match(/^(.+?)(\s*-\s*)(.+)$/);
+  if (!m) return quantity;
+  const [, left, separator, right] = m;
+  const a = parseNumber(left);
+  const b = parseNumber(right);
+  if (!a || !b) return quantity;
+  if (b.value < 1 && b.value < a.value && b.style === "slash")
+    return formatNumber((a.value + b.value) * factor, "slash");
+  // Both ends in one notation: fractions if either end uses them
+  const style = a.style !== "decimal" ? a.style : b.style;
+  return (
+    formatNumber(a.value * factor, style) +
+    separator +
+    formatNumber(b.value * factor, style)
+  );
+}

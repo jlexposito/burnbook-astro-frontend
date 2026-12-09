@@ -1,0 +1,81 @@
+---
+// The servings, with − / + buttons that rescale the ingredient list
+// (IngredientsList's [data-ingredient] lines) on the page.
+export interface Props {
+  servings: number;
+}
+const { servings } = Astro.props;
+// The "!" beats global.css's unlayered input/button rule (1px grey border, padding)
+const buttonClasses =
+  "h-9 w-9 rounded-full border-2! border-primary! p-0! text-xl leading-none text-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent disabled:cursor-not-allowed disabled:opacity-40 print:hidden";
+---
+
+<div class="flex items-center justify-center gap-4" data-servings={servings}>
+  <button
+    type="button"
+    class={buttonClasses}
+    data-step="-1"
+    aria-label="Menos raciones"
+    disabled={servings <= 1}
+  >
+    −
+  </button>
+  <span class="min-w-[2ch] text-2xl" aria-live="polite" data-servings-value>
+    {servings}
+  </span>
+  <button
+    type="button"
+    class={buttonClasses}
+    data-step="1"
+    aria-label="Más raciones"
+  >
+    +
+  </button>
+</div>
+
+<script>
+  import type { RecipeIngredient } from "@utils/interfaces";
+  import { getIngredientText, scaleQuantity } from "@utils/ingredients";
+
+  const MAX_SERVINGS = 50;
+
+  const root = document.querySelector<HTMLElement>("[data-servings]");
+  if (root) {
+    const original = Number(root.dataset.servings) || 1;
+    let current = original;
+    const value = root.querySelector<HTMLElement>("[data-servings-value]")!;
+    const less = root.querySelector<HTMLButtonElement>('[data-step="-1"]')!;
+    const more = root.querySelector<HTMLButtonElement>('[data-step="1"]')!;
+    const note = document.querySelector<HTMLElement>("[data-servings-note]");
+    const lines = [
+      ...document.querySelectorAll<HTMLElement>("[data-ingredient]"),
+    ].map((element) => ({
+      element,
+      ingredient: JSON.parse(element.dataset.ingredient!) as RecipeIngredient,
+    }));
+
+    const update = () => {
+      const factor = current / original;
+      value.textContent = String(current);
+      less.disabled = current <= 1;
+      more.disabled = current >= MAX_SERVINGS;
+      for (const { element, ingredient } of lines) {
+        element.textContent = getIngredientText({
+          ...ingredient,
+          quantity: scaleQuantity(ingredient.quantity ?? "", factor),
+        });
+      }
+      if (note) note.hidden = factor === 1;
+    };
+
+    for (const button of [less, more]) {
+      button.addEventListener("click", () => {
+        current = Math.min(
+          MAX_SERVINGS,
+          Math.max(1, current + Number(button.dataset.step)),
+        );
+        update();
+      });
+    }
+  }
+</script>

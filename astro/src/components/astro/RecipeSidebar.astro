@@ -2,6 +2,7 @@
 import Link from "@astrocomponents/Link.astro";
 import IngredientsList from "@astrocomponents/IngredientsList.astro";
 import RecipeSidebarSection from "@astrocomponents/RecipeSidebarSection.astro";
+import ServingsScaler from "@astrocomponents/ServingsScaler.astro";
 
 import type { CollectionEntry } from "astro:content";
 
@@ -21,13 +22,13 @@ function NoneEmpty(arr: Array<string>) {
 }
 ---
 
-<div class="mt-5 sm:m-0 shadow-md rounded-xl">
-  <div class="bg-white py-3 mb-12 rounded-lg border-2 border-secondary-dark/40">
+<div class="mt-5 sm:m-0 shadow-md rounded-xl print:mt-6 print:shadow-none">
+  <div class="bg-white py-3 mb-12 rounded-lg border-2 border-secondary-dark/40 print:mb-0">
     <RecipeSidebarSection title="Tiempo de preparación:">
       <span class="text-2xl">{recipe.cooking_time} m</span>
     </RecipeSidebarSection>
     <RecipeSidebarSection title="Raciones:">
-      <span class="text-2xl">{recipe.servings}</span>
+      <ServingsScaler servings={recipe.servings} />
     </RecipeSidebarSection>
     <RecipeSidebarSection title="Referencias">
       {recipe.references.length == 0 ? (
@@ -45,13 +46,38 @@ function NoneEmpty(arr: Array<string>) {
         ))
       )}
     </RecipeSidebarSection>
-    <RecipeSidebarSection title="Ingredientes">
+    <RecipeSidebarSection title="Ingredientes" keepTogether={false}>
+      <p
+        class="mb-4 flex items-start gap-2 rounded-md border-l-4 border-bk-accent bg-bk-accent/10 px-3 py-2 text-left text-sm font-semibold text-primary"
+        role="status"
+        data-servings-note
+        hidden
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="mt-0.5 h-4 w-4 shrink-0 text-bk-accent"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 16v-4M12 8h.01"></path>
+        </svg>
+        <span>
+          Cantidades ajustadas. Las que aparecen en los pasos son para{" "}
+          {recipe.servings} {recipe.servings === 1 ? "ración" : "raciones"}.
+        </span>
+      </p>
       <div class="text-left">
         <IngredientsList RecipeIngredients={recipe.ingredients} />
       </div>
     </RecipeSidebarSection>
     {
-      <RecipeSidebarSection title="Tags" border={false}>
+      <RecipeSidebarSection title="Tags" border={false} classes="print:hidden">
         {NoneEmpty(recipe.tags) ? (
           <div class="mt-3">
             {recipe.tags.map((tag) => (

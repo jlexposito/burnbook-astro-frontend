@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { getIngredientText } from "@utils/ingredients";
+import { getIngredientText, scaleQuantity } from "@utils/ingredients";
 
 const ingredient = (name: string, prefix = "") => ({ name, prefix });
 
@@ -89,5 +89,52 @@ describe("getIngredientText", () => {
         ingredient: ingredient("ajo", "Dientes de "),
       }),
     ).toBe("2 dientes de ajo");
+  });
+});
+
+describe("scaleQuantity", () => {
+  it("leaves everything as is at the original servings", () => {
+    expect(scaleQuantity("0.5-2", 1)).toBe("0.5-2");
+    expect(scaleQuantity("al gusto", 1)).toBe("al gusto");
+  });
+
+  it("scales plain numbers and decimals", () => {
+    expect(scaleQuantity("200", 1.5)).toBe("300");
+    expect(scaleQuantity("2", 0.5)).toBe("1");
+    expect(scaleQuantity("0.5", 1.5)).toBe("0.75");
+    expect(scaleQuantity("3", 1 / 3)).toBe("1");
+    expect(scaleQuantity("1465", 0.5)).toBe("733");
+    expect(scaleQuantity("0,5", 2)).toBe("1");
+  });
+
+  it("keeps fractions as fractions a cook can measure", () => {
+    expect(scaleQuantity("1/4", 2)).toBe("1/2");
+    expect(scaleQuantity("1/2", 1.5)).toBe("3/4");
+    expect(scaleQuantity("1 1/2", 2)).toBe("3");
+    expect(scaleQuantity("3/4", 2)).toBe("1 1/2");
+    expect(scaleQuantity("1/4", 0.25)).toBe("1/8");
+  });
+
+  it("keeps fraction characters", () => {
+    expect(scaleQuantity("½", 1.5)).toBe("¾");
+    expect(scaleQuantity("1 ½", 2)).toBe("3");
+    expect(scaleQuantity("⅓", 2)).toBe("⅔");
+    expect(scaleQuantity("¼", 6)).toBe("1½");
+  });
+
+  it("scales both ends of a range", () => {
+    expect(scaleQuantity("6-8", 1.5)).toBe("9-12");
+    expect(scaleQuantity("3/4 - 1", 2)).toBe("1 1/2 - 2");
+    expect(scaleQuantity("0.5-2", 2)).toBe("1-4");
+    expect(scaleQuantity("3/4 - 1", 0.5)).toBe("1/3 - 1/2");
+  });
+
+  it("reads 2-1/2 as two and a half", () => {
+    expect(scaleQuantity("2-1/2", 2)).toBe("5");
+  });
+
+  it("leaves text quantities alone", () => {
+    for (const q of ["al gusto", "un puñado", "2% del peso total", "c/n"])
+      expect(scaleQuantity(q, 2)).toBe(q);
   });
 });

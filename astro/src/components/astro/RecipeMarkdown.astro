@@ -1,4 +1,5 @@
 ---
+import CookingMode from "@astrocomponents/CookingMode.astro";
 import OptimizedImage from "@solidcomponents/OptimizedImage";
 
 import type { CollectionEntry } from "astro:content";
@@ -10,6 +11,8 @@ export interface Props {
 }
 
 const { recipe } = Astro.props;
+// The recipe's address on the site, for the printed "Extraído de" line
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 
 const noImage = import.meta.env.PUBLIC_DEFAULT_IMAGE;
 
@@ -36,8 +39,9 @@ const image = (): string => {
     <div class="overlay bg-black opacity-20 w-full h-full absolute top-0 left-0 right-0 bottom-0"></div>
   </div>
 </div>
-<div class="sm:grid sm:grid-cols-2 md:grid-cols-3 justify-center gap-x-10 md:px-13 lg:gap-x-20 lg:px-15 py-6 px-12 xl:px-32">
+<div class="sm:grid sm:grid-cols-2 md:grid-cols-3 justify-center gap-x-10 md:px-13 lg:gap-x-20 lg:px-15 py-6 px-12 xl:px-32 print:block print:px-6">
   <div class="col-span-full">
+    <CookingMode />
     {recipe.status?.toLowerCase() === "draft" && (
       <div
         class="mb-4 bg-blue-100 border-t-4 border-blue-500 rounded-b-sm text-blue-900 px-4 py-3 shadow-md"
@@ -72,6 +76,12 @@ const image = (): string => {
       <RecipeSidebar recipe={recipe} />
     </article>
   </div>
+  <p class="hidden print:mt-6 print:block print:text-sm print:text-primary">
+    Extraído de{" "}
+    <a href={pageUrl} class="underline">
+      {pageUrl}
+    </a>
+  </p>
 </div>
 
 <style is:global>
