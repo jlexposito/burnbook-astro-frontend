@@ -100,20 +100,20 @@ ingredients:
   quantity: '0.5'
   recipe: 195
   unit: teaspoon
-- id: 2580
-  ingredient:
-    name: chiles rojos secos
-    prefix: ''
-  optional: false
-  quantity: '5'
-  recipe: 195
-  unit: unit
 - id: 2582
   ingredient:
     name: arroz blanco
     prefix: ''
   optional: true
   quantity: '1'
+  recipe: 195
+  unit: unit
+- id: 2580
+  ingredient:
+    name: chile rojo
+    prefix: ''
+  optional: false
+  quantity: '5'
   recipe: 195
   unit: unit
 - id: 2578
