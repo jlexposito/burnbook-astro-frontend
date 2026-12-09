@@ -76,6 +76,19 @@ export default function PlannerPage() {
   };
   // Ticked lines are what the cook already has: left out of the copy
   const toBuy = () => groups().filter((g) => !checked().includes(g.key)).length;
+  // The phone's share menu (WhatsApp, Notes…), where the browser has one
+  const [canShare, setCanShare] = createSignal(false);
+  onMount(() => setCanShare(typeof navigator.share === "function"));
+  const shareList = async () => {
+    try {
+      await navigator.share({
+        title: "Lista de la compra",
+        text: shoppingListText(groups(), checked()),
+      });
+    } catch {
+      // Closed without sharing (AbortError) or refused: nothing to do
+    }
+  };
   const copyList = async () => {
     const ok = await copyText(shoppingListText(groups(), checked()));
     setCopyState(ok ? "copied" : "failed");
@@ -239,44 +252,69 @@ export default function PlannerPage() {
           </p>
 
           <div class="rounded-lg border-2 border-secondary-dark/40 bg-white">
-            <div class="flex items-start justify-between gap-3 border-b-2 border-secondary-dark/40 p-4">
+            {/* Sticky: "Copiar lista" stays in reach while scrolling the list */}
+            <div class="sticky top-0 z-10 flex items-start justify-between gap-3 rounded-t-md border-b-2 border-secondary-dark/40 bg-white p-4 shadow-sm">
               <p class="min-w-0 flex-1 text-sm text-gray-700">
                 Marca lo que ya tienes: se tacha y no se copia en la lista.
                 <span class="block font-semibold text-primary">
                   {toBuy()} de {groups().length} por comprar
                 </span>
               </p>
-              <button
-                type="button"
-                class="toolbar-button-primary shrink-0 disabled:hover:bg-primary!"
-                disabled={toBuy() === 0}
-                title={
-                  toBuy() === 0
-                    ? "Lo tienes todo: no hay nada que copiar"
-                    : "Copia lo que falta (sin lo marcado)"
-                }
-                onClick={copyList}
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  class="h-5 w-5"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <Show
-                    when={copyState() === "copied"}
-                    fallback={
-                      <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2m0 16H8V7h11z" />
-                    }
+              <div class="flex shrink-0 flex-col items-stretch gap-2 sm:flex-row">
+                <Show when={canShare()}>
+                  <button
+                    type="button"
+                    class="toolbar-button-primary disabled:hover:bg-primary!"
+                    disabled={toBuy() === 0}
+                    title="Envía lo que falta por WhatsApp, notas, correo…"
+                    onClick={shareList}
                   >
-                    <path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-                  </Show>
-                </svg>
-                <span>
-                  {copyState() === "copied" ? "Copiada" : "Copiar lista"}
-                </span>
-              </button>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      class="h-5 w-5"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92" />
+                    </svg>
+                    <span>Compartir</span>
+                  </button>
+                </Show>
+                <button
+                  type="button"
+                  class={
+                    canShare()
+                      ? "toolbar-button"
+                      : "toolbar-button-primary disabled:hover:bg-primary!"
+                  }
+                  disabled={toBuy() === 0}
+                  title={
+                    toBuy() === 0
+                      ? "Lo tienes todo: no hay nada que copiar"
+                      : "Copia lo que falta (sin lo marcado)"
+                  }
+                  onClick={copyList}
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    class="h-5 w-5"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <Show
+                      when={copyState() === "copied"}
+                      fallback={
+                        <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2m0 16H8V7h11z" />
+                      }
+                    >
+                      <path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                    </Show>
+                  </svg>
+                  <span>{copyState() === "copied" ? "Copiada" : "Copiar"}</span>
+                </button>
+              </div>
             </div>
             <ul class="divide-y divide-secondary-dark/40">
               <For each={groups()}>
