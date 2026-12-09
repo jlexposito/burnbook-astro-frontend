@@ -70,7 +70,7 @@ ingredients:
   unit: gr
 - id: 198
   ingredient:
-    name: cabeza de brocoli
+    name: brocoli
     prefix: ''
   optional: false
   quantity: '1'
