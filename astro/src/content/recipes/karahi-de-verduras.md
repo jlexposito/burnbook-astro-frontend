@@ -36,6 +36,14 @@ ingredients:
   quantity: '2'
   recipe: 242
   unit: tablespoon
+- id: 4459
+  ingredient:
+    name: chile rojo
+    prefix: en polvo
+  optional: false
+  quantity: '1'
+  recipe: 242
+  unit: tablespoon
 - id: 4449
   ingredient:
     name: semillas de cilantro
@@ -66,14 +74,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '2'
-  recipe: 242
-  unit: tablespoon
-- id: 4459
-  ingredient:
-    name: chile rojo en polvo
-    prefix: ''
-  optional: false
-  quantity: '1'
   recipe: 242
   unit: tablespoon
 - id: 4460

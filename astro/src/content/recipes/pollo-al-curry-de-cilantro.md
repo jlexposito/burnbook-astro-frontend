@@ -68,14 +68,6 @@ ingredients:
   quantity: '1.25'
   recipe: 197
   unit: teaspoon
-- id: 3018
-  ingredient:
-    name: chiles verdes tailandeses
-    prefix: ''
-  optional: false
-  quantity: '4'
-  recipe: 197
-  unit: unit
 - id: 3010
   ingredient:
     name: cebolla blanca
@@ -116,6 +108,14 @@ ingredients:
   quantity: '800'
   recipe: 197
   unit: gr
+- id: 3018
+  ingredient:
+    name: chiles verdes
+    prefix: tailandeses
+  optional: false
+  quantity: '4'
+  recipe: 197
+  unit: unit
 - id: 3020
   ingredient:
     name: menta fresca
