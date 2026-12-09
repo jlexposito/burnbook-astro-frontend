@@ -61,6 +61,55 @@ test("recipe page: Al plan adds it with the servings shown", async ({
   await expect(button).toHaveAttribute("aria-pressed", "false");
 });
 
+test("editing saves the recipe as multipart (with a simulated API)", async ({
+  page,
+}) => {
+  const slug = await firstRecipe(page);
+  // A login that hasn't expired (the page only checks the expiry)
+  const payload = Buffer.from(
+    JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 3600 }),
+  ).toString("base64url");
+  const token = `eyJhbGciOiJIUzI1NiJ9.${payload}.sig`;
+  await page.evaluate(
+    (t) => localStorage.setItem("tokens", JSON.stringify(t)),
+    { access: token, refresh: token },
+  );
+
+  const sent: { method: string; contentType: string; body: string }[] = [];
+  const cors = {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Headers": "*",
+    "Access-Control-Allow-Methods": "GET,POST,PUT,OPTIONS",
+  };
+  await page.route("https://burnbookapi.fauno.nl/**", async (route) => {
+    const request = route.request();
+    if (request.method() === "PUT" || request.method() === "POST")
+      sent.push({
+        method: request.method(),
+        contentType: (await request.headerValue("content-type")) ?? "",
+        body: request.postData() ?? "",
+      });
+    await route.fulfill({
+      status: request.method() === "OPTIONS" ? 204 : 200,
+      headers: { ...cors, "Content-Type": "application/json" },
+      body: "{}",
+    });
+  });
+
+  await page.goto(`/recipes/${slug}/edit/`);
+  const title = page.locator('input[name="title"]');
+  await expect(title).not.toHaveValue("");
+  await title.fill(`${await title.inputValue()} editado`);
+  await page.getByRole("button", { name: "Guardar" }).click();
+  await expect(page.getByText("Receta guardada.")).toBeVisible();
+
+  // axios must send the FormData as is (with the image), not as JSON
+  expect(sent).toHaveLength(1);
+  expect(sent[0].method).toBe("PUT");
+  expect(sent[0].contentType).toMatch(/^multipart\/form-data; boundary=/);
+  expect(sent[0].body).toContain(" editado");
+});
+
 test("editing asks for a login and comes back", async ({ page }) => {
   await page.goto("/recipes/new/");
   await expect(page).toHaveURL(/\/login\/?\?next=%2Frecipes%2Fnew/);
