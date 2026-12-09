@@ -11,6 +11,7 @@ import type { Component } from "solid-js";
 import { createMemo, createUniqueId, createSignal } from "solid-js";
 
 import LabelComponent from "@solidcomponents/formComponents/LabelComponent";
+import { normalizeSearchText } from "@utils/recipeSearch";
 
 const IngredientSelect: Component<{
   label: string;
@@ -66,11 +67,27 @@ const IngredientSelect: Component<{
     return createOptionsArray(props.options);
   });
 
+  // The saved ingredient among the options. The options are bare names (the
+  // prefix belongs to the recipe line), so match by name if no option has
+  // the same prefix too; one missing from the options (added after the
+  // build) is shown as it is.
   const selectedValue = createMemo(() => {
-    return optionsArray().find(
-      (ingredient: item) =>
-        ingredient?.name === initialName &&
-        ingredient?.prefix === initialPrefix,
+    if (!initialName) return undefined;
+    const options = optionsArray();
+    const key = normalizeSearchText(initialName);
+    return (
+      options.find(
+        (option) =>
+          option.name === initialName && option.prefix === initialPrefix,
+      ) ??
+      options.find(
+        (option) => normalizeSearchText(option.name ?? "") === key,
+      ) ?? {
+        name: initialName,
+        prefix: "",
+        label: initialName,
+        value: initialName,
+      }
     );
   });
 

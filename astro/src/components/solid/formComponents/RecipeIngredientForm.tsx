@@ -52,10 +52,12 @@ const RecipeIngredientForm: Component<{
   const initialPrefix = ingredient?.prefix;
   const [prefix, setPrefix] = createSignal(initialPrefix ? initialPrefix : "");
 
+  // Options with a prefix of their own fill it in (the API now sends bare
+  // names, so this keeps what was typed)
   const onNameChange = (item: Ingredient) => {
     if (typeof item !== "object" || item === null) return;
 
-    if ("prefix" in item) {
+    if (item.prefix) {
       setPrefix(item.prefix);
     }
   };
@@ -68,7 +70,9 @@ const RecipeIngredientForm: Component<{
             <FormInput
               name="ingredient_prefix[]"
               autocomplete="off"
-              label="Prefijo"
+              label="Detalle"
+              placeholder="dientes de / picado"
+              title="Lo que acaba en «de» va delante del ingrediente (dientes de ajo); lo demás, detrás (ajo picado). Para los dos: «dientes de, picados»."
               value={prefix()}
             />
           </div>

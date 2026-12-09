@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 
 import {
   getIngredientText,
+  ingredientName,
   scaleIngredientQuantity,
   scaleQuantity,
+  splitPrefix,
 } from "@utils/ingredients";
 
 const ingredient = (name: string, prefix = "") => ({ name, prefix });
@@ -93,6 +95,67 @@ describe("getIngredientText", () => {
         ingredient: ingredient("ajo", "Dientes de "),
       }),
     ).toBe("2 dientes de ajo");
+  });
+
+  it("puts details after the name", () => {
+    expect(
+      getIngredientText({
+        quantity: "1",
+        unit: "unit",
+        ingredient: ingredient("Cebolla", "picada"),
+      }),
+    ).toBe("cebolla picada");
+    expect(
+      getIngredientText({
+        quantity: "2",
+        unit: "unit",
+        ingredient: ingredient("ajo", "dientes de, picados"),
+      }),
+    ).toBe("2 dientes de ajo picados");
+  });
+});
+
+describe("splitPrefix", () => {
+  it("puts measures ending in 'de' before the name and the rest after", () => {
+    expect(splitPrefix("dientes de")).toEqual({
+      before: "dientes de",
+      after: "",
+    });
+    expect(splitPrefix("zumo de medio")).toEqual({
+      before: "zumo de medio",
+      after: "",
+    });
+    expect(splitPrefix("Parte blanca de la")).toEqual({
+      before: "Parte blanca de la",
+      after: "",
+    });
+    expect(splitPrefix("virgen extra")).toEqual({
+      before: "",
+      after: "virgen extra",
+    });
+    expect(splitPrefix(" dientes de,  picados ")).toEqual({
+      before: "dientes de",
+      after: "picados",
+    });
+    expect(splitPrefix("mediana, roja")).toEqual({
+      before: "",
+      after: "mediana, roja",
+    });
+    expect(splitPrefix("de garbanzo")).toEqual({
+      before: "",
+      after: "de garbanzo",
+    });
+    expect(splitPrefix("")).toEqual({ before: "", after: "" });
+  });
+
+  it("names the ingredient with its prefix around it", () => {
+    expect(
+      ingredientName({ name: "aceite de oliva", prefix: "virgen extra" }),
+    ).toBe("aceite de oliva virgen extra");
+    expect(ingredientName({ name: "Limón", prefix: "zumo de" })).toBe(
+      "zumo de limón",
+    );
+    expect(ingredientName({ name: "sal", prefix: "" })).toBe("sal");
   });
 });
 
