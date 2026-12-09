@@ -283,43 +283,66 @@ export default function PlannerPage() {
                 {(group) => {
                   const id = `plan-item-${group.key.replace(/[^a-z0-9]+/g, "-")}`;
                   const isChecked = () => checked().includes(group.key);
+                  // Which recipe each amount is for: folded, opened on demand
+                  const [open, setOpen] = createSignal(false);
                   return (
-                    <li class="p-4">
-                      <label
-                        for={id}
-                        class="flex cursor-pointer items-start gap-3"
-                      >
-                        <input
-                          id={id}
-                          type="checkbox"
-                          class="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-primary"
-                          checked={isChecked()}
-                          onChange={() => togglePlanChecked(group.key)}
-                        />
-                        <span
-                          class={isChecked() ? "line-through opacity-60" : ""}
+                    <li class="px-4 py-3">
+                      <div class="flex items-start gap-2">
+                        <label
+                          for={id}
+                          class="flex min-w-0 flex-1 cursor-pointer items-start gap-3"
                         >
-                          <span class="text-lg font-semibold">
-                            {group.name}
+                          <input
+                            id={id}
+                            type="checkbox"
+                            class="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-primary"
+                            checked={isChecked()}
+                            onChange={() => togglePlanChecked(group.key)}
+                          />
+                          <span
+                            class={isChecked() ? "line-through opacity-60" : ""}
+                          >
+                            <span class="text-lg font-semibold">
+                              {group.name}
+                            </span>
+                            <Show when={group.total.length}>
+                              <span class="text-lg">
+                                : {group.total.join(" + ")}
+                              </span>
+                            </Show>
+                            <Show when={group.optionalTotal.length}>
+                              <span class="text-gray-600">
+                                {group.total.length ? " · " : ": "}
+                                opcional {group.optionalTotal.join(" + ")}
+                              </span>
+                            </Show>
                           </span>
-                          <Show when={group.total.length}>
-                            <span class="text-lg">
-                              : {group.total.join(" + ")}
-                            </span>
-                          </Show>
-                          <Show when={group.optionalTotal.length}>
-                            <span class="text-gray-600">
-                              {group.total.length ? " · " : ": "}
-                              opcional {group.optionalTotal.join(" + ")}
-                            </span>
-                          </Show>
-                        </span>
-                      </label>
-                      <details class="mt-1 ml-8 text-sm text-gray-700">
-                        <summary class="w-fit cursor-pointer text-gray-600 select-none hover:text-primary">
-                          De qué receta ({group.sources.length})
-                        </summary>
-                        <ul class="mt-1 space-y-0.5">
+                        </label>
+                        <button
+                          type="button"
+                          class="shrink-0 rounded-sm border-0! p-1! text-gray-600 hover:text-primary"
+                          aria-expanded={open()}
+                          aria-controls={`${id}-sources`}
+                          aria-label={`De qué receta viene «${group.name}»`}
+                          title="De qué receta viene"
+                          onClick={() => setOpen(!open())}
+                        >
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            class={`h-5 w-5 transition-transform ${open() ? "rotate-180" : ""}`}
+                            fill="currentColor"
+                            aria-hidden="true"
+                          >
+                            <path d="M7 10l5 5 5-5z" />
+                          </svg>
+                        </button>
+                      </div>
+                      <Show when={open()}>
+                        <ul
+                          id={`${id}-sources`}
+                          class="mt-1 ml-8 space-y-0.5 text-sm text-gray-700"
+                        >
                           <For each={group.sources}>
                             {(source) => (
                               <li>
@@ -332,7 +355,7 @@ export default function PlannerPage() {
                             )}
                           </For>
                         </ul>
-                      </details>
+                      </Show>
                     </li>
                   );
                 }}
