@@ -6,9 +6,18 @@
 <script>
   import { ensureSession } from "@utils/api";
   import { loginUrl } from "@utils/auth";
+  import { $tokens } from "@stores/apiStore";
+  import { showToastAfterNavigation } from "@utils/toasts";
 
+  // A stored login that no longer works expired (rather than never existed)
+  const hadSession = Boolean($tokens.get().refresh || $tokens.get().access);
   void ensureSession().then((ok) => {
     if (ok) return;
+    if (hadSession)
+      showToastAfterNavigation(
+        "Tu sesión ha caducado. Inicia sesión de nuevo.",
+        "info",
+      );
     const here =
       window.location.pathname + window.location.search + window.location.hash;
     window.location.replace(loginUrl(here));

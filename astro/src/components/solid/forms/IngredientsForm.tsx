@@ -28,6 +28,7 @@ import {
   parseIngredients,
 } from "@utils/api";
 import type { ParsedIngredient } from "@utils/api";
+import { dismissToast, showToast } from "@utils/toasts";
 
 // Components
 import RecipeIngredientForm from "@solidcomponents/formComponents/RecipeIngredientForm";
@@ -97,10 +98,9 @@ export default function IngredientsForm(props: {
   // Paste box: Gemini (through the backend) turns pasted lines into rows
   let rowsElement: HTMLDivElement | undefined;
   const [pasteText, setPasteText] = createSignal("");
-  const [pasteState, setPasteState] = createSignal<
-    "idle" | "parsing" | "done" | "failed"
-  >("idle");
-  const [pasteMessage, setPasteMessage] = createSignal("");
+  const [parsing, setParsing] = createSignal(false);
+  // The last failure's toast, closed when trying again
+  let errorToast: number | undefined;
 
   // A row the user hasn't filled in: replaced by the pasted rows
   const isBlankRow = (row: formValues): boolean => {
@@ -128,19 +128,21 @@ export default function IngredientsForm(props: {
     const text = pasteText().trim();
     if (!text) return;
     const fail = (message: string) => {
-      setPasteMessage(message);
-      setPasteState("failed");
+      errorToast = showToast(message, "error");
     };
 
-    setPasteState("parsing");
+    if (errorToast) dismissToast(errorToast);
+    setParsing(true);
     let result: { status: number; data: unknown };
     try {
       result = await parseIngredients(text);
     } catch (error) {
+      setParsing(false);
       console.error("Parsing the ingredients failed", error);
       fail("No se ha podido conectar con el servidor. Inténtalo de nuevo.");
       return;
     }
+    setParsing(false);
     if (result.status !== 200) {
       fail(parseErrorMessage(result.status));
       return;
@@ -165,10 +167,9 @@ export default function IngredientsForm(props: {
       ...pasted,
     ]);
     setPasteText("");
-    setPasteMessage(
+    showToast(
       `${rows.length === 1 ? "Añadido 1 ingrediente" : `Añadidos ${rows.length} ingredientes`}. Revísalos antes de guardar.`,
     );
-    setPasteState("done");
   };
 
   const addNewRecipeIngredient: JSX.EventHandler<
@@ -210,19 +211,11 @@ export default function IngredientsForm(props: {
             <button
               type="button"
               class="btn mt-2 btn-accent"
-              disabled={pasteState() === "parsing" || !pasteText().trim()}
+              disabled={parsing() || !pasteText().trim()}
               onClick={fillFromPaste}
             >
-              {pasteState() === "parsing" ? "Leyendo…" : "Rellenar"}
+              {parsing() ? "Leyendo…" : "Rellenar"}
             </button>
-            <div role="status" aria-live="polite">
-              <Show when={pasteState() === "done"}>
-                <p class="mt-2 text-green-800">{pasteMessage()}</p>
-              </Show>
-              <Show when={pasteState() === "failed"}>
-                <p class="errors mt-2">{pasteMessage()}</p>
-              </Show>
-            </div>
           </div>
         </details>
         <div ref={rowsElement}>

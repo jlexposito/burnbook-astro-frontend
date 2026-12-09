@@ -295,6 +295,40 @@ test.describe("new recipe from a link (with a simulated API)", () => {
 test("editing asks for a login and comes back", async ({ page }) => {
   await page.goto("/recipes/new/");
   await expect(page).toHaveURL(/\/login\/?\?next=%2Frecipes%2Fnew/);
+  // Never logged in: no "session expired" toast
+  await expect(page.getByText("Tu sesión ha caducado")).toHaveCount(0);
+
+  const payload = Buffer.from(
+    JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 3600 }),
+  ).toString("base64url");
+  const token = `eyJhbGciOiJIUzI1NiJ9.${payload}.sig`;
+  await simulateApi(page, ({ path }) =>
+    path === "/token/"
+      ? { body: { access: token, refresh: token } }
+      : undefined,
+  );
+  await page.locator('input[name="username"]').fill("cheff");
+  await page.locator('input[name="password"]').fill("secreto");
+  await page.getByRole("button", { name: "Entrar" }).click();
+  await expect(page).toHaveURL(/\/recipes\/new\/?$/);
+  await expect(page.getByText("Sesión iniciada.")).toBeVisible();
+});
+
+test("an expired login says so on the login page", async ({ page }) => {
+  await page.goto("/");
+  // A login whose tokens expired and can't be renewed
+  const payload = Buffer.from(JSON.stringify({ exp: 1 })).toString("base64url");
+  const token = `eyJhbGciOiJIUzI1NiJ9.${payload}.sig`;
+  await page.evaluate(
+    (t) => localStorage.setItem("tokens", JSON.stringify(t)),
+    { access: token, refresh: token },
+  );
+  await simulateApi(page, ({ path }) =>
+    path === "/token/refresh/" ? { status: 401, body: {} } : undefined,
+  );
+  await page.goto("/recipes/new/");
+  await expect(page).toHaveURL(/\/login\/?\?next=/);
+  await expect(page.getByText("Tu sesión ha caducado.")).toBeVisible();
 });
 
 test.describe("offline", () => {
