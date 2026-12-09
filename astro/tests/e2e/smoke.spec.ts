@@ -41,6 +41,19 @@ test("planner: from the home page to the shopping list", async ({ page }) => {
   await page.getByRole("button", { name: /Confirmar/ }).click();
   await expect(page).toHaveURL(/#lista$/);
   await expect(page.locator('input[type="checkbox"]').first()).toBeVisible();
+
+  // A ticked line moves to "Ya lo tienes" at the end, and back when unticked
+  const items = page.locator('input[type="checkbox"]');
+  const count = await items.count();
+  const firstId = await items.first().getAttribute("id");
+  // By id: once ticked, the line is no longer the first one
+  await page.locator(`#${firstId}`).check();
+  await expect(page.getByText("Ya lo tienes (1)")).toBeVisible();
+  await expect(items.last()).toHaveAttribute("id", firstId!);
+  await expect(page.locator(`#${firstId}`)).toBeFocused();
+  await page.getByRole("button", { name: "Desmarcar todo" }).click();
+  await expect(page.getByText("Ya lo tienes")).toHaveCount(0);
+  await expect(items).toHaveCount(count);
 });
 
 test("recipe page: Al plan adds it with the servings shown", async ({

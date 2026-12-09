@@ -18,6 +18,7 @@ import {
   removeFromPlan,
   setPlanServings,
   togglePlanChecked,
+  uncheckAllPlanItems,
 } from "@stores/plannerStore";
 import {
   groupIngredients,
@@ -26,6 +27,7 @@ import {
   planRecipes,
   recipeLines,
   shoppingListText,
+  type PlanGroup,
   type PlannerRecipe,
 } from "@utils/planner";
 import { copyText } from "@utils/clipboard";
@@ -77,7 +79,14 @@ export default function PlannerPage() {
     window.scrollTo(0, 0);
   };
   // Ticked lines are what the cook already has: left out of the copy
-  const toBuy = () => groups().filter((g) => !checked().includes(g.key)).length;
+  // The list puts what the cook already has (ticked) at the end
+  const toBuyGroups = createMemo(() =>
+    groups().filter((g) => !checked().includes(g.key)),
+  );
+  const haveGroups = createMemo(() =>
+    groups().filter((g) => checked().includes(g.key)),
+  );
+  const toBuy = () => toBuyGroups().length;
   // The phone's share menu (WhatsApp, Notes…), where the browser has one
   const [canShare, setCanShare] = createSignal(false);
   onMount(() => setCanShare(typeof navigator.share === "function"));
@@ -107,6 +116,95 @@ export default function PlannerPage() {
       goToRecipes();
       showToast("Plan vaciado.", "info");
     }
+  };
+
+  // The line just ticked or unticked, animated where it lands
+  const [moved, setMoved] = createSignal<string | null>(null);
+  const toggleItem = (key: string, id: string) => {
+    setMoved(key);
+    togglePlanChecked(key);
+    // The line is rebuilt in the other list: keep the keyboard on it,
+    // without scrolling the page to where it went
+    requestAnimationFrame(() =>
+      document.getElementById(id)?.focus({ preventScroll: true }),
+    );
+  };
+
+  // One shopping-list line; ticking it moves it between the two lists
+  const renderItem = (group: PlanGroup) => {
+    const id = `plan-item-${group.key.replace(/[^a-z0-9]+/g, "-")}`;
+    const isChecked = () => checked().includes(group.key);
+    // Which recipe each amount is for: folded, opened on demand
+    const [open, setOpen] = createSignal(false);
+    return (
+      <li
+        class="px-4 py-3"
+        classList={{ "motion-safe:animate-list-in": moved() === group.key }}
+      >
+        <div class="flex items-start gap-2">
+          <label
+            for={id}
+            class="flex min-w-0 flex-1 cursor-pointer items-start gap-3"
+          >
+            <input
+              id={id}
+              type="checkbox"
+              class="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-primary"
+              checked={isChecked()}
+              onChange={() => toggleItem(group.key, id)}
+            />
+            <span class={isChecked() ? "line-through opacity-60" : ""}>
+              <span class="text-lg font-semibold">{group.name}</span>
+              <Show when={group.total.length}>
+                <span class="text-lg">: {group.total.join(" + ")}</span>
+              </Show>
+              <Show when={group.optionalTotal.length}>
+                <span class="text-gray-600">
+                  {group.total.length ? " · " : ": "}
+                  opcional {group.optionalTotal.join(" + ")}
+                </span>
+              </Show>
+            </span>
+          </label>
+          <button
+            type="button"
+            class="shrink-0 rounded-sm border-0! p-1! text-gray-600 hover:text-primary"
+            aria-expanded={open()}
+            aria-controls={`${id}-sources`}
+            aria-label={`De qué receta viene «${group.name}»`}
+            title="De qué receta viene"
+            onClick={() => setOpen(!open())}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              class={`h-5 w-5 transition-transform ${open() ? "rotate-180" : ""}`}
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M7 10l5 5 5-5z" />
+            </svg>
+          </button>
+        </div>
+        <Show when={open()}>
+          <ul
+            id={`${id}-sources`}
+            class="mt-1 ml-8 space-y-0.5 text-sm text-gray-700"
+          >
+            <For each={group.sources}>
+              {(source) => (
+                <li>
+                  <span class="font-medium">{source.title}:</span> {source.text}
+                  <Show when={source.optional}>
+                    <OptionalBadge />
+                  </Show>
+                </li>
+              )}
+            </For>
+          </ul>
+        </Show>
+      </li>
+    );
   };
 
   return (
@@ -348,88 +446,30 @@ export default function PlannerPage() {
               </div>
             </div>
             <ul class="divide-y divide-secondary-dark/40">
-              <For each={groups()}>
-                {(group) => {
-                  const id = `plan-item-${group.key.replace(/[^a-z0-9]+/g, "-")}`;
-                  const isChecked = () => checked().includes(group.key);
-                  // Which recipe each amount is for: folded, opened on demand
-                  const [open, setOpen] = createSignal(false);
-                  return (
-                    <li class="px-4 py-3">
-                      <div class="flex items-start gap-2">
-                        <label
-                          for={id}
-                          class="flex min-w-0 flex-1 cursor-pointer items-start gap-3"
-                        >
-                          <input
-                            id={id}
-                            type="checkbox"
-                            class="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-primary"
-                            checked={isChecked()}
-                            onChange={() => togglePlanChecked(group.key)}
-                          />
-                          <span
-                            class={isChecked() ? "line-through opacity-60" : ""}
-                          >
-                            <span class="text-lg font-semibold">
-                              {group.name}
-                            </span>
-                            <Show when={group.total.length}>
-                              <span class="text-lg">
-                                : {group.total.join(" + ")}
-                              </span>
-                            </Show>
-                            <Show when={group.optionalTotal.length}>
-                              <span class="text-gray-600">
-                                {group.total.length ? " · " : ": "}
-                                opcional {group.optionalTotal.join(" + ")}
-                              </span>
-                            </Show>
-                          </span>
-                        </label>
-                        <button
-                          type="button"
-                          class="shrink-0 rounded-sm border-0! p-1! text-gray-600 hover:text-primary"
-                          aria-expanded={open()}
-                          aria-controls={`${id}-sources`}
-                          aria-label={`De qué receta viene «${group.name}»`}
-                          title="De qué receta viene"
-                          onClick={() => setOpen(!open())}
-                        >
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 24 24"
-                            class={`h-5 w-5 transition-transform ${open() ? "rotate-180" : ""}`}
-                            fill="currentColor"
-                            aria-hidden="true"
-                          >
-                            <path d="M7 10l5 5 5-5z" />
-                          </svg>
-                        </button>
-                      </div>
-                      <Show when={open()}>
-                        <ul
-                          id={`${id}-sources`}
-                          class="mt-1 ml-8 space-y-0.5 text-sm text-gray-700"
-                        >
-                          <For each={group.sources}>
-                            {(source) => (
-                              <li>
-                                <span class="font-medium">{source.title}:</span>{" "}
-                                {source.text}
-                                <Show when={source.optional}>
-                                  <OptionalBadge />
-                                </Show>
-                              </li>
-                            )}
-                          </For>
-                        </ul>
-                      </Show>
-                    </li>
-                  );
-                }}
-              </For>
+              <For each={toBuyGroups()}>{renderItem}</For>
             </ul>
+            <Show when={toBuyGroups().length === 0 && haveGroups().length}>
+              <p class="px-4 py-6 text-center text-lg font-semibold text-primary">
+                ¡Lo tienes todo! 🎉
+              </p>
+            </Show>
+            <Show when={haveGroups().length}>
+              <div class="mt-4 flex items-center justify-between gap-2 border-t-2 border-dashed border-secondary-dark/60 px-4 pt-3 pb-1">
+                <h3 class="text-sm font-bold tracking-wide text-gray-600 uppercase">
+                  Ya lo tienes ({haveGroups().length})
+                </h3>
+                <button
+                  type="button"
+                  class="cursor-pointer rounded-sm border-0! p-1! text-sm text-gray-600 underline hover:text-primary"
+                  onClick={uncheckAllPlanItems}
+                >
+                  Desmarcar todo
+                </button>
+              </div>
+              <ul class="divide-y divide-secondary-dark/30">
+                <For each={haveGroups()}>{renderItem}</For>
+              </ul>
+            </Show>
           </div>
 
           <div class="mt-6">

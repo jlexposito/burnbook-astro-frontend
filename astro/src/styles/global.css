@@ -17,6 +17,20 @@
   --color-secondary-contrast: #541802;
   --color-bk-accent: #ff6b00;
   --color-bk-accent-hover: #ff8500;
+  /* A shopping-list line arriving in its new list (PlannerPage) */
+  --animate-list-in: list-in 450ms ease-out;
+  @keyframes list-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+      background-color: var(--color-secondary-soft);
+    }
+    40% {
+      opacity: 1;
+      transform: none;
+      background-color: var(--color-secondary-soft);
+    }
+  }
 }
 
 /* --------------------
