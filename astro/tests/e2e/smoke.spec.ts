@@ -108,6 +108,87 @@ test("editing saves the recipe as multipart (with a simulated API)", async ({
   expect(sent[0].method).toBe("PUT");
   expect(sent[0].contentType).toMatch(/^multipart\/form-data; boundary=/);
   expect(sent[0].body).toContain(" editado");
+  expect(sent[0].body).toContain('name="ingredient_optional[]"');
+});
+
+test("pasted ingredients fill the rows (with a simulated API)", async ({
+  page,
+}) => {
+  await firstRecipe(page);
+  const payload = Buffer.from(
+    JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 3600 }),
+  ).toString("base64url");
+  const token = `eyJhbGciOiJIUzI1NiJ9.${payload}.sig`;
+  await page.evaluate(
+    (t) => localStorage.setItem("tokens", JSON.stringify(t)),
+    { access: token, refresh: token },
+  );
+
+  const parsed: string[] = [];
+  await page.route("https://burnbookapi.fauno.nl/**", async (route) => {
+    const request = route.request();
+    const isParse =
+      request.method() === "POST" &&
+      request.url().endsWith("/ingredients/parse/");
+    if (isParse) parsed.push(request.postData() ?? "");
+    await route.fulfill({
+      status: request.method() === "OPTIONS" ? 204 : 200,
+      headers: {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Headers": "*",
+        "Access-Control-Allow-Methods": "GET,POST,PUT,OPTIONS",
+        "Content-Type": "application/json",
+      },
+      body: isParse
+        ? JSON.stringify({
+            ingredients: [
+              {
+                name: "ajo",
+                prefix: "dientes de, picados",
+                quantity: "2",
+                unit: "unit",
+                optional: false,
+              },
+              {
+                name: "perejil",
+                prefix: "",
+                quantity: "",
+                unit: "al_gusto",
+                optional: true,
+              },
+            ],
+          })
+        : "{}",
+    });
+  });
+
+  await page.goto("/recipes/new/");
+  await page.getByText("Pegar ingredientes").click();
+  await page
+    .getByLabel(/Pega la lista de ingredientes/)
+    .fill("2 dientes de ajo picados\nperejil (opcional)");
+  await page.getByRole("button", { name: "Rellenar" }).click();
+  await expect(page.getByText("Añadidos 2 ingredientes.")).toBeVisible();
+
+  expect(JSON.parse(parsed[0])).toEqual({
+    text: "2 dientes de ajo picados\nperejil (opcional)",
+  });
+  // The empty starting row is replaced by the pasted ones
+  const form = page.locator("form");
+  await expect(form.locator('input[name="ingredient_name[]"]')).toHaveCount(2);
+  const values = (name: string) =>
+    form
+      .locator(`input[name="${name}"]`)
+      .evaluateAll((inputs) =>
+        inputs.map((input) => (input as HTMLInputElement).value),
+      );
+  expect(await values("ingredient_name[]")).toEqual(["ajo", "perejil"]);
+  expect(await values("ingredient_prefix[]")).toEqual([
+    "dientes de, picados",
+    "",
+  ]);
+  expect(await values("ingredient_unit[]")).toEqual(["unit", "al_gusto"]);
+  expect(await values("ingredient_optional[]")).toEqual(["false", "true"]);
 });
 
 test("editing asks for a login and comes back", async ({ page }) => {

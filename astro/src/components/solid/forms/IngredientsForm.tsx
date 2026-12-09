@@ -22,7 +22,12 @@ import type {
   ComboboxOption,
   formValues,
 } from "@utils/interfaces";
-import { getIngredientOptions, getUnitOptions } from "@utils/api";
+import {
+  getIngredientOptions,
+  getUnitOptions,
+  parseIngredients,
+} from "@utils/api";
+import type { ParsedIngredient } from "@utils/api";
 
 // Components
 import RecipeIngredientForm from "@solidcomponents/formComponents/RecipeIngredientForm";
@@ -90,6 +95,83 @@ export default function IngredientsForm(props: {
     setIngredients([...ingredients(), newIngredient]);
   };
 
+  // Paste box: Gemini (through the backend) turns pasted lines into rows
+  let rowsElement: HTMLDivElement | undefined;
+  const [pasteText, setPasteText] = createSignal("");
+  const [pasteState, setPasteState] = createSignal<
+    "idle" | "parsing" | "done" | "failed"
+  >("idle");
+  const [pasteMessage, setPasteMessage] = createSignal("");
+
+  // A row the user hasn't filled in: replaced by the pasted rows
+  const isBlankRow = (row: formValues): boolean => {
+    if ("ingredient" in row && row.ingredient) return false;
+    const name = rowsElement?.querySelector<HTMLInputElement>(
+      `[data-row="${row.id}"] input[name="ingredient_name[]"]`,
+    );
+    return !name?.value;
+  };
+
+  const parseErrorMessage = (status: number): string => {
+    if (status === 401)
+      return "Tu sesión ha caducado. Inicia sesión en otra pestaña y vuelve a intentarlo.";
+    if (status === 429)
+      return "Has rellenado demasiadas veces seguidas. Espera un rato o añádelos a mano.";
+    if (status === 503)
+      return "Gemini no está disponible ahora mismo (cuota agotada o saturado). Prueba más tarde.";
+    return "No se han podido leer los ingredientes. Prueba otra vez o añádelos a mano.";
+  };
+
+  const fillFromPaste: JSX.EventHandler<HTMLButtonElement, MouseEvent> = async (
+    e,
+  ): Promise<void> => {
+    e.preventDefault();
+    const text = pasteText().trim();
+    if (!text) return;
+    const fail = (message: string) => {
+      setPasteMessage(message);
+      setPasteState("failed");
+    };
+
+    setPasteState("parsing");
+    let result: { status: number; data: unknown };
+    try {
+      result = await parseIngredients(text);
+    } catch (error) {
+      console.error("Parsing the ingredients failed", error);
+      fail("No se ha podido conectar con el servidor. Inténtalo de nuevo.");
+      return;
+    }
+    if (result.status !== 200) {
+      fail(parseErrorMessage(result.status));
+      return;
+    }
+    const rows =
+      (result.data as { ingredients?: ParsedIngredient[] })?.ingredients ?? [];
+    if (rows.length === 0) {
+      fail("No se ha encontrado ningún ingrediente en el texto.");
+      return;
+    }
+
+    const pasted = rows.map((row) =>
+      ingredientFormElement({
+        quantity: row.quantity,
+        unit: row.unit,
+        optional: row.optional,
+        ingredient: { name: row.name, prefix: row.prefix },
+      }),
+    );
+    setIngredients([
+      ...ingredients().filter((row) => !isBlankRow(row)),
+      ...pasted,
+    ]);
+    setPasteText("");
+    setPasteMessage(
+      `${rows.length === 1 ? "Añadido 1 ingrediente" : `Añadidos ${rows.length} ingredientes`}. Revísalos antes de guardar.`,
+    );
+    setPasteState("done");
+  };
+
   const addNewRecipeIngredient: JSX.EventHandler<
     HTMLButtonElement,
     MouseEvent
@@ -108,12 +190,15 @@ export default function IngredientsForm(props: {
           </>
         }
       >
-        <div>
+        <div ref={rowsElement}>
           <For each={ingredients()}>
             {(ingredient) => (
               <>
                 <>
-                  <div class="flex items-center border-b-2 border-dashed border-secondary-dark/50 py-3 md:items-end">
+                  <div
+                    data-row={ingredient.id}
+                    class="flex items-center border-b-2 border-dashed border-secondary-dark/50 py-3 md:items-end"
+                  >
                     <div class="grow">
                       <RecipeIngredientForm
                         id={ingredient.id}
@@ -158,6 +243,42 @@ export default function IngredientsForm(props: {
             </button>
           </div>
         </div>
+        <details class="my-4">
+          <summary class="cursor-pointer font-bold">Pegar ingredientes</summary>
+          <div class="mt-2">
+            <label for="ingredient-paste" class="block text-sm">
+              Pega la lista de ingredientes, uno por línea. Se añadirán como
+              filas para que las revises antes de guardar.
+            </label>
+            {/* No name: the pasted text is not part of the recipe */}
+            <textarea
+              id="ingredient-paste"
+              class="mt-1 w-full px-3"
+              rows={6}
+              placeholder={
+                "2 dientes de ajo picados\n200 g de harina\nsal al gusto"
+              }
+              value={pasteText()}
+              onInput={(e) => setPasteText(e.currentTarget.value)}
+            />
+            <button
+              type="button"
+              class="btn mt-2 btn-accent"
+              disabled={pasteState() === "parsing" || !pasteText().trim()}
+              onClick={fillFromPaste}
+            >
+              {pasteState() === "parsing" ? "Leyendo…" : "Rellenar"}
+            </button>
+            <div role="status" aria-live="polite">
+              <Show when={pasteState() === "done"}>
+                <p class="mt-2 text-green-800">{pasteMessage()}</p>
+              </Show>
+              <Show when={pasteState() === "failed"}>
+                <p class="errors mt-2">{pasteMessage()}</p>
+              </Show>
+            </div>
+          </div>
+        </details>
       </Show>
     </div>
   );

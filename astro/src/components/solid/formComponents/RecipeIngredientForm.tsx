@@ -27,6 +27,7 @@ const RecipeIngredientForm: Component<{
   const ingredient = initialData?.ingredient;
   const quantity = initialData?.quantity;
   const unit = initialData?.unit;
+  const [optional, setOptional] = createSignal(initialData?.optional ?? false);
 
   const unitOptionsArray = createMemo(() => {
     return createOptionsArray(props.unitOptions);
@@ -103,6 +104,22 @@ const RecipeIngredientForm: Component<{
               classes={"text-center justify-center"}
               required={true}
               config={unitConfig()}
+            />
+          </div>
+          <div class="w-full px-1 lg:px-1.5">
+            <label class="inline-flex cursor-pointer items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                checked={optional()}
+                onChange={(e) => setOptional(e.currentTarget.checked)}
+              />
+              Opcional
+            </label>
+            {/* Sent for every row, so the values line up with the other lists */}
+            <input
+              type="hidden"
+              name="ingredient_optional[]"
+              value={optional() ? "true" : "false"}
             />
           </div>
         </div>

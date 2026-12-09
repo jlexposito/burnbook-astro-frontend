@@ -117,22 +117,62 @@ export async function refreshAccessToken(): Promise<string | null> {
 }
 
 /**
- * saveRecipe with the stored access token. On a 401 it renews the token once
- * (refreshAccessToken) and retries, so an expired access token does not
+ * Runs a request with the stored access token. On a 401 it renews the token
+ * once (refreshAccessToken) and retries, so an expired access token does not
  * interrupt editing. Clears the tokens when the session cannot be renewed.
  */
-export async function saveRecipeAuthenticated(
+async function withSession(
+  send: (accessToken: string) => Promise<{ status: number; data: unknown }>,
+): Promise<{ status: number; data: unknown }> {
+  let result = await send($tokens.get().access);
+  if (result.status !== 401) return result;
+
+  const access = await refreshAccessToken();
+  if (access) result = await send(access);
+  if (result.status === 401) $tokens.set({ refresh: "", access: "" });
+  return result;
+}
+
+/** saveRecipe with the stored session (see withSession). */
+export function saveRecipeAuthenticated(
   url: string,
   method: "POST" | "PUT",
   data: FormData,
 ): Promise<{ status: number; data: unknown }> {
-  let result = await saveRecipe(url, method, data, $tokens.get().access);
-  if (result.status !== 401) return result;
+  return withSession((accessToken) =>
+    saveRecipe(url, method, data, accessToken),
+  );
+}
 
-  const access = await refreshAccessToken();
-  if (access) result = await saveRecipe(url, method, data, access);
-  if (result.status === 401) $tokens.set({ refresh: "", access: "" });
-  return result;
+/** One row of POST /ingredients/parse/: what a pasted line becomes. */
+export type ParsedIngredient = {
+  name: string;
+  prefix: string;
+  quantity: string;
+  unit: string;
+  optional: boolean;
+};
+
+/**
+ * Pasted ingredient lines -> rows for the edit form. The backend asks Gemini,
+ * whose key stays on the server, and saves nothing. Resolves with any HTTP
+ * status (200: data.ingredients; 503: Gemini unavailable; 429: too many
+ * calls); rejects only when the server cannot be reached.
+ */
+export function parseIngredients(
+  text: string,
+): Promise<{ status: number; data: unknown }> {
+  return withSession(async (accessToken) => {
+    const response = await axiosClientNoIntercept.post(
+      "/ingredients/parse/",
+      JSON.stringify({ text }),
+      {
+        headers: { Authorization: `Bearer ${accessToken}` },
+        validateStatus: () => true,
+      },
+    );
+    return { status: response.status, data: response.data };
+  });
 }
 
 /**
