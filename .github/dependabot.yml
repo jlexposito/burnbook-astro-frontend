@@ -1,0 +1,29 @@
+# Weekly dependency update pull requests. The "Check" workflow tests each one
+# (type check, lint, format, tests, build); merging deploys as usual.
+version: 2
+updates:
+  - package-ecosystem: npm # pnpm, read from astro/pnpm-lock.yaml
+    directory: /astro
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      # Minor and patch updates together in one pull request; majors one by one
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: pip
+    directory: /scripts
+    schedule:
+      interval: weekly
+    groups:
+      python:
+        patterns: ["*"]
