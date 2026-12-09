@@ -12,6 +12,14 @@ ingredients:
   quantity: '2'
   recipe: 26
   unit: unit
+- id: 5203
+  ingredient:
+    name: queso crema
+    prefix: ''
+  optional: false
+  quantity: '127'
+  recipe: 26
+  unit: gr
 - id: 5193
   ingredient:
     name: Guinnes stout
@@ -90,14 +98,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '162'
-  recipe: 26
-  unit: gr
-- id: 5203
-  ingredient:
-    name: queso en crema (Philadelphia)
-    prefix: ''
-  optional: false
-  quantity: '127'
   recipe: 26
   unit: gr
 - id: 5204

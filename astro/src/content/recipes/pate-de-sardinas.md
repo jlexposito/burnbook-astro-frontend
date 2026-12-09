@@ -14,8 +14,8 @@ ingredients:
   unit: unit
 - id: 3551
   ingredient:
-    name: sardinas en aceite de oliva
-    prefix: ''
+    name: sardinas
+    prefix: en aceite de oliva
   optional: false
   quantity: '2'
   recipe: 158

@@ -84,14 +84,6 @@ ingredients:
   quantity: al gusto
   recipe: 193
   unit: unit
-- id: 3061
-  ingredient:
-    name: pepinillo encurtido
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 193
-  unit: unit
 - id: 3062
   ingredient:
     name: cebolla encurtida
@@ -122,6 +114,14 @@ ingredients:
     prefix: ''
   optional: false
   quantity: 8-10
+  recipe: 193
+  unit: unit
+- id: 3061
+  ingredient:
+    name: pepinillo
+    prefix: encurtido
+  optional: false
+  quantity: '1'
   recipe: 193
   unit: unit
 - id: 3064

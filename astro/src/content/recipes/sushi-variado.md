@@ -126,7 +126,7 @@ ingredients:
   unit: unit
 - id: 3576
   ingredient:
-    name: queso en crema (Philadelphia)
+    name: queso crema
     prefix: ''
   optional: false
   quantity: '100'

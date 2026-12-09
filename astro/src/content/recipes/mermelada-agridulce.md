@@ -20,14 +20,6 @@ ingredients:
   quantity: '1'
   recipe: 59
   unit: cup
-- id: 5163
-  ingredient:
-    name: queso en crema (Philadelphia)
-    prefix: ''
-  optional: false
-  quantity: '250'
-  recipe: 59
-  unit: gr
 - id: 5160
   ingredient:
     name: pimiento rojo
@@ -36,6 +28,14 @@ ingredients:
   quantity: '2'
   recipe: 59
   unit: unit
+- id: 5163
+  ingredient:
+    name: queso crema
+    prefix: ''
+  optional: false
+  quantity: '250'
+  recipe: 59
+  unit: gr
 references:
 - https://www.instagram.com/losdenam/reel/C-VeNULuNuG/
 servings: 2
