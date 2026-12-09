@@ -10,6 +10,7 @@ import {
 // The axiosClient interceptor resolves failed requests to null
 import { axiosClient, axiosClientNoIntercept } from "@utils/apiClient";
 import { $tokens } from "@stores/apiStore";
+import { isTokenFresh } from "@utils/auth";
 
 export function getRecipes(): Promise<Recipe[] | null> {
   return axiosClient.get("/recipes/");
@@ -132,4 +133,16 @@ export async function saveRecipeAuthenticated(
   if (access) result = await saveRecipe(url, method, data, access);
   if (result.status === 401) $tokens.set({ refresh: "", access: "" });
   return result;
+}
+
+/**
+ * Whether there is a usable session: an access token that has not expired, or
+ * one renewed with the refresh token. Clears the tokens when neither works.
+ */
+export async function ensureSession(): Promise<boolean> {
+  const { access, refresh } = $tokens.get();
+  if (access && isTokenFresh(access)) return true;
+  if (refresh && (await refreshAccessToken())) return true;
+  $tokens.set({ refresh: "", access: "" });
+  return false;
 }

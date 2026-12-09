@@ -1,0 +1,16 @@
+---
+// For pages that need a session (edit, new): without one (or with one that
+// can't be renewed), go to the login page, which comes back here afterwards.
+---
+
+<script>
+  import { ensureSession } from "@utils/api";
+  import { loginUrl } from "@utils/auth";
+
+  void ensureSession().then((ok) => {
+    if (ok) return;
+    const here =
+      window.location.pathname + window.location.search + window.location.hash;
+    window.location.replace(loginUrl(here));
+  });
+</script>

@@ -5,6 +5,7 @@ import RecipeForm from "@solidcomponents/forms/RecipeForm";
 
 import BaseLayout from "@layouts/BaseLayout.astro";
 import NotFoundLayout from "@layouts/NotFoundLayout.astro";
+import RequireLogin from "@astrocomponents/RequireLogin.astro";
 
 import { baseURL } from "@utils/apiClient";
 import { FORM_OPTIONS_PATH } from "@utils/api";
@@ -45,6 +46,7 @@ if (!recipe) {
       as="fetch"
       crossorigin="anonymous"
     />
+    <RequireLogin />
     <section class="recipe-form">
       <div class="flex flex-col items-center px-6 py-6 mx-auto md:min-h-screen">
         <h1 class="flex items-center mb-6 text-2xl font-semibold text-gray-900">

@@ -83,16 +83,16 @@ const image = (): string => {
     </article>
   </div>
   <div class="hidden print:mt-6 print:flex print:items-center print:gap-4 print:text-sm print:text-primary">
-    <div
-      class="h-16 w-16 shrink-0 [&>svg]:h-full [&>svg]:w-full"
-      set:html={pageQrCode}
-    />
     <p>
       Receta extraída de{" "}
       <a href={pageUrl} class="underline">
         {pageUrl}
       </a>
     </p>
+    <div
+      class="h-16 w-16 shrink-0 [&>svg]:h-full [&>svg]:w-full"
+      set:html={pageQrCode}
+    />
   </div>
 </div>
 

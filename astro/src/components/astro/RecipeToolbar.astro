@@ -1,6 +1,6 @@
 ---
-// Recipe page buttons, above the steps: edit (only when logged in), cooking
-// mode and print. None of them is printed.
+// Recipe page buttons, above the steps: edit (the edit page asks for a login
+// when needed), cooking mode and print. None of them is printed.
 import CookingMode from "@astrocomponents/CookingMode.astro";
 
 const editUrl = Astro.url.pathname.replace(/\/$/, "") + "/edit";
@@ -12,7 +12,6 @@ const editUrl = Astro.url.pathname.replace(/\/$/, "") + "/edit";
     class="toolbar-button"
     title="Editar receta"
     data-edit-recipe
-    hidden
   >
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -30,17 +29,6 @@ const editUrl = Astro.url.pathname.replace(/\/$/, "") + "/edit";
     </svg>
     <span>Editar</span>
   </a>
-  <script is:inline>
-    // Show "Editar" when logged in. Inline and right after the markup: it runs
-    // before the first paint, so nothing moves.
-    try {
-      if (JSON.parse(localStorage.getItem("tokens") || "{}").access) {
-        document.querySelector("[data-edit-recipe]").hidden = false;
-      }
-    } catch {
-      // Unreadable tokens: treat as logged out
-    }
-  </script>
   <CookingMode />
   <button
     type="button"
