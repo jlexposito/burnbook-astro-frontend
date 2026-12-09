@@ -47,6 +47,30 @@ describe("adaptRecipes", () => {
     ]);
   });
 
+  it("lists only the ingredients that are not optional", () => {
+    const [summary] = adaptRecipes([
+      entry({
+        ingredients: [
+          {
+            id: 1,
+            optional: false,
+            quantity: "400",
+            unit: "ml",
+            ingredient: { name: "Leche de coco", prefix: "" },
+          },
+          {
+            id: 2,
+            optional: true,
+            quantity: "1",
+            unit: "unit",
+            ingredient: { name: "Cilantro", prefix: "" },
+          },
+        ],
+      }),
+    ]);
+    expect(summary.ingredients).toEqual(["leche de coco"]);
+  });
+
   it("leaves out a missing status and turns a missing image into ''", () => {
     const [summary] = adaptRecipes([entry({ image: null })]);
     expect(summary).not.toHaveProperty("status");

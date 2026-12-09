@@ -11,6 +11,9 @@ export function adaptRecipes(
     image: r.data.image ?? "",
     cooking_time: r.data.cooking_time,
     tags: r.data.tags ?? [],
-    ingredients: r.data.ingredients.map((i) => i.ingredient.name.toLowerCase()),
+    // The cards list only what the recipe needs: optional ingredients are left out
+    ingredients: r.data.ingredients
+      .filter((i) => !i.optional)
+      .map((i) => i.ingredient.name.toLowerCase()),
   }));
 }

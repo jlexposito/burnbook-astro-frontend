@@ -7,6 +7,7 @@ export type Ingredient = {
 
 export type RecipeIngredient = {
   quantity?: string;
+  optional?: boolean;
   unit: string;
   ingredient: Ingredient;
 };
@@ -31,7 +32,7 @@ export type RecipeSummary = {
   image: string;
   cooking_time: number;
   tags: string[];
-  /** Ingredient names, lowercase */
+  /** Names of the ingredients that are not optional, lowercase */
   ingredients: string[];
 };
 

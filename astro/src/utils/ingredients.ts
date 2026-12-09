@@ -16,8 +16,16 @@ function fullName(recipeIngredient: RecipeIngredient): string {
   return [prefix.trim(), name.trim()].filter(Boolean).join(" ").toLowerCase();
 }
 
-/** Human-readable line for an ingredient, e.g. "2 cucharada(s) de aceite de oliva". */
+/**
+ * Human-readable line for an ingredient, e.g. "2 cucharada(s) de aceite de oliva",
+ * or "(opcional) 2 cucharada(s) de aceite de oliva" for an optional one.
+ */
 export function getIngredientText(recipeIngredient: RecipeIngredient): string {
+  const text = ingredientText(recipeIngredient);
+  return recipeIngredient?.optional ? `(opcional) ${text}` : text;
+}
+
+function ingredientText(recipeIngredient: RecipeIngredient): string {
   const quantity = recipeIngredient?.quantity || "1";
   const name = fullName(recipeIngredient);
   const unit = recipeIngredient?.unit || "al_gusto";

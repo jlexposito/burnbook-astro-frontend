@@ -62,6 +62,25 @@ describe("getIngredientText", () => {
     ).toBe("pimienta al gusto");
   });
 
+  it("marks optional ingredients", () => {
+    expect(
+      getIngredientText({
+        quantity: "50",
+        unit: "gr",
+        optional: true,
+        ingredient: ingredient("Nueces"),
+      }),
+    ).toBe("(opcional) 50 gr nueces");
+    expect(
+      getIngredientText({
+        quantity: "0",
+        unit: "al_gusto",
+        optional: true,
+        ingredient: ingredient("Cilantro"),
+      }),
+    ).toBe("(opcional) cilantro al gusto");
+  });
+
   it("puts the prefix before the name, lowercase", () => {
     expect(
       getIngredientText({
