@@ -1,5 +1,6 @@
-// Dev only: fake answers for the Gemini features, so the import and paste
-// screens can be tried without calling the API or spending Gemini quota.
+// Dev only: fake answers for the Gemini features (and for saving the
+// recipe), so the import and paste screens can be tried end to end without
+// calling the API, spending Gemini quota or creating a recipe.
 // Open /recipes/new/?mock on the dev server (./dev.sh); ?mock=saved,
 // ?mock=failed or ?mock=exists show the other outcomes. Production builds
 // never use it (import.meta.env.DEV is false there).
@@ -119,4 +120,20 @@ export async function mockParseIngredients(): Promise<{
       ],
     },
   };
+}
+
+/** Saving with ?mock: nothing is sent; the form's fields go to the console. */
+export async function mockSaveRecipe(
+  url: string,
+  method: string,
+  data: FormData,
+): Promise<{ status: number; data: unknown }> {
+  await wait(1000);
+  console.info(
+    `[mock] ${method} ${url} (not sent)`,
+    [...data.entries()].map(([name, value]) =>
+      typeof value === "string" ? [name, value] : [name, value.name],
+    ),
+  );
+  return { status: method === "POST" ? 201 : 204, data: {} };
 }

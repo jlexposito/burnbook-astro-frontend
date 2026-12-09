@@ -22,6 +22,10 @@ const loadRecipeForm = () => import("@solidcomponents/forms/RecipeForm");
 const RecipeForm = lazy(loadRecipeForm);
 import ImportingIndicator from "@solidcomponents/forms/ImportingIndicator";
 import RecipeStepper from "@solidcomponents/forms/RecipeStepper";
+// Dev only: the dynamic import is dead code in production builds
+const MockBanner = import.meta.env.DEV
+  ? lazy(() => import("@solidcomponents/forms/MockBanner"))
+  : () => null;
 import DismissibleNotice from "@solidcomponents/DismissibleNotice";
 
 // The import (cooked.wiki + Gemini) usually takes 10–40 s
@@ -173,6 +177,9 @@ export default function NewRecipeFlow(props: { action: string }) {
 
   return (
     <>
+      <Suspense>
+        <MockBanner />
+      </Suspense>
       <RecipeStepper steps={stepperSteps()} current={stepperCurrent()} />
       <Suspense
         fallback={<p class="py-12 text-center">Cargando formulario…</p>}
