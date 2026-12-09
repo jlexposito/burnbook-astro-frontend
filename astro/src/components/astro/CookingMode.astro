@@ -25,17 +25,17 @@ import ToolbarButton from "@astrocomponents/ToolbarButton.astro";
   const button = document.querySelector<HTMLButtonElement>(
     "[data-cooking-mode]",
   );
-  const label = button?.querySelector<HTMLElement>("[data-toolbar-label]");
-
-  if (button && label) {
-    const OFF = "Modo cocina";
-    const ON = "Modo cocina activado";
+  if (button) {
+    // The label stays the same (so the button keeps its size): the colour
+    // (aria-pressed) shows the mode is on, and the tooltip says so
+    const OFF = "Evita que la pantalla se apague mientras cocinas";
+    const ON = "Modo cocina activado: la pantalla no se apagará";
     let wanted = false;
     let lock: WakeLockSentinel | null = null;
 
     const render = () => {
       button.setAttribute("aria-pressed", String(wanted));
-      label.textContent = wanted ? ON : OFF;
+      button.title = wanted ? ON : OFF;
     };
 
     const acquire = async () => {
