@@ -4,20 +4,20 @@ created: '2026-04-15T17:39:38.558022+02:00'
 id: 252
 image: null
 ingredients:
+- id: 4608
+  ingredient:
+    name: maicena
+    prefix: ''
+  optional: false
+  quantity: '9'
+  recipe: 252
+  unit: gr
 - id: 4607
   ingredient:
     name: clara de huevo
     prefix: ''
   optional: false
   quantity: '150'
-  recipe: 252
-  unit: gr
-- id: 4608
-  ingredient:
-    name: maizena
-    prefix: ''
-  optional: false
-  quantity: '9'
   recipe: 252
   unit: gr
 - id: 4610
