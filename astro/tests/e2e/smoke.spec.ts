@@ -42,6 +42,12 @@ test("planner: from the home page to the shopping list", async ({ page }) => {
   await expect(page).toHaveURL(/#lista$/);
   await expect(page.locator('input[type="checkbox"]').first()).toBeVisible();
 
+  // Copy shows a toast (or an error one where the browser refuses)
+  await page.getByRole("button", { name: "Copiar" }).click();
+  await expect(
+    page.getByText(/Lista copiada|No se ha podido copiar/),
+  ).toBeVisible();
+
   // A ticked line moves to "Ya lo tienes" at the end, and back when unticked
   const items = page.locator('input[type="checkbox"]');
   const count = await items.count();

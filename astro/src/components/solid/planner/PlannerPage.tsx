@@ -103,7 +103,12 @@ export default function PlannerPage() {
   const copyList = async () => {
     const ok = await copyText(shoppingListText(groups(), checked()));
     setCopyState(ok ? "copied" : "failed");
-    if (!ok)
+    if (ok) {
+      const items = toBuy();
+      showToast(
+        `Lista copiada (${items} ${items === 1 ? "producto" : "productos"}). Pégala donde quieras.`,
+      );
+    } else
       showToast(
         "No se ha podido copiar la lista. Selecciónala y cópiala a mano.",
         "error",
