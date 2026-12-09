@@ -33,8 +33,6 @@ const jsonLdString = jsonLd
   ? JSON.stringify(jsonLd).replace(/</g, "\\u003c")
   : undefined;
 
-const isDev = import.meta.env.DEV;
-const crossOriginAttribute = isDev ? null : "anonymous";
 // Env values are strings: "0" must count as off
 const optimizeImages = !["", "0", "false"].includes(
   String(import.meta.env.PUBLIC_OPTIMIZE_IMAGES ?? "")
@@ -80,11 +78,9 @@ const imageBase = import.meta.env.PUBLIC_IMAGE_BASE;
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     {optimizeImages && imageBase && (
       <>
-        <link
-          rel="preconnect"
-          href={imageBase}
-          crossorigin={crossOriginAttribute}
-        />
+        {/* No crossorigin: the <img> requests aren't CORS, and a CORS
+            preconnect opens a separate connection they can't reuse */}
+        <link rel="preconnect" href={imageBase} />
         <link rel="dns-prefetch" href={imageBase} />
       </>
     )}
