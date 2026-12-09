@@ -14,7 +14,7 @@ import {
 import { isServer } from "solid-js/web";
 
 // Utils
-import { type referenceFormValue } from "@utils/interfaces";
+import { type RecipeDraft, type referenceFormValue } from "@utils/interfaces";
 import {
   removeElement,
   createOptionsArray,
@@ -52,11 +52,19 @@ const statusOptions = [
 
 export default function RecipeForm(props: {
   action: string;
+  /** The saved recipe being edited */
   recipe?: CollectionEntry<"recipes">;
+  /** Values for a new recipe (an imported one), saved as a new recipe */
+  draft?: RecipeDraft;
+  /** Shown at the top of the form (why it is filled in, or empty) */
+  notice?: JSX.Element;
 }) {
   // The recipe the form starts from, read once: after that the inputs hold the state
   // eslint-disable-next-line solid/reactivity
   const recipe = props.recipe;
+  const initial: RecipeDraft | CollectionEntry<"recipes"> | undefined =
+    // eslint-disable-next-line solid/reactivity
+    recipe ?? props.draft;
 
   const noImage = import.meta.env.PUBLIC_DEFAULT_IMAGE;
 
@@ -64,7 +72,7 @@ export default function RecipeForm(props: {
     return recipe.data?.image ? recipe.data?.image : noImage;
   };
 
-  const status = recipe?.data?.status;
+  const status = initial?.data?.status;
   const statusOptionsArray = createMemo(() => {
     return createOptionsArray(statusOptions);
   });
@@ -91,7 +99,7 @@ export default function RecipeForm(props: {
   };
 
   // References
-  const recipeReferences = recipe?.data?.references;
+  const recipeReferences = initial?.data?.references;
   let numberOfInitialReferences = 2;
   const initialReferences = [];
 
@@ -268,6 +276,7 @@ export default function RecipeForm(props: {
           </div>
         </Show>
         <div class="border-2 border-secondary-dark p-3 py-5 sm:p-5 md:space-y-3">
+          {props.notice}
           <div class="flex flex-wrap gap-y-4 pb-4 md:gap-y-6 md:pb-6">
             <div class="w-full">
               <FormInput
@@ -275,7 +284,7 @@ export default function RecipeForm(props: {
                 name="title"
                 label="Nombre"
                 autocomplete="off"
-                value={recipe?.data?.title}
+                value={initial?.data?.title}
                 required={true}
               />
             </div>
@@ -286,7 +295,7 @@ export default function RecipeForm(props: {
                   name="cooking_time"
                   label="Tiempo de preparación (minutos)"
                   min="0"
-                  value={recipe?.data?.cooking_time}
+                  value={initial?.data?.cooking_time}
                   required={true}
                 />
               </div>
@@ -296,7 +305,7 @@ export default function RecipeForm(props: {
                   name="servings"
                   label="Raciones"
                   required={true}
-                  value={recipe ? recipe.data?.servings : "2"}
+                  value={initial ? initial.data?.servings : "2"}
                 />
               </div>
               <div class="w-full md:w-1/3">
@@ -359,7 +368,7 @@ export default function RecipeForm(props: {
                 rows="10"
                 autocomplete="off"
                 style={{ "min-height": "200px" }}
-                value={recipe ? recipe.body : ""}
+                value={initial ? initial.body : ""}
                 required={true}
               />
             </div>
@@ -372,7 +381,7 @@ export default function RecipeForm(props: {
               classes="py-3"
               title="🍏 Ingredientes 🍏"
             >
-              <IngredientsForm recipe={recipe} />
+              <IngredientsForm recipe={initial} />
             </CollapseComponent>
           </div>
 
@@ -432,7 +441,7 @@ export default function RecipeForm(props: {
               name={"tags"}
               placeholder={"etiquetas (separadas por comas)"}
               label={"Etiquetas"}
-              initialValue={recipe?.data?.tags}
+              initialValue={initial?.data?.tags}
             />
           </div>
 

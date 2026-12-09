@@ -12,6 +12,24 @@ export type RecipeIngredient = {
   ingredient: Ingredient;
 };
 
+/**
+ * What a new-recipe form starts from when it isn't editing a saved recipe:
+ * the recipe imported from a link (shaped like a content entry, so the form
+ * reads both the same way).
+ */
+export type RecipeDraft = {
+  data: {
+    title: string;
+    cooking_time: number;
+    servings: number;
+    status?: string;
+    tags: string[];
+    references: string[];
+    ingredients: RecipeIngredient[];
+  };
+  body: string;
+};
+
 export type Recipe = {
   id: number;
   title: string;

@@ -5,12 +5,19 @@ import {
   type Ingredient,
   type Unit,
   type LoginResult,
+  type RecipeIngredient,
 } from "@utils/interfaces";
 
 // The axiosClient interceptor resolves failed requests to null
 import { axiosClient, axiosClientNoIntercept } from "@utils/apiClient";
 import { $tokens } from "@stores/apiStore";
 import { isTokenFresh } from "@utils/auth";
+import {
+  geminiMock,
+  mockGetRecipeImport,
+  mockParseIngredients,
+  mockStartRecipeImport,
+} from "@utils/mockGemini";
 
 export function getRecipes(): Promise<Recipe[] | null> {
   return axiosClient.get("/recipes/");
@@ -117,22 +124,64 @@ export async function refreshAccessToken(): Promise<string | null> {
 }
 
 /**
- * saveRecipe with the stored access token. On a 401 it renews the token once
- * (refreshAccessToken) and retries, so an expired access token does not
+ * Runs a request with the stored access token. On a 401 it renews the token
+ * once (refreshAccessToken) and retries, so an expired access token does not
  * interrupt editing. Clears the tokens when the session cannot be renewed.
  */
-export async function saveRecipeAuthenticated(
+async function withSession(
+  send: (accessToken: string) => Promise<{ status: number; data: unknown }>,
+): Promise<{ status: number; data: unknown }> {
+  let result = await send($tokens.get().access);
+  if (result.status !== 401) return result;
+
+  const access = await refreshAccessToken();
+  if (access) result = await send(access);
+  if (result.status === 401) $tokens.set({ refresh: "", access: "" });
+  return result;
+}
+
+/** saveRecipe with the stored session (see withSession). */
+export function saveRecipeAuthenticated(
   url: string,
   method: "POST" | "PUT",
   data: FormData,
 ): Promise<{ status: number; data: unknown }> {
-  let result = await saveRecipe(url, method, data, $tokens.get().access);
-  if (result.status !== 401) return result;
+  return withSession((accessToken) =>
+    saveRecipe(url, method, data, accessToken),
+  );
+}
 
-  const access = await refreshAccessToken();
-  if (access) result = await saveRecipe(url, method, data, access);
-  if (result.status === 401) $tokens.set({ refresh: "", access: "" });
-  return result;
+/** One row of POST /ingredients/parse/: what a pasted line becomes. */
+export type ParsedIngredient = {
+  name: string;
+  prefix: string;
+  quantity: string;
+  unit: string;
+  optional: boolean;
+};
+
+/**
+ * Pasted ingredient lines -> rows for the edit form. The backend asks Gemini,
+ * whose key stays on the server, and saves nothing. Resolves with any HTTP
+ * status (200: data.ingredients; 503: Gemini unavailable; 429: too many
+ * calls); rejects only when the server cannot be reached.
+ */
+export function parseIngredients(
+  text: string,
+): Promise<{ status: number; data: unknown }> {
+  // The DEV check first lets production builds drop the mock entirely
+  if (import.meta.env.DEV && geminiMock()) return mockParseIngredients();
+  return withSession(async (accessToken) => {
+    const response = await axiosClientNoIntercept.post(
+      "/ingredients/parse/",
+      JSON.stringify({ text }),
+      {
+        headers: { Authorization: `Bearer ${accessToken}` },
+        validateStatus: () => true,
+      },
+    );
+    return { status: response.status, data: response.data };
+  });
 }
 
 /**
@@ -145,4 +194,65 @@ export async function ensureSession(): Promise<boolean> {
   if (refresh && (await refreshAccessToken())) return true;
   $tokens.set({ refresh: "", access: "" });
   return false;
+}
+
+/** The import's state from GET /recipes/import/<task>/. */
+export type RecipeImportResult =
+  | { status: "pending" }
+  | {
+      status: "done";
+      recipe: {
+        title: string;
+        instructions: string;
+        cooking_time: number;
+        servings: number;
+        status: string;
+        tags: string[];
+        references: string[];
+        ingredients: RecipeIngredient[];
+      };
+    }
+  | { status: "saved" | "exists"; title: string }
+  | { status: "failed"; reason: "extract" | "unavailable" | "error" };
+
+/**
+ * Starts importing a recipe from a link (POST /recipes/import/): the backend
+ * queues the same Gemini import as the Telegram bot. With save, it stores the
+ * recipe (as a draft) instead of returning it for review. 202: data.task to
+ * poll with getRecipeImport; 409: a recipe already has the link (data.title).
+ */
+export function startRecipeImport(
+  url: string,
+  save: boolean,
+): Promise<{ status: number; data: unknown }> {
+  const mock = import.meta.env.DEV && geminiMock();
+  if (mock) return mockStartRecipeImport(mock, url, save);
+  return withSession(async (accessToken) => {
+    const response = await axiosClientNoIntercept.post(
+      "/recipes/import/",
+      JSON.stringify({ url, save }),
+      {
+        headers: { Authorization: `Bearer ${accessToken}` },
+        validateStatus: () => true,
+      },
+    );
+    return { status: response.status, data: response.data };
+  });
+}
+
+/** The state of an import started with startRecipeImport. */
+export function getRecipeImport(
+  task: string,
+): Promise<{ status: number; data: unknown }> {
+  if (import.meta.env.DEV && geminiMock()) return mockGetRecipeImport();
+  return withSession(async (accessToken) => {
+    const response = await axiosClientNoIntercept.get(
+      `/recipes/import/${encodeURIComponent(task)}/`,
+      {
+        headers: { Authorization: `Bearer ${accessToken}` },
+        validateStatus: () => true,
+      },
+    );
+    return { status: response.status, data: response.data };
+  });
 }

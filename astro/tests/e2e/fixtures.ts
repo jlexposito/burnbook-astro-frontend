@@ -37,3 +37,54 @@ export async function firstRecipe(page: import("@playwright/test").Page) {
     .getAttribute("href");
   return href!.replace(/^\/recipes\/|\/$/g, "");
 }
+
+/** Stores a login that hasn't expired (the pages only check the expiry). */
+export async function fakeLogin(page: import("@playwright/test").Page) {
+  await page.goto("/");
+  const payload = Buffer.from(
+    JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 3600 }),
+  ).toString("base64url");
+  const token = `eyJhbGciOiJIUzI1NiJ9.${payload}.sig`;
+  await page.evaluate(
+    (t) => localStorage.setItem("tokens", JSON.stringify(t)),
+    { access: token, refresh: token },
+  );
+}
+
+type SimulatedRequest = { method: string; path: string; body: string };
+
+/**
+ * Answers the API's requests with answer(request) (JSON), or {} with 200;
+ * returns the POST and PUT requests it received.
+ */
+export async function simulateApi(
+  page: import("@playwright/test").Page,
+  answer: (
+    request: SimulatedRequest,
+  ) => { status?: number; body: unknown } | undefined = () => undefined,
+) {
+  const sent: SimulatedRequest[] = [];
+  await page.route("https://burnbookapi.fauno.nl/**", async (route) => {
+    const request = route.request();
+    const simulated = {
+      method: request.method(),
+      path: new URL(request.url()).pathname,
+      body: request.postData() ?? "",
+    };
+    if (simulated.method === "POST" || simulated.method === "PUT")
+      sent.push(simulated);
+    const reply =
+      simulated.method === "OPTIONS" ? undefined : answer(simulated);
+    await route.fulfill({
+      status: simulated.method === "OPTIONS" ? 204 : (reply?.status ?? 200),
+      headers: {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Headers": "*",
+        "Access-Control-Allow-Methods": "GET,POST,PUT,OPTIONS",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(reply?.body ?? {}),
+    });
+  });
+  return sent;
+}
