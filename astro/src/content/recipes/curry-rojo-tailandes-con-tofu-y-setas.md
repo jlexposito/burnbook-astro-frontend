@@ -76,14 +76,6 @@ ingredients:
   quantity: '200'
   recipe: 173
   unit: gr
-- id: 2177
-  ingredient:
-    name: tofu firme
-    prefix: ''
-  optional: false
-  quantity: '200'
-  recipe: 173
-  unit: gr
 - id: 2178
   ingredient:
     name: setas de melena de león
@@ -140,6 +132,14 @@ ingredients:
   quantity: '1'
   recipe: 173
   unit: unit
+- id: 2177
+  ingredient:
+    name: tofu
+    prefix: firme
+  optional: false
+  quantity: '200'
+  recipe: 173
+  unit: gr
 - id: 2171
   ingredient:
     name: jengibre

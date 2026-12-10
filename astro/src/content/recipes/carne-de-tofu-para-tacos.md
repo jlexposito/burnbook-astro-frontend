@@ -12,14 +12,6 @@ ingredients:
   quantity: '2'
   recipe: 179
   unit: tablespoon
-- id: 3065
-  ingredient:
-    name: tofu firme
-    prefix: ''
-  optional: false
-  quantity: '450'
-  recipe: 179
-  unit: gr
 - id: 3066
   ingredient:
     name: Caldo de Res
@@ -84,6 +76,14 @@ ingredients:
   quantity: 1-3
   recipe: 179
   unit: teaspoon
+- id: 3065
+  ingredient:
+    name: tofu
+    prefix: firme
+  optional: false
+  quantity: '450'
+  recipe: 179
+  unit: gr
 - id: 3075
   ingredient:
     name: sal
