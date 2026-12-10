@@ -54,8 +54,8 @@ ingredients:
   unit: teaspoon
 - id: 4437
   ingredient:
-    name: jengibre en polvo
-    prefix: ''
+    name: jengibre
+    prefix: en polvo
   optional: false
   quantity: '1'
   recipe: 240
