@@ -20,14 +20,6 @@ ingredients:
   quantity: '1'
   recipe: 188
   unit: unit
-- id: 4183
-  ingredient:
-    name: hoja de laurel
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 188
-  unit: unit
 - id: 4179
   ingredient:
     name: vino tinto
@@ -36,6 +28,14 @@ ingredients:
   quantity: '60'
   recipe: 188
   unit: ml
+- id: 4183
+  ingredient:
+    name: laurel
+    prefix: hoja de
+  optional: false
+  quantity: '2'
+  recipe: 188
+  unit: unit
 - id: 4172
   ingredient:
     name: cebolla

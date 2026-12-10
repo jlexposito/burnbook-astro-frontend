@@ -76,14 +76,6 @@ ingredients:
   quantity: '2'
   recipe: 197
   unit: unit
-- id: 3006
-  ingredient:
-    name: hoja de laurel
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 197
-  unit: unit
 - id: 3019
   ingredient:
     name: cilantro
@@ -114,6 +106,14 @@ ingredients:
     prefix: tailandeses
   optional: false
   quantity: '4'
+  recipe: 197
+  unit: unit
+- id: 3006
+  ingredient:
+    name: laurel
+    prefix: hoja de
+  optional: false
+  quantity: '2'
   recipe: 197
   unit: unit
 - id: 3020

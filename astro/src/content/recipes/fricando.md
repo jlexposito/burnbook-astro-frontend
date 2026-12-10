@@ -12,6 +12,14 @@ ingredients:
   quantity: '1'
   recipe: 76
   unit: cup
+- id: 953
+  ingredient:
+    name: laurel
+    prefix: hoja de
+  optional: false
+  quantity: '1'
+  recipe: 76
+  unit: unit
 - id: 946
   ingredient:
     name: llana de ternera
@@ -47,14 +55,6 @@ ingredients:
 - id: 951
   ingredient:
     name: ajo
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 76
-  unit: unit
-- id: 953
-  ingredient:
-    name: hoja de laurel
     prefix: ''
   optional: false
   quantity: '1'

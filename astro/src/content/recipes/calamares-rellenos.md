@@ -28,14 +28,6 @@ ingredients:
   quantity: '300'
   recipe: 88
   unit: gr
-- id: 2537
-  ingredient:
-    name: hoja de laurel
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 88
-  unit: unit
 - id: 2538
   ingredient:
     name: botifarra
@@ -100,6 +92,14 @@ ingredients:
   quantity: '1'
   recipe: 88
   unit: teaspoon
+- id: 2537
+  ingredient:
+    name: laurel
+    prefix: hoja de
+  optional: false
+  quantity: '1'
+  recipe: 88
+  unit: unit
 - id: 2546
   ingredient:
     name: pimienta

@@ -20,14 +20,6 @@ ingredients:
   quantity: 6-7
   recipe: 242
   unit: tablespoon
-- id: 4454
-  ingredient:
-    name: hoja de laurel
-    prefix: ''
-  optional: false
-  quantity: '3'
-  recipe: 242
-  unit: unit
 - id: 4473
   ingredient:
     name: cilantro
@@ -44,6 +36,14 @@ ingredients:
   quantity: '1'
   recipe: 242
   unit: tablespoon
+- id: 4454
+  ingredient:
+    name: laurel
+    prefix: hoja de
+  optional: false
+  quantity: '3'
+  recipe: 242
+  unit: unit
 - id: 4449
   ingredient:
     name: semillas de cilantro
