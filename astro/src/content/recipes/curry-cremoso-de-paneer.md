@@ -28,6 +28,14 @@ ingredients:
   quantity: '1'
   recipe: 174
   unit: unit
+- id: 4074
+  ingredient:
+    name: nata líquida
+    prefix: ''
+  optional: false
+  quantity: '3'
+  recipe: 174
+  unit: tablespoon
 - id: 4050
   ingredient:
     name: aceite
@@ -116,14 +124,6 @@ ingredients:
   quantity: '1'
   recipe: 174
   unit: teaspoon
-- id: 4074
-  ingredient:
-    name: Nata fresca
-    prefix: ''
-  optional: false
-  quantity: '3'
-  recipe: 174
-  unit: tablespoon
 - id: 4076
   ingredient:
     name: kasuri methi
@@ -156,20 +156,20 @@ ingredients:
   quantity: al gusto
   recipe: 174
   unit: unit
-- id: 4077
-  ingredient:
-    name: Nata fresca
-    prefix: para decorar
-  optional: false
-  quantity: al gusto
-  recipe: 174
-  unit: unit
 - id: 4064
   ingredient:
     name: canela
     prefix: pequeña
   optional: false
   quantity: '1'
+  recipe: 174
+  unit: unit
+- id: 4077
+  ingredient:
+    name: nata líquida
+    prefix: para decorar
+  optional: false
+  quantity: al gusto
   recipe: 174
   unit: unit
 - id: 4067
