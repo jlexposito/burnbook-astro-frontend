@@ -28,14 +28,6 @@ ingredients:
   quantity: '300'
   recipe: 217
   unit: gr
-- id: 4235
-  ingredient:
-    name: cebolla morada
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 217
-  unit: unit
 - id: 4237
   ingredient:
     name: tomillo
@@ -47,6 +39,14 @@ ingredients:
 - id: 4243
   ingredient:
     name: mantequilla
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 217
+  unit: unit
+- id: 4235
+  ingredient:
+    name: cebolla roja
     prefix: ''
   optional: false
   quantity: '1'

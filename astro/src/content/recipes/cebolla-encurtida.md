@@ -12,14 +12,6 @@ ingredients:
   quantity: '2'
   recipe: 60
   unit: teaspoon
-- id: 928
-  ingredient:
-    name: cebolla morada
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 60
-  unit: unit
 - id: 929
   ingredient:
     name: vinagre
@@ -34,6 +26,14 @@ ingredients:
     prefix: hojas de
   optional: false
   quantity: '1'
+  recipe: 60
+  unit: unit
+- id: 928
+  ingredient:
+    name: cebolla roja
+    prefix: ''
+  optional: false
+  quantity: '2'
   recipe: 60
   unit: unit
 - id: 930
