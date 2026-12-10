@@ -236,14 +236,6 @@ ingredients:
   quantity: '1'
   recipe: 246
   unit: unit
-- id: 4564
-  ingredient:
-    name: Farsan (o Bombay mix)
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 246
-  unit: gr
 - id: 4565
   ingredient:
     name: limón
@@ -260,6 +252,14 @@ ingredients:
   quantity: '4'
   recipe: 246
   unit: unit
+- id: 4564
+  ingredient:
+    name: Farsan
+    prefix: (o Bombay mix)
+  optional: false
+  quantity: '1'
+  recipe: 246
+  unit: gr
 - id: 4534
   ingredient:
     name: cebolla roja

@@ -20,6 +20,14 @@ ingredients:
   quantity: '1'
   recipe: 85
   unit: teaspoon
+- id: 2458
+  ingredient:
+    name: queso feta
+    prefix: ''
+  optional: false
+  quantity: '120'
+  recipe: 85
+  unit: gr
 - id: 2457
   ingredient:
     name: obleas de arroz
@@ -28,14 +36,6 @@ ingredients:
   quantity: '4'
   recipe: 85
   unit: unit
-- id: 2458
-  ingredient:
-    name: feta
-    prefix: ''
-  optional: false
-  quantity: '120'
-  recipe: 85
-  unit: gr
 - id: 2460
   ingredient:
     name: miel
