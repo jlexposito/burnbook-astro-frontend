@@ -20,20 +20,20 @@ ingredients:
   quantity: '1'
   recipe: 79
   unit: unit
-- id: 980
-  ingredient:
-    name: Queso parmesano
-    prefix: en polvo
-  optional: false
-  quantity: 5-10
-  recipe: 79
-  unit: gr
 - id: 978
   ingredient:
     name: queso cottage
     prefix: ''
   optional: false
   quantity: '300'
+  recipe: 79
+  unit: gr
+- id: 980
+  ingredient:
+    name: parmesano
+    prefix: Queso en polvo
+  optional: false
+  quantity: 5-10
   recipe: 79
   unit: gr
 - id: 977

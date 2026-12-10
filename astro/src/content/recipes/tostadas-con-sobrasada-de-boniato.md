@@ -12,6 +12,14 @@ ingredients:
   quantity: '0.25'
   recipe: 78
   unit: cup
+- id: 1014
+  ingredient:
+    name: parmesano
+    prefix: Queso
+  optional: false
+  quantity: '40'
+  recipe: 78
+  unit: gr
 - id: 1011
   ingredient:
     name: boniato
@@ -31,14 +39,6 @@ ingredients:
 - id: 1013
   ingredient:
     name: anacardos
-    prefix: ''
-  optional: false
-  quantity: '40'
-  recipe: 78
-  unit: gr
-- id: 1014
-  ingredient:
-    name: Queso parmesano
     prefix: ''
   optional: false
   quantity: '40'

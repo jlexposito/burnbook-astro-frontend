@@ -12,6 +12,14 @@ ingredients:
   quantity: '1'
   recipe: 259
   unit: unit
+- id: 4680
+  ingredient:
+    name: caldo de pescado
+    prefix: o fumet
+  optional: false
+  quantity: cantidad necesaria
+  recipe: 259
+  unit: unit
 - id: 4677
   ingredient:
     name: mejillones
@@ -26,14 +34,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '12'
-  recipe: 259
-  unit: unit
-- id: 4680
-  ingredient:
-    name: caldo de pescado o fumet
-    prefix: ''
-  optional: false
-  quantity: cantidad necesaria
   recipe: 259
   unit: unit
 - id: 4681

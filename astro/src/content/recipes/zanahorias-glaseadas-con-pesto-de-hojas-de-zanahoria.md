@@ -62,8 +62,8 @@ ingredients:
   unit: gr
 - id: 4303
   ingredient:
-    name: Queso parmesano
-    prefix: rallado
+    name: parmesano
+    prefix: Queso rallado
   optional: true
   quantity: al gusto
   recipe: 230
