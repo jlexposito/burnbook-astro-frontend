@@ -28,14 +28,6 @@ ingredients:
   quantity: '113.4'
   recipe: 147
   unit: gr
-- id: 4221
-  ingredient:
-    name: gochujang (pasta de chili rojo coreana)
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 147
-  unit: tablespoon
 - id: 4222
   ingredient:
     name: gochugaru (escamas de chili picante coreano)
@@ -56,6 +48,14 @@ ingredients:
   ingredient:
     name: salsa de soja
     prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 147
+  unit: tablespoon
+- id: 4221
+  ingredient:
+    name: gochujang
+    prefix: (pasta de chili rojo coreana)
   optional: false
   quantity: '1'
   recipe: 147

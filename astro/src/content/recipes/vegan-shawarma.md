@@ -22,8 +22,8 @@ ingredients:
   unit: teaspoon
 - id: 3609
   ingredient:
-    name: Pimentón dulce
-    prefix: ''
+    name: pimentón
+    prefix: dulce
   optional: false
   quantity: '4'
   recipe: 24

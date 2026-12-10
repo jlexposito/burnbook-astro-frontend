@@ -28,6 +28,14 @@ ingredients:
   quantity: '2'
   recipe: 214
   unit: unit
+- id: 3786
+  ingredient:
+    name: pimentón
+    prefix: dulce en polvo
+  optional: false
+  quantity: '1'
+  recipe: 214
+  unit: teaspoon
 - id: 3779
   ingredient:
     name: ñoquis
@@ -55,14 +63,6 @@ ingredients:
 - id: 3784
   ingredient:
     name: salsa de soja
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 214
-  unit: teaspoon
-- id: 3786
-  ingredient:
-    name: pimentón dulce en polvo
     prefix: ''
   optional: false
   quantity: '1'

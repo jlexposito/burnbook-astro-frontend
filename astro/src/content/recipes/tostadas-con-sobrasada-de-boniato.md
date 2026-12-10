@@ -20,6 +20,14 @@ ingredients:
   quantity: '40'
   recipe: 78
   unit: gr
+- id: 1015
+  ingredient:
+    name: pimentón
+    prefix: dulce
+  optional: false
+  quantity: '1'
+  recipe: 78
+  unit: teaspoon
 - id: 1011
   ingredient:
     name: boniato
@@ -44,14 +52,6 @@ ingredients:
   quantity: '40'
   recipe: 78
   unit: gr
-- id: 1015
-  ingredient:
-    name: Pimentón dulce
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 78
-  unit: teaspoon
 - id: 1016
   ingredient:
     name: Pimentón picante
