@@ -68,14 +68,6 @@ ingredients:
   quantity: '1.5'
   recipe: 239
   unit: teaspoon
-- id: 4423
-  ingredient:
-    name: coriandro
-    prefix: molido
-  optional: false
-  quantity: '0.5'
-  recipe: 239
-  unit: teaspoon
 - id: 4425
   ingredient:
     name: copos de chile rojo
@@ -92,6 +84,14 @@ ingredients:
   quantity: '2'
   recipe: 239
   unit: cup
+- id: 4423
+  ingredient:
+    name: cilantro
+    prefix: molido
+  optional: false
+  quantity: '0.5'
+  recipe: 239
+  unit: teaspoon
 - id: 4429
   ingredient:
     name: cilantro

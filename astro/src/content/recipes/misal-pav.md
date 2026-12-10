@@ -76,14 +76,6 @@ ingredients:
   quantity: '1'
   recipe: 246
   unit: tablespoon
-- id: 4539
-  ingredient:
-    name: flor de piedra (dagad phool)
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 246
-  unit: teaspoon
 - id: 4540
   ingredient:
     name: semillas de comino
@@ -260,6 +252,14 @@ ingredients:
   quantity: '1'
   recipe: 246
   unit: gr
+- id: 4539
+  ingredient:
+    name: flor de piedra
+    prefix: (dagad phool)
+  optional: false
+  quantity: '1'
+  recipe: 246
+  unit: teaspoon
 - id: 4534
   ingredient:
     name: cebolla roja

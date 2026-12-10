@@ -126,7 +126,7 @@ ingredients:
   unit: tablespoon
 - id: 4076
   ingredient:
-    name: Kasturi Methi
+    name: kasuri methi
     prefix: ''
   optional: false
   quantity: '2'

@@ -30,7 +30,7 @@ ingredients:
   unit: unit
 - id: 4605
   ingredient:
-    name: endulzante
+    name: edulcorante
     prefix: ''
   optional: true
   quantity: '1'

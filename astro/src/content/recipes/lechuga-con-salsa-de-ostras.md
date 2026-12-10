@@ -46,8 +46,8 @@ ingredients:
   unit: tablespoon
 - id: 3731
   ingredient:
-    name: fécula de patata
-    prefix: ''
+    name: fécula
+    prefix: de patata
   optional: false
   quantity: '0.5'
   recipe: 212

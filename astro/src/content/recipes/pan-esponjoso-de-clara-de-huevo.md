@@ -30,7 +30,7 @@ ingredients:
   unit: unit
 - id: 4609
   ingredient:
-    name: endulzante
+    name: edulcorante
     prefix: sabor vainilla
   optional: true
   quantity: al gusto

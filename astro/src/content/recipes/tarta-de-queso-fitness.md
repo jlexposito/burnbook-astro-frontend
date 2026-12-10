@@ -4,6 +4,14 @@ created: '2025-12-15T23:13:07.683713+01:00'
 id: 79
 image: null
 ingredients:
+- id: 981
+  ingredient:
+    name: edulcorante
+    prefix: ''
+  optional: true
+  quantity: '1'
+  recipe: 79
+  unit: unit
 - id: 979
   ingredient:
     name: queso crema
@@ -12,14 +20,6 @@ ingredients:
   quantity: '75'
   recipe: 79
   unit: gr
-- id: 981
-  ingredient:
-    name: endulzante
-    prefix: ''
-  optional: true
-  quantity: '1'
-  recipe: 79
-  unit: unit
 - id: 978
   ingredient:
     name: queso cottage

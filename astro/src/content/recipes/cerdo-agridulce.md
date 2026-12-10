@@ -20,6 +20,14 @@ ingredients:
   quantity: pizca
   recipe: 238
   unit: unit
+- id: 4395
+  ingredient:
+    name: fécula
+    prefix: de patata
+  optional: false
+  quantity: '25'
+  recipe: 238
+  unit: gr
 - id: 4389
   ingredient:
     name: carne de cerdo
@@ -58,14 +66,6 @@ ingredients:
     prefix: ''
   optional: false
   quantity: '75'
-  recipe: 238
-  unit: gr
-- id: 4395
-  ingredient:
-    name: fécula de patata
-    prefix: ''
-  optional: false
-  quantity: '25'
   recipe: 238
   unit: gr
 - id: 4397
