@@ -196,14 +196,6 @@ ingredients:
   quantity: '3'
   recipe: 246
   unit: unit
-- id: 4560
-  ingredient:
-    name: azúcar de palma (jaggery) en polvo
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 246
-  unit: teaspoon
 - id: 4546
   ingredient:
     name: canela
@@ -256,6 +248,14 @@ ingredients:
   ingredient:
     name: flor de piedra
     prefix: (dagad phool)
+  optional: false
+  quantity: '1'
+  recipe: 246
+  unit: teaspoon
+- id: 4560
+  ingredient:
+    name: azúcar de palma
+    prefix: (jaggery) en polvo
   optional: false
   quantity: '1'
   recipe: 246

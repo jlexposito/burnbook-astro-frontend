@@ -68,14 +68,6 @@ ingredients:
   quantity: '1'
   recipe: 203
   unit: unit
-- id: 3135
-  ingredient:
-    name: Agua de cocción de la pasta
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 203
-  unit: cup
 references:
 - https://youtu.be/Ev3pFgTxZVg
 servings: 2
