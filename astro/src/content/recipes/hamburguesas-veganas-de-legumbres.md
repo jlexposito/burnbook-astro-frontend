@@ -129,10 +129,11 @@ references:
 servings: 2
 status: Draft
 tags:
+- principal
 - vegetariano
 - comida
 title: Hamburguesas veganas de legumbres
-updated: '2026-02-20T15:23:04.734748+01:00'
+updated: '2026-12-10T08:55:29.612746+01:00'
 ---
 1. Combina los frijoles negros, los frijoles rojos, las lentejas y los garbanzos en un bol.
 2. Mezcla la levadura nutricional, el pimentón ahumado, los pimientos rojos encurtidos y la pimienta negra recién molida.
