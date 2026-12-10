@@ -38,7 +38,7 @@ ingredients:
   unit: tablespoon
 - id: 4024
   ingredient:
-    name: lomos de bacalao
+    name: filetes de bacalao
     prefix: ''
   optional: false
   quantity: '4'

@@ -20,6 +20,14 @@ ingredients:
   quantity: '1'
   recipe: 263
   unit: unit
+- id: 5159
+  ingredient:
+    name: filetes de bacalao
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 263
+  unit: unit
 - id: 5147
   ingredient:
     name: jengibre
@@ -100,14 +108,6 @@ ingredients:
   quantity: '1'
   recipe: 263
   unit: tablespoon
-- id: 5159
-  ingredient:
-    name: filete de bacalao
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 263
-  unit: unit
 - id: 5158
   ingredient:
     name: garbanzos
