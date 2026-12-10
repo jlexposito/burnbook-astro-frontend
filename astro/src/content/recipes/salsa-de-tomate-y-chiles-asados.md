@@ -46,8 +46,8 @@ ingredients:
   unit: gr
 - id: 5124
   ingredient:
-    name: cebolla blanca
-    prefix: ''
+    name: cebolla
+    prefix: blanca
   optional: false
   quantity: '75'
   recipe: 272

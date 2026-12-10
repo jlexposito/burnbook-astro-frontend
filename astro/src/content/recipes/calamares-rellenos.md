@@ -30,7 +30,7 @@ ingredients:
   unit: gr
 - id: 2538
   ingredient:
-    name: botifarra
+    name: butifarra
     prefix: ''
   optional: false
   quantity: '300'

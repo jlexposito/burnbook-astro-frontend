@@ -68,14 +68,6 @@ ingredients:
   quantity: '1.25'
   recipe: 197
   unit: teaspoon
-- id: 3010
-  ingredient:
-    name: cebolla blanca
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 197
-  unit: unit
 - id: 3019
   ingredient:
     name: cilantro
@@ -112,6 +104,14 @@ ingredients:
   ingredient:
     name: laurel
     prefix: hoja de
+  optional: false
+  quantity: '2'
+  recipe: 197
+  unit: unit
+- id: 3010
+  ingredient:
+    name: cebolla
+    prefix: blanca
   optional: false
   quantity: '2'
   recipe: 197
