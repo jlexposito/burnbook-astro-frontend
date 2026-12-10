@@ -4,6 +4,14 @@ created: '2025-12-15T22:57:56.421081+01:00'
 id: 76
 image: null
 ingredients:
+- id: 957
+  ingredient:
+    name: vino tinto
+    prefix: o rancio
+  optional: false
+  quantity: '1'
+  recipe: 76
+  unit: cup
 - id: 946
   ingredient:
     name: llana de ternera
@@ -68,14 +76,6 @@ ingredients:
   quantity: '1'
   recipe: 76
   unit: l
-- id: 957
-  ingredient:
-    name: vino tinto o rancio
-    prefix: ''
-  optional: false
-  quantity: '1'
-  recipe: 76
-  unit: cup
 - id: 958
   ingredient:
     name: almendras
