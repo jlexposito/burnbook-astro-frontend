@@ -60,6 +60,14 @@ ingredients:
   quantity: al gusto
   recipe: 152
   unit: unit
+- id: 3085
+  ingredient:
+    name: pasta de curry rojo
+    prefix: tailandés
+  optional: false
+  quantity: '15'
+  recipe: 152
+  unit: gr
 - id: 3081
   ingredient:
     name: guindilla roja
@@ -92,14 +100,6 @@ ingredients:
   quantity: '15'
   recipe: 152
   unit: ml
-- id: 3085
-  ingredient:
-    name: pasta de curry rojo tailandés
-    prefix: ''
-  optional: false
-  quantity: '15'
-  recipe: 152
-  unit: gr
 - id: 3086
   ingredient:
     name: caldo vegetal

@@ -20,14 +20,6 @@ ingredients:
   quantity: '5'
   recipe: 199
   unit: unit
-- id: 3385
-  ingredient:
-    name: pasta de curry rojo tailandés
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 199
-  unit: tablespoon
 - id: 3386
   ingredient:
     name: leche de coco
@@ -148,6 +140,14 @@ ingredients:
   quantity: '5'
   recipe: 199
   unit: unit
+- id: 3385
+  ingredient:
+    name: pasta de curry rojo
+    prefix: tailandés
+  optional: false
+  quantity: '2'
+  recipe: 199
+  unit: tablespoon
 - id: 3394
   ingredient:
     name: chile rojo

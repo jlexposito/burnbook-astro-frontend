@@ -6,8 +6,8 @@ image: null
 ingredients:
 - id: 2173
   ingredient:
-    name: pasta de curry rojo tailandés
-    prefix: ''
+    name: pasta de curry rojo
+    prefix: tailandés
   optional: false
   quantity: '4'
   recipe: 173
