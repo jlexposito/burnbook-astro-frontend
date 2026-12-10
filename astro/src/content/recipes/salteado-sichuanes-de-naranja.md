@@ -4,6 +4,14 @@ created: '2026-01-14T19:23:08.447329+01:00'
 id: 140
 image: null
 ingredients:
+- id: 1816
+  ingredient:
+    name: cebolla
+    prefix: marrón cortada en rodajas
+  optional: false
+  quantity: '1'
+  recipe: 140
+  unit: unit
 - id: 1815
   ingredient:
     name: maicena
@@ -12,14 +20,6 @@ ingredients:
   quantity: '2.5'
   recipe: 140
   unit: tablespoon
-- id: 1816
-  ingredient:
-    name: cebolla marrón
-    prefix: cortada en rodajas
-  optional: false
-  quantity: '1'
-  recipe: 140
-  unit: unit
 - id: 1817
   ingredient:
     name: pimiento verde
