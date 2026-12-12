@@ -1,6 +1,13 @@
 import type { Tag } from "@utils/interfaces";
 import { normalizeSearchText } from "@utils/recipeSearch";
-import { createMemo, createEffect, For, Show, onCleanup } from "solid-js";
+import {
+  createMemo,
+  createEffect,
+  createSignal,
+  For,
+  Show,
+  onCleanup,
+} from "solid-js";
 
 interface RecipeFiltersProps {
   open: boolean;
@@ -39,6 +46,18 @@ export default function RecipeFilters(props: RecipeFiltersProps) {
   const selectedTags = createMemo(() =>
     filteredTags().filter((tag) => props.activeTags().includes(tag.name)),
   );
+
+  // The active filters' line: closed by default, its parts in this order
+  const [summaryOpen, setSummaryOpen] = createSignal(false);
+  const activeSummary = createMemo(() => {
+    const parts: string[] = [];
+    if (props.search) parts.push(`"${props.search}"`);
+    if (props.minTime != null) parts.push(`≥ ${props.minTime} min`);
+    if (props.maxTime != null) parts.push(`≤ ${props.maxTime} min`);
+    if (props.triedOnly) parts.push("Cocinadas");
+    for (const tag of selectedTags()) parts.push(tag.name);
+    return parts;
+  });
 
   const clearSearch = () => props.setSearch("");
   const clearTagSearch = () => props.setTagSearch("");
@@ -289,60 +308,91 @@ export default function RecipeFilters(props: RecipeFiltersProps) {
         </div>
       </div>
 
-      {/* Selected filters summary */}
+      {/* Selected filters: one line (a summary) unless opened, so the
+          default filters don't push the recipes down */}
       <Show when={anyFilterActive() && !props.open}>
-        <div class="mb-2 flex flex-wrap items-center gap-1 rounded-sm border border-gray-500 bg-white px-3 py-2 shadow">
-          <span class="w-full uppercase underline underline-offset-2">
-            Filtros activos
-          </span>
-          <Show when={props.search}>
-            <span class="font-semibold">Búsqueda:</span>
-            <span> {props.search} </span>
-          </Show>
-          <Show when={props.minTime != null}>
-            <span class="font-semibold">Tiempo mínimo:</span>
-            <span> {props.minTime} minutos</span>
-          </Show>
-          <Show when={props.maxTime != null}>
-            <span class="font-semibold">Tiempo máximo:</span>
-            <span> {props.maxTime} minutos</span>
-          </Show>
-          <Show when={props.triedOnly}>
-            <span class="font-semibold">Estado:</span>
-            <span>Cocinadas</span>
-          </Show>
-          <Show when={selectedTags().length > 0}>
-            <span class="font-semibold">Etiquetas:</span>
-            <div class="tags flex max-h-[15lvh] flex-wrap gap-2 overflow-y-auto py-2 md:max-h-[15lvh]">
-              <For each={selectedTags()}>
-                {(tag) => (
-                  <span class="tag-rounded">
-                    {tag.name}
-                    <span
-                      role="button"
-                      tabIndex={0}
-                      aria-label={`Quitar ${tag.name}`}
-                      onClick={() => props.toggleTag(tag.name)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          props.toggleTag(tag.name);
-                        }
-                      }}
-                      class="tag-remove"
-                    >
-                      ×
-                    </span>
-                  </span>
-                )}
-              </For>
-            </div>
-          </Show>
-          <div class="mb-1 ml-auto flex justify-end">
-            <button class="btn-accent rounded-md" onClick={clearAllFilters}>
-              Limpiar filtros
+        <div class="mb-2 rounded-sm border border-gray-500 bg-white px-3 py-1.5 shadow">
+          <div class="flex items-center gap-3">
+            {/* The "!" beats global.css's unlayered button rule */}
+            <button
+              type="button"
+              class="flex min-w-0 flex-1 cursor-pointer items-center gap-2 border-0! bg-transparent p-0! py-1! text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent"
+              aria-expanded={summaryOpen()}
+              aria-controls="active-filters"
+              onClick={() => setSummaryOpen(!summaryOpen())}
+            >
+              <span
+                class={`inline-block text-xs transition-transform motion-reduce:transition-none ${summaryOpen() ? "rotate-90" : ""}`}
+                aria-hidden="true"
+              >
+                ▶
+              </span>
+              <span class="shrink-0 font-semibold whitespace-nowrap">
+                Filtros activos ({activeSummary().length})
+              </span>
+              <Show when={!summaryOpen()}>
+                <span class="min-w-0 truncate text-primary/75">
+                  {activeSummary().join(" · ")}
+                </span>
+              </Show>
+            </button>
+            <button
+              class="shrink-0 btn-accent rounded-md px-3! py-1! text-sm"
+              onClick={clearAllFilters}
+            >
+              Limpiar
             </button>
           </div>
+          <Show when={summaryOpen()}>
+            <div
+              id="active-filters"
+              class="flex flex-wrap items-center gap-1 pt-1 pb-1"
+            >
+              <Show when={props.search}>
+                <span class="font-semibold">Búsqueda:</span>
+                <span class="mr-2"> {props.search} </span>
+              </Show>
+              <Show when={props.minTime != null}>
+                <span class="font-semibold">Tiempo mínimo:</span>
+                <span class="mr-2"> {props.minTime} minutos</span>
+              </Show>
+              <Show when={props.maxTime != null}>
+                <span class="font-semibold">Tiempo máximo:</span>
+                <span class="mr-2"> {props.maxTime} minutos</span>
+              </Show>
+              <Show when={props.triedOnly}>
+                <span class="font-semibold">Estado:</span>
+                <span class="mr-2">Cocinadas</span>
+              </Show>
+              <Show when={selectedTags().length > 0}>
+                <span class="font-semibold">Etiquetas:</span>
+                <div class="tags flex max-h-[15lvh] flex-wrap gap-2 overflow-y-auto py-1 md:max-h-[15lvh]">
+                  <For each={selectedTags()}>
+                    {(tag) => (
+                      <span class="tag-rounded">
+                        {tag.name}
+                        <span
+                          role="button"
+                          tabIndex={0}
+                          aria-label={`Quitar ${tag.name}`}
+                          onClick={() => props.toggleTag(tag.name)}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                              e.preventDefault();
+                              props.toggleTag(tag.name);
+                            }
+                          }}
+                          class="tag-remove"
+                        >
+                          ×
+                        </span>
+                      </span>
+                    )}
+                  </For>
+                </div>
+              </Show>
+            </div>
+          </Show>
         </div>
       </Show>
     </div>
