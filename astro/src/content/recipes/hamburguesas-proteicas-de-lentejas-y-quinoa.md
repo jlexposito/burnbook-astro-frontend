@@ -86,6 +86,7 @@ references:
 servings: 2
 status: New
 tags:
+- sugerencia dieta
 - alto en proteína
 - vegetariano
 - comida

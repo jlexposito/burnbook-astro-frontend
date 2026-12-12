@@ -126,6 +126,7 @@ references:
 servings: 2
 status: Draft
 tags:
+- sugerencia dieta
 - cena
 - cocina asiática
 - por probar

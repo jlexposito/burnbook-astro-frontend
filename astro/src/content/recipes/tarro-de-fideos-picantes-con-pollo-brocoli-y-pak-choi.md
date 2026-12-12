@@ -118,6 +118,7 @@ references:
 servings: 2
 status: Draft
 tags:
+- sugerencia dieta
 - picante
 - comida
 - cocina asiática

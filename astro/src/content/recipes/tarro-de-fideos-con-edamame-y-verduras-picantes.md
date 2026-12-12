@@ -110,6 +110,7 @@ references:
 servings: 2
 status: Draft
 tags:
+- sugerencia dieta
 - saludable
 - comida
 - vegetariano

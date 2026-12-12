@@ -142,6 +142,7 @@ references:
 servings: 5
 status: Draft
 tags:
+- sugerencia dieta
 - picante
 - ensalada
 - cena

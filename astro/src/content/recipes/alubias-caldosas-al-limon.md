@@ -158,6 +158,7 @@ references:
 servings: 8
 status: Draft
 tags:
+- sugerencia dieta
 - vegetariano
 - principal
 - cena
