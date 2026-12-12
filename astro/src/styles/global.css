@@ -5,6 +5,22 @@
 
 @reference tailwindcss;
 
+/* NutritionInfo: each bar, and the empty rest of its row, grows by its
+   length (1-100). Classes, not a style attribute: the CSP blocks inline styles. */
+@source inline("grow-{1..100}");
+
+/* NutritionInfo: the fiber part of the carbs bar. Stripes of the carbs colour
+   on a light ground, at 45°, so it reads as part of the carbs yet is told
+   apart without relying on colour. */
+@utility fiber-stripes {
+  background-color: var(--color-secondary-soft);
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--color-nutrient-carbs) 0 2px,
+    transparent 2px 5px
+  );
+}
+
 @theme {
   --color-page: #faf0dc;
   --color-primary: #541802;
@@ -17,6 +33,10 @@
   --color-secondary-contrast: #541802;
   --color-bk-accent: #ff6b00;
   --color-bk-accent-hover: #ff8500;
+  /* NutritionInfo's carbs bar: halfway between the salmon (protein,
+     secondary-dark) and the brown (fat, primary-accent), so the three bars
+     step evenly from light to dark in one hue */
+  --color-nutrient-carbs: #b0603f;
   /* A shopping-list line arriving in its new list (PlannerPage) */
   --animate-list-in: list-in 450ms ease-out;
   @keyframes list-in {

@@ -1,0 +1,166 @@
+---
+import {
+  formatGrams,
+  formatKcal,
+  formatKj,
+  nutritionBreakdown,
+  type NutrientKey,
+  type NutritionFields,
+} from "@utils/nutrition";
+
+export interface Props {
+  recipe: NutritionFields;
+}
+
+const nutrition = nutritionBreakdown(Astro.props.recipe);
+// One hue, light to dark (whole class names, so Tailwind finds them)
+const BAR_COLOUR: Record<NutrientKey, string> = {
+  protein: "bg-secondary-dark",
+  carbs: "bg-nutrient-carbs",
+  fat: "bg-primary-accent",
+};
+const fiber = nutrition?.rows.find((row) => row.fiber)?.fiber;
+---
+
+{nutrition && (
+  <section
+    aria-labelledby="nutrition-title"
+    class="mt-10 break-inside-avoid rounded-xl border-2 border-secondary-dark/40 bg-white px-6 py-5 shadow-md print:mt-6 print:border-primary print:shadow-none"
+  >
+    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+      <h2 id="nutrition-title" class="text-xl font-medium sm:text-2xl">
+        Información nutricional
+      </h2>
+      <p class="text-sm text-primary/75">Por 100 g, estimada</p>
+    </div>
+
+    <p class="mt-3 flex flex-wrap items-baseline gap-x-2">
+      <span class="text-5xl leading-none font-semibold">
+        {formatKcal(nutrition.kcal)}
+      </span>
+      <span class="text-lg">kcal</span>
+      <span class="text-lg text-primary/75">
+        · {formatKj(nutrition.kcal)} kJ
+      </span>
+    </p>
+
+    {/* One bar per nutrient on a shared scale (the longest fills it), its
+        grams at the tip. Widths are grow-N classes (global.css), as the CSP
+        blocks inline styles: the parts grow by their lengths, the empty rest
+        by what is left of 100, and the grams between them have the same width
+        in every row, so the scale holds. That width, the name column and the
+        container query that puts the name beside the bar (rather than above)
+        are in em: they follow the A−/A+ text size, so the widest value,
+        "99,9 g", stays inside the card at every size. The carbs bar ends in
+        the fiber (striped); hovering or tapping it shows both amounts. */}
+    <ul class="@container mt-5 space-y-2.5">
+      {nutrition.rows.map((row) => {
+        const used = row.bar + (row.fiber?.bar ?? 0);
+        const parts = (
+          <>
+            {row.bar > 0 && (
+              <span
+                class={`grow-${row.bar} h-4 basis-0 ${BAR_COLOUR[row.key]} ${row.fiber?.bar ? "" : "rounded-r-sm"}`}
+                aria-hidden="true"
+              />
+            )}
+            {row.fiber && row.fiber.bar > 0 && (
+              <span
+                class={`grow-${row.fiber.bar} fiber-stripes ml-0.5 h-4 basis-0 rounded-r-sm`}
+                aria-hidden="true"
+              />
+            )}
+            <span class="w-[5em] shrink-0 pl-[0.5em] text-left font-semibold whitespace-nowrap">
+              {formatGrams(row.grams)}
+            </span>
+            {used < 100 && (
+              <span class={`grow-${100 - used} basis-0`} aria-hidden="true" />
+            )}
+          </>
+        );
+        return (
+          <li
+            class="group relative grid grid-cols-1 items-center gap-x-4 gap-y-1 @min-[28em]:grid-cols-[11em_1fr]"
+            data-fiber-row={row.fiber ? "" : undefined}
+          >
+            <span class="text-sm">{row.label}</span>
+            {row.fiber ? (
+              <>
+                {/* The "!" beats global.css's unlayered button rule */}
+                <button
+                  type="button"
+                  class="flex w-full cursor-pointer items-center border-0! bg-transparent p-0! text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent"
+                  aria-expanded="false"
+                  aria-controls="nutrition-fiber-detail"
+                  data-fiber-toggle
+                >
+                  {parts}
+                  <span class="sr-only">
+                    , de los cuales {formatGrams(row.fiber.grams)} de fibra
+                  </span>
+                </button>
+                <div
+                  id="nutrition-fiber-detail"
+                  class="absolute top-full left-0 z-10 mt-1 hidden rounded-lg border border-secondary-dark/60 bg-white px-3 py-2 text-sm shadow-md group-hover:block group-data-open:block @min-[28em]:left-[12em] print:hidden"
+                >
+                  <p class="flex items-center gap-2">
+                    <span
+                      class="h-3 w-3 rounded-sm bg-nutrient-carbs"
+                      aria-hidden="true"
+                    />
+                    Hidratos de carbono:{" "}
+                    <strong>{formatGrams(row.grams)}</strong>
+                  </p>
+                  <p class="mt-1 flex items-center gap-2">
+                    <span
+                      class="fiber-stripes h-3 w-3 rounded-sm"
+                      aria-hidden="true"
+                    />
+                    Fibra: <strong>{formatGrams(row.fiber.grams)}</strong>
+                  </p>
+                </div>
+              </>
+            ) : (
+              <span class="flex items-center">{parts}</span>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+
+    {fiber && fiber.bar > 0 && (
+      <p class="mt-4 flex items-center gap-2 text-sm text-primary/75">
+        <span class="fiber-stripes h-3 w-5 rounded-sm" aria-hidden="true" />
+        {/* Paper can't hover: the amount is printed instead */}
+        <span class="print:hidden">
+          Parte rayada: fibra. Pasa el ratón o toca la barra para verla.
+        </span>
+        <span class="hidden print:inline">
+          Parte rayada: fibra ({formatGrams(fiber.grams)}).
+        </span>
+      </p>
+    )}
+  </section>
+)}
+
+<script>
+  // The fiber detail of the carbs bar: hover shows it (CSS), a click or tap
+  // toggles it, and a click elsewhere or Escape closes it
+  const row = document.querySelector<HTMLElement>("[data-fiber-row]");
+  const toggle = row?.querySelector<HTMLButtonElement>("[data-fiber-toggle]");
+  if (row && toggle) {
+    const setOpen = (open: boolean) => {
+      row.toggleAttribute("data-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+    };
+    toggle.addEventListener("click", () =>
+      setOpen(!row.hasAttribute("data-open")),
+    );
+    document.addEventListener("click", (event) => {
+      if (!row.contains(event.target as Node)) setOpen(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setOpen(false);
+    });
+  }
+</script>

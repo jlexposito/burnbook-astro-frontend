@@ -36,6 +36,12 @@ const recipeCollection = defineCollection({
     title: z.string(),
     tags: z.array(z.string()),
     updated: z.string(),
+    // Per 100 g of the finished dish; null or missing when not estimated
+    kcal_100g: z.number().nullish(),
+    protein_100g: z.number().nullish(),
+    carbs_100g: z.number().nullish(),
+    fat_100g: z.number().nullish(),
+    fiber_100g: z.number().nullish(),
   }),
 });
 // Export a single `collections` object to register your collection(s)
