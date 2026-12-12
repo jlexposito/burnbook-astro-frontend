@@ -12,6 +12,7 @@ import {
 } from "solid-js";
 
 import HomeLink from "@solidcomponents/HomeLink";
+import TextSizeControl from "@solidcomponents/TextSizeControl";
 import { fetchRecipes } from "@solidcomponents/planner/PlannerPage";
 import { $plan, setPlan } from "@stores/plannerStore";
 import { $weekMenu, updateWeekMenu } from "@stores/weekMenuStore";
@@ -258,7 +259,7 @@ export default function WeekMenuPage() {
   };
 
   return (
-    <div class="mx-auto px-4 py-6 pb-32 xl:w-[75%] print:w-full print:p-0">
+    <div class="mx-auto px-4 py-6 pb-32 recipe-text xl:w-[75%] print:w-full print:p-0">
       <Switch>
         <Match when={recipes.error}>
           <p class="errors" role="alert">
@@ -281,6 +282,7 @@ export default function WeekMenuPage() {
                 <Show when={inPlan() > 0}> ({inPlan()})</Show>
               </span>
             </a>
+
             <button
               type="button"
               class="toolbar-button"
@@ -309,6 +311,7 @@ export default function WeekMenuPage() {
               <Icon path={ICONS.share} />
               <span>Compartir</span>
             </button>
+            <TextSizeControl />
           </div>
           <p class="mb-3 hidden print:block">
             Comida y cena · {menu().people}{" "}
@@ -419,7 +422,7 @@ export default function WeekMenuPage() {
                 <label class="flex cursor-pointer items-center gap-2">
                   <input
                     type="checkbox"
-                    class="h-5 w-5 accent-primary"
+                    class="checkbox"
                     checked={menu().triedOnly}
                     onChange={(e) =>
                       updateWeekMenu({ triedOnly: e.currentTarget.checked })
@@ -552,7 +555,7 @@ export default function WeekMenuPage() {
                           return (
                             <div
                               data-slot={index()}
-                              class={`-mx-2 flex items-center gap-1 rounded-lg border-t border-secondary-dark/20 px-2 py-1.5 first-of-type:border-t-0 ${
+                              class={`-mx-2 flex flex-wrap items-center gap-1 rounded-lg border-t border-secondary-dark/20 px-2 py-1.5 first-of-type:border-t-0 ${
                                 moving() === index()
                                   ? "bg-secondary-soft"
                                   : over() === index() && dragging()
@@ -583,10 +586,10 @@ export default function WeekMenuPage() {
                               >
                                 <Icon path={ICONS.drag} />
                               </button>
-                              <span class="w-14 shrink-0 pr-2 text-sm text-primary/75">
+                              <span class="w-[4.5em] shrink-0 pr-2 text-sm text-primary/75">
                                 {meal}
                               </span>
-                              <div class="min-w-0 flex-1">
+                              <div class="min-w-[5.5em] flex-1">
                                 <Show
                                   when={recipe()}
                                   fallback={
@@ -620,7 +623,7 @@ export default function WeekMenuPage() {
                                   !slot().locked
                                 }
                                 fallback={
-                                  <>
+                                  <div class="ml-auto flex shrink-0 gap-1">
                                     <button
                                       type="button"
                                       class={ICON_BUTTON}
@@ -673,7 +676,7 @@ export default function WeekMenuPage() {
                                     >
                                       <Icon path={ICONS.clear} />
                                     </button>
-                                  </>
+                                  </div>
                                 }
                               >
                                 <button

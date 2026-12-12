@@ -113,13 +113,14 @@ export default function RecipeFilters(props: RecipeFiltersProps) {
             name="searchRecipes"
             type="text"
             placeholder="Nombre o ingrediente…"
-            class="border-sm w-full rounded-sm border-1 bg-secondary bg-white px-3 py-2"
+            class="border-sm w-full rounded-sm border-1 bg-secondary bg-white py-2 pr-10! pl-3"
             value={props.search}
             onInput={(e) => props.setSearch(e.currentTarget.value)}
           />
           <Show when={props.search}>
             <button
               type="button"
+              aria-label="Borrar búsqueda"
               class="absolute top-1/2 right-2 flex h-6 w-6 -translate-y-1/2 bk-accent-hover items-center justify-center rounded-full bg-gray-200 text-lg text-gray-600 transition-transform duration-150"
               onClick={clearSearch}
             >
@@ -128,13 +129,33 @@ export default function RecipeFilters(props: RecipeFiltersProps) {
           </Show>
         </div>
 
+        {/* On phones an icon, leaving the search room for its text; dark while
+            the filters are open, like the other toolbar buttons when on;
+            rectangular from sm up, as it always was */}
         <button
-          class="flex btn-primary items-center gap-2 rounded-md text-white"
+          type="button"
+          class="toolbar-button aria-expanded:border-primary! aria-expanded:bg-primary aria-expanded:text-white aria-expanded:hover:bg-primary-accent sm:rounded-md"
+          aria-label="Filtros"
+          aria-expanded={props.open}
+          title="Filtros"
           onClick={() => props.setOpen(!props.open)}
         >
-          Filtros
+          {/* Material "filter_alt": a funnel */}
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            class="h-5 w-5 sm:hidden"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M4.25 5.61C6.27 8.2 10 13 10 13v6c0 .55.45 1 1 1h2c.55 0 1-.45 1-1v-6s3.72-4.8 5.74-7.39A.998.998 0 0 0 18.95 4H5.04c-.83 0-1.3.95-.79 1.61z" />
+          </svg>
+          <span class="hidden sm:inline" aria-hidden="true">
+            Filtros
+          </span>
           <span
-            class={`inline-block transition-transform duration-200 ${props.open ? "rotate-180" : ""}`}
+            class={`hidden transition-transform duration-200 sm:inline-block ${props.open ? "rotate-180" : ""}`}
+            aria-hidden="true"
           >
             ▼
           </span>
@@ -230,7 +251,7 @@ export default function RecipeFilters(props: RecipeFiltersProps) {
                 id="triedFilter"
                 name="triedFilter"
                 type="checkbox"
-                class="h-4 w-4 cursor-pointer rounded border-gray-300 text-primary focus:ring-primary"
+                class="checkbox"
                 checked={props.triedOnly}
                 onChange={(e) => props.setTriedOnly(e.currentTarget.checked)}
               />
@@ -248,13 +269,13 @@ export default function RecipeFilters(props: RecipeFiltersProps) {
             <label for="tagSearch" class="mb-1 block font-semibold">
               Búsqueda por etiquetas
             </label>
-            <div class="relative">
+            <div class="relative mb-2">
               <input
                 id="tagSearch"
                 name="tagSearch"
                 type="text"
                 placeholder="Buscar etiquetas..."
-                class="mb-2 w-full rounded-sm border px-3 py-2"
+                class="w-full rounded-sm border py-2 pr-10! pl-3"
                 value={props.tagSearch}
                 autocomplete="off"
                 onInput={(e) => props.setTagSearch(e.currentTarget.value)}
@@ -262,6 +283,7 @@ export default function RecipeFilters(props: RecipeFiltersProps) {
               <Show when={props.tagSearch}>
                 <button
                   type="button"
+                  aria-label="Borrar búsqueda de etiquetas"
                   class="absolute top-1/2 right-2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-gray-200 text-lg text-gray-600 transition-transform duration-150 hover:bg-gray-300 active:bg-gray-400"
                   onClick={clearTagSearch}
                 >
@@ -312,9 +334,10 @@ export default function RecipeFilters(props: RecipeFiltersProps) {
       </div>
 
       {/* Selected filters: one line (a summary) unless opened, so the
-          default filters don't push the recipes down */}
-      <Show when={anyFilterActive() && !props.open}>
-        <div class="mb-2 rounded-sm border border-gray-500 bg-white px-3 py-1.5 shadow">
+          default filters don't push the recipes down. It stays while the
+          panel is open (which opens below it): hiding it made them jump */}
+      <Show when={anyFilterActive()}>
+        <div class="mt-2 mb-2 rounded-sm border border-gray-500 bg-white px-3 py-1.5 shadow">
           <div class="flex items-center gap-3">
             {/* The "!" beats global.css's unlayered button rule */}
             <button
@@ -334,16 +357,32 @@ export default function RecipeFilters(props: RecipeFiltersProps) {
                 Filtros activos ({activeSummary().length})
               </span>
               <Show when={!summaryOpen()}>
-                <span class="min-w-0 truncate text-primary/75">
+                <span class="hidden min-w-0 truncate text-primary/75 sm:inline">
                   {activeSummary().join(" · ")}
                 </span>
               </Show>
             </button>
+            {/* On phones a crossed-out funnel, like the filter button */}
             <button
-              class="shrink-0 btn-accent rounded-md px-3! py-1! text-sm"
+              type="button"
+              class="flex shrink-0 btn-accent items-center rounded-md px-3! py-1! text-sm"
+              aria-label="Limpiar filtros"
+              title="Limpiar filtros"
               onClick={clearAllFilters}
             >
-              Limpiar
+              {/* Material "filter_alt_off" */}
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                class="h-5 w-5 sm:hidden"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M14.8 11.98 20.04 5.6c.51-.66.04-1.6-.79-1.6H7.83l6.97 7.98zM2.81 2.81 1.39 4.22 10 14v5c0 .55.45 1 1 1h2c.55 0 1-.45 1-1v-2.17l5.78 5.78 1.41-1.41L2.81 2.81z" />
+              </svg>
+              <span class="hidden sm:inline" aria-hidden="true">
+                Limpiar
+              </span>
             </button>
           </div>
           <Show when={summaryOpen()}>

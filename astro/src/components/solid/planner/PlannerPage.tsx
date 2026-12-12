@@ -264,7 +264,7 @@ export default function PlannerPage() {
             <TextSizeControl />
             <button
               type="button"
-              class="toolbar-button-primary sm:ml-auto"
+              class="toolbar-button-primary"
               onClick={goToList}
             >
               <span>Confirmar: lista de la compra</span>
@@ -390,7 +390,6 @@ export default function PlannerPage() {
             <h1 class="text-3xl font-bold text-primary">Lista de la compra</h1>
             <div class="mt-2 flex flex-wrap items-center gap-2 recipe-text [--recipe-text-scale:1]">
               <HomeLink />
-              <TextSizeControl />
               <button
                 type="button"
                 class="toolbar-button"
@@ -399,6 +398,7 @@ export default function PlannerPage() {
                 <span aria-hidden="true">←</span>
                 <span>Volver al plan</span>
               </button>
+              <TextSizeControl />
             </div>
           </div>
           <p class="mb-6 text-gray-700">

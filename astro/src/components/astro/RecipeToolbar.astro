@@ -1,6 +1,7 @@
 ---
-// Recipe page buttons, above the steps: back to the recipe list, edit (the edit page asks for a login
-// when needed), add to the meal plan, the week menu, cooking mode, print and text size. None of them is printed.
+// Recipe page buttons, above the steps, in the order every page uses: home, the plan, the week menu,
+// the page's own (edit, which asks for a login when needed, and cooking mode), print, share and text
+// size, all together. None of them is printed.
 import CookingMode from "@astrocomponents/CookingMode.astro";
 import PlanButton from "@astrocomponents/PlanButton.astro";
 import TextSizeControl from "@astrocomponents/TextSizeControl.astro";
@@ -17,18 +18,18 @@ const editUrl = Astro.url.pathname.replace(/\/$/, "") + "/edit";
     icon="ic:outline-home"
     title="Volver a las recetas"
   />
-  <ToolbarButton
-    href={editUrl}
-    label="Editar"
-    icon="ic:outline-edit"
-    title="Editar receta"
-  />
   <PlanButton />
   <ToolbarButton
     href="/semana"
     label="Menú semanal"
     icon="ic:outline-calendar-month"
     title="Genera comida y cena para la semana con las etiquetas que elijas"
+  />
+  <ToolbarButton
+    href={editUrl}
+    label="Editar"
+    icon="ic:outline-edit"
+    title="Editar receta"
   />
   <CookingMode />
   <ToolbarButton
@@ -37,11 +38,44 @@ const editUrl = Astro.url.pathname.replace(/\/$/, "") + "/edit";
     title="Imprimir receta"
     data-print-recipe
   />
+  <ToolbarButton
+    label="Compartir"
+    icon="ic:outline-share"
+    title="Comparte el enlace de la receta"
+    data-share-recipe
+  />
   <TextSizeControl />
 </div>
 
 <script>
+  import { copyText } from "@utils/clipboard";
+  import { showToast } from "@utils/toasts";
+
   document
     .querySelector("[data-print-recipe]")
     ?.addEventListener("click", () => window.print());
+
+  // The share sheet where there is one (phones), else the link copied
+  // (copyText also works on plain http, like the LAN preview)
+  document
+    .querySelector("[data-share-recipe]")
+    ?.addEventListener("click", async () => {
+      const title =
+        document.querySelector("h1")?.textContent?.trim() || document.title;
+      const url = location.href.split("#")[0];
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, url });
+        } catch {
+          // Closed without sharing
+        }
+        return;
+      }
+      if (await copyText(url)) showToast("Enlace copiado");
+      else
+        showToast(
+          "No se ha podido copiar: usa la barra de direcciones",
+          "error",
+        );
+    });
 </script>
