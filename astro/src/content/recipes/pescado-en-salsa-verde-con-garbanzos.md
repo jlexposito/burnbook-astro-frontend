@@ -1,37 +1,21 @@
 ---
-carbs_100g: 5.4
+carbs_100g: 7.2
 cooking_time: 17
 created: '2026-10-27T23:55:51.584000+01:00'
-fat_100g: 3.0
-fiber_100g: 2.6
+fat_100g: 3.8
+fiber_100g: 2.5
 id: 263
 image: /media/pescado_salsa_verde.png
 ingredients:
-- id: 5146
+- id: 5271
   ingredient:
     name: aceite
     prefix: de oliva
   optional: false
-  quantity: '2'
-  recipe: 263
-  unit: tablespoon
-- id: 5155
-  ingredient:
-    name: chiles verdes
-    prefix: ''
-  optional: false
   quantity: '1'
   recipe: 263
-  unit: unit
-- id: 5159
-  ingredient:
-    name: filetes de bacalao
-    prefix: ''
-  optional: false
-  quantity: '2'
-  recipe: 263
-  unit: unit
-- id: 5147
+  unit: tablespoon
+- id: 5272
   ingredient:
     name: jengibre
     prefix: ''
@@ -39,7 +23,7 @@ ingredients:
   quantity: '1'
   recipe: 263
   unit: unit
-- id: 5148
+- id: 5273
   ingredient:
     name: semillas de comino
     prefix: ''
@@ -47,7 +31,7 @@ ingredients:
   quantity: '1'
   recipe: 263
   unit: teaspoon
-- id: 5149
+- id: 5274
   ingredient:
     name: semillas de mostaza
     prefix: ''
@@ -55,7 +39,7 @@ ingredients:
   quantity: '1'
   recipe: 263
   unit: teaspoon
-- id: 5150
+- id: 5275
   ingredient:
     name: semillas de hinojo
     prefix: ''
@@ -63,7 +47,7 @@ ingredients:
   quantity: '1'
   recipe: 263
   unit: teaspoon
-- id: 5151
+- id: 5276
   ingredient:
     name: copos de chile rojo
     prefix: ''
@@ -71,7 +55,7 @@ ingredients:
   quantity: '0.5'
   recipe: 263
   unit: teaspoon
-- id: 5152
+- id: 5277
   ingredient:
     name: guisantes congelados
     prefix: ''
@@ -79,7 +63,7 @@ ingredients:
   quantity: '1'
   recipe: 263
   unit: cup
-- id: 5153
+- id: 5278
   ingredient:
     name: espinacas congeladas
     prefix: ''
@@ -87,7 +71,7 @@ ingredients:
   quantity: '1'
   recipe: 263
   unit: cup
-- id: 5154
+- id: 5279
   ingredient:
     name: cilantro
     prefix: ''
@@ -95,7 +79,15 @@ ingredients:
   quantity: '0.5'
   recipe: 263
   unit: cup
-- id: 5156
+- id: 5280
+  ingredient:
+    name: chiles verdes
+    prefix: ''
+  optional: false
+  quantity: '1'
+  recipe: 263
+  unit: unit
+- id: 5281
   ingredient:
     name: caldo de pescado
     prefix: ''
@@ -103,7 +95,7 @@ ingredients:
   quantity: '1'
   recipe: 263
   unit: cup
-- id: 5157
+- id: 5282
   ingredient:
     name: salsa de pescado
     prefix: ''
@@ -111,7 +103,7 @@ ingredients:
   quantity: '1'
   recipe: 263
   unit: tablespoon
-- id: 5158
+- id: 5283
   ingredient:
     name: garbanzos
     prefix: lata de
@@ -119,22 +111,30 @@ ingredients:
   quantity: '1'
   recipe: 263
   unit: unit
-kcal_100g: 85.0
-protein_100g: 7.7
+- id: 5284
+  ingredient:
+    name: filetes de bacalao
+    prefix: ''
+  optional: false
+  quantity: '2'
+  recipe: 263
+  unit: unit
+kcal_100g: 95.0
+protein_100g: 8.5
 references:
 - https://www.thedoctorskitchen.com/recipes/one-pan-green-fish-and-chickpeas
 - https://youtu.be/Llp8pCmH4a0?t=31
 servings: 2
 status: Tried
 tags:
+- sugerencia dieta
 - principal
 - cena
 - comida
-- batch cooking
 - alto en proteína
-- sugerencia dieta
+- batch cooking
 title: Pescado en salsa verde con garbanzos
-updated: '2026-10-31T13:39:20.339148+01:00'
+updated: '2026-12-12T15:06:56.910632+01:00'
 ---
 1. Reúne y prepara tus ingredientes.
 2. Calienta el aceite de oliva en una sartén a fuego medio-alto. Añade las especias (semillas de comino, semillas de mostaza, semillas de hinojo y copos de chile rojo si se usa) y el jengibre. Cocina durante 3-4 minutos hasta que el jengibre esté dorado y las especias comiencen a saltar.
