@@ -1,6 +1,9 @@
 ---
+carbs_100g: 20.2
 cooking_time: 15
 created: '2026-10-29T13:07:59.042708+01:00'
+fat_100g: 3.7
+fiber_100g: 4.5
 id: 265
 image: /media/pudin_chocolate.png
 ingredients:
@@ -68,6 +71,8 @@ ingredients:
   quantity: '1'
   recipe: 265
   unit: unit
+kcal_100g: 139.0
+protein_100g: 3.9
 references:
 - https://youtu.be/wg808UsbcAo
 servings: 4

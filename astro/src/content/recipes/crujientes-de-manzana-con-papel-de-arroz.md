@@ -1,6 +1,9 @@
 ---
+carbs_100g: 22.3
 cooking_time: 20
 created: '2026-02-04T00:49:28.681097+01:00'
+fat_100g: 4.2
+fiber_100g: 1.7
 id: 149
 image: /media/rollitos-crujientes-de-manzana-y-queso-azul_version_1677124870.jpg
 ingredients:
@@ -52,6 +55,8 @@ ingredients:
   quantity: '2'
   recipe: 149
   unit: unit
+kcal_100g: 138.0
+protein_100g: 2.0
 references:
 - https://www.instagram.com/reel/DTiBd9ciPQc/
 servings: 2

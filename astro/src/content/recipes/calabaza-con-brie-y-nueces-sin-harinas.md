@@ -1,6 +1,9 @@
 ---
+carbs_100g: 5.9
 cooking_time: 20
 created: '2025-12-12T00:37:55.621505+01:00'
+fat_100g: 8.9
+fiber_100g: 2.3
 id: 72
 image: /media/calabaza-y-brie.jpg
 ingredients:
@@ -60,6 +63,8 @@ ingredients:
   quantity: '1'
   recipe: 72
   unit: unit
+kcal_100g: 132.0
+protein_100g: 6.0
 references:
 - https://www.instagram.com/reel/DO3Mh9MjYZy/?igsh=anFwMXN5aWt2bTh3
 servings: 2

@@ -1,6 +1,9 @@
 ---
+carbs_100g: 6.8
 cooking_time: 15
 created: '2024-08-13T12:46:32.088503+02:00'
+fat_100g: 0.1
+fiber_100g: 1.2
 id: 60
 image: /media/Pickled-Red-Onions-1200-3094.jpg
 ingredients:
@@ -44,6 +47,8 @@ ingredients:
   quantity: '2'
   recipe: 60
   unit: unit
+kcal_100g: 34.0
+protein_100g: 0.9
 references:
 - https://www.instagram.com/alexrioscooks/reel/C9p-qQfPu16/?igsh=MTNuZXJpMmxocWp5YQ==
 servings: 2

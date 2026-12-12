@@ -1,6 +1,9 @@
 ---
+carbs_100g: 4.7
 cooking_time: 30
 created: '2026-10-30T12:25:10.587019+01:00'
+fat_100g: 1.2
+fiber_100g: 0.9
 id: 268
 image: null
 ingredients:
@@ -108,6 +111,8 @@ ingredients:
   quantity: '80'
   recipe: 268
   unit: gr
+kcal_100g: 51.0
+protein_100g: 4.8
 references:
 - https://thedoctorskitchen.com/recipes/spicy-chicken-noodle-jar-with-broccoli-and-pak-choy
 servings: 2

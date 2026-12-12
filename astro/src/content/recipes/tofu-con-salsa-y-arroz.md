@@ -1,6 +1,9 @@
 ---
+carbs_100g: 15.0
 cooking_time: 20
 created: '2026-12-09T22:04:46.904288+01:00'
+fat_100g: 4.5
+fiber_100g: 1.0
 id: 276
 image: null
 ingredients:
@@ -76,6 +79,8 @@ ingredients:
   quantity: '1'
   recipe: 276
   unit: al_gusto
+kcal_100g: 126.0
+protein_100g: 5.8
 references:
 - https://www.instagram.com/reels/DgvEPyitRm8/
 servings: 2

@@ -1,6 +1,9 @@
 ---
+carbs_100g: 7.9
 cooking_time: 35
 created: '2023-11-03T09:48:47.740415+01:00'
+fat_100g: 8.4
+fiber_100g: 2.4
 id: 46
 image: /media/salmon-curry.jpg
 ingredients:
@@ -92,6 +95,8 @@ ingredients:
   quantity: '2'
   recipe: 46
   unit: unit
+kcal_100g: 140.0
+protein_100g: 7.0
 references:
 - https://somethingnutritiousblog.com/coconut-curry-salmon/
 - https://www.instagram.com/reel/CtHEUz3xh2k/

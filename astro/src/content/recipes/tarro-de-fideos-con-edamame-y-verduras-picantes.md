@@ -1,6 +1,9 @@
 ---
+carbs_100g: 9.6
 cooking_time: 30
 created: '2026-10-30T12:35:18.159665+01:00'
+fat_100g: 1.9
+fiber_100g: 1.1
 id: 270
 image: /media/zingy-edamame-pepper-and-carrot-noodle-jar_tbqxDXmrB.webp
 ingredients:
@@ -100,6 +103,8 @@ ingredients:
   quantity: '150'
   recipe: 270
   unit: gr
+kcal_100g: 76.0
+protein_100g: 4.6
 references:
 - https://www.thedoctorskitchen.com/recipes/zingy-edamame-pepper-and-carrot-noodle-jar
 servings: 2

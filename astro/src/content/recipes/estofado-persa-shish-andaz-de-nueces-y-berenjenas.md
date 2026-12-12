@@ -1,6 +1,9 @@
 ---
+carbs_100g: 8.2
 cooking_time: 40
 created: '2026-02-21T14:23:48.544458+01:00'
+fat_100g: 16.7
+fiber_100g: 3.3
 id: 194
 image: /media/Shish-Andaz-22-scaled.jpg
 ingredients:
@@ -108,6 +111,8 @@ ingredients:
   quantity: '1'
   recipe: 194
   unit: unit
+kcal_100g: 205.0
+protein_100g: 3.9
 references:
 - https://bakinghermann.com/persian-shish-andaz-rich-walnut-and-aubergine-stew/
 - https://www.instagram.com/p/DN7gNczjPCg/

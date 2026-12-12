@@ -1,6 +1,9 @@
 ---
+carbs_100g: 7.2
 cooking_time: 30
 created: '2026-10-27T23:46:19.876457+01:00'
+fat_100g: 3.8
+fiber_100g: 2.8
 id: 261
 image: /media/redpepper_cannellini.png
 ingredients:
@@ -76,6 +79,8 @@ ingredients:
   quantity: 10-20
   recipe: 261
   unit: gr
+kcal_100g: 80.0
+protein_100g: 2.9
 references:
 - https://www.thedoctorskitchen.com/recipes/red-pepper-olive-and-cannellini-bake
 - https://youtu.be/Llp8pCmH4a0?t=479

@@ -1,6 +1,9 @@
 ---
+carbs_100g: 19.4
 cooking_time: 30
 created: '2026-02-18T17:25:45.278138+01:00'
+fat_100g: 8.4
+fiber_100g: 0.3
 id: 185
 image: /media/gambas-con-tempura.jpg
 ingredients:
@@ -36,6 +39,8 @@ ingredients:
   quantity: '1'
   recipe: 185
   unit: unit
+kcal_100g: 209.0
+protein_100g: 13.8
 references:
 - https://instagram.com/p/DUwHklDEkcs/
 servings: 2

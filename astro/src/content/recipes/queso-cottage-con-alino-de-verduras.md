@@ -1,6 +1,9 @@
 ---
+carbs_100g: 4.1
 cooking_time: 12
 created: '2024-02-19T19:41:58.319676+01:00'
+fat_100g: 5.8
+fiber_100g: 0.8
 id: 53
 image: /media/queso-cottage-verduras.png
 ingredients:
@@ -68,6 +71,8 @@ ingredients:
   quantity: '1'
   recipe: 53
   unit: teaspoon
+kcal_100g: 91.0
+protein_100g: 5.3
 references:
 - https://www.saboreanda.com/blog/recetas/queso-cottage-con-alino-de-verduras
 - https://www.instagram.com/reel/CzZcu8PM7Na/

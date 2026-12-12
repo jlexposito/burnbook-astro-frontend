@@ -1,6 +1,9 @@
 ---
+carbs_100g: 3.5
 cooking_time: 30
 created: '2026-02-10T22:39:03.354025+01:00'
+fat_100g: 7.7
+fiber_100g: 0.7
 id: 166
 image: /media/butter-chicken-323.jpg
 ingredients:
@@ -156,6 +159,8 @@ ingredients:
   quantity: '2'
   recipe: 166
   unit: teaspoon
+kcal_100g: 115.0
+protein_100g: 7.5
 references:
 - https://www.instagram.com/reel/DRcljA0AJzj/
 servings: 2

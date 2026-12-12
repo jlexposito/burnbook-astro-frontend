@@ -1,6 +1,9 @@
 ---
+carbs_100g: 14.7
 cooking_time: 18
 created: '2026-05-19T20:58:00.779403+02:00'
+fat_100g: 4.2
+fiber_100g: 0.3
 id: 259
 image: null
 ingredients:
@@ -100,6 +103,8 @@ ingredients:
   quantity: '300'
   recipe: 259
   unit: gr
+kcal_100g: 127.0
+protein_100g: 7.5
 references:
 - https://www.directoalpaladar.com/recetas-de-arroces/paella-marisco-receta-karlos-arguinano-al-estilo-albufera
 servings: 2

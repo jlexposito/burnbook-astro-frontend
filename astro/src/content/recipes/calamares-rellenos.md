@@ -1,6 +1,9 @@
 ---
+carbs_100g: 5.4
 cooking_time: 40
 created: '2025-12-16T11:10:02.938068+01:00'
+fat_100g: 9.8
+fiber_100g: 0.9
 id: 88
 image: /media/calamares-rellenos.jpeg
 ingredients:
@@ -132,6 +135,8 @@ ingredients:
   quantity: '10'
   recipe: 88
   unit: gr
+kcal_100g: 143.0
+protein_100g: 7.8
 references:
 - https://www.instagram.com/reel/DOlyYekCLSc/
 servings: 4

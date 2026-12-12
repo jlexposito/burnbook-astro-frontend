@@ -1,6 +1,9 @@
 ---
+carbs_100g: 10.9
 cooking_time: 40
 created: '2024-08-13T13:02:19.363558+02:00'
+fat_100g: 4.8
+fiber_100g: 0.4
 id: 61
 image: /media/creamy-cajun-chicken-1.jpg
 ingredients:
@@ -108,6 +111,8 @@ ingredients:
   quantity: '1'
   recipe: 61
   unit: teaspoon
+kcal_100g: 128.0
+protein_100g: 10.0
 references:
 - https://www.instagram.com/reel/C7mfi5xoXx1/
 servings: 2

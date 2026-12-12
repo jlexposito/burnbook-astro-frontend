@@ -1,6 +1,9 @@
 ---
+carbs_100g: 8.6
 cooking_time: 30
 created: '2026-03-01T11:41:28.960073+01:00'
+fat_100g: 12.6
+fiber_100g: 2.4
 id: 217
 image: /media/Foie-Gras-Vegano-8-750x500.jpg
 ingredients:
@@ -92,6 +95,8 @@ ingredients:
   quantity: '1'
   recipe: 217
   unit: unit
+kcal_100g: 170.0
+protein_100g: 4.4
 references:
 - https://www.instagram.com/reel/DVMY6WGDQZY/?igsh=MWoyczRxMnl3Nm9ycA==
 servings: 2

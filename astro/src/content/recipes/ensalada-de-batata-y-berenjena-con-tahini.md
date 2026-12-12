@@ -1,6 +1,9 @@
 ---
+carbs_100g: 9.7
 cooking_time: 30
 created: '2026-02-20T15:46:56.541438+01:00'
+fat_100g: 6.2
+fiber_100g: 3.1
 id: 190
 image: null
 ingredients:
@@ -148,6 +151,8 @@ ingredients:
   quantity: '1'
   recipe: 190
   unit: unit
+kcal_100g: 110.0
+protein_100g: 2.3
 references:
 - https://greenkitchenstories.com/sweet-potato-aubergine-tahini-salad-2/
 servings: 2

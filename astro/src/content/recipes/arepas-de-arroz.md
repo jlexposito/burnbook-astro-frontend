@@ -1,6 +1,9 @@
 ---
+carbs_100g: 18.7
 cooking_time: 30
 created: '2026-02-27T18:40:06.467104+01:00'
+fat_100g: 7.4
+fiber_100g: 1.3
 id: 211
 image: null
 ingredients:
@@ -44,6 +47,8 @@ ingredients:
   quantity: '1'
   recipe: 211
   unit: unit
+kcal_100g: 169.0
+protein_100g: 6.3
 references:
 - https://www.instagram.com/reel/DSiHTEPEaQF/?igsh=MXNtb2phYms1dTNubg==
 servings: 2

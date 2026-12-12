@@ -1,6 +1,9 @@
 ---
+carbs_100g: 2.6
 cooking_time: 10
 created: '2023-09-10T16:54:35.820261+02:00'
+fat_100g: 44.0
+fiber_100g: 0.3
 id: 4
 image: /media/salsa-ajo.jpg
 ingredients:
@@ -44,6 +47,8 @@ ingredients:
   quantity: '1'
   recipe: 4
   unit: unit
+kcal_100g: 415.0
+protein_100g: 1.9
 references:
 - https://youtu.be/xVke3F-_GAM?t=201
 servings: 2

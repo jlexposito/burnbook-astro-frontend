@@ -1,6 +1,9 @@
 ---
+carbs_100g: 16.5
 cooking_time: 30
 created: '2025-12-15T23:54:21.932187+01:00'
+fat_100g: 5.0
+fiber_100g: 0.5
 id: 83
 image: /media/VegNews.VeganOrangeChicken.PandaExpress.avif
 ingredients:
@@ -196,6 +199,8 @@ ingredients:
   quantity: 2-1/2
   recipe: 83
   unit: cup
+kcal_100g: 160.0
+protein_100g: 12.0
 references:
 - https://www.instagram.com/reel/C1M8LFyr2ka/
 servings: 2

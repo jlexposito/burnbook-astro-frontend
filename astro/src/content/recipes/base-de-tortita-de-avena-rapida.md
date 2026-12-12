@@ -1,6 +1,9 @@
 ---
+carbs_100g: 15.0
 cooking_time: 5
 created: '2026-02-12T20:46:09.843774+01:00'
+fat_100g: 2.0
+fiber_100g: 3.0
 id: 170
 image: /media/Tortitas-de-avena.jpg
 ingredients:
@@ -20,6 +23,8 @@ ingredients:
   quantity: '1'
   recipe: 170
   unit: cup
+kcal_100g: 100.0
+protein_100g: 4.0
 references:
 - https://www.instagram.com/reel/DUoQbJjimts/
 servings: 2

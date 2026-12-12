@@ -1,6 +1,9 @@
 ---
+carbs_100g: 16.7
 cooking_time: 300
 created: '2023-09-10T16:54:36.840823+02:00'
+fat_100g: 11.7
+fiber_100g: 1.3
 id: 30
 image: /media/croquetas.jpg
 ingredients:
@@ -132,6 +135,8 @@ ingredients:
   quantity: '2'
   recipe: 30
   unit: unit
+kcal_100g: 211.0
+protein_100g: 9.0
 references: []
 servings: 16
 status: Tried

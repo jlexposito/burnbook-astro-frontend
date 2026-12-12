@@ -1,6 +1,9 @@
 ---
+carbs_100g: 7.9
 cooking_time: 5
 created: '2026-02-08T15:57:45.595377+01:00'
+fat_100g: 3.8
+fiber_100g: 1.7
 id: 157
 image: /media/Tiramisu-proteico-golosissimo-720x1080.jpg
 ingredients:
@@ -52,6 +55,8 @@ ingredients:
   quantity: '1'
   recipe: 157
   unit: unit
+kcal_100g: 104.0
+protein_100g: 8.8
 references:
 - https://www.instagram.com/reel/DUaXMZ2jXl7/
 servings: 2

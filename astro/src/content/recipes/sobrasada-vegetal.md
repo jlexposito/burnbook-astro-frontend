@@ -1,6 +1,9 @@
 ---
+carbs_100g: 31.0
 cooking_time: 70
 created: '2023-09-10T16:54:36.549779+02:00'
+fat_100g: 16.0
+fiber_100g: 11.0
 id: 25
 image: /media/sobrasada.jfif
 ingredients:
@@ -36,6 +39,8 @@ ingredients:
   quantity: '1'
   recipe: 25
   unit: tablespoon
+kcal_100g: 350.0
+protein_100g: 15.0
 references: []
 servings: 2
 status: Tried

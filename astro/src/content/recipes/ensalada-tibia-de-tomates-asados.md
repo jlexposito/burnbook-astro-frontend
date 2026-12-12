@@ -1,6 +1,9 @@
 ---
+carbs_100g: 5.4
 cooking_time: 15
 created: '2026-11-16T17:52:35.503193+01:00'
+fat_100g: 3.1
+fiber_100g: 1.0
 id: 274
 image: null
 ingredients:
@@ -108,6 +111,8 @@ ingredients:
   quantity: '1'
   recipe: 274
   unit: unit
+kcal_100g: 60.0
+protein_100g: 2.0
 references:
 - https://gipsychef.es/receta/ensalada-tibia-de-tomates-asados/
 servings: 2

@@ -1,6 +1,9 @@
 ---
+carbs_100g: 35.7
 cooking_time: 120
 created: '2023-09-10T16:54:36.683485+02:00'
+fat_100g: 15.0
+fiber_100g: 0.3
 id: 28
 image: /media/tarta_de_limon.png
 ingredients:
@@ -92,6 +95,8 @@ ingredients:
   quantity: '200'
   recipe: 28
   unit: gr
+kcal_100g: 302.0
+protein_100g: 5.9
 references:
 - https://www.youtube.com/watch?v=VRpkofpWiIo&ab_channel=Cuuking
 - https://burnbook.zh0nb.com/#/recipe/26/

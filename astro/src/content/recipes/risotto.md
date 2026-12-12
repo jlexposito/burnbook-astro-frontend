@@ -1,6 +1,9 @@
 ---
+carbs_100g: 24.5
 cooking_time: 40
 created: '2023-09-10T16:54:36.483648+02:00'
+fat_100g: 2.3
+fiber_100g: 0.5
 id: 22
 image: /media/risotto.jpg
 ingredients:
@@ -36,6 +39,8 @@ ingredients:
   quantity: '1'
   recipe: 22
   unit: unit
+kcal_100g: 129.0
+protein_100g: 2.4
 references:
 - https://www.recetasdeescandalo.com/como-hacer-un-risotto-de-champinones-receta-deliciosa-y-sencilla/
 servings: 2

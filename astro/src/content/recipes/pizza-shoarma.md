@@ -1,6 +1,9 @@
 ---
+carbs_100g: 25.9
 cooking_time: 24
 created: '2023-09-10T16:54:36.093691+02:00'
+fat_100g: 9.6
+fiber_100g: 1.1
 id: 11
 image: /media/Pizza-shoarma-met-knoflooksaus.jpg
 ingredients:
@@ -28,6 +31,8 @@ ingredients:
   quantity: '1'
   recipe: 11
   unit: unit
+kcal_100g: 240.0
+protein_100g: 12.0
 references:
 - https://ohmydish.nl/recept/pizza-shoarma-met-knoflooksaus
 servings: 2

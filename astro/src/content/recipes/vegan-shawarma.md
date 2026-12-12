@@ -1,6 +1,9 @@
 ---
+carbs_100g: 10.4
 cooking_time: 60
 created: '2023-09-10T16:54:36.532479+02:00'
+fat_100g: 10.7
+fiber_100g: 2.4
 id: 24
 image: /media/shawarma.png
 ingredients:
@@ -108,6 +111,8 @@ ingredients:
   quantity: '1'
   recipe: 24
   unit: teaspoon
+kcal_100g: 152.0
+protein_100g: 2.2
 references:
 - https://www.youtube.com/watch?v=BVwLpFQCbt0
 servings: 2

@@ -1,6 +1,9 @@
 ---
+carbs_100g: 1.4
 cooking_time: 5
 created: '2026-02-08T16:12:55.254839+01:00'
+fat_100g: 18.0
+fiber_100g: 0.2
 id: 158
 image: /media/pate_de_sardinas.jpg
 ingredients:
@@ -84,6 +87,8 @@ ingredients:
   quantity: '2'
   recipe: 158
   unit: tablespoon
+kcal_100g: 224.0
+protein_100g: 14.0
 references:
 - https://www.instagram.com/reel/DUTatUCDdCK/
 servings: 2

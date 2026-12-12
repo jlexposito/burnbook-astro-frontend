@@ -1,6 +1,9 @@
 ---
+carbs_100g: 2.2
 cooking_time: 30
 created: '2026-03-01T18:08:44.851493+01:00'
+fat_100g: 3.2
+fiber_100g: 0.6
 id: 220
 image: /media/crema_champinones.jpg
 ingredients:
@@ -68,6 +71,8 @@ ingredients:
   quantity: '1'
   recipe: 220
   unit: teaspoon
+kcal_100g: 44.0
+protein_100g: 1.2
 references:
 - https://www.instagram.com/reel/DQgJeSlk7Cm/?igsh=NjVtanp1NzBmY3M0
 servings: 2

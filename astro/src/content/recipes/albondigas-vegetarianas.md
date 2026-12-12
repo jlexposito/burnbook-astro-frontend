@@ -1,6 +1,9 @@
 ---
+carbs_100g: 9.6
 cooking_time: 35
 created: '2023-09-10T16:54:36.246788+02:00'
+fat_100g: 6.5
+fiber_100g: 4.4
 id: 16
 image: /media/albondigas_vegetarianas_compressed.jpg
 ingredients:
@@ -28,6 +31,8 @@ ingredients:
   quantity: '2'
   recipe: 16
   unit: tablespoon
+kcal_100g: 126.0
+protein_100g: 5.1
 references:
 - https://www.instagram.com/reel/CPD2laJgYef
 servings: 2

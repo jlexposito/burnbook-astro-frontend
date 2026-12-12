@@ -1,6 +1,9 @@
 ---
+carbs_100g: 22.3
 cooking_time: 15
 created: '2024-02-19T20:06:13.359925+01:00'
+fat_100g: 10.0
+fiber_100g: 1.3
 id: 55
 image: /media/pancakes.png
 ingredients:
@@ -52,6 +55,8 @@ ingredients:
   quantity: '1'
   recipe: 55
   unit: unit
+kcal_100g: 219.0
+protein_100g: 9.3
 references:
 - https://www.instagram.com/reel/C3cfbO-IFua/
 servings: 2

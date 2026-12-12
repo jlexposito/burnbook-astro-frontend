@@ -1,6 +1,9 @@
 ---
+carbs_100g: 16.4
 cooking_time: 6
 created: '2025-12-16T09:19:46.883503+01:00'
+fat_100g: 21.0
+fiber_100g: 0.6
 id: 85
 image: /media/bocados_de_queso_y_feta.jpeg
 ingredients:
@@ -68,6 +71,8 @@ ingredients:
   quantity: '2'
   recipe: 85
   unit: tablespoon
+kcal_100g: 297.0
+protein_100g: 10.4
 references:
 - https://www.instagram.com/reel/DSH8PAfDCaZ/
 servings: 12

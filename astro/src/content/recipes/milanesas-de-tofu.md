@@ -1,6 +1,9 @@
 ---
+carbs_100g: 19.5
 cooking_time: 30
 created: '2026-02-26T17:51:29.106449+01:00'
+fat_100g: 16.0
+fiber_100g: 1.0
 id: 201
 image: /media/milanesitas_de_tofu_1.jpg
 ingredients:
@@ -68,6 +71,8 @@ ingredients:
   quantity: '1'
   recipe: 201
   unit: teaspoon
+kcal_100g: 272.0
+protein_100g: 12.1
 references:
 - https://www.instagram.com/reel/DVI1p6hgoLC/?igsh=OWh1d215YW1paWww
 servings: 4

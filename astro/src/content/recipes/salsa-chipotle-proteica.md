@@ -1,6 +1,9 @@
 ---
+carbs_100g: 10.0
 cooking_time: 5
 created: '2026-02-10T18:50:36.649070+01:00'
+fat_100g: 10.9
+fiber_100g: 0.3
 id: 164
 image: /media/salsa-chipotle.jfif
 ingredients:
@@ -84,6 +87,8 @@ ingredients:
   quantity: '1'
   recipe: 164
   unit: unit
+kcal_100g: 154.0
+protein_100g: 3.7
 references:
 - https://www.instagram.com/reel/DUlScQgja6H/
 servings: 2

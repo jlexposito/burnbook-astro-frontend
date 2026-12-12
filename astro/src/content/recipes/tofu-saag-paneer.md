@@ -1,6 +1,9 @@
 ---
+carbs_100g: 2.4
 cooking_time: 35
 created: '2023-09-10T16:54:36.271231+02:00'
+fat_100g: 9.3
+fiber_100g: 1.1
 id: 17
 image: /media/saag-tofu-ready-800x1200.jpg
 ingredients:
@@ -76,6 +79,8 @@ ingredients:
   quantity: '1'
   recipe: 17
   unit: unit
+kcal_100g: 123.0
+protein_100g: 6.8
 references:
 - https://www.instagram.com/reel/CRY_zghC5ce/
 servings: 2

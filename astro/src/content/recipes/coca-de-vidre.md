@@ -1,6 +1,9 @@
 ---
+carbs_100g: 58.9
 cooking_time: 10
 created: '2026-02-25T18:35:37.218969+01:00'
+fat_100g: 15.8
+fiber_100g: 3.1
 id: 196
 image: /media/coca-de-vidre.avif
 ingredients:
@@ -44,6 +47,8 @@ ingredients:
   quantity: '1'
   recipe: 196
   unit: unit
+kcal_100g: 416.0
+protein_100g: 8.1
 references:
 - https://www.instagram.com/reel/DVJfzhADVnN/?igsh=MXVtejg1b2w5cnZ6cQ==
 servings: 2

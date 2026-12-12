@@ -1,6 +1,9 @@
 ---
+carbs_100g: 3.0
 cooking_time: 15
 created: '2026-03-30T18:03:44.165684+02:00'
+fat_100g: 6.5
+fiber_100g: 1.5
 id: 249
 image: null
 ingredients:
@@ -68,6 +71,8 @@ ingredients:
   quantity: '150'
   recipe: 249
   unit: ml
+kcal_100g: 80.0
+protein_100g: 1.5
 references:
 - https://www.atelierdeschefs.fr/recettes/11437/creme-de-chou-fleur-dubarry/
 servings: 2

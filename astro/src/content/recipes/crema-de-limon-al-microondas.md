@@ -1,6 +1,9 @@
 ---
+carbs_100g: 29.9
 cooking_time: 10
 created: '2023-09-10T16:54:35.751985+02:00'
+fat_100g: 20.0
+fiber_100g: 0.1
 id: 2
 image: /media/crema_limon.jpg
 ingredients:
@@ -44,6 +47,8 @@ ingredients:
   quantity: '100'
   recipe: 2
   unit: gr
+kcal_100g: 315.0
+protein_100g: 3.9
 references:
 - https://www.juanansempere.com/crema-de-limon-al-microondas/
 - https://www.youtube.com/watch?v=pKDVDJW0Ej8&ab_channel=Cuuking

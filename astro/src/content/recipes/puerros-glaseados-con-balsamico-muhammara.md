@@ -1,6 +1,9 @@
 ---
+carbs_100g: 10.5
 cooking_time: 30
 created: '2025-12-15T23:00:43.283275+01:00'
+fat_100g: 9.0
+fiber_100g: 2.1
 id: 77
 image: /media/receta_puerros_confitados_1fba3e2c-c8c0-4892-a311-37a96799ee5f.webp
 ingredients:
@@ -28,6 +31,8 @@ ingredients:
   quantity: '0.5'
   recipe: 77
   unit: cup
+kcal_100g: 137.0
+protein_100g: 2.5
 references:
 - https://www.instagram.com/reel/DRm57FdDcLW/
 servings: 2

@@ -1,6 +1,9 @@
 ---
+carbs_100g: 6.5
 cooking_time: 4
 created: '2026-11-08T19:47:46.337118+01:00'
+fat_100g: 9.0
+fiber_100g: 3.5
 id: 273
 image: null
 ingredients:
@@ -84,6 +87,8 @@ ingredients:
   quantity: '1'
   recipe: 273
   unit: teaspoon
+kcal_100g: 140.0
+protein_100g: 6.6
 references:
 - https://cooked.wiki/new/recent/4bd0e788-b55c-4e5b-8b80-ebc8ed93cb56
 servings: 2

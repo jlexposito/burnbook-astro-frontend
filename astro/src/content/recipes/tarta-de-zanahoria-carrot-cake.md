@@ -1,6 +1,9 @@
 ---
+carbs_100g: 42.6
 cooking_time: 60
 created: '2023-11-30T11:03:34.254418+01:00'
+fat_100g: 20.4
+fiber_100g: 1.4
 id: 47
 image: /media/tarta-zanahoria.png
 ingredients:
@@ -44,6 +47,8 @@ ingredients:
   quantity: '2'
   recipe: 47
   unit: teaspoon
+kcal_100g: 378.0
+protein_100g: 5.3
 references:
 - https://mamayasecocinar.com/tarta-de-zanahoria/
 - https://web.archive.org/web/20210228033346/https://mamayasecocinar.com/tarta-de-zanahoria/

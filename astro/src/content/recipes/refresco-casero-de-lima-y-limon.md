@@ -1,6 +1,9 @@
 ---
+carbs_100g: 6.4
 cooking_time: 10
 created: '2026-03-04T21:13:59.737312+01:00'
+fat_100g: 0.0
+fiber_100g: 0.1
 id: 235
 image: null
 ingredients:
@@ -52,6 +55,8 @@ ingredients:
   quantity: '0.5'
   recipe: 235
   unit: cup
+kcal_100g: 26.0
+protein_100g: 0.1
 references:
 - https://www.instagram.com/reel/DVRHCHAjsuT/?igsh=Z2V4YWw4eGswMDVi
 servings: 8

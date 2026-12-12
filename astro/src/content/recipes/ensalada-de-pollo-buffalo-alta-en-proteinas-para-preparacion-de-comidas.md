@@ -1,6 +1,9 @@
 ---
+carbs_100g: 6.4
 cooking_time: 30
 created: '2026-01-13T22:47:21.105380+01:00'
+fat_100g: 1.8
+fiber_100g: 2.6
 id: 134
 image: /media/recipe-pulled-buffalo-chicken.webp
 ingredients:
@@ -132,6 +135,8 @@ ingredients:
   quantity: '1'
   recipe: 134
   unit: unit
+kcal_100g: 93.0
+protein_100g: 11.6
 references:
 - https://www.instagram.com/reel/DTF2LmhjdvC/
 servings: 5

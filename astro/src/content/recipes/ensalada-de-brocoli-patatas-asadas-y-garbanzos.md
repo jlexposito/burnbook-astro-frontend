@@ -1,6 +1,9 @@
 ---
+carbs_100g: 12.8
 cooking_time: 20
 created: '2026-03-03T19:07:06.066845+01:00'
+fat_100g: 4.9
+fiber_100g: 3.4
 id: 233
 image: null
 ingredients:
@@ -108,6 +111,8 @@ ingredients:
   quantity: un puñado
   recipe: 233
   unit: unit
+kcal_100g: 118.0
+protein_100g: 4.1
 references:
 - https://www.instagram.com/reel/DVY-QOkDjvb/
 servings: 2

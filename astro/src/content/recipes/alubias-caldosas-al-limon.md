@@ -1,6 +1,9 @@
 ---
+carbs_100g: 9.4
 cooking_time: 85
 created: '2026-02-08T16:15:56.254524+01:00'
+fat_100g: 3.0
+fiber_100g: 2.9
 id: 159
 image: /media/vegan-brothy-beans-recipe-01-740x925.jpg
 ingredients:
@@ -148,6 +151,8 @@ ingredients:
   quantity: al gusto
   recipe: 159
   unit: unit
+kcal_100g: 88.0
+protein_100g: 4.5
 references:
 - https://www.instagram.com/reel/DUZxKjxkbEG/
 servings: 8

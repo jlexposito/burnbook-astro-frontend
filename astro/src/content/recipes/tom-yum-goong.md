@@ -1,6 +1,9 @@
 ---
+carbs_100g: 2.0
 cooking_time: 45
 created: '2024-08-08T22:02:20.297241+02:00'
+fat_100g: 1.5
+fiber_100g: 0.5
 id: 58
 image: null
 ingredients:
@@ -12,6 +15,8 @@ ingredients:
   quantity: '350'
   recipe: 58
   unit: gr
+kcal_100g: 40.0
+protein_100g: 4.5
 references:
 - https://www.youtube.com/watch?v=hhcYNjeQ_XY&list=PLaS2Ffd8cyD7SL49uWtqbfuUBmLi9nVup
 - https://hot-thai-kitchen.com/creamy-tom-yum/

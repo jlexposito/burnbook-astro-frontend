@@ -1,6 +1,9 @@
 ---
+carbs_100g: 5.7
 cooking_time: 10
 created: '2026-02-28T14:49:58.791452+01:00'
+fat_100g: 7.7
+fiber_100g: 1.4
 id: 215
 image: /media/bravas-sauce-recipe-2.jpg
 ingredients:
@@ -60,6 +63,8 @@ ingredients:
   quantity: '1'
   recipe: 215
   unit: teaspoon
+kcal_100g: 98.0
+protein_100g: 0.9
 references:
 - https://www.instagram.com/reel/DVDs8RjAo6h/
 servings: 2

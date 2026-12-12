@@ -1,6 +1,9 @@
 ---
+carbs_100g: 10.2
 cooking_time: 10
 created: '2023-09-10T16:54:35.855155+02:00'
+fat_100g: 0.3
+fiber_100g: 1.2
 id: 5
 image: /media/sweet-thai-chili-sauce1-1024x819.jpg
 ingredients:
@@ -52,6 +55,8 @@ ingredients:
   quantity: '1'
   recipe: 5
   unit: unit
+kcal_100g: 50.0
+protein_100g: 0.9
 references:
 - https://youtu.be/xVke3F-_GAM?t=54
 servings: 2

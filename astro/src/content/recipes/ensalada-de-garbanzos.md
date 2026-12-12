@@ -1,6 +1,9 @@
 ---
+carbs_100g: 8.4
 cooking_time: 10
 created: '2023-09-10T16:54:35.786299+02:00'
+fat_100g: 9.6
+fiber_100g: 3.6
 id: 3
 image: /media/Lemon-Mint-Garbanzo-Bean-Salad.jpg
 ingredients:
@@ -76,6 +79,8 @@ ingredients:
   quantity: '1'
   recipe: 3
   unit: unit
+kcal_100g: 153.0
+protein_100g: 6.5
 references:
 - https://www.instagram.com/p/BifhS79HYP0/
 servings: 2

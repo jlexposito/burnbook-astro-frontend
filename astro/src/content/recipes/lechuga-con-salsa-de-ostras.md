@@ -1,6 +1,9 @@
 ---
+carbs_100g: 2.8
 cooking_time: 15
 created: '2026-02-27T19:28:06.865728+01:00'
+fat_100g: 5.6
+fiber_100g: 1.8
 id: 212
 image: null
 ingredients:
@@ -68,6 +71,8 @@ ingredients:
   quantity: '1'
   recipe: 212
   unit: tablespoon
+kcal_100g: 71.0
+protein_100g: 1.5
 references:
 - https://holasoyui.com/lechuga-con-salsa-de-ostras/?utm_source=ig&utm_medium=social&utm_content=link_in_bio
 servings: 2

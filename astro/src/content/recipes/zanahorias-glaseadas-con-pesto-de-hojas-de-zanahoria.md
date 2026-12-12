@@ -1,6 +1,9 @@
 ---
+carbs_100g: 8.5
 cooking_time: 30
 created: '2026-03-03T19:01:08.434995+01:00'
+fat_100g: 9.7
+fiber_100g: 2.9
 id: 230
 image: null
 ingredients:
@@ -108,6 +111,8 @@ ingredients:
   quantity: un poco
   recipe: 230
   unit: teaspoon
+kcal_100g: 143.0
+protein_100g: 3.9
 references:
 - https://www.instagram.com/reel/DVMGXpyDdRh/
 servings: 2

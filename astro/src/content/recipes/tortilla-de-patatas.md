@@ -1,6 +1,9 @@
 ---
+carbs_100g: 12.8
 cooking_time: 30
 created: '2023-09-10T16:54:36.199787+02:00'
+fat_100g: 10.0
+fiber_100g: 1.5
 id: 14
 image: /media/tortilla-de-patatas.jpg
 ingredients:
@@ -28,6 +31,8 @@ ingredients:
   quantity: '1'
   recipe: 14
   unit: unit
+kcal_100g: 164.0
+protein_100g: 5.0
 references:
 - https://www.recetasderechupete.com/tortilla-de-patatas-espanola-receta-paso-a-paso/5182/
 servings: 2

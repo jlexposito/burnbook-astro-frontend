@@ -1,6 +1,9 @@
 ---
+carbs_100g: 10.2
 cooking_time: 20
 created: '2023-09-11T17:27:16.983111+02:00'
+fat_100g: 2.1
+fiber_100g: 0.8
 id: 44
 image: /media/bovaditos_de_arandanos.png
 ingredients:
@@ -28,6 +31,8 @@ ingredients:
   quantity: '1'
   recipe: 44
   unit: tablespoon
+kcal_100g: 70.0
+protein_100g: 2.3
 references:
 - https://www.instagram.com/reel/CwgDS7GAcuS/
 servings: 2

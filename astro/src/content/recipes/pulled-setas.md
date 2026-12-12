@@ -1,6 +1,9 @@
 ---
+carbs_100g: 4.8
 cooking_time: 45
 created: '2026-02-26T22:33:44.845781+01:00'
+fat_100g: 2.4
+fiber_100g: 2.3
 id: 205
 image: /media/pulled_setas.jpg
 ingredients:
@@ -76,6 +79,8 @@ ingredients:
   quantity: '1'
   recipe: 205
   unit: teaspoon
+kcal_100g: 57.0
+protein_100g: 2.9
 references:
 - https://youtube.com/shorts/GiyBUjGz6do?si=gIuAt7jed2pWtibQ
 servings: 2

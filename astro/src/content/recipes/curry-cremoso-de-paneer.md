@@ -1,6 +1,9 @@
 ---
+carbs_100g: 4.4
 cooking_time: 30
 created: '2026-02-13T21:25:41.633744+01:00'
+fat_100g: 12.8
+fiber_100g: 1.1
 id: 174
 image: null
 ingredients:
@@ -236,6 +239,8 @@ ingredients:
   quantity: al gusto
   recipe: 174
   unit: unit
+kcal_100g: 152.0
+protein_100g: 4.3
 references:
 - https://www.instagram.com/reel/C0T2mE0sSKk/
 servings: 2

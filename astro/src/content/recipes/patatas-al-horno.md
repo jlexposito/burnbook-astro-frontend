@@ -1,6 +1,9 @@
 ---
+carbs_100g: 22.5
 cooking_time: 40
 created: '2023-09-10T16:54:36.443227+02:00'
+fat_100g: 3.6
+fiber_100g: 2.5
 id: 21
 image: /media/patatas-al-horno.jpg
 ingredients:
@@ -60,6 +63,8 @@ ingredients:
   quantity: '3'
   recipe: 21
   unit: unit
+kcal_100g: 141.0
+protein_100g: 3.5
 references:
 - https://www.youtube.com/watch?v=BVFfZksX3c0
 servings: 2

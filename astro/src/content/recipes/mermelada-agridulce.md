@@ -1,6 +1,9 @@
 ---
+carbs_100g: 31.7
 cooking_time: 15
 created: '2024-08-12T10:44:11.455911+02:00'
+fat_100g: 12.3
+fiber_100g: 0.9
 id: 59
 image: /media/mermleada-agridulce.jpg
 ingredients:
@@ -36,6 +39,8 @@ ingredients:
   quantity: '250'
   recipe: 59
   unit: gr
+kcal_100g: 250.0
+protein_100g: 2.6
 references:
 - https://www.instagram.com/losdenam/reel/C-VeNULuNuG/
 servings: 2

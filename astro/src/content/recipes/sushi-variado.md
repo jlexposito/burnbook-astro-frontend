@@ -1,6 +1,9 @@
 ---
+carbs_100g: 15.0
 cooking_time: 180
 created: '2023-09-10T16:54:36.747906+02:00'
+fat_100g: 4.8
+fiber_100g: 1.0
 id: 29
 image: /media/photo1678469213.jpeg
 ingredients:
@@ -132,6 +135,8 @@ ingredients:
   quantity: '100'
   recipe: 29
   unit: gr
+kcal_100g: 136.0
+protein_100g: 7.6
 references:
 - https://makemysushi.com/Recipes/how-to-make-sushi-rice
 - https://makemysushi.com/Recipes/how-to-make-sushi-rice#calc

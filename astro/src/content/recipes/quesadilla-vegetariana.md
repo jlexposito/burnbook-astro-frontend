@@ -1,6 +1,9 @@
 ---
+carbs_100g: 15.0
 cooking_time: 20
 created: '2023-09-10T16:54:36.058671+02:00'
+fat_100g: 11.5
+fiber_100g: 3.0
 id: 10
 image: /media/Hearty-Black-Bean-Quesadillas-stack.jpg
 ingredients:
@@ -44,6 +47,8 @@ ingredients:
   quantity: '1'
   recipe: 10
   unit: tablespoon
+kcal_100g: 222.0
+protein_100g: 13.0
 references:
 - https://www.allrecipes.com/recipe/104850/black-bean-and-corn-quesadillas/
 servings: 2

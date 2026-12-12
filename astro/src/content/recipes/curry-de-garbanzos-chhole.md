@@ -1,6 +1,9 @@
 ---
+carbs_100g: 12.4
 cooking_time: 15
 created: '2026-03-04T22:20:05.583806+01:00'
+fat_100g: 6.6
+fiber_100g: 5.0
 id: 237
 image: null
 ingredients:
@@ -108,6 +111,8 @@ ingredients:
   quantity: '0.75'
   recipe: 237
   unit: teaspoon
+kcal_100g: 141.0
+protein_100g: 5.4
 references:
 - https://www.eatingwell.com/recipe/255186/chickpea-curry-chhole/
 servings: 2

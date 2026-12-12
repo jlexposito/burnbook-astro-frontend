@@ -1,6 +1,9 @@
 ---
+carbs_100g: 14.2
 cooking_time: 15
 created: '2024-02-05T10:00:55.887239+01:00'
+fat_100g: 3.8
+fiber_100g: 3.6
 id: 49
 image: /media/overnight-oats.webp
 ingredients:
@@ -68,6 +71,8 @@ ingredients:
   quantity: '1'
   recipe: 49
   unit: teaspoon
+kcal_100g: 117.0
+protein_100g: 4.6
 references:
 - https://www.instagram.com/reel/C14Z313I39u/?igsh=MTE4NDNoejZvYm16dg%3D%3D
 servings: 1

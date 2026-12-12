@@ -1,6 +1,9 @@
 ---
+carbs_100g: 9.3
 cooking_time: 10
 created: '2026-01-14T19:22:42.513567+01:00'
+fat_100g: 5.3
+fiber_100g: 1.0
 id: 139
 image: /media/fideos-udon-picantes-chili-oil.jpg
 ingredients:
@@ -116,6 +119,8 @@ ingredients:
   quantity: '60'
   recipe: 139
   unit: gr
+kcal_100g: 114.0
+protein_100g: 6.8
 references:
 - https://www.instagram.com/reel/DTQSxT6iGqi/
 servings: 2

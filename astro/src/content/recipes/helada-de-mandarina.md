@@ -1,6 +1,9 @@
 ---
+carbs_100g: 24.3
 cooking_time: 10
 created: '2024-02-19T20:14:32.708718+01:00'
+fat_100g: 1.9
+fiber_100g: 1.2
 id: 56
 image: /media/helada-mandarina.png
 ingredients:
@@ -36,6 +39,8 @@ ingredients:
   quantity: '50'
   recipe: 56
   unit: gr
+kcal_100g: 121.0
+protein_100g: 1.1
 references:
 - https://www.instagram.com/reel/C2KrDXcIYPm/
 servings: 3

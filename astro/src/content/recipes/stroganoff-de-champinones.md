@@ -1,6 +1,9 @@
 ---
+carbs_100g: 13.0
 cooking_time: 25
 created: '2023-09-10T16:54:36.114506+02:00'
+fat_100g: 5.9
+fiber_100g: 1.0
 id: 12
 image: /media/spaghetti-stroganoff.jpg
 ingredients:
@@ -60,6 +63,8 @@ ingredients:
   quantity: '1'
   recipe: 12
   unit: unit
+kcal_100g: 121.0
+protein_100g: 3.5
 references:
 - https://icantbelieveitsvegan.com/vegan-recipes/easy-vegan-mushroom-stroganoff-with-coconut-milk/
 servings: 2

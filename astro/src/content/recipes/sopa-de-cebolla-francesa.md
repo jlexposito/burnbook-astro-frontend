@@ -1,6 +1,9 @@
 ---
+carbs_100g: 5.4
 cooking_time: 45
 created: '2025-12-11T13:47:35.737057+01:00'
+fat_100g: 3.1
+fiber_100g: 0.7
 id: 68
 image: /media/sopa-de-cebolla.jpg
 ingredients:
@@ -68,6 +71,8 @@ ingredients:
   quantity: '1'
   recipe: 68
   unit: l
+kcal_100g: 59.0
+protein_100g: 2.1
 references:
 - https://www.instagram.com/reel/DQ9y8h2CPv3/?igsh=ODJ4NGxicjk4N3o4
 servings: 4

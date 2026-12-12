@@ -1,6 +1,9 @@
 ---
+carbs_100g: 9.7
 cooking_time: 30
 created: '2026-02-21T14:27:02.872276+01:00'
+fat_100g: 8.5
+fiber_100g: 0.3
 id: 195
 image: null
 ingredients:
@@ -172,6 +175,8 @@ ingredients:
   quantity: '1'
   recipe: 195
   unit: unit
+kcal_100g: 166.0
+protein_100g: 12.4
 references:
 - https://hermanathome.com/mongolian-beef/
 servings: 2

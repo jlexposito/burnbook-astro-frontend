@@ -1,6 +1,9 @@
 ---
+carbs_100g: 2.1
 cooking_time: 40
 created: '2026-02-06T20:38:37.097031+01:00'
+fat_100g: 5.0
+fiber_100g: 0.4
 id: 152
 image: /media/Tom-Kha-Gai-tall2-9-1025x1536.webp
 ingredients:
@@ -172,6 +175,8 @@ ingredients:
   quantity: al gusto
   recipe: 152
   unit: unit
+kcal_100g: 61.0
+protein_100g: 1.7
 references:
 - https://www.instagram.com/reel/DUTxLBliPqr/
 servings: 2

@@ -1,6 +1,9 @@
 ---
+carbs_100g: 20.7
 cooking_time: 15
 created: '2026-02-26T22:30:36.075457+01:00'
+fat_100g: 14.0
+fiber_100g: 1.2
 id: 203
 image: /media/pasta_limon.png
 ingredients:
@@ -68,6 +71,8 @@ ingredients:
   quantity: '1'
   recipe: 203
   unit: unit
+kcal_100g: 228.0
+protein_100g: 4.1
 references:
 - https://youtu.be/Ev3pFgTxZVg
 servings: 2

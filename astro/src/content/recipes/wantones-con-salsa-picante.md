@@ -1,6 +1,9 @@
 ---
+carbs_100g: 19.3
 cooking_time: 5
 created: '2026-02-26T17:45:40.721100+01:00'
+fat_100g: 13.6
+fiber_100g: 0.7
 id: 200
 image: null
 ingredients:
@@ -148,6 +151,8 @@ ingredients:
   quantity: '1'
   recipe: 200
   unit: tablespoon
+kcal_100g: 241.0
+protein_100g: 10.0
 references:
 - https://www.instagram.com/reel/DSXZ3K1iNDZ/?igsh=MWlzMzYxbzNudjB3
 - https://daigasikfaan.co/chilli-oil-wontons/

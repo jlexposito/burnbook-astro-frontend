@@ -1,6 +1,9 @@
 ---
+carbs_100g: 2.7
 cooking_time: 20
 created: '2025-12-11T21:01:54.471128+01:00'
+fat_100g: 5.8
+fiber_100g: 2.5
 id: 70
 image: /media/wrap_calabacin.jpg
 ingredients:
@@ -60,6 +63,8 @@ ingredients:
   quantity: '2'
   recipe: 70
   unit: unit
+kcal_100g: 74.0
+protein_100g: 1.5
 references:
 - https://www.instagram.com/reel/DNqwrTQs2F1/?igsh=dHg5MGFvaXEyeHhq
 servings: 2

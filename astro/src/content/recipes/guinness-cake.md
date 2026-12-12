@@ -1,6 +1,9 @@
 ---
+carbs_100g: 46.5
 cooking_time: 75
 created: '2023-09-10T16:54:36.576749+02:00'
+fat_100g: 16.9
+fiber_100g: 2.0
 id: 26
 image: /media/NL-Chocolate-Guiness-Cake-superJumbo.jpeg
 ingredients:
@@ -108,6 +111,8 @@ ingredients:
   quantity: '250'
   recipe: 26
   unit: ml
+kcal_100g: 359.0
+protein_100g: 4.2
 references:
 - https://cooking.nytimes.com/recipes/1875-chocolate-guinness-cake
 servings: 12

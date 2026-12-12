@@ -1,6 +1,9 @@
 ---
+carbs_100g: 1.2
 cooking_time: 5
 created: '2026-02-13T21:26:34.435484+01:00'
+fat_100g: 22.0
+fiber_100g: 0.1
 id: 177
 image: /media/burrata_menta_anchoas.png
 ingredients:
@@ -36,6 +39,8 @@ ingredients:
   quantity: '1'
   recipe: 177
   unit: unit
+kcal_100g: 245.0
+protein_100g: 10.4
 references:
 - https://www.instagram.com/reel/DUoReBNDJPt/
 servings: 2

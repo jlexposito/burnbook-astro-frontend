@@ -1,6 +1,9 @@
 ---
+carbs_100g: 16.9
 cooking_time: 30
 created: '2023-09-10T16:54:36.221221+02:00'
+fat_100g: 4.7
+fiber_100g: 2.1
 id: 15
 image: /media/vegan_kebab_compressed.jpg
 ingredients:
@@ -28,6 +31,8 @@ ingredients:
   quantity: '4'
   recipe: 15
   unit: unit
+kcal_100g: 127.0
+protein_100g: 3.3
 references:
 - https://www.youtube.com/watch?v=xVke3F-_GAM
 servings: 2

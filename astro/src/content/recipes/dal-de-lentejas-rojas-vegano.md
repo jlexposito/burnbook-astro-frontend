@@ -1,6 +1,9 @@
 ---
+carbs_100g: 13.7
 cooking_time: 35
 created: '2026-02-26T22:34:16.155103+01:00'
+fat_100g: 3.7
+fiber_100g: 2.3
 id: 206
 image: /media/redlentil_daal.png
 ingredients:
@@ -156,6 +159,8 @@ ingredients:
   quantity: '3'
   recipe: 206
   unit: cup
+kcal_100g: 114.0
+protein_100g: 5.2
 references:
 - https://youtu.be/X9XYJN17jZk?si=VnDGaQJe-WBIqxmU
 servings: 4

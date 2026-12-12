@@ -1,9 +1,14 @@
 ---
+carbs_100g: 4.0
 cooking_time: 30
 created: '2026-02-06T20:37:45.822581+01:00'
+fat_100g: 8.0
+fiber_100g: 1.0
 id: 150
 image: /media/Salsa_de_Chile_Habanero_Cremosa.jfif
 ingredients: []
+kcal_100g: 94.0
+protein_100g: 1.0
 references:
 - https://www.instagram.com/reel/DNJV0uwOnEN/
 servings: 2

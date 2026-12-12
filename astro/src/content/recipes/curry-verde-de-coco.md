@@ -1,6 +1,9 @@
 ---
+carbs_100g: 8.1
 cooking_time: 25
 created: '2026-03-07T08:44:49.124340+01:00'
+fat_100g: 8.6
+fiber_100g: 2.2
 id: 239
 image: null
 ingredients:
@@ -180,6 +183,8 @@ ingredients:
   quantity: '1.5'
   recipe: 239
   unit: tablespoon
+kcal_100g: 127.0
+protein_100g: 3.2
 references:
 - https://makeitdairyfree.com/green-coconut-curry/
 servings: 2

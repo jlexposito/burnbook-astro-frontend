@@ -1,6 +1,9 @@
 ---
+carbs_100g: 25.4
 cooking_time: 15
 created: '2023-09-10T16:54:35.893686+02:00'
+fat_100g: 7.0
+fiber_100g: 1.6
 id: 6
 image: /media/bagel_burger.jpg
 ingredients:
@@ -36,6 +39,8 @@ ingredients:
   quantity: '1'
   recipe: 6
   unit: unit
+kcal_100g: 204.0
+protein_100g: 9.0
 references: []
 servings: 2
 status: Tried

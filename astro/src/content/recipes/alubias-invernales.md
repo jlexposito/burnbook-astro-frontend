@@ -1,6 +1,9 @@
 ---
+carbs_100g: 8.2
 cooking_time: 25
 created: '2026-02-08T16:27:46.288211+01:00'
+fat_100g: 22.8
+fiber_100g: 3.0
 id: 161
 image: /media/alubias-con-huevo.png
 ingredients:
@@ -92,6 +95,8 @@ ingredients:
   quantity: '1'
   recipe: 161
   unit: unit
+kcal_100g: 266.0
+protein_100g: 5.6
 references:
 - https://www.instagram.com/reel/DR1wbhrjKEm/
 - https://gipsychef.es/receta/alubias-con-huevo/

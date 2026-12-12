@@ -1,6 +1,9 @@
 ---
+carbs_100g: 13.5
 cooking_time: 30
 created: '2024-02-19T20:37:50.664445+01:00'
+fat_100g: 2.0
+fiber_100g: 1.8
 id: 57
 image: /media/gnocchi-ragu.jpg
 ingredients:
@@ -108,6 +111,8 @@ ingredients:
   quantity: '1'
   recipe: 57
   unit: unit
+kcal_100g: 84.0
+protein_100g: 2.2
 references:
 - https://www.instagram.com/reel/C0KP4RqLICf/
 servings: 2

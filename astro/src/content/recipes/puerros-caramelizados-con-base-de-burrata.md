@@ -1,6 +1,9 @@
 ---
+carbs_100g: 6.4
 cooking_time: 20
 created: '2025-12-16T09:14:33.024770+01:00'
+fat_100g: 19.0
+fiber_100g: 1.2
 id: 84
 image: /media/puerros-con-burrata.jpg
 ingredients:
@@ -76,6 +79,8 @@ ingredients:
   quantity: '2'
   recipe: 84
   unit: tablespoon
+kcal_100g: 215.0
+protein_100g: 4.0
 references:
 - https://www.instagram.com/reel/DMLSQJhNYpH/
 servings: 2

@@ -1,6 +1,9 @@
 ---
+carbs_100g: 17.9
 cooking_time: 45
 created: '2026-02-08T15:43:11.517552+01:00'
+fat_100g: 8.3
+fiber_100g: 2.1
 id: 153
 image: /media/tofu-bbq-skewers.jpg
 ingredients:
@@ -156,6 +159,8 @@ ingredients:
   quantity: '3'
   recipe: 153
   unit: teaspoon
+kcal_100g: 185.0
+protein_100g: 8.7
 references:
 - https://www.instagram.com/reel/DUduXPXAsmY/
 servings: 4

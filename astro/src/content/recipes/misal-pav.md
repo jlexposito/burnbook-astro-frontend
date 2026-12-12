@@ -1,6 +1,9 @@
 ---
+carbs_100g: 12.7
 cooking_time: 60
 created: '2026-03-15T17:08:54.726299+01:00'
+fat_100g: 6.5
+fiber_100g: 2.3
 id: 246
 image: null
 ingredients:
@@ -292,6 +295,8 @@ ingredients:
   quantity: '0.75'
   recipe: 246
   unit: tablespoon
+kcal_100g: 129.0
+protein_100g: 3.7
 references:
 - https://bakinghermann.com/misal-pav-fiery-sprouted-moth-bean-and-potato-curry/
 servings: 2

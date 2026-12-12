@@ -1,6 +1,9 @@
 ---
+carbs_100g: 9.0
 cooking_time: 30
 created: '2024-02-19T13:59:35.436531+01:00'
+fat_100g: 2.2
+fiber_100g: 2.7
 id: 50
 image: /media/curry-yogur.jpg
 ingredients:
@@ -76,6 +79,8 @@ ingredients:
   quantity: '2'
   recipe: 50
   unit: tablespoon
+kcal_100g: 76.0
+protein_100g: 3.8
 references:
 - https://www.saboreanda.com/blog/recetas/curry-de-garbanzos-y-verduras-con-yogur
 - https://www.instagram.com/reel/Czo5mu0MML8/

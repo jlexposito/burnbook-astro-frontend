@@ -1,6 +1,9 @@
 ---
+carbs_100g: 19.1
 cooking_time: 19
 created: '2023-09-10T16:54:36.025925+02:00'
+fat_100g: 3.7
+fiber_100g: 1.3
 id: 9
 image: /media/carbonara__compressed.jpg
 ingredients:
@@ -36,6 +39,8 @@ ingredients:
   quantity: '1'
   recipe: 9
   unit: unit
+kcal_100g: 138.0
+protein_100g: 6.5
 references:
 - https://www.youtube.com/watch?v=H2LJuSG2K3Y
 servings: 2

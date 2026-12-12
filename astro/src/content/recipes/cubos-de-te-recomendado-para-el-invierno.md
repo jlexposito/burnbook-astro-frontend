@@ -1,6 +1,9 @@
 ---
+carbs_100g: 16.0
 cooking_time: 10
 created: '2026-02-04T00:09:21.347575+01:00'
+fat_100g: 0.2
+fiber_100g: 1.0
 id: 142
 image: /media/cubos_de_te.png
 ingredients:
@@ -60,6 +63,8 @@ ingredients:
   quantity: '90'
   recipe: 142
   unit: gr
+kcal_100g: 70.0
+protein_100g: 0.5
 references:
 - https://www.instagram.com/reel/DTikCAkgtQA/
 servings: 20

@@ -1,6 +1,9 @@
 ---
+carbs_100g: 19.9
 cooking_time: 30
 created: '2026-04-19T19:44:33.113180+02:00'
+fat_100g: 8.3
+fiber_100g: 1.4
 id: 255
 image: null
 ingredients:
@@ -60,6 +63,8 @@ ingredients:
   quantity: '1'
   recipe: 255
   unit: tablespoon
+kcal_100g: 181.0
+protein_100g: 6.0
 references:
 - https://peccatidigola.nl/linguine-alla-amatriciana
 servings: 2

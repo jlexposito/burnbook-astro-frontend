@@ -1,6 +1,9 @@
 ---
+carbs_100g: 21.5
 cooking_time: 30
 created: '2024-02-05T09:52:46.639735+01:00'
+fat_100g: 15.0
+fiber_100g: 8.5
 id: 48
 image: null
 ingredients:
@@ -44,6 +47,8 @@ ingredients:
   quantity: '1'
   recipe: 48
   unit: teaspoon
+kcal_100g: 286.0
+protein_100g: 12.0
 references:
 - https://www.instagram.com/reel/C1pRImtqRfw/?igsh=dTN5dGl0NGMzYmV0
 servings: 2

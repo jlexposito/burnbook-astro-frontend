@@ -1,6 +1,9 @@
 ---
+carbs_100g: 5.0
 cooking_time: 30
 created: '2026-02-12T20:46:50.386334+01:00'
+fat_100g: 10.5
+fiber_100g: 0.3
 id: 172
 image: /media/salmon_a_la_naranja.jpg
 ingredients:
@@ -52,6 +55,8 @@ ingredients:
   quantity: '2'
   recipe: 172
   unit: unit
+kcal_100g: 182.0
+protein_100g: 16.6
 references:
 - https://www.instagram.com/reel/DUZKj_miBYR/
 servings: 2

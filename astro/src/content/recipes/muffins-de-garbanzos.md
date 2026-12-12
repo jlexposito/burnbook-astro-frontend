@@ -1,6 +1,9 @@
 ---
+carbs_100g: 25.3
 cooking_time: 25
 created: '2025-12-15T23:38:34.409282+01:00'
+fat_100g: 15.3
+fiber_100g: 4.7
 id: 82
 image: /media/Fitness_And_Chicness-Receta_Muffins_Chocolate_Sin_Azucar-3.jpg
 ingredients:
@@ -84,6 +87,8 @@ ingredients:
   quantity: al gusto
   recipe: 82
   unit: unit
+kcal_100g: 296.0
+protein_100g: 11.9
 references:
 - https://www.instagram.com/reel/C_tB7ySs3QM/
 servings: 2

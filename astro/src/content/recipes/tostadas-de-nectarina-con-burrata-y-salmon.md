@@ -1,6 +1,9 @@
 ---
+carbs_100g: 11.6
 cooking_time: 10
 created: '2024-02-19T19:29:15.429411+01:00'
+fat_100g: 3.7
+fiber_100g: 1.4
 id: 51
 image: /media/TOSTAS-NECTARINAS_2.jpg
 ingredients:
@@ -60,6 +63,8 @@ ingredients:
   quantity: '1'
   recipe: 51
   unit: teaspoon
+kcal_100g: 101.0
+protein_100g: 4.5
 references:
 - https://www.saboreanda.com/blog/recetas/tostas-de-nectarina-con-burrata-y-salmon
 - https://www.instagram.com/reel/CeEAxlDMqG-/

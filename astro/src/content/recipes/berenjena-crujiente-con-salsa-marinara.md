@@ -1,6 +1,9 @@
 ---
+carbs_100g: 14.7
 cooking_time: 45
 created: '2024-02-19T19:57:07.733736+01:00'
+fat_100g: 3.5
+fiber_100g: 2.3
 id: 54
 image: /media/berenjenas-marinara.jpg
 ingredients:
@@ -100,6 +103,8 @@ ingredients:
   quantity: '1'
   recipe: 54
   unit: teaspoon
+kcal_100g: 107.0
+protein_100g: 3.0
 references:
 - https://www.drveganblog.com/crispy-eggplant-with-marinara-sauce/
 - https://www.instagram.com/reel/C1AToC8qtDk/

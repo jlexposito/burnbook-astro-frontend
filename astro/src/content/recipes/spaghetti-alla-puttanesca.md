@@ -1,6 +1,9 @@
 ---
+carbs_100g: 15.5
 cooking_time: 15
 created: '2026-02-10T18:50:57.484284+01:00'
+fat_100g: 4.5
+fiber_100g: 1.7
 id: 165
 image: /media/Spaghetti-Puttanesca_64.jpg
 ingredients:
@@ -68,6 +71,8 @@ ingredients:
   quantity: '70'
   recipe: 165
   unit: gr
+kcal_100g: 120.0
+protein_100g: 3.6
 references:
 - https://www.instagram.com/reel/DUlS2hRjfRA/
 servings: 2

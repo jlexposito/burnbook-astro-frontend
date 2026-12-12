@@ -1,6 +1,9 @@
 ---
+carbs_100g: 2.9
 cooking_time: 20
 created: '2023-10-11T17:53:10.728168+02:00'
+fat_100g: 6.0
+fiber_100g: 0.5
 id: 45
 image: /media/camarones_en_salsa_de_coco.png
 ingredients:
@@ -76,6 +79,8 @@ ingredients:
   quantity: '1'
   recipe: 45
   unit: unit
+kcal_100g: 102.0
+protein_100g: 8.8
 references:
 - https://www.instagram.com/reel/Cuh6mvwOOLw/
 servings: 2

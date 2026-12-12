@@ -1,6 +1,9 @@
 ---
+carbs_100g: 8.8
 cooking_time: 30
 created: '2026-10-27T23:46:45.972487+01:00'
+fat_100g: 5.1
+fiber_100g: 2.5
 id: 262
 image: /media/chickpea_daal.png
 ingredients:
@@ -116,6 +119,8 @@ ingredients:
   quantity: '2'
   recipe: 262
   unit: teaspoon
+kcal_100g: 104.0
+protein_100g: 4.4
 references:
 - https://www.thedoctorskitchen.com/recipes/coconut-chickpea-daal
 - https://youtu.be/Llp8pCmH4a0?t=365

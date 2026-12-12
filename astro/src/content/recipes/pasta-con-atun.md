@@ -1,6 +1,9 @@
 ---
+carbs_100g: 15.1
 cooking_time: 30
 created: '2026-02-04T00:13:56.854530+01:00'
+fat_100g: 5.1
+fiber_100g: 1.4
 id: 148
 image: /media/macarrones-con-atun.jpg
 ingredients:
@@ -108,6 +111,8 @@ ingredients:
   quantity: '1'
   recipe: 148
   unit: unit
+kcal_100g: 130.0
+protein_100g: 5.2
 references:
 - https://www.instagram.com/reel/DT0tpRuDTA9/
 servings: 2

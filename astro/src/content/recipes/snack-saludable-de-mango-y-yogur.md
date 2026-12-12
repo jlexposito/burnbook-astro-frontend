@@ -1,6 +1,9 @@
 ---
+carbs_100g: 11.2
 cooking_time: 5
 created: '2025-12-11T13:34:42.181179+01:00'
+fat_100g: 1.3
+fiber_100g: 1.3
 id: 66
 image: /media/mango-mousse.jpg
 ingredients:
@@ -28,6 +31,8 @@ ingredients:
   quantity: '2'
   recipe: 66
   unit: teaspoon
+kcal_100g: 75.0
+protein_100g: 3.9
 references:
 - https://www.instagram.com/reel/DR0mIHEjXik/?igsh=d2QydWxwamVnZ2lm
 servings: 1

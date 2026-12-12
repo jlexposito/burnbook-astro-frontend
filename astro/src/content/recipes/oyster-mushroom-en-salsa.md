@@ -1,6 +1,9 @@
 ---
+carbs_100g: 5.8
 cooking_time: 40
 created: '2023-09-10T16:54:36.367400+02:00'
+fat_100g: 7.8
+fiber_100g: 1.4
 id: 20
 image: /media/Creamy-Mushroom-Chicken-13.jpg
 ingredients:
@@ -116,6 +119,8 @@ ingredients:
   quantity: '3'
   recipe: 20
   unit: unit
+kcal_100g: 105.0
+protein_100g: 2.1
 references: []
 servings: 4
 status: Tried

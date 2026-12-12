@@ -1,6 +1,9 @@
 ---
+carbs_100g: 3.7
 cooking_time: 15
 created: '2023-09-10T16:54:35.999911+02:00'
+fat_100g: 0.2
+fiber_100g: 1.3
 id: 8
 image: /media/Pico-de-Gallo-Recipe.jpg
 ingredients:
@@ -28,6 +31,8 @@ ingredients:
   quantity: '1'
   recipe: 8
   unit: unit
+kcal_100g: 23.0
+protein_100g: 0.9
 references:
 - https://www.instagram.com/p/CQ_QEq0IZCl
 servings: 2

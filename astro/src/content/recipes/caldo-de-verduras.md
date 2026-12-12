@@ -1,6 +1,9 @@
 ---
+carbs_100g: 3.3
 cooking_time: 120
 created: '2023-09-10T16:54:36.643082+02:00'
+fat_100g: 0.2
+fiber_100g: 0.2
 id: 27
 image: /media/caldo-de-verduras.jpg
 ingredients:
@@ -44,6 +47,8 @@ ingredients:
   quantity: '1'
   recipe: 27
   unit: unit
+kcal_100g: 18.0
+protein_100g: 0.6
 references: []
 servings: 4
 status: New

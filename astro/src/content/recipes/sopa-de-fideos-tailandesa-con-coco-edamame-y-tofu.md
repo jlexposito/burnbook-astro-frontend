@@ -1,6 +1,9 @@
 ---
+carbs_100g: 5.1
 cooking_time: 30
 created: '2026-10-30T12:34:54.076827+01:00'
+fat_100g: 3.6
+fiber_100g: 1.3
 id: 269
 image: null
 ingredients:
@@ -116,6 +119,8 @@ ingredients:
   quantity: '1'
   recipe: 269
   unit: unit
+kcal_100g: 70.0
+protein_100g: 3.6
 references:
 - https://www.thedoctorskitchen.com/recipes/thai-style-coconut-edamame-and-tofu-noodle-soup
 servings: 2

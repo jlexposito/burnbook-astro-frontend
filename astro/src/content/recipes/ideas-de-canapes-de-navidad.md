@@ -1,9 +1,14 @@
 ---
+carbs_100g: null
 cooking_time: 30
 created: '2025-12-16T09:29:30.453731+01:00'
+fat_100g: null
+fiber_100g: null
 id: 86
 image: null
 ingredients: []
+kcal_100g: null
+protein_100g: null
 references:
 - https://www.instagram.com/reel/DSJ0dLAkt2d/
 servings: 2

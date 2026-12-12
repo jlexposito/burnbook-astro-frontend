@@ -1,6 +1,9 @@
 ---
+carbs_100g: 9.6
 cooking_time: 15
 created: '2023-09-10T16:54:35.929773+02:00'
+fat_100g: 14.6
+fiber_100g: 2.9
 id: 7
 image: /media/peanut_butter_curry.jpg
 ingredients:
@@ -84,6 +87,8 @@ ingredients:
   quantity: '2'
   recipe: 7
   unit: unit
+kcal_100g: 200.0
+protein_100g: 6.0
 references:
 - https://www.instagram.com/reel/CLmbjeyJb1y/
 servings: 2

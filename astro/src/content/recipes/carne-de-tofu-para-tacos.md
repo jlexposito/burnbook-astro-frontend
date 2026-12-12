@@ -1,6 +1,9 @@
 ---
+carbs_100g: 3.8
 cooking_time: 7
 created: '2026-02-16T20:48:42.818338+01:00'
+fat_100g: 9.6
+fiber_100g: 2.0
 id: 179
 image: /media/Tofu-Taco-Meat-06-768x1365.jpg
 ingredients:
@@ -100,6 +103,8 @@ ingredients:
   quantity: al gusto
   recipe: 179
   unit: unit
+kcal_100g: 157.0
+protein_100g: 12.9
 references:
 - https://theeburgerdude.com/tofu-taco-meat/
 servings: 2

@@ -1,6 +1,9 @@
 ---
+carbs_100g: 4.7
 cooking_time: 5
 created: '2025-12-12T00:26:10.917138+01:00'
+fat_100g: 1.5
+fiber_100g: 0.5
 id: 71
 image: /media/Pumpkin-Spice-Latte.jpg
 ingredients:
@@ -52,6 +55,8 @@ ingredients:
   quantity: '6'
   recipe: 71
   unit: cup
+kcal_100g: 39.0
+protein_100g: 1.5
 references:
 - https://www.instagram.com/reel/DQq5ojijckM/?igsh=cHF3eGx3ZjVmbWpx
 servings: 6

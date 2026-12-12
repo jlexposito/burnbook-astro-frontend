@@ -1,6 +1,9 @@
 ---
+carbs_100g: 3.0
 cooking_time: 40
 created: '2023-09-10T16:54:36.337889+02:00'
+fat_100g: 5.7
+fiber_100g: 1.8
 id: 18
 image: /media/Cauliflower-Fried-Rice-Recipe.jpg
 ingredients:
@@ -52,6 +55,8 @@ ingredients:
   quantity: '1'
   recipe: 18
   unit: teaspoon
+kcal_100g: 82.0
+protein_100g: 3.8
 references:
 - https://www.youtube.com/watch?v=Osb1MpN5y-4
 servings: 2

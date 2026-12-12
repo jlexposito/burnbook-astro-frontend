@@ -1,6 +1,9 @@
 ---
+carbs_100g: 14.8
 cooking_time: 5
 created: '2026-02-20T19:26:01.350768+01:00'
+fat_100g: 15.7
+fiber_100g: 2.6
 id: 193
 image: /media/tartar-tomate.jpg
 ingredients:
@@ -132,6 +135,8 @@ ingredients:
   quantity: '8'
   recipe: 193
   unit: unit
+kcal_100g: 220.0
+protein_100g: 3.7
 references:
 - https://www.instagram.com/reel/DQ4slDxjBEF/?igsh=NzV5ODJzMjg4czdh
 servings: 2

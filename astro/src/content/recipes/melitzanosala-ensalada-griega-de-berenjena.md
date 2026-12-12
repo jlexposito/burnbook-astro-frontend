@@ -1,6 +1,9 @@
 ---
+carbs_100g: 4.0
 cooking_time: 45
 created: '2024-02-19T19:34:29.339673+01:00'
+fat_100g: 6.3
+fiber_100g: 3.0
 id: 52
 image: /media/melitzanosala.png
 ingredients:
@@ -44,6 +47,8 @@ ingredients:
   quantity: '1'
   recipe: 52
   unit: unit
+kcal_100g: 84.0
+protein_100g: 1.2
 references:
 - https://www.saboreanda.com/blog/recetas/ensalada-griega-de-berenjena
 - https://www.instagram.com/reel/Cx8pXiNsS17/

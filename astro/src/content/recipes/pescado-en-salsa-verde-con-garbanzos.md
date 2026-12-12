@@ -1,6 +1,9 @@
 ---
+carbs_100g: 5.4
 cooking_time: 17
 created: '2026-10-27T23:55:51.584000+01:00'
+fat_100g: 3.0
+fiber_100g: 2.6
 id: 263
 image: /media/pescado_salsa_verde.png
 ingredients:
@@ -116,6 +119,8 @@ ingredients:
   quantity: '1'
   recipe: 263
   unit: unit
+kcal_100g: 85.0
+protein_100g: 7.7
 references:
 - https://www.thedoctorskitchen.com/recipes/one-pan-green-fish-and-chickpeas
 - https://youtu.be/Llp8pCmH4a0?t=31

@@ -1,6 +1,9 @@
 ---
+carbs_100g: 43.2
 cooking_time: 30
 created: '2026-02-18T13:16:33.714845+01:00'
+fat_100g: 24.5
+fiber_100g: 6.8
 id: 180
 image: /media/Homemade-Chunky-Granola-2-594x594.webp
 ingredients:
@@ -52,6 +55,8 @@ ingredients:
   quantity: '150'
   recipe: 180
   unit: gr
+kcal_100g: 452.0
+protein_100g: 11.3
 references:
 - https://www.instagram.com/reel/DUx_X1cAtcu/
 servings: 2
