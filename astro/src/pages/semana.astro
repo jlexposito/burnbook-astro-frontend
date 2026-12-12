@@ -1,0 +1,21 @@
+---
+import Layout from "@layouts/BaseLayout.astro";
+import { PLANNER_DATA_PATH } from "@solidcomponents/planner/PlannerPage";
+import WeekMenuPage from "@solidcomponents/planner/WeekMenuPage";
+---
+
+<Layout
+  pagename="semana"
+  title="Menú semanal"
+  description="Comida y cena para toda la semana con las etiquetas que elijas, para añadirlas al plan y a la lista de la compra."
+  noindex
+>
+  <link
+    slot="preload"
+    rel="preload"
+    href={PLANNER_DATA_PATH}
+    as="fetch"
+    crossorigin="anonymous"
+  />
+  <WeekMenuPage client:only="solid-js" />
+</Layout>

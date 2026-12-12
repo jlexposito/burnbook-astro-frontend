@@ -1,6 +1,6 @@
 ---
-// Recipe page buttons, above the steps: edit (the edit page asks for a login
-// when needed), add to the meal plan, cooking mode, print and text size. None of them is printed.
+// Recipe page buttons, above the steps: back to the recipe list, edit (the edit page asks for a login
+// when needed), add to the meal plan, the week menu, cooking mode, print and text size. None of them is printed.
 import CookingMode from "@astrocomponents/CookingMode.astro";
 import PlanButton from "@astrocomponents/PlanButton.astro";
 import TextSizeControl from "@astrocomponents/TextSizeControl.astro";
@@ -12,12 +12,24 @@ const editUrl = Astro.url.pathname.replace(/\/$/, "") + "/edit";
 {/* The buttons keep their size when the recipe text is scaled */}
 <div class="recipe-text mb-4 flex flex-wrap gap-2 [--recipe-text-scale:1] print:hidden">
   <ToolbarButton
+    href="/"
+    label="Inicio"
+    icon="ic:outline-home"
+    title="Volver a las recetas"
+  />
+  <ToolbarButton
     href={editUrl}
     label="Editar"
     icon="ic:outline-edit"
     title="Editar receta"
   />
   <PlanButton />
+  <ToolbarButton
+    href="/semana"
+    label="Menú semanal"
+    icon="ic:outline-calendar-month"
+    title="Genera comida y cena para la semana con las etiquetas que elijas"
+  />
   <CookingMode />
   <ToolbarButton
     label="Imprimir"

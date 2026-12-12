@@ -10,6 +10,7 @@ import {
   planRecipes,
   recipeLines,
   shoppingListText,
+  telegramListUrl,
   type PlannerRecipe,
 } from "@utils/planner";
 
@@ -230,6 +231,18 @@ describe("groupIngredients", () => {
   it("leaves out of the text what the cook already has", () => {
     expect(shoppingListText(groups, ["ajo", "sal", "limon"])).toBe(
       [
+        "- cilantro: al gusto, opcional: un puñado",
+        "- leche de coco: 1.8 l",
+      ].join("\n"),
+    );
+  });
+
+  it("opens Telegram with /add on the first line, then what's left", () => {
+    const url = telegramListUrl(groups, ["ajo", "sal", "limon"]);
+    expect(url.startsWith("tg://msg?text=")).toBe(true);
+    expect(decodeURIComponent(url.slice("tg://msg?text=".length))).toBe(
+      [
+        "/add",
         "- cilantro: al gusto, opcional: un puñado",
         "- leche de coco: 1.8 l",
       ].join("\n"),

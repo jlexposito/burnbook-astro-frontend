@@ -20,6 +20,10 @@ export type PlannerRecipe = {
   title: string;
   servings: number;
   ingredients: RecipeIngredient[];
+  /** For the week menu (utils/weekMenu.ts) */
+  tags?: string[];
+  status?: string;
+  cooking_time?: number;
 };
 
 /** The plan: servings wanted per recipe slug, in the order they were added. */
@@ -344,4 +348,16 @@ export function shoppingListText(
       return `- ${group.name}${amounts ? `: ${amounts}` : ""}`;
     })
     .join("\n");
+}
+
+/**
+ * A link that opens Telegram with the shopping list ready to send: the
+ * bot's /add command on the first line, then one product per line.
+ */
+export function telegramListUrl(
+  groups: PlanGroup[],
+  have: string[] = [],
+): string {
+  const text = `/add\n${shoppingListText(groups, have)}`;
+  return `tg://msg?text=${encodeURIComponent(text)}`;
 }

@@ -27,18 +27,22 @@ import {
   planRecipes,
   recipeLines,
   shoppingListText,
+  telegramListUrl,
   type PlanGroup,
   type PlannerRecipe,
 } from "@utils/planner";
 import { copyText } from "@utils/clipboard";
 import { showToast } from "@utils/toasts";
+import HomeLink from "@solidcomponents/HomeLink";
+import WeekMenuLink from "@solidcomponents/WeekMenuLink";
 import TextSizeControl from "@solidcomponents/TextSizeControl";
 
 export const PLANNER_DATA_PATH = "/planner-data.json";
 // The confirmed shopping list is at /plan#lista (back and reload keep it)
 const LIST_HASH = "#lista";
 
-async function fetchRecipes(): Promise<PlannerRecipe[]> {
+/** Every recipe as the planner (and the week menu) needs it */
+export async function fetchRecipes(): Promise<PlannerRecipe[]> {
   const response = await fetch(PLANNER_DATA_PATH);
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return response.json();
@@ -231,10 +235,10 @@ export default function PlannerPage() {
             Aún no has elegido recetas. En la página principal, pulsa
             «Planificar» y añade las que quieras cocinar.
           </p>
-          <a href="/" class="toolbar-button inline-flex">
-            <span aria-hidden="true">←</span>
-            <span>Elegir recetas</span>
-          </a>
+          <div class="flex flex-wrap gap-2">
+            <HomeLink />
+            <WeekMenuLink />
+          </div>
         </Match>
 
         {/* Step 1: the recipes, their servings and their ingredients */}
@@ -242,10 +246,8 @@ export default function PlannerPage() {
           <h1 class="mb-2 text-3xl font-bold text-primary">Plan</h1>
           {/* All the actions, at hand at the top however long the plan */}
           <div class="sticky top-0 z-30 -mx-4 mb-4 flex flex-wrap items-center gap-2 border-b-2 border-secondary-dark/40 bg-page px-4 py-3 recipe-text [--recipe-text-scale:1]">
-            <a href="/" class="toolbar-button">
-              <span aria-hidden="true">+</span>
-              <span>Añadir recetas</span>
-            </a>
+            <HomeLink />
+            <WeekMenuLink />
             <button type="button" class="toolbar-button" onClick={emptyPlan}>
               {/* Material "delete sweep" (outline): empties the whole plan */}
               <svg
@@ -363,6 +365,7 @@ export default function PlannerPage() {
           <div class="mb-2 flex flex-wrap items-center justify-between gap-3">
             <h1 class="text-3xl font-bold text-primary">Lista de la compra</h1>
             <div class="flex flex-wrap items-center gap-2 recipe-text [--recipe-text-scale:1]">
+              <HomeLink />
               <TextSizeControl />
               <button
                 type="button"
@@ -448,6 +451,29 @@ export default function PlannerPage() {
                   </svg>
                   <span>{copyState() === "copied" ? "Copiada" : "Copiar"}</span>
                 </button>
+                {/* Opens Telegram with "/add" and the list, to send to the bot */}
+                <a
+                  href={
+                    toBuy() === 0
+                      ? undefined
+                      : telegramListUrl(groups(), checked())
+                  }
+                  class={`toolbar-button ${toBuy() === 0 ? "pointer-events-none opacity-50" : ""}`}
+                  aria-disabled={toBuy() === 0}
+                  title="Abre Telegram con /add y lo que falta"
+                >
+                  {/* Material "send" (outline) */}
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    class="h-5 w-5"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M4.01 6.03l7.51 3.22-7.52-1 .01-2.22m7.5 8.72L4 17.97v-2.22l7.51-1M2.01 3 2 10l15 2-15 2 .01 7L23 12z" />
+                  </svg>
+                  <span>Telegram</span>
+                </a>
               </div>
             </div>
             <ul class="divide-y divide-secondary-dark/40">

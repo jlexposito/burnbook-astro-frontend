@@ -11,11 +11,64 @@ test("home page lists recipes and searches them", async ({ page }) => {
   await expect(cards).toHaveCount(before);
 });
 
+test("week menu: generate it, pin a meal and add it to the plan", async ({
+  page,
+}) => {
+  await page.goto("/semana");
+  await page.getByRole("button", { name: "Generar menú" }).click();
+  const meals = page.locator('ol a[href^="/recipes/"]');
+  await expect(meals).toHaveCount(14);
+
+  // A pinned meal stays when the menu is generated again
+  await page.getByRole("button", { name: "Fijar (lunes, comida)" }).click();
+  const pinned = (await meals.first().textContent())!.split("·")[0].trim();
+  await page.getByRole("button", { name: "Generar de nuevo" }).click();
+  await expect(meals.first()).toContainText(pinned);
+
+  // A meal taken out isn't planned
+  await page.getByRole("button", { name: "Quitar (domingo, cena)" }).click();
+  await expect(meals).toHaveCount(13);
+
+  await page.getByRole("button", { name: "Añadir al plan" }).click();
+  await expect(page).toHaveURL(/\/plan\/?$/);
+  await expect(page.getByText("Menú añadido al plan")).toBeVisible();
+  await expect(page.getByRole("heading", { name: pinned })).toBeVisible();
+});
+
+test("week menu: dragging a meal onto another swaps them", async ({ page }) => {
+  await page.goto("/semana");
+  await page.getByRole("button", { name: "Generar menú" }).click();
+  const title = (slot: number) =>
+    page.locator(`[data-slot="${slot}"] a`).first().getAttribute("href");
+  const [lunes, martes] = [await title(0), await title(2)];
+
+  // Lunes, comida dragged onto martes, comida, by its handle
+  const handle = page.getByRole("button", { name: "Mover (lunes, comida)" });
+  const target = page.locator('[data-slot="2"]');
+  await handle.hover();
+  await page.mouse.down();
+  const box = (await target.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, {
+    steps: 8,
+  });
+  await page.mouse.up();
+
+  // Shown swapped, not the same recipe twice
+  await expect(page.locator('[data-slot="0"] a').first()).toHaveAttribute(
+    "href",
+    martes!,
+  );
+  await expect(page.locator('[data-slot="2"] a').first()).toHaveAttribute(
+    "href",
+    lunes!,
+  );
+});
+
 test("recipe page: servings scaler and toolbar", async ({ page }) => {
   const slug = await firstRecipe(page);
   await page.goto(`/recipes/${slug}/`);
   await expect(page.locator("h1")).toBeVisible();
-  for (const name of ["Editar", "Al plan", "Imprimir"])
+  for (const name of ["Inicio", "Editar", "Al plan", "Imprimir"])
     await expect(page.getByText(name, { exact: true })).toBeVisible();
 
   const servings = page.locator("[data-servings-value]");

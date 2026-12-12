@@ -11,6 +11,10 @@ export const GET: APIRoute = async () => {
     slug: r.id,
     title: r.data.title,
     servings: r.data.servings,
+    // For the week menu (/semana): which recipes fit and the time they take
+    tags: r.data.tags,
+    status: r.data.status,
+    cooking_time: r.data.cooking_time,
     ingredients: r.data.ingredients.map((i) => ({
       quantity: i.quantity,
       unit: i.unit,

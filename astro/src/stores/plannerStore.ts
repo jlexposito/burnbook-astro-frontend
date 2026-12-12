@@ -35,6 +35,12 @@ export function setPlanServings(slug: string, servings: number) {
   $plan.set({ ...$plan.get(), [slug]: clampServings(servings) });
 }
 
+/** Puts `plan` in place of the current one (the week menu's "Sustituir") */
+export function setPlan(plan: Plan) {
+  $plan.set(plan);
+  $planChecked.set([]);
+}
+
 export function clearPlan() {
   $plan.set({});
   $planChecked.set([]);

@@ -1,4 +1,5 @@
 import type { Tag } from "@utils/interfaces";
+import WeekMenuLink from "@solidcomponents/WeekMenuLink";
 import { normalizeSearchText } from "@utils/recipeSearch";
 import {
   createMemo,
@@ -161,6 +162,8 @@ export default function RecipeFilters(props: RecipeFiltersProps) {
             Planificar
           </span>
         </button>
+
+        <WeekMenuLink />
       </div>
 
       {/* --- Filter panel with overlay shadow and z-index --- */}
