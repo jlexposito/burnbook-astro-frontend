@@ -110,6 +110,7 @@ references:
 servings: 2
 status: Tried
 tags:
+- principal
 - cocina española
 - comida
 title: Paella de Marisco

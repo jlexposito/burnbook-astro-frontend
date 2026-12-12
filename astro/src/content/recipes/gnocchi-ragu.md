@@ -121,7 +121,8 @@ tags:
 - pasta
 - cena
 - comida
-title: Gnnochi ragu
+- principal
+title: Gnocchi ragu
 updated: '2024-08-08T01:16:01.639176+02:00'
 ---
 

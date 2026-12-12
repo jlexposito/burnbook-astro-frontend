@@ -118,6 +118,7 @@ references:
 servings: 2
 status: Tried
 tags:
+- principal
 - vegetariano
 - cocina india
 - comida

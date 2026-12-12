@@ -95,7 +95,7 @@ servings: 2
 status: Draft
 tags:
 - sugerencia dieta
-- preparación de comidas
+- batch cooking
 - cocina asiática
 - cena
 - bajo en calorías

@@ -46,7 +46,6 @@ references:
 servings: 2
 status: Tried
 tags:
-- pasta
 - cena
 - comida
 - principal

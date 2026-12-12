@@ -79,7 +79,6 @@ servings: 2
 status: Draft
 tags:
 - pasta
-- vegetariano
 - principal
 - cena
 - cocina italiana

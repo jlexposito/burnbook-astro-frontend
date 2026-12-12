@@ -94,11 +94,11 @@ references:
 servings: 2
 status: Draft
 tags:
+- cocina coreana
 - vegetariano
 - principal
 - comida
 - vegano
-- cocina koreana
 title: Bulgogi de setas a la plancha
 updated: '2026-03-02T18:04:28.814757+01:00'
 ---
