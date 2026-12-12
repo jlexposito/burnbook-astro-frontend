@@ -5,6 +5,7 @@ import {
   onCleanup,
   onMount,
   Show,
+  untrack,
 } from "solid-js";
 
 import { useStore } from "@nanostores/solid";
@@ -19,6 +20,9 @@ import RecipeFilters from "@solidcomponents/RecipeFilters";
 import PlannerBar from "@solidcomponents/planner/PlannerBar";
 import PlanCardBadge from "@solidcomponents/planner/PlanCardBadge";
 
+// The home page opens on these tags (as well as "only tried")
+const DEFAULT_TAGS = ["principal"];
+
 export default function RecipePage(props: {
   recipes: RecipeSummary[];
   tags: Tag[];
@@ -27,7 +31,14 @@ export default function RecipePage(props: {
   const [open, setOpen] = createSignal(false);
   const [search, setSearch] = createSignal("");
   const [tagSearch, setTagSearch] = createSignal("");
-  const [activeTags, setActiveTags] = createSignal<string[]>([]);
+  // Main dishes by default; only tags that exist, so a renamed tag never
+  // leaves the page empty. "Limpiar filtros" or a click on the tag clears it.
+  const [activeTags, setActiveTags] = createSignal<string[]>(
+    // The starting value only: the tags don't change after the build
+    untrack(() =>
+      DEFAULT_TAGS.filter((tag) => props.tags.some((t) => t.name === tag)),
+    ),
+  );
   const [minTime, setMinTime] = createSignal<number | null>(null);
   const [maxTime, setMaxTime] = createSignal<number | null>(null);
   const [triedOnly, setTriedOnly] = createSignal(true);
