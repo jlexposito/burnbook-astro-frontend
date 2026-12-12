@@ -147,7 +147,7 @@ export default function PlannerPage() {
     const [open, setOpen] = createSignal(false);
     return (
       <li
-        class="px-4 py-3"
+        class="break-inside-avoid px-4 py-3"
         classList={{ "motion-safe:animate-list-in": moved() === group.key }}
       >
         <div class="flex items-start gap-2">
@@ -218,7 +218,7 @@ export default function PlannerPage() {
 
   return (
     // recipe-text: A−/A+ scale the text (not the buttons, which reset it)
-    <div class="mx-auto max-w-3xl px-4 py-6 recipe-text">
+    <div class="@container mx-auto px-4 py-6 recipe-text xl:w-[75%]">
       <Switch>
         <Match when={recipes.error}>
           <p class="errors" role="alert">
@@ -243,9 +243,9 @@ export default function PlannerPage() {
 
         {/* Step 1: the recipes, their servings and their ingredients */}
         <Match when={!showList()}>
-          <h1 class="mb-2 text-3xl font-bold text-primary">Plan</h1>
+          <h1 class="text-3xl font-bold text-primary">Plan</h1>
           {/* All the actions, at hand at the top however long the plan */}
-          <div class="sticky top-0 z-30 -mx-4 mb-4 flex flex-wrap items-center gap-2 border-b-2 border-secondary-dark/40 bg-page px-4 py-3 recipe-text [--recipe-text-scale:1]">
+          <div class="sticky top-0 z-30 -mx-4 mb-4 flex flex-wrap items-center gap-2 border-b-2 border-secondary-dark/40 bg-page px-4 pt-2 pb-3 recipe-text [--recipe-text-scale:1]">
             <HomeLink />
             <WeekMenuLink />
             <button type="button" class="toolbar-button" onClick={emptyPlan}>
@@ -272,22 +272,31 @@ export default function PlannerPage() {
             </button>
           </div>
 
-          <ul class="space-y-4">
+          <ul class="grid items-start gap-4 @4xl:grid-cols-2 @7xl:grid-cols-3">
             <For each={planned()}>
               {({ recipe, servings }) => (
-                <li class="rounded-lg border-2 border-secondary-dark/40 bg-white p-4 shadow-sm">
-                  {/* The controls always top right (the title wraps instead);
-                      on phones, where there's no room, always below it */}
-                  <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                    <h2 class="min-w-0 text-xl font-bold break-words sm:flex-1">
+                <li class="relative rounded-lg border-2 border-secondary-dark/40 bg-white p-4 shadow-sm">
+                  {/* The title gets the whole width, the servings below it; removing
+                      is bottom right, away from them */}
+                  <div class="flex flex-col gap-2">
+                    <h2 class="min-w-0 text-xl font-bold break-words">
                       <a
                         href={`/recipes/${recipe.slug}`}
                         class="text-primary hover:underline"
                       >
                         {recipe.title}
                       </a>
+                      {/* A draft may still miss ingredients for the list */}
+                      <Show when={recipe.status?.toLowerCase() === "draft"}>
+                        <span
+                          class="ml-2 inline-block bk-accent rounded-full px-2.5 py-0.5 align-middle text-xs font-semibold"
+                          title="Receta sin revisar: puede que falten ingredientes"
+                        >
+                          Borrador
+                        </span>
+                      </Show>
                     </h2>
-                    <div class="flex shrink-0 items-center gap-3 recipe-text [--recipe-text-scale:1]">
+                    <div class="flex items-center gap-3 recipe-text [--recipe-text-scale:1]">
                       <div
                         class="toolbar-group"
                         role="group"
@@ -322,38 +331,53 @@ export default function PlannerPage() {
                           +
                         </button>
                       </div>
-                      <button
-                        type="button"
-                        class="toolbar-button px-2.5!"
-                        aria-label={`Quitar «${recipe.title}» del plan`}
-                        title="Quitar del plan"
-                        onClick={() => removeFromPlan(recipe.slug)}
-                      >
-                        {/* Material "delete" (outline) */}
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          viewBox="0 0 24 24"
-                          class="h-5 w-5"
-                          fill="currentColor"
-                          aria-hidden="true"
-                        >
-                          <path d="M16 9v10H8V9zm-1.5-6h-5l-1 1H5v2h14V4h-3.5zM18 7H6v12c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2z" />
-                        </svg>
-                      </button>
                     </div>
                   </div>
-                  <ul class="mt-3 space-y-1">
-                    <For each={recipeLines(recipe, servings)}>
-                      {(line) => (
-                        <li class={line.optional ? "text-gray-600" : ""}>
-                          {line.text}
-                          <Show when={line.optional}>
-                            <OptionalBadge />
-                          </Show>
-                        </li>
-                      )}
-                    </For>
-                  </ul>
+                  {/* Closed by default: the plan reads as a list of recipes */}
+                  <details class="group mt-2 pr-12">
+                    <summary class="inline-flex cursor-pointer list-none items-center gap-1 rounded-sm py-1 text-sm font-semibold text-primary/80 select-none hover:text-primary focus-visible:outline-2 focus-visible:outline-primary-accent [&::-webkit-details-marker]:hidden">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        class="h-5 w-5 transition-transform group-open:rotate-90"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                      </svg>
+                      Ingredientes ({recipeLines(recipe, servings).length})
+                    </summary>
+                    <ul class="mt-1 space-y-1 pl-6">
+                      <For each={recipeLines(recipe, servings)}>
+                        {(line) => (
+                          <li class={line.optional ? "text-gray-600" : ""}>
+                            {line.text}
+                            <Show when={line.optional}>
+                              <OptionalBadge />
+                            </Show>
+                          </li>
+                        )}
+                      </For>
+                    </ul>
+                  </details>
+                  <button
+                    type="button"
+                    class="absolute right-3 bottom-3 toolbar-button px-2.5! recipe-text [--recipe-text-scale:1]"
+                    aria-label={`Quitar «${recipe.title}» del plan`}
+                    title="Quitar del plan"
+                    onClick={() => removeFromPlan(recipe.slug)}
+                  >
+                    {/* Material "delete" (outline) */}
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      class="h-5 w-5"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M16 9v10H8V9zm-1.5-6h-5l-1 1H5v2h14V4h-3.5zM18 7H6v12c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2z" />
+                    </svg>
+                  </button>
                 </li>
               )}
             </For>
@@ -362,9 +386,9 @@ export default function PlannerPage() {
 
         {/* Step 2: the shopping list, grouped by ingredient */}
         <Match when={showList()}>
-          <div class="mb-2 flex flex-wrap items-center justify-between gap-3">
+          <div class="mb-3">
             <h1 class="text-3xl font-bold text-primary">Lista de la compra</h1>
-            <div class="flex flex-wrap items-center gap-2 recipe-text [--recipe-text-scale:1]">
+            <div class="mt-2 flex flex-wrap items-center gap-2 recipe-text [--recipe-text-scale:1]">
               <HomeLink />
               <TextSizeControl />
               <button
@@ -476,7 +500,7 @@ export default function PlannerPage() {
                 </a>
               </div>
             </div>
-            <ul class="divide-y divide-secondary-dark/40">
+            <ul class="gap-x-8 divide-y divide-secondary-dark/40 @4xl:columns-2 @7xl:columns-3">
               <For each={toBuyGroups()}>{renderItem}</For>
             </ul>
             <Show when={toBuyGroups().length === 0 && haveGroups().length}>
@@ -497,7 +521,7 @@ export default function PlannerPage() {
                   Desmarcar todo
                 </button>
               </div>
-              <ul class="divide-y divide-secondary-dark/30">
+              <ul class="gap-x-8 divide-y divide-secondary-dark/30 @4xl:columns-2 @7xl:columns-3">
                 <For each={haveGroups()}>{renderItem}</For>
               </ul>
             </Show>
