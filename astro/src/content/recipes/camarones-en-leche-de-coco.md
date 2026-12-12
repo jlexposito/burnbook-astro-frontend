@@ -1,13 +1,13 @@
 ---
-carbs_100g: 2.9
+carbs_100g: 16.5
 cooking_time: 20
 created: '2023-10-11T17:53:10.728168+02:00'
-fat_100g: 6.0
-fiber_100g: 0.5
+fat_100g: 8.7
+fiber_100g: 1.4
 id: 45
 image: /media/camarones_en_salsa_de_coco.png
 ingredients:
-- id: 3346
+- id: 5299
   ingredient:
     name: gambas
     prefix: ''
@@ -15,7 +15,7 @@ ingredients:
   quantity: '250'
   recipe: 45
   unit: gr
-- id: 3347
+- id: 5300
   ingredient:
     name: leche de coco
     prefix: ''
@@ -23,7 +23,7 @@ ingredients:
   quantity: '200'
   recipe: 45
   unit: ml
-- id: 3348
+- id: 5301
   ingredient:
     name: tomate
     prefix: ''
@@ -31,7 +31,7 @@ ingredients:
   quantity: '2'
   recipe: 45
   unit: unit
-- id: 3349
+- id: 5302
   ingredient:
     name: concentrado de tomate
     prefix: ''
@@ -39,7 +39,7 @@ ingredients:
   quantity: '1'
   recipe: 45
   unit: tablespoon
-- id: 3351
+- id: 5303
   ingredient:
     name: paprika
     prefix: ''
@@ -47,7 +47,7 @@ ingredients:
   quantity: '1'
   recipe: 45
   unit: tablespoon
-- id: 3354
+- id: 5304
   ingredient:
     name: cilantro
     prefix: ''
@@ -55,7 +55,7 @@ ingredients:
   quantity: '1'
   recipe: 45
   unit: unit
-- id: 3352
+- id: 5305
   ingredient:
     name: ajo
     prefix: en polvo
@@ -63,7 +63,7 @@ ingredients:
   quantity: '1'
   recipe: 45
   unit: tablespoon
-- id: 3353
+- id: 5306
   ingredient:
     name: pimienta
     prefix: negra
@@ -71,7 +71,7 @@ ingredients:
   quantity: '1'
   recipe: 45
   unit: tablespoon
-- id: 3350
+- id: 5307
   ingredient:
     name: ajo
     prefix: dientes de
@@ -79,8 +79,16 @@ ingredients:
   quantity: '1'
   recipe: 45
   unit: unit
-kcal_100g: 102.0
-protein_100g: 8.8
+- id: 5308
+  ingredient:
+    name: espagueti
+    prefix: ''
+  optional: false
+  quantity: '170'
+  recipe: 45
+  unit: gr
+kcal_100g: 174.4
+protein_100g: 7.3
 references:
 - https://www.instagram.com/reel/Cuh6mvwOOLw/
 servings: 2
@@ -90,7 +98,7 @@ tags:
 - cena
 - comida
 title: Camarones en Leche de Coco
-updated: '2026-02-27T09:23:02.641746+01:00'
+updated: '2026-12-12T15:08:40.826669+01:00'
 ---
 1. Cortar en cubos pequeños un ajo, dos tomates y la cebolla mientras tenemos una olla con agua al fuego para que empiece a hervir.
 2. Añadir la pasta en la olla cuando empieza a hervir y freír vuelta y vuelta durante unos cuatro minutos los camarones en una sartén con ajo en polvo, paprika, y sal y pimienta al gusto. **Nota**: cocer la pasta uno o dos minutos menos de lo recomendado por el fabricante.
