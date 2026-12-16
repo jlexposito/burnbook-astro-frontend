@@ -8,6 +8,7 @@ import {
   groupIngredients,
   measureLabel,
   planRecipes,
+  roundToBuy,
   recipeLines,
   shoppingListText,
   telegramListUrl,
@@ -97,7 +98,7 @@ describe("planRecipes", () => {
 describe("recipeLines", () => {
   it("scales the quantities and marks the optional lines", () => {
     expect(recipeLines(tomKha, 4)).toEqual([
-      { text: "2 cucharadita(s) de sal", optional: false },
+      { text: "2 cucharaditas de sal", optional: false },
       { text: "800 ml leche de coco", optional: false },
       { text: "8 diente de ajo", optional: false },
       { text: "un puñado cilantro", optional: true },
@@ -127,7 +128,7 @@ describe("groupIngredients", () => {
   });
 
   it("adds up quantities with the same unit, in fractions when written so", () => {
-    expect(group("sal").total).toEqual(["2 1/2 cucharadita(s)"]);
+    expect(group("sal").total).toEqual(["2 1/2 cucharaditas"]);
   });
 
   it("adds kilos and litres to grams and millilitres, shown big from 1000", () => {
@@ -162,6 +163,50 @@ describe("groupIngredients", () => {
   it("keeps text quantities and 'al gusto' as they are", () => {
     expect(group("cilantro").total).toEqual(["al gusto"]);
     expect(group("cilantro").optionalTotal).toEqual(["un puñado"]);
+  });
+
+  it("puts the measure before a text quantity, without a unit", () => {
+    const [lima] = groupIngredients([
+      {
+        recipe: {
+          ...curry,
+          ingredients: [
+            line("lima", "al gusto", "unit", { prefix: "gajos de" }),
+            line("lima", "Al gusto", "unit", { prefix: "gajos de" }),
+          ],
+        },
+        servings: 4,
+      },
+    ]);
+    expect(lima.total).toEqual(["gajos al gusto"]);
+    const [agua] = groupIngredients([
+      {
+        recipe: {
+          ...curry,
+          ingredients: [line("agua", "cantidad necesaria", "ml")],
+        },
+        servings: 4,
+      },
+    ]);
+    expect(agua.total).toEqual(["cantidad necesaria"]);
+  });
+
+  it("rounds grams and millilitres up to an amount to buy", () => {
+    expect(roundToBuy(7.5)).toBe(7.5);
+    expect(roundToBuy(30)).toBe(30);
+    expect(roundToBuy(123)).toBe(125);
+    expect(roundToBuy(250)).toBe(250);
+    expect(roundToBuy(333)).toBe(340);
+    expect(roundToBuy(1000)).toBe(1000);
+    expect(roundToBuy(1640)).toBe(1700);
+    expect(roundToBuy(2930)).toBe(3000);
+    const [pina] = groupIngredients([
+      {
+        recipe: { ...curry, ingredients: [line("piña", "1.465", "kg")] },
+        servings: 8,
+      },
+    ]);
+    expect(pina.total).toEqual(["3 kg"]);
   });
 
   it("totals the optional lines apart, and says which recipe they are for", () => {
@@ -199,19 +244,17 @@ describe("groupIngredients", () => {
     // 1 cucharada + 3 cucharaditas = 2 cucharadas
     expect(
       spoons(line("sal", "1", "tablespoon"), line("sal", "3", "teaspoon")),
-    ).toEqual(["2 cucharada(s)"]);
+    ).toEqual(["2 cucharadas"]);
     // 1/4 taza + 4 cucharadas = 1/2 taza
     expect(
       spoons(line("azúcar", "1/4", "cup"), line("azúcar", "4", "tablespoon")),
-    ).toEqual(["1/2 taza(s)"]);
+    ).toEqual(["1/2 taza"]);
     // 1 cucharada + 1 cucharadita: not whole quarters of a cucharada
     expect(
       spoons(line("sal", "1", "tablespoon"), line("sal", "1", "teaspoon")),
-    ).toEqual(["4 cucharadita(s)"]);
+    ).toEqual(["4 cucharaditas"]);
     // One unit only: shown in it, as before
-    expect(spoons(line("sal", "1/2", "teaspoon"))).toEqual([
-      "1/2 cucharadita(s)",
-    ]);
+    expect(spoons(line("sal", "1/2", "teaspoon"))).toEqual(["1/2 cucharadita"]);
   });
 
   it("adds ranges as ranges", () => {
@@ -256,7 +299,7 @@ describe("groupIngredients", () => {
         "- cilantro: al gusto, opcional: un puñado",
         "- leche de coco: 1.8 l",
         "- limón: opcional: 1",
-        "- sal: 2 1/2 cucharadita(s)",
+        "- sal: 2 1/2 cucharaditas",
       ].join("\n"),
     );
   });

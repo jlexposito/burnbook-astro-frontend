@@ -10,6 +10,7 @@ import {
   parseQuantity,
   scaleIngredientQuantity,
   splitPrefix,
+  unitLabel,
   type NumberStyle,
 } from "@utils/ingredients";
 import { normalizeSearchText } from "@utils/recipeSearch";
@@ -110,19 +111,23 @@ export function recipeLines(
 
 // ---- Shopping list: ingredients grouped by name ----
 
-const UNIT_LABELS: Record<string, string> = {
-  cup: "taza(s)",
-  tablespoon: "cucharada(s)",
-  teaspoon: "cucharadita(s)",
-  unit: "",
-};
-
 // Units added up in the smaller one (and shown in the bigger one from 1000)
 const UNIT_SCALE: Record<string, [base: string, factor: number]> = {
   kg: ["gr", 1000],
   l: ["ml", 1000],
 };
 const BIG_UNIT: Record<string, string> = { gr: "kg", ml: "l" };
+
+/**
+ * A total in grams or millilitres rounded up to an amount to buy: as it is
+ * below 20 (a sachet of yeast), then to 5 below 250, to 10 below 1000 and to
+ * 100 from there (2930 gr → 3 kg, 1640 gr → 1.7 kg).
+ */
+export function roundToBuy(value: number): number {
+  if (value < 20) return value;
+  const step = value < 250 ? 5 : value < 1000 ? 10 : 100;
+  return Math.ceil(value / step - 1e-9) * step;
+}
 
 // Spoons and cups are added up together, in teaspoons (1 cucharada = 3
 // cucharaditas, 1 taza = 16 cucharadas), and shown in one of the units used
@@ -170,7 +175,7 @@ export type PlanGroup = {
   key: string;
   /** The name as written in the recipes (the most common spelling) */
   name: string;
-  /** What to buy for the required lines, e.g. ["300 gr", "2 cucharada(s)"] */
+  /** What to buy for the required lines, e.g. ["300 gr", "2 cucharadas"] */
   total: string[];
   /** What the optional lines add, shown apart */
   optionalTotal: string[];
@@ -191,6 +196,7 @@ function formatAmount(amount: Amount): string {
     if (!amount.decimals) style = "slash";
   }
   const big = BIG_UNIT[unit];
+  if (big) [min, max] = [roundToBuy(min), roundToBuy(max)];
   if (big && min >= 1000) {
     [min, max, unit] = [min / 1000, max / 1000, big];
     style = "decimal";
@@ -199,8 +205,9 @@ function formatAmount(amount: Amount): string {
     min === max
       ? formatNumber(min, style)
       : `${formatNumber(min, style)}-${formatNumber(max, style)}`;
-  const label = UNIT_LABELS[unit] ?? unit;
-  return [quantity, label, amount.prefix].filter(Boolean).join(" ");
+  return [quantity, unitLabel(unit, quantity), amount.prefix]
+    .filter(Boolean)
+    .join(" ");
 }
 
 /**
@@ -235,10 +242,14 @@ function totals(
       continue;
     }
     const parsed = parseQuantity(ingredient.quantity || "1");
+    // A text quantity ("al gusto", "un puñado"): the measure first and no
+    // unit, which a text amount doesn't need ("gajos al gusto", not "al
+    // gusto gajos"; "cantidad necesaria", not "cantidad necesaria ml")
     if (!parsed) {
-      const label = UNIT_LABELS[unit] ?? unit;
       texts.push(
-        [ingredient.quantity, label, prefix].filter(Boolean).join(" "),
+        [prefix, ingredient.quantity?.trim().toLowerCase()]
+          .filter(Boolean)
+          .join(" "),
       );
       continue;
     }

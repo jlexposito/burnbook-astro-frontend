@@ -20,14 +20,25 @@ describe("getIngredientText", () => {
         unit: "tablespoon",
         ingredient: ingredient("Aceite de oliva"),
       }),
-    ).toBe("2 cucharada(s) de aceite de oliva");
+    ).toBe("2 cucharadas de aceite de oliva");
     expect(
       getIngredientText({
         quantity: "1/2",
         unit: "cup",
         ingredient: ingredient("harina"),
       }),
-    ).toBe("1/2 taza(s) de harina");
+    ).toBe("1/2 taza de harina");
+  });
+
+  it("writes spoons and cups in the singular for one or less", () => {
+    const spoon = (quantity: string, unit = "tablespoon") =>
+      getIngredientText({ quantity, unit, ingredient: ingredient("sal") });
+    expect(spoon("1")).toBe("1 cucharada de sal");
+    expect(spoon("1 1/2")).toBe("1 1/2 cucharadas de sal");
+    expect(spoon("1-2", "teaspoon")).toBe("1-2 cucharaditas de sal");
+    expect(spoon("0.25", "cup")).toBe("0.25 taza de sal");
+    // A text quantity can't say how many
+    expect(spoon("unas", "cup")).toBe("unas taza(s) de sal");
   });
 
   it("keeps units it doesn't know", () => {
@@ -166,7 +177,7 @@ describe("plurals", () => {
     expect(text("2", "ajo", "dientes de")).toBe("2 dientes de ajo");
     // Other units count the unit, not the ingredient
     expect(text("2", "cebolla", "", "tablespoon")).toBe(
-      "2 cucharada(s) de cebolla",
+      "2 cucharadas de cebolla",
     );
   });
 });

@@ -1,14 +1,30 @@
 import type { RecipeIngredient } from "@utils/interfaces";
 
-const UNIT_TRANSLATIONS: Record<string, string> = {
-  cup: "taza(s) de",
-  tablespoon: "cucharada(s) de",
-  teaspoon: "cucharadita(s) de",
-  unit: "",
+// Units written as words, [one, more than one]
+const UNIT_WORDS: Record<string, [string, string]> = {
+  cup: ["taza", "tazas"],
+  tablespoon: ["cucharada", "cucharadas"],
+  teaspoon: ["cucharadita", "cucharaditas"],
 };
 
-function translateUnit(unit: string): string {
-  return UNIT_TRANSLATIONS[unit] ?? unit;
+/**
+ * A unit as shown after a quantity: "taza" for one or less ("1/2 taza"),
+ * "tazas" for more ("1 1/2 tazas", "2-3 tazas"), "taza(s)" when the quantity
+ * is text ("unas"). Counted items ("unit") have none; "gr", "ml"… stay as they are.
+ */
+export function unitLabel(unit: string, quantity: string): string {
+  if (unit === "unit") return "";
+  const words = UNIT_WORDS[unit];
+  if (!words) return unit;
+  const parsed = parseQuantity(quantity);
+  if (!parsed) return `${words[0]}(s)`;
+  return parsed.max > 1 ? words[1] : words[0];
+}
+
+/** The unit before the name: "2 cucharadas de aceite" */
+function translateUnit(unit: string, quantity: string): string {
+  const label = unitLabel(unit, quantity);
+  return UNIT_WORDS[unit] ? `${label} de` : label;
 }
 
 // The words a measure ends with: "diente de", "zumo de medio", "parte blanca de la"
@@ -123,8 +139,8 @@ function isOne(quantity: string): boolean {
 }
 
 /**
- * Human-readable line for an ingredient, e.g. "2 cucharada(s) de aceite de oliva",
- * or "(opcional) 2 cucharada(s) de aceite de oliva" for an optional one.
+ * Human-readable line for an ingredient, e.g. "2 cucharadas de aceite de oliva",
+ * or "(opcional) 2 cucharadas de aceite de oliva" for an optional one.
  */
 export function getIngredientText(recipeIngredient: RecipeIngredient): string {
   const text = ingredientText(recipeIngredient);
@@ -140,7 +156,9 @@ function ingredientText(recipeIngredient: RecipeIngredient): string {
   );
   if (unit === "al_gusto") return `${name} al gusto`;
   if (unit === "unit" && isOne(quantity)) return name;
-  return [quantity, translateUnit(unit), name].filter(Boolean).join(" ");
+  return [quantity, translateUnit(unit, quantity), name]
+    .filter(Boolean)
+    .join(" ");
 }
 
 // ---- Scaling quantities (servings) ----
