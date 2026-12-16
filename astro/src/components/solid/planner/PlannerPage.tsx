@@ -36,6 +36,7 @@ import { showToast } from "@utils/toasts";
 import HomeLink from "@solidcomponents/HomeLink";
 import WeekMenuLink from "@solidcomponents/WeekMenuLink";
 import TextSizeControl from "@solidcomponents/TextSizeControl";
+import PlannerSkeleton from "@solidcomponents/planner/PlannerSkeleton";
 
 export const PLANNER_DATA_PATH = "/planner-data.json";
 // The confirmed shopping list is at /plan#lista (back and reload keep it)
@@ -60,7 +61,11 @@ export default function PlannerPage() {
   const plan = useStore($plan);
   const checked = useStore($planChecked);
   const [recipes] = createResource(fetchRecipes);
-  const [showList, setShowList] = createSignal(false);
+  // client:only, so the address can be read from the start (the loading
+  // placeholder then shows the right step)
+  const [showList, setShowList] = createSignal(
+    window.location.hash === LIST_HASH,
+  );
   const [copyState, setCopyState] = createSignal<"" | "copied" | "failed">("");
 
   onMount(() => {
@@ -227,7 +232,7 @@ export default function PlannerPage() {
           </p>
         </Match>
         <Match when={recipes.loading}>
-          <p class="text-primary">Cargando el plan…</p>
+          <PlannerSkeleton step={showList() ? "list" : "plan"} />
         </Match>
         <Match when={planned().length === 0}>
           <h1 class="mb-4 text-3xl font-bold text-primary">Plan</h1>

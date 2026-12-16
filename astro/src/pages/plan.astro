@@ -3,6 +3,7 @@ import Layout from "@layouts/BaseLayout.astro";
 import PlannerPage, {
   PLANNER_DATA_PATH,
 } from "@solidcomponents/planner/PlannerPage";
+import PlannerSkeleton from "@solidcomponents/planner/PlannerSkeleton";
 ---
 
 <Layout
@@ -18,5 +19,13 @@ import PlannerPage, {
     as="fetch"
     crossorigin="anonymous"
   />
-  <PlannerPage client:only="solid-js" />
+  <PlannerPage client:only="solid-js">
+    {/* In the HTML until the script has loaded: the page's layout, not a blank screen */}
+    <div
+      slot="fallback"
+      class="@container mx-auto px-4 py-6 recipe-text xl:w-[75%]"
+    >
+      <PlannerSkeleton />
+    </div>
+  </PlannerPage>
 </Layout>
