@@ -1,8 +1,29 @@
 import { test as base, expect } from "@playwright/test";
 
+// A transparent 1×1 GIF
+const PIXEL = Buffer.from(
+  "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  "base64",
+);
+
 // Every test fails on an uncaught exception or a CSP violation (an inline
 // script or style without its hash, an origin missing from the policy…).
-export const test = base.extend<{ pageProblems: string[] }>({
+export const test = base.extend<{
+  pageProblems: string[];
+  localImages: void;
+}>({
+  // Recipe photos come from the image CDN: answered here with a tiny image,
+  // so no page waits on the network for its load event (slow on a busy
+  // machine, and an outside service the tests shouldn't depend on)
+  localImages: [
+    async ({ page }, use) => {
+      await page.route("https://burnbookcdn.fauno.nl/**", (route) =>
+        route.fulfill({ contentType: "image/gif", body: PIXEL }),
+      );
+      await use();
+    },
+    { auto: true },
+  ],
   pageProblems: [
     async ({ page }, use) => {
       const problems: string[] = [];
@@ -28,9 +49,22 @@ export const test = base.extend<{ pageProblems: string[] }>({
 
 export { expect };
 
+/**
+ * Opens a page and waits until its client:load islands have hydrated (Astro
+ * removes their `ssr` attribute then): before that, a click or typing on the
+ * server-rendered HTML does nothing, which a busy machine makes likely.
+ */
+export async function visit(
+  page: import("@playwright/test").Page,
+  path: string,
+) {
+  await page.goto(path);
+  await expect(page.locator('astro-island[client="load"][ssr]')).toHaveCount(0);
+}
+
 /** The slug of the first recipe on the home page. */
 export async function firstRecipe(page: import("@playwright/test").Page) {
-  await page.goto("/");
+  await visit(page, "/");
   const href = await page
     .locator('a[href^="/recipes/"]')
     .first()
@@ -40,7 +74,7 @@ export async function firstRecipe(page: import("@playwright/test").Page) {
 
 /** Stores a login that hasn't expired (the pages only check the expiry). */
 export async function fakeLogin(page: import("@playwright/test").Page) {
-  await page.goto("/");
+  await visit(page, "/");
   const payload = Buffer.from(
     JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 3600 }),
   ).toString("base64url");

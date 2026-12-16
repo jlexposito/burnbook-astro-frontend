@@ -1,7 +1,14 @@
-import { expect, fakeLogin, firstRecipe, simulateApi, test } from "./fixtures";
+import {
+  expect,
+  fakeLogin,
+  firstRecipe,
+  simulateApi,
+  test,
+  visit,
+} from "./fixtures";
 
 test("home page lists recipes and searches them", async ({ page }) => {
-  await page.goto("/");
+  await visit(page, "/");
   const cards = page.locator('a[href^="/recipes/"]');
   await expect(cards.first()).toBeVisible();
   const before = await cards.count();
@@ -14,7 +21,7 @@ test("home page lists recipes and searches them", async ({ page }) => {
 test("week menu: generate it, pin a meal and add it to the plan", async ({
   page,
 }) => {
-  await page.goto("/semana");
+  await visit(page, "/semana");
   await page.getByRole("button", { name: "Generar menú" }).click();
   const meals = page.locator('ol a[href^="/recipes/"]');
   await expect(meals).toHaveCount(14);
@@ -36,7 +43,7 @@ test("week menu: generate it, pin a meal and add it to the plan", async ({
 });
 
 test("week menu: dragging a meal onto another swaps them", async ({ page }) => {
-  await page.goto("/semana");
+  await visit(page, "/semana");
   await page.getByRole("button", { name: "Generar menú" }).click();
   const title = (slot: number) =>
     page.locator(`[data-slot="${slot}"] a`).first().getAttribute("href");
@@ -66,7 +73,7 @@ test("week menu: dragging a meal onto another swaps them", async ({ page }) => {
 
 test("recipe page: servings scaler and toolbar", async ({ page }) => {
   const slug = await firstRecipe(page);
-  await page.goto(`/recipes/${slug}/`);
+  await visit(page, `/recipes/${slug}/`);
   await expect(page.locator("h1")).toBeVisible();
   for (const name of ["Inicio", "Editar", "Al plan", "Imprimir"])
     await expect(page.getByText(name, { exact: true })).toBeVisible();
@@ -79,7 +86,7 @@ test("recipe page: servings scaler and toolbar", async ({ page }) => {
 });
 
 test("planner: from the home page to the shopping list", async ({ page }) => {
-  await page.goto("/");
+  await visit(page, "/");
   await page.getByRole("button", { name: "Planificar" }).click();
   const card = page.locator('a[href^="/recipes/"]').first();
   const title = (await card.locator("h2, h3").first().textContent())!.trim();
@@ -119,7 +126,7 @@ test("recipe page: Al plan adds it with the servings shown", async ({
   page,
 }) => {
   const slug = await firstRecipe(page);
-  await page.goto(`/recipes/${slug}/`);
+  await visit(page, `/recipes/${slug}/`);
   const button = page.locator("[data-plan-button]");
   await page.getByRole("button", { name: "Más raciones" }).click();
   const servings = Number(
@@ -172,7 +179,7 @@ test("editing saves the recipe as multipart (with a simulated API)", async ({
     });
   });
 
-  await page.goto(`/recipes/${slug}/edit/`);
+  await visit(page, `/recipes/${slug}/edit/`);
   const title = page.locator('input[name="title"]');
   await expect(title).not.toHaveValue("");
   await title.fill(`${await title.inputValue()} editado`);
@@ -216,7 +223,7 @@ test("pasted ingredients fill the rows (with a simulated API)", async ({
       : undefined,
   );
 
-  await page.goto("/recipes/new/");
+  await visit(page, "/recipes/new/");
   await page.getByRole("button", { name: "Añadir a mano" }).click();
   await page.getByText("Pegar ingredientes").click();
   await page
@@ -280,7 +287,7 @@ test.describe("new recipe from a link (with a simulated API)", () => {
         };
     });
 
-    await page.goto("/recipes/new/");
+    await visit(page, "/recipes/new/");
     await page.getByLabel("Enlace de la receta").fill(LINK);
     await page.getByRole("button", { name: "Importar" }).click();
     await expect(page.getByText("Importando la receta…")).toBeVisible();
@@ -320,7 +327,7 @@ test.describe("new recipe from a link (with a simulated API)", () => {
         return { body: { status: "saved", title: "Crema de calabaza" } };
     });
 
-    await page.goto("/recipes/new/");
+    await visit(page, "/recipes/new/");
     await page.getByLabel("Enlace de la receta").fill(LINK);
     await page.getByLabel("Guardar sin revisar").check();
     await page.getByRole("button", { name: "Importar" }).click();
@@ -339,7 +346,7 @@ test.describe("new recipe from a link (with a simulated API)", () => {
         return { body: { status: "failed", reason: "extract" } };
     });
 
-    await page.goto("/recipes/new/");
+    await visit(page, "/recipes/new/");
     await page.getByLabel("Enlace de la receta").fill(LINK);
     await page.getByRole("button", { name: "Importar" }).click();
     await expect(
@@ -356,7 +363,7 @@ test.describe("new recipe from a link (with a simulated API)", () => {
         : undefined,
     );
 
-    await page.goto("/recipes/new/");
+    await visit(page, "/recipes/new/");
     await page.getByLabel("Enlace de la receta").fill(LINK);
     await page.getByRole("button", { name: "Importar" }).click();
     await expect(
@@ -369,7 +376,7 @@ test.describe("new recipe from a link (with a simulated API)", () => {
 });
 
 test("editing asks for a login and comes back", async ({ page }) => {
-  await page.goto("/recipes/new/");
+  await visit(page, "/recipes/new/");
   await expect(page).toHaveURL(/\/login\/?\?next=%2Frecipes%2Fnew/);
   // Never logged in: no "session expired" toast
   await expect(page.getByText("Tu sesión ha caducado")).toHaveCount(0);
@@ -391,7 +398,7 @@ test("editing asks for a login and comes back", async ({ page }) => {
 });
 
 test("an expired login says so on the login page", async ({ page }) => {
-  await page.goto("/");
+  await visit(page, "/");
   // A login whose tokens expired and can't be renewed
   const payload = Buffer.from(JSON.stringify({ exp: 1 })).toString("base64url");
   const token = `eyJhbGciOiJIUzI1NiJ9.${payload}.sig`;
@@ -402,7 +409,7 @@ test("an expired login says so on the login page", async ({ page }) => {
   await simulateApi(page, ({ path }) =>
     path === "/token/refresh/" ? { status: 401, body: {} } : undefined,
   );
-  await page.goto("/recipes/new/");
+  await visit(page, "/recipes/new/");
   await expect(page).toHaveURL(/\/login\/?\?next=/);
   await expect(page.getByText("Tu sesión ha caducado.")).toBeVisible();
 });
@@ -415,16 +422,16 @@ test.describe("offline", () => {
     context,
   }) => {
     const slug = await firstRecipe(page);
-    await page.goto(`/recipes/${slug}/`);
+    await visit(page, `/recipes/${slug}/`);
     await page.evaluate(() => navigator.serviceWorker.ready);
     // Once the worker controls the page, this visit is cached
     await page.reload();
     const title = await page.locator("h1").textContent();
 
     await context.setOffline(true);
-    await page.goto(`/recipes/${slug}/`);
+    await visit(page, `/recipes/${slug}/`);
     await expect(page.locator("h1")).toHaveText(title!);
-    await page.goto("/plan/");
+    await visit(page, "/plan/");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   });
 });
