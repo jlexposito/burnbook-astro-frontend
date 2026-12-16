@@ -1,3 +1,8 @@
 allowBuilds:
   esbuild: true
   sharp: true
+# svgo 4.1 (via astro, astro-compress and astro-icon) still asks for css-what
+# ^7, which has 3 advisories fixed only in 8.1.0. Forced here: the build is
+# byte-for-byte the same. Remove once svgo depends on css-what 8.
+overrides:
+  css-what: ^8.1.0
