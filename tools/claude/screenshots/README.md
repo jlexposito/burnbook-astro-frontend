@@ -11,13 +11,14 @@ static build, `astro/` instead of `frontend/`, no themes. Every part was run her
 
 - `snap.sh <name> [outRoot]`: production-builds the current `astro/` code (same `node:22-alpine`
   image, pnpm store and corepack volumes as `dev.sh`), serves it like Cloudflare Pages on
-  `127.0.0.1:8297` and takes full-page screenshots of 8 pages × 2 viewports (16 PNGs) into
+  `127.0.0.1:8297` and takes full-page screenshots of 9 pages × 2 viewports (18 PNGs) into
   `<outRoot>/shots-<name>`. It also **lists every console message, uncaught error and CSP
   violation** per page, or says there were none.
   - Pages: `home`, `recipe` (`/recipes/tom-kha/`), `edit` (its edit page), `new`, `login`, `notfound`,
     and the planner: `plan` (`/plan/`) and `list` (`/plan/#lista`, the shopping list). Before
     those two it fills a sample plan in `localStorage` (the first 4 recipes in
     `/planner-data.json` with 5 or more ingredients, 2 ingredients ticked), so they aren't empty.
+    And `week` (`/semana/`, the week menu, before a menu is generated).
     `SNAP_RECIPE=<slug>` picks another recipe if that one is ever renamed.
   - Viewports: desktop 1280×900 and mobile 390×844.
   - `ONLY=<page>` limits it to one page. The CSP in `public/_headers` is enforced, so

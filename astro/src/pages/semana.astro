@@ -2,6 +2,7 @@
 import Layout from "@layouts/BaseLayout.astro";
 import { PLANNER_DATA_PATH } from "@solidcomponents/planner/PlannerPage";
 import WeekMenuPage from "@solidcomponents/planner/WeekMenuPage";
+import WeekMenuSkeleton from "@solidcomponents/planner/WeekMenuSkeleton";
 ---
 
 <Layout
@@ -17,5 +18,10 @@ import WeekMenuPage from "@solidcomponents/planner/WeekMenuPage";
     as="fetch"
     crossorigin="anonymous"
   />
-  <WeekMenuPage client:only="solid-js" />
+  <WeekMenuPage client:only="solid-js">
+    {/* In the HTML until the script has loaded: the page's layout, not a blank screen */}
+    <div slot="fallback" class="mx-auto px-4 py-6 pb-32 recipe-text xl:w-[75%]">
+      <WeekMenuSkeleton />
+    </div>
+  </WeekMenuPage>
 </Layout>

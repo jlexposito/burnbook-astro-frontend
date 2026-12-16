@@ -14,6 +14,7 @@ import {
 import HomeLink from "@solidcomponents/HomeLink";
 import TextSizeControl from "@solidcomponents/TextSizeControl";
 import { fetchRecipes } from "@solidcomponents/planner/PlannerPage";
+import WeekMenuSkeleton from "@solidcomponents/planner/WeekMenuSkeleton";
 import { $plan, setPlan } from "@stores/plannerStore";
 import { $weekMenu, updateWeekMenu } from "@stores/weekMenuStore";
 import { clampServings, MAX_SERVINGS, MIN_SERVINGS } from "@utils/planner";
@@ -268,7 +269,7 @@ export default function WeekMenuPage() {
           </p>
         </Match>
         <Match when={recipes.loading}>
-          <p class="text-primary">Cargando las recetas…</p>
+          <WeekMenuSkeleton />
         </Match>
         <Match when={recipes()}>
           <h1 class="mb-2 text-3xl font-bold text-primary">Menú semanal</h1>

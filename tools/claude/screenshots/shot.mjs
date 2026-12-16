@@ -19,6 +19,7 @@ const pagesAll = {
   // The planner (client:only, the plan is in localStorage): filled first, see seed
   plan: "/plan/",
   list: "/plan/#lista",
+  week: "/semana/",
 };
 const pages = ONLY ? { [ONLY]: pagesAll[ONLY] } : pagesAll;
 // Pages whose content comes from the live API (slow: often 5-10 s per request):
