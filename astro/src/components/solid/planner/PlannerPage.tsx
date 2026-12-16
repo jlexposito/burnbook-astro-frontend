@@ -147,7 +147,7 @@ export default function PlannerPage() {
     const [open, setOpen] = createSignal(false);
     return (
       <li
-        class="break-inside-avoid px-4 py-3"
+        class="break-inside-avoid px-4 py-3 transition-colors hover:bg-secondary-soft/40"
         classList={{ "motion-safe:animate-list-in": moved() === group.key }}
       >
         <div class="flex items-start gap-2">
@@ -500,7 +500,9 @@ export default function PlannerPage() {
                 </a>
               </div>
             </div>
-            <ul class="gap-x-8 divide-y divide-secondary-dark/40 @4xl:columns-2 @7xl:columns-3">
+            {/* Both lists read down each column, a dotted rule between them; every
+                item has a bottom border, so the last of each column has one too */}
+            <ul class="gap-x-8 @4xl:columns-2 @4xl:[column-rule:2px_dotted_color-mix(in_oklab,var(--color-secondary-dark)_60%,transparent)] [&>li]:border-b [&>li]:border-secondary-dark/40">
               <For each={toBuyGroups()}>{renderItem}</For>
             </ul>
             <Show when={toBuyGroups().length === 0 && haveGroups().length}>
@@ -515,13 +517,13 @@ export default function PlannerPage() {
                 </h3>
                 <button
                   type="button"
-                  class="cursor-pointer rounded-sm border-0! p-1! text-sm text-gray-600 underline hover:text-primary"
+                  class="cursor-pointer rounded-sm border-0! bg-transparent p-1! text-sm font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-primary-accent"
                   onClick={uncheckAllPlanItems}
                 >
                   Desmarcar todo
                 </button>
               </div>
-              <ul class="gap-x-8 divide-y divide-secondary-dark/30 @4xl:columns-2 @7xl:columns-3">
+              <ul class="gap-x-8 @4xl:columns-2 @4xl:[column-rule:2px_dotted_color-mix(in_oklab,var(--color-secondary-dark)_60%,transparent)] [&>li]:border-b [&>li]:border-secondary-dark/30">
                 <For each={haveGroups()}>{renderItem}</For>
               </ul>
             </Show>
