@@ -11,10 +11,13 @@ static build, `astro/` instead of `frontend/`, no themes. Every part was run her
 
 - `snap.sh <name> [outRoot]`: production-builds the current `astro/` code (same `node:22-alpine`
   image, pnpm store and corepack volumes as `dev.sh`), serves it like Cloudflare Pages on
-  `127.0.0.1:8297` and takes full-page screenshots of 6 pages × 2 viewports (12 PNGs) into
+  `127.0.0.1:8297` and takes full-page screenshots of 8 pages × 2 viewports (16 PNGs) into
   `<outRoot>/shots-<name>`. It also **lists every console message, uncaught error and CSP
   violation** per page, or says there were none.
-  - Pages: `home`, `recipe` (`/recipes/tom-kha/`), `edit` (its edit page), `new`, `login`, `notfound`.
+  - Pages: `home`, `recipe` (`/recipes/tom-kha/`), `edit` (its edit page), `new`, `login`, `notfound`,
+    and the planner: `plan` (`/plan/`) and `list` (`/plan/#lista`, the shopping list). Before
+    those two it fills a sample plan in `localStorage` (the first 4 recipes in
+    `/planner-data.json` with 5 or more ingredients, 2 ingredients ticked), so they aren't empty.
     `SNAP_RECIPE=<slug>` picks another recipe if that one is ever renamed.
   - Viewports: desktop 1280×900 and mobile 390×844.
   - `ONLY=<page>` limits it to one page. The CSP in `public/_headers` is enforced, so
@@ -121,4 +124,7 @@ A stuck step ends the run with a message saying what was stuck, instead of hangi
   - `Page.captureScreenshot` with a `clip`: `x`/`y` count from the top of the page, not the window.
   - **To see a moment of an animation**, pause it and set its time:
     `document.getAnimations().forEach(a => { a.pause(); a.currentTime = 300 })`, then `frame()`.
-- Animations are frozen and lazy images forced to eager before each shot.
+- Animations are frozen and lazy images forced to eager before each shot. The freeze is a
+  constructed stylesheet (`adoptedStyleSheets`): until December 2026 it was a `<style>` added
+  at runtime, which the site's CSP blocks, so nothing was frozen and every page reported a
+  CSP violation that came from the tool.

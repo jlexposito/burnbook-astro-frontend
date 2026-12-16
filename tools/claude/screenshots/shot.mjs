@@ -16,6 +16,9 @@ const pagesAll = {
   new: "/recipes/new/",
   login: "/login/",
   notfound: "/no-existe/",
+  // The planner (client:only, the plan is in localStorage): filled first, see seed
+  plan: "/plan/",
+  list: "/plan/#lista",
 };
 const pages = ONLY ? { [ONLY]: pagesAll[ONLY] } : pagesAll;
 // Pages whose content comes from the live API (slow: often 5-10 s per request):
@@ -25,6 +28,20 @@ const readyWhen = {
   edit: `!document.body.innerText.includes("Cargando opciones")`,
   new: `!document.body.innerText.includes("Cargando opciones")`,
 };
+// Before these pages: a plan of the first 4 recipes with 5 or more ingredients
+// (from /planner-data.json, so no slug is hard-coded), 4 servings each, and the
+// first 2 ingredients of the first one ticked ("Ya lo tienes"). Set on "/",
+// so the page itself is then a full load (not a jump to #lista).
+const SEED = `(async () => {
+  const recipes = await (await fetch("/planner-data.json")).json();
+  const picked = recipes.filter((r) => r.ingredients.length >= 5).slice(0, 4);
+  const key = (name) => name.trim().toLowerCase().normalize("NFD").replace(/\\p{Diacritic}/gu, "");
+  localStorage.setItem("plan", JSON.stringify(Object.fromEntries(picked.map((r) => [r.slug, 4]))));
+  const ticked = picked[0].ingredients.slice(0, 2).map((i) => key(i.ingredient?.name ?? ""));
+  localStorage.setItem("planChecked", JSON.stringify(ticked));
+  return picked.length;
+})()`;
+const seeded = { plan: SEED, list: SEED };
 const viewports = { desktop: [1280, 900, false], mobile: [390, 844, true] };
 // Time limits (cdp.mjs): about 15 s per screenshot for the whole run, unless CDP_DEADLINE says otherwise
 const shots = Object.keys(pages).length * Object.keys(viewports).length;
@@ -45,12 +62,17 @@ await send("Runtime.enable");
 await send("Log.enable");
 
 const go = (url) => load(url, { settleMs: 800 });
-const FREEZE = `const s=document.createElement('style');s.textContent='*,*::before,*::after{animation-play-state:paused!important;animation-delay:0s!important;transition:none!important;caret-color:transparent!important}';document.head.appendChild(s);document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager');`;
+// A constructed stylesheet: the site's CSP blocks a <style> added at runtime
+const FREEZE = `const s=new CSSStyleSheet();s.replaceSync('*,*::before,*::after{animation-play-state:paused!important;animation-delay:0s!important;transition:none!important;caret-color:transparent!important}');document.adoptedStyleSheets=[...document.adoptedStyleSheets,s];document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager');`;
 const report = [];
 for (const [pname, path] of Object.entries(pages))
   for (const [vname, [w, h, mobile]] of Object.entries(viewports)) {
     await send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile });
     messages = [];
+    if (seeded[pname]) {
+      await go(base + "/");
+      if (!(await ev(seeded[pname]))) record("could not fill the plan from /planner-data.json");
+    }
     await go(base + path);
     if (readyWhen[pname]) {
       const until = Date.now() + API_WAIT_MS;
