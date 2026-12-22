@@ -1,13 +1,13 @@
 ---
-carbs_100g: 52.4
+carbs_100g: 52.3
 cooking_time: 60
 created: '2026-12-22T22:39:24.112838+01:00'
-fat_100g: 19.1
+fat_100g: 17.5
 fiber_100g: 2.1
 id: 277
 image: null
 ingredients:
-- id: 5325
+- id: 5341
   ingredient:
     name: huevo
     prefix: ''
@@ -15,7 +15,7 @@ ingredients:
   quantity: '3'
   recipe: 277
   unit: unit
-- id: 5326
+- id: 5342
   ingredient:
     name: azúcar
     prefix: ''
@@ -23,7 +23,7 @@ ingredients:
   quantity: '150'
   recipe: 277
   unit: gr
-- id: 5327
+- id: 5343
   ingredient:
     name: aceite
     prefix: ''
@@ -31,55 +31,55 @@ ingredients:
   quantity: '150'
   recipe: 277
   unit: ml
-- id: 5328
+- id: 5344
   ingredient:
     name: Anís
-    prefix: vaso de, 2
+    prefix: vaso de
   optional: false
-  quantity: '1'
+  quantity: '2'
   recipe: 277
-  unit: al_gusto
-- id: 5329
+  unit: unit
+- id: 5345
   ingredient:
     name: bicarbonato de sodio
-    prefix: sobres de El Tigre, 4
+    prefix: sobres de El Tigre
   optional: false
-  quantity: '1'
+  quantity: '4'
   recipe: 277
-  unit: al_gusto
-- id: 5330
+  unit: unit
+- id: 5346
   ingredient:
     name: levadura
-    prefix: sobre de Royal, 1
+    prefix: sobre de Royal
   optional: false
   quantity: '1'
   recipe: 277
-  unit: al_gusto
-- id: 5331
+  unit: unit
+- id: 5347
   ingredient:
     name: canela
-    prefix: en polvo, cucharadita de postre
+    prefix: en polvo
   optional: false
   quantity: '1'
   recipe: 277
   unit: teaspoon
-- id: 5332
+- id: 5348
   ingredient:
     name: sal
-    prefix: una pizca de
+    prefix: ''
   optional: false
   quantity: '1'
   recipe: 277
   unit: al_gusto
-- id: 5333
+- id: 5349
   ingredient:
     name: naranja
-    prefix: ralladura de, por lo menos 2
+    prefix: ralladura de, (por lo menos 2)
   optional: false
-  quantity: '1'
+  quantity: '2'
   recipe: 277
-  unit: al_gusto
-- id: 5334
+  unit: unit
+- id: 5350
   ingredient:
     name: limón
     prefix: ralladura de
@@ -87,7 +87,7 @@ ingredients:
   quantity: '1'
   recipe: 277
   unit: unit
-- id: 5335
+- id: 5351
   ingredient:
     name: zumo de naranja
     prefix: ''
@@ -95,7 +95,7 @@ ingredients:
   quantity: '250'
   recipe: 277
   unit: ml
-- id: 5336
+- id: 5352
   ingredient:
     name: harina
     prefix: ''
@@ -103,40 +103,40 @@ ingredients:
   quantity: '1.5'
   recipe: 277
   unit: kg
-- id: 5337
+- id: 5353
   ingredient:
     name: canela
-    prefix: en rama, al gusto
+    prefix: en rama
   optional: false
   quantity: '1'
   recipe: 277
   unit: al_gusto
-- id: 5338
+- id: 5354
   ingredient:
     name: naranja
-    prefix: piel de, al gusto
+    prefix: piel de
   optional: false
   quantity: '1'
   recipe: 277
-  unit: al_gusto
-- id: 5339
+  unit: unit
+- id: 5355
   ingredient:
     name: azúcar
-    prefix: y canela para la cobertura, al gusto
+    prefix: y canela para la cobertura
   optional: false
   quantity: '1'
   recipe: 277
   unit: al_gusto
-- id: 5340
+- id: 5356
   ingredient:
     name: aceite
-    prefix: para freír, cantidad necesaria
+    prefix: para freír
   optional: false
   quantity: '1'
   recipe: 277
   unit: al_gusto
-kcal_100g: 412.5
-protein_100g: 6.8
+kcal_100g: 395.2
+protein_100g: 6.5
 references:
 - https://cooked.wiki/new/recent/3960b185-a1d1-4f1e-ae23-27f097222a8d
 servings: 12
@@ -147,7 +147,7 @@ tags:
 - cocina española
 - dulce
 title: Roscos de anís
-updated: '2026-12-22T22:43:21.525177+01:00'
+updated: '2026-12-22T22:49:40.910090+01:00'
 ---
 1. Calienta el aceite a fuego lento con la canela en rama y la piel de naranja para aromatizarlo. Retira la canela y la piel y deja que se enfríe.
 
