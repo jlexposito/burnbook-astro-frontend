@@ -39,47 +39,52 @@ function NoneEmpty(arr: Array<string>) {
 
 <div class="mt-5 sm:m-0 shadow-md rounded-xl print:mt-6 print:shadow-none">
   <div class="bg-white py-3 mb-12 rounded-lg border-2 border-secondary-dark/40 print:mb-0 print:overflow-hidden print:border-primary print:py-0">
-    {/* Printing: time and servings side by side */}
-    <div class="print:grid print:grid-cols-2">
-      <RecipeSidebarSection
-        title="Tiempo de preparación:"
-        classes="print:border-r print:border-primary"
-      >
-        <span class="text-2xl">{recipe.cooking_time} m</span>
-      </RecipeSidebarSection>
-      <RecipeSidebarSection title="Raciones:">
-        <ServingsScaler servings={recipe.servings} />
+    {/* Printing: time, servings and references on one page, so the card
+        doesn't start with a lone row at the foot of a page (only the
+        ingredients may be split) */}
+    <div class="print:break-inside-avoid">
+      {/* Printing: time and servings side by side */}
+      <div class="print:grid print:grid-cols-2">
+        <RecipeSidebarSection
+          title="Tiempo de preparación:"
+          classes="print:border-r print:border-primary"
+        >
+          <span class="text-2xl">{recipe.cooking_time} m</span>
+        </RecipeSidebarSection>
+        <RecipeSidebarSection title="Raciones:">
+          <ServingsScaler servings={recipe.servings} />
+        </RecipeSidebarSection>
+      </div>
+      <RecipeSidebarSection title="Referencias">
+        {recipe.references.length == 0 ? (
+          <p>Sin referencias</p>
+        ) : (
+          recipe.references.map((reference) => (
+            <Link
+              target={"_blank"}
+              icon={{ name: "ic:round-insert-link", side: "left" }}
+              text={getDomainName(reference)}
+              href={reference}
+              style={"primary"}
+              classes={"bk-accent bk-accent-hover print:hidden!"}
+            />
+          ))
+        )}
+        {referenceQrCodes.length > 0 && (
+          <div class="hidden print:flex print:flex-row print:flex-wrap print:items-start print:justify-center print:gap-8">
+            {referenceQrCodes.map(({ domain, svg }) => (
+              <figure class="m-0 flex flex-col items-center gap-1">
+                <div
+                  class="h-20 w-20 [&>svg]:h-full [&>svg]:w-full"
+                  set:html={svg}
+                />
+                <figcaption class="text-sm text-primary">{domain}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
       </RecipeSidebarSection>
     </div>
-    <RecipeSidebarSection title="Referencias">
-      {recipe.references.length == 0 ? (
-        <p>Sin referencias</p>
-      ) : (
-        recipe.references.map((reference) => (
-          <Link
-            target={"_blank"}
-            icon={{ name: "ic:round-insert-link", side: "left" }}
-            text={getDomainName(reference)}
-            href={reference}
-            style={"primary"}
-            classes={"bk-accent bk-accent-hover print:hidden!"}
-          />
-        ))
-      )}
-      {referenceQrCodes.length > 0 && (
-        <div class="hidden print:flex print:flex-row print:flex-wrap print:items-start print:justify-center print:gap-8">
-          {referenceQrCodes.map(({ domain, svg }) => (
-            <figure class="m-0 flex flex-col items-center gap-1">
-              <div
-                class="h-20 w-20 [&>svg]:h-full [&>svg]:w-full"
-                set:html={svg}
-              />
-              <figcaption class="text-sm text-primary">{domain}</figcaption>
-            </figure>
-          ))}
-        </div>
-      )}
-    </RecipeSidebarSection>
     <RecipeSidebarSection
       title="Ingredientes"
       keepTogether={false}
